@@ -20,7 +20,7 @@ export function ReportButton({
   type,
   id,
 }: {
-  type: "post" | "comment" | "question" | "answer";
+  type: "post" | "comment" | "question" | "answer" | "startup";
   id: string;
 }) {
   const t = useTranslations("network.report");

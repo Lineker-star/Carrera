@@ -473,6 +473,40 @@ export type Database = {
         }
         Relationships: []
       }
+      cofounder_profiles: {
+        Row: {
+          active: boolean
+          bio: string
+          commitment: string
+          headline: string
+          sector: string | null
+          skills: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          bio?: string
+          commitment: string
+          headline: string
+          sector?: string | null
+          skills?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          bio?: string
+          commitment?: string
+          headline?: string
+          sector?: string | null
+          skills?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cohort_invites: {
         Row: {
           accepted_at: string | null
@@ -1487,6 +1521,61 @@ export type Database = {
         }
         Relationships: []
       }
+      funding_opportunities: {
+        Row: {
+          amount_max_minor: number | null
+          amount_min_minor: number | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          deadline: string | null
+          description: NonNullable<Json>
+          id: string
+          kind: string
+          link: string
+          organization: string
+          published: boolean
+          sectors: string[]
+          title: NonNullable<Json>
+          verified_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_max_minor?: number | null
+          amount_min_minor?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          deadline?: string | null
+          description: NonNullable<Json>
+          id?: string
+          kind: string
+          link: string
+          organization: string
+          published?: boolean
+          sectors?: string[]
+          title: NonNullable<Json>
+          verified_on?: string
+        }
+        Update: {
+          amount_max_minor?: number | null
+          amount_min_minor?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          deadline?: string | null
+          description?: NonNullable<Json>
+          id?: string
+          kind?: string
+          link?: string
+          organization?: string
+          published?: boolean
+          sectors?: string[]
+          title?: NonNullable<Json>
+          verified_on?: string
+        }
+        Relationships: []
+      }
       gig_listings: {
         Row: {
           base_price_minor: number
@@ -1754,6 +1843,49 @@ export type Database = {
         }
         Relationships: []
       }
+      hub_resources: {
+        Row: {
+          body: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          published: boolean
+          slug: string
+          summary: NonNullable<Json>
+          tags: string[]
+          title: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: string
+          published?: boolean
+          slug: string
+          summary: NonNullable<Json>
+          tags?: string[]
+          title: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          body?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          published?: boolean
+          slug?: string
+          summary?: NonNullable<Json>
+          tags?: string[]
+          title?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       interviews: {
         Row: {
           application_id: string
@@ -1801,6 +1933,100 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      intros: {
+        Row: {
+          created_at: string
+          from_user: string
+          id: string
+          kind: string
+          message: string
+          responded_at: string | null
+          startup_id: string | null
+          status: string
+          to_user: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          from_user: string
+          id?: string
+          kind: string
+          message: string
+          responded_at?: string | null
+          startup_id?: string | null
+          status?: string
+          to_user: string
+        }
+        Update: {
+          created_at?: string
+          from_user?: string
+          id?: string
+          kind?: string
+          message?: string
+          responded_at?: string | null
+          startup_id?: string | null
+          status?: string
+          to_user?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intros_startup_id_fkey"
+            columns: ["startup_id"]
+            isOneToOne: false
+            referencedRelation: "startups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      investor_profiles: {
+        Row: {
+          bio: string
+          created_at: string
+          currency: string
+          decided_at: string | null
+          decided_by: string | null
+          firm: string
+          sectors: string[]
+          stages: string[]
+          ticket_max_minor: number | null
+          ticket_min_minor: number | null
+          user_id: string
+          verification: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          firm: string
+          sectors?: string[]
+          stages?: string[]
+          ticket_max_minor?: number | null
+          ticket_min_minor?: number | null
+          user_id: string
+          verification?: string
+          website?: string | null
+        }
+        Update: {
+          bio?: string
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          firm?: string
+          sectors?: string[]
+          stages?: string[]
+          ticket_max_minor?: number | null
+          ticket_min_minor?: number | null
+          user_id?: string
+          verification?: string
+          website?: string | null
+        }
+        Relationships: []
       }
       job_alerts: {
         Row: {
@@ -3397,6 +3623,61 @@ export type Database = {
           },
         ]
       }
+      startups: {
+        Row: {
+          city: string | null
+          created_at: string
+          description: string
+          hidden_reason: string | null
+          id: string
+          looking_for: string[]
+          name: string
+          owner_id: string
+          sector: string | null
+          slug: string
+          stage: string
+          status: string
+          tagline: string
+          updated_at: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string | null
+          created_at?: string
+          description?: string
+          hidden_reason?: string | null
+          id?: string
+          looking_for?: string[]
+          name: string
+          owner_id: string
+          sector?: string | null
+          slug: string
+          stage: string
+          status?: string
+          tagline: string
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          description?: string
+          hidden_reason?: string | null
+          id?: string
+          looking_for?: string[]
+          name?: string
+          owner_id?: string
+          sector?: string | null
+          slug?: string
+          stage?: string
+          status?: string
+          tagline?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       submissions: {
         Row: {
           assignment_id: string
@@ -3676,6 +3957,10 @@ export type Database = {
       }
       add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
       admin_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_decide_investor: {
+        Args: { p_user: string; p_verify: boolean }
+        Returns: undefined
+      }
       admin_delete_banner: { Args: { p_id: string }; Returns: undefined }
       admin_delete_faq: { Args: { p_id: string }; Returns: undefined }
       admin_find_users: {
@@ -3691,6 +3976,10 @@ export type Database = {
           roles: string[]
           suspended_at: string
         }[]
+      }
+      admin_list_investor_applications: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       admin_save_banner: {
         Args: {
@@ -3714,6 +4003,36 @@ export type Database = {
         }
         Returns: string
       }
+      admin_save_funding: {
+        Args: {
+          p_currency: string
+          p_deadline: string
+          p_desc: Json
+          p_id: string
+          p_kind: string
+          p_link: string
+          p_max: number
+          p_min: number
+          p_org: string
+          p_published: boolean
+          p_sectors: string[]
+          p_title: Json
+        }
+        Returns: string
+      }
+      admin_save_resource: {
+        Args: {
+          p_body: Json
+          p_id: string
+          p_kind: string
+          p_published: boolean
+          p_slug: string
+          p_summary: Json
+          p_tags: string[]
+          p_title: Json
+        }
+        Returns: string
+      }
       admin_set_flag: {
         Args: { p_enabled: boolean; p_key: string }
         Returns: undefined
@@ -3724,6 +4043,10 @@ export type Database = {
           p_role: Database["public"]["Enums"]["platform_role"]
           p_user: string
         }
+        Returns: undefined
+      }
+      admin_set_startup_status: {
+        Args: { p_id: string; p_reason: string; p_status: string }
         Returns: undefined
       }
       admin_set_suspended: {
@@ -3759,6 +4082,18 @@ export type Database = {
         Args: { p_status: Database["public"]["Enums"]["application_status"] }
         Returns: Json
       }
+      apply_investor: {
+        Args: {
+          p_bio: string
+          p_firm: string
+          p_max: number
+          p_min: number
+          p_sectors: string[]
+          p_stages: string[]
+          p_website: string
+        }
+        Returns: undefined
+      }
       apply_status_change: {
         Args: {
           p_app: string
@@ -3793,6 +4128,7 @@ export type Database = {
       }
       bump_job_view: { Args: { p_job: string }; Returns: undefined }
       can_access_conversation: { Args: { p_conv: string }; Returns: boolean }
+      can_curate: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_manage_application: { Args: { p_app: string }; Returns: boolean }
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
@@ -3982,6 +4318,7 @@ export type Database = {
         Args: { p_id: string; p_kind: string }
         Returns: undefined
       }
+      delete_startup: { Args: { p_id: string }; Returns: undefined }
       deliver_gig_milestone: {
         Args: { p_milestone: string; p_note: string }
         Returns: undefined
@@ -4045,6 +4382,7 @@ export type Database = {
       get_public_job: { Args: { p_id: string }; Returns: Json }
       get_public_profile: { Args: { p_handle: string }; Returns: Json }
       get_question: { Args: { p_id: string }; Returns: Json }
+      get_startup: { Args: { p_slug: string }; Returns: Json }
       gig_fee_bps: { Args: Record<PropertyKey, never>; Returns: number }
       grade_submission: {
         Args: { p_feedback: string; p_grade: number; p_submission: string }
@@ -4127,12 +4465,18 @@ export type Database = {
       }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
+      list_cofounders: { Args: { p_q?: string }; Returns: Json }
       list_events: { Args: { p_past?: boolean }; Returns: Json }
       list_gig_disputes: { Args: Record<PropertyKey, never>; Returns: Json }
       list_gigs: { Args: { p_category?: string; p_q?: string }; Returns: Json }
       list_groups: { Args: Record<PropertyKey, never>; Returns: Json }
+      list_investors: { Args: Record<PropertyKey, never>; Returns: Json }
       list_mentors: { Args: { p_q?: string }; Returns: Json }
       list_questions: { Args: { p_q?: string }; Returns: Json }
+      list_startups: {
+        Args: { p_looking?: string; p_q?: string; p_stage?: string }
+        Returns: Json
+      }
       mark_analytics_sent: { Args: { p_ids: number[] }; Returns: undefined }
       mark_conversation_read: { Args: { p_conv: string }; Returns: undefined }
       mark_lesson_done: {
@@ -4203,6 +4547,7 @@ export type Database = {
           updated_at: string
         }[]
       }
+      my_cofounder_profile: { Args: Record<PropertyKey, never>; Returns: Json }
       my_conversations: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -4219,6 +4564,8 @@ export type Database = {
       my_earnings: { Args: Record<PropertyKey, never>; Returns: Json }
       my_gig_listings: { Args: Record<PropertyKey, never>; Returns: Json }
       my_gig_quotes: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_intros: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_investor_profile: { Args: Record<PropertyKey, never>; Returns: Json }
       my_job_matches: {
         Args: { p_ids: string[] }
         Returns: {
@@ -4253,6 +4600,7 @@ export type Database = {
         }[]
       }
       my_sessions: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_startups: { Args: Record<PropertyKey, never>; Returns: Json }
       my_suspended: { Args: Record<PropertyKey, never>; Returns: boolean }
       notification_category: { Args: { p_kind: string }; Returns: string }
       notify_user: {
@@ -4397,6 +4745,10 @@ export type Database = {
         Args: { p_accept: boolean; p_quote: string }
         Returns: undefined
       }
+      respond_intro: {
+        Args: { p_accept: boolean; p_id: string }
+        Returns: undefined
+      }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       review_course: {
         Args: { p_approve: boolean; p_course: string; p_notes: string }
@@ -4416,6 +4768,17 @@ export type Database = {
       }
       rsvp_event: {
         Args: { p_event: string; p_status: string }
+        Returns: undefined
+      }
+      save_cofounder_profile: {
+        Args: {
+          p_active: boolean
+          p_bio: string
+          p_commitment: string
+          p_headline: string
+          p_sector: string
+          p_skills: string[]
+        }
         Returns: undefined
       }
       save_gig_listing: {
@@ -4447,6 +4810,20 @@ export type Database = {
       save_notification_preferences: {
         Args: { p_prefs: Json }
         Returns: undefined
+      }
+      save_startup: {
+        Args: {
+          p_city: string
+          p_description: string
+          p_id: string
+          p_looking: string[]
+          p_name: string
+          p_sector: string
+          p_stage: string
+          p_tagline: string
+          p_website: string
+        }
+        Returns: string
       }
       schedule_interview: {
         Args: {
@@ -4580,6 +4957,15 @@ export type Database = {
           id: string
           similarity: number
         }[]
+      }
+      send_intro: {
+        Args: {
+          p_kind: string
+          p_message: string
+          p_startup: string
+          p_to: string
+        }
+        Returns: string
       }
       send_message: {
         Args: { p_body: string; p_conv: string }

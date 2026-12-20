@@ -47,7 +47,9 @@
     "content": "Content",
     "network": "Network",
     "gigs": "Gigs",
-    "disputes": "Gig disputes"
+    "disputes": "Gig disputes",
+    "hub": "Entrepreneur Hub",
+    "hubAdmin": "Hub content"
   },
   "brand": {
     "verified": "Verified",
@@ -2630,6 +2632,217 @@
       "release": "Pay the worker",
       "refund": "Refund the client",
       "resolved": "Dispute resolved"
+    }
+  },
+  "hub": {
+    "title": "Entrepreneur Hub",
+    "intro": "Guides, funding opportunities, startups, co-founders and investors in one place.",
+    "nav": {
+      "label": "Hub sections",
+      "resources": "Resources",
+      "funding": "Funding",
+      "startups": "Startups",
+      "cofounders": "Co-founders",
+      "investors": "Investors",
+      "intros": "Introductions"
+    },
+    "resources": {
+      "emptyTitle": "No resources yet",
+      "emptyBody": "Guides and templates will appear here.",
+      "back": "All resources",
+      "kinds": {
+        "guide": "Guide",
+        "template": "Template",
+        "tool": "Tool"
+      }
+    },
+    "funding": {
+      "title": "Funding opportunities",
+      "intro": "Grants, competitions, accelerators and investors. Always check the official page before you apply.",
+      "emptyTitle": "No opportunities listed yet",
+      "emptyBody": "Our team adds verified opportunities. Check back soon.",
+      "kinds": {
+        "grant": "Grant",
+        "competition": "Competition",
+        "investor": "Investor",
+        "loan": "Loan",
+        "accelerator": "Accelerator"
+      },
+      "amount": "Amount",
+      "deadline": "Deadline",
+      "noDeadline": "No fixed deadline",
+      "verifiedOn": "Checked on {date}",
+      "apply": "Official page",
+      "opensNewTab": "(opens in a new tab)"
+    },
+    "startups": {
+      "title": "Startup showcase",
+      "manage": "Manage my startups",
+      "manageIntro": "Show your startup to the community. Up to 3 startups.",
+      "searchLabel": "Search startups",
+      "searchPlaceholder": "Name, tagline or sector",
+      "search": "Search",
+      "allStages": "All stages",
+      "anyNeed": "Any need",
+      "emptyTitle": "No startups yet",
+      "emptyBody": "Add yours from Manage my startups.",
+      "back": "All startups",
+      "founder": "Founder",
+      "opensNewTab": "(opens in a new tab)",
+      "lookingFor": "Looking for",
+      "stage": "Stage",
+      "stages": {
+        "idea": "Idea",
+        "mvp": "MVP",
+        "launched": "Launched",
+        "growing": "Growing"
+      },
+      "looking": {
+        "cofounder": "Co-founder",
+        "funding": "Funding",
+        "mentor": "Mentor",
+        "customers": "Customers"
+      },
+      "createTitle": "Add a startup",
+      "name": "Name",
+      "tagline": "One-line pitch",
+      "description": "Description",
+      "sector": "Sector",
+      "city": "City",
+      "website": "Website (https)",
+      "create": "Publish startup",
+      "save": "Save changes",
+      "delete": "Delete",
+      "saved": "Startup saved",
+      "hidden": "Hidden by moderators:"
+    },
+    "cofounders": {
+      "title": "Co-founder finder",
+      "searchLabel": "Search co-founders",
+      "searchPlaceholder": "Skill, sector or headline",
+      "search": "Search",
+      "emptyTitle": "No co-founders listed",
+      "emptyBody": "Create your profile below to be found.",
+      "unknownMember": "Carrera member",
+      "createTitle": "Create your co-founder profile",
+      "editTitle": "Your co-founder profile",
+      "headline": "Headline",
+      "bio": "About you",
+      "skills": "Skills",
+      "listHint": "Separate with commas, up to 10.",
+      "sector": "Sector",
+      "commitment": "Availability",
+      "commitments": {
+        "full_time": "Full time",
+        "part_time": "Part time",
+        "weekends": "Weekends"
+      },
+      "visible": "Visible to other members",
+      "save": "Save profile",
+      "saved": "Profile saved"
+    },
+    "investors": {
+      "title": "Investors",
+      "intro": "Verified investors who accept introductions from founders. Only owners of a published startup can request one.",
+      "emptyTitle": "No verified investors yet",
+      "emptyBody": "Investors are verified by our team before they appear here.",
+      "ticket": "Ticket size",
+      "stageNames": {
+        "idea": "Idea",
+        "mvp": "MVP",
+        "launched": "Launched",
+        "growing": "Growing"
+      },
+      "applyTitle": "Are you an investor?",
+      "applyIntro": "Apply to be listed. Our team verifies every investor before founders can contact them.",
+      "status": {
+        "pending": "Your application is under review.",
+        "verified": "You are verified and listed.",
+        "rejected": "Your application was not approved."
+      },
+      "firm": "Firm or fund",
+      "bio": "About",
+      "ticketMin": "Minimum ticket (XAF)",
+      "ticketMax": "Maximum ticket (XAF)",
+      "website": "Website (https)",
+      "sectors": "Sectors (comma separated)",
+      "stages": "Stages",
+      "submit": "Submit application",
+      "submitted": "Application submitted"
+    },
+    "intros": {
+      "title": "Introductions",
+      "emptyTitle": "No introductions yet",
+      "emptyBody": "Requests you send or receive appear here.",
+      "from": "From",
+      "to": "To",
+      "startup": "Startup",
+      "noStartup": "No startup",
+      "message": "Message",
+      "kinds": {
+        "cofounder": "Co-founder",
+        "investor": "Investor"
+      },
+      "status": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "declined": "Declined"
+      },
+      "requestCofounder": "Contact as co-founder",
+      "requestInvestor": "Request an introduction",
+      "needStartup": "Publish a startup first to contact investors.",
+      "send": "Send request",
+      "close": "Close",
+      "sent": "Request sent",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "admin": {
+      "title": "Entrepreneur Hub content",
+      "investorQueue": "Investor applications",
+      "noApplications": "No pending applications.",
+      "verify": "Verify",
+      "reject": "Reject",
+      "startups": "Startups",
+      "hide": "Hide",
+      "unhide": "Show again",
+      "hideReason": "Reason for hiding",
+      "resources": "Resources",
+      "funding": "Funding opportunities",
+      "live": "Live",
+      "draft": "Draft",
+      "saved": "Saved",
+      "addResource": "Add a resource",
+      "slug": "Address (slug)",
+      "kind": "Type",
+      "titleField": "Title",
+      "summary": "Summary",
+      "body": "Content",
+      "tags": "Tags (comma separated)",
+      "publish": "Publish now",
+      "saveResource": "Save resource",
+      "resourceKinds": {
+        "guide": "Guide",
+        "template": "Template",
+        "tool": "Tool"
+      },
+      "addFunding": "Add a funding opportunity",
+      "fundingRule": "Only add opportunities you have verified on the official page, with its link.",
+      "organization": "Organization",
+      "description": "Description",
+      "amountMin": "Minimum (XAF)",
+      "amountMax": "Maximum (XAF)",
+      "deadline": "Deadline",
+      "link": "Official link (https)",
+      "sectors": "Sectors (comma separated)",
+      "saveFunding": "Save opportunity",
+      "fundingKinds": {
+        "grant": "Grant",
+        "competition": "Competition",
+        "investor": "Investor",
+        "loan": "Loan",
+        "accelerator": "Accelerator"
+      }
     }
   }
 }

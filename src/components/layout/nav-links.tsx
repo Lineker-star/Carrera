@@ -6,6 +6,7 @@ import {
   Home,
   IdCard,
   Hammer,
+  Rocket,
   Users,
   Sparkles,
   UserRound,
@@ -21,6 +22,7 @@ export type AppNavKey =
   | "jobs"
   | "network"
   | "gigs"
+  | "hub"
   | "assistant"
   | "passport"
   | "me";
@@ -31,6 +33,7 @@ export const appNav: { key: AppNavKey; href: string; icon: LucideIcon }[] = [
   { key: "jobs", href: "/jobs", icon: Briefcase },
   { key: "network", href: "/network", icon: Users },
   { key: "gigs", href: "/gigs", icon: Hammer },
+  { key: "hub", href: "/hub", icon: Rocket },
   { key: "assistant", href: "/assistant", icon: Sparkles },
   { key: "passport", href: "/passport", icon: IdCard },
   { key: "me", href: "/settings", icon: UserRound },
@@ -118,7 +121,8 @@ export type AdminNavKey =
   | "ai"
   | "payments"
   | "payouts"
-  | "disputes";
+  | "disputes"
+  | "hubAdmin";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "overview", href: "/admin" },
@@ -131,6 +135,7 @@ export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "payments", href: "/admin/payments" },
   { key: "payouts", href: "/admin/payouts" },
   { key: "disputes", href: "/admin/disputes" },
+  { key: "hubAdmin", href: "/admin/hub" },
   { key: "content", href: "/admin/content" },
   { key: "flags", href: "/admin/flags" },
   { key: "audit", href: "/admin/audit" },

@@ -357,7 +357,7 @@ export async function reportContent(
 ): Promise<ActionResult<null>> {
   const p = z
     .object({
-      type: z.enum(["post", "comment", "question", "answer"]),
+      type: z.enum(["post", "comment", "question", "answer", "startup"]),
       id,
       reason: z.enum([
         "scam",

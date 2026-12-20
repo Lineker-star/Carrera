@@ -47,7 +47,9 @@
     "content": "Contenu",
     "network": "Réseau",
     "gigs": "Missions",
-    "disputes": "Litiges"
+    "disputes": "Litiges",
+    "hub": "Hub entrepreneur",
+    "hubAdmin": "Contenu du hub"
   },
   "brand": {
     "verified": "Vérifié",
@@ -2630,6 +2632,217 @@
       "release": "Payer le prestataire",
       "refund": "Rembourser le client",
       "resolved": "Litige résolu"
+    }
+  },
+  "hub": {
+    "title": "Hub entrepreneur",
+    "intro": "Guides, financements, startups, cofondateurs et investisseurs au même endroit.",
+    "nav": {
+      "label": "Sections du hub",
+      "resources": "Ressources",
+      "funding": "Financement",
+      "startups": "Startups",
+      "cofounders": "Cofondateurs",
+      "investors": "Investisseurs",
+      "intros": "Mises en relation"
+    },
+    "resources": {
+      "emptyTitle": "Aucune ressource",
+      "emptyBody": "Les guides et modèles apparaîtront ici.",
+      "back": "Toutes les ressources",
+      "kinds": {
+        "guide": "Guide",
+        "template": "Modèle",
+        "tool": "Outil"
+      }
+    },
+    "funding": {
+      "title": "Opportunités de financement",
+      "intro": "Subventions, concours, accélérateurs et investisseurs. Vérifiez toujours la page officielle avant de postuler.",
+      "emptyTitle": "Aucune opportunité pour le moment",
+      "emptyBody": "Notre équipe ajoute des opportunités vérifiées. Revenez bientôt.",
+      "kinds": {
+        "grant": "Subvention",
+        "competition": "Concours",
+        "investor": "Investisseur",
+        "loan": "Prêt",
+        "accelerator": "Accélérateur"
+      },
+      "amount": "Montant",
+      "deadline": "Date limite",
+      "noDeadline": "Pas de date limite fixe",
+      "verifiedOn": "Vérifié le {date}",
+      "apply": "Page officielle",
+      "opensNewTab": "(s'ouvre dans un nouvel onglet)"
+    },
+    "startups": {
+      "title": "Vitrine des startups",
+      "manage": "Gérer mes startups",
+      "manageIntro": "Présentez votre startup à la communauté. 3 startups au maximum.",
+      "searchLabel": "Rechercher des startups",
+      "searchPlaceholder": "Nom, accroche ou secteur",
+      "search": "Rechercher",
+      "allStages": "Tous les stades",
+      "anyNeed": "Tout besoin",
+      "emptyTitle": "Aucune startup",
+      "emptyBody": "Ajoutez la vôtre depuis Gérer mes startups.",
+      "back": "Toutes les startups",
+      "founder": "Fondateur",
+      "opensNewTab": "(s'ouvre dans un nouvel onglet)",
+      "lookingFor": "Recherche",
+      "stage": "Stade",
+      "stages": {
+        "idea": "Idée",
+        "mvp": "MVP",
+        "launched": "Lancée",
+        "growing": "En croissance"
+      },
+      "looking": {
+        "cofounder": "Cofondateur",
+        "funding": "Financement",
+        "mentor": "Mentor",
+        "customers": "Clients"
+      },
+      "createTitle": "Ajouter une startup",
+      "name": "Nom",
+      "tagline": "Accroche en une ligne",
+      "description": "Description",
+      "sector": "Secteur",
+      "city": "Ville",
+      "website": "Site web (https)",
+      "create": "Publier la startup",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "saved": "Startup enregistrée",
+      "hidden": "Masquée par les modérateurs :"
+    },
+    "cofounders": {
+      "title": "Recherche de cofondateur",
+      "searchLabel": "Rechercher des cofondateurs",
+      "searchPlaceholder": "Compétence, secteur ou titre",
+      "search": "Rechercher",
+      "emptyTitle": "Aucun cofondateur",
+      "emptyBody": "Créez votre profil ci-dessous pour être trouvé.",
+      "unknownMember": "Membre Carrera",
+      "createTitle": "Créer votre profil de cofondateur",
+      "editTitle": "Votre profil de cofondateur",
+      "headline": "Titre",
+      "bio": "À propos de vous",
+      "skills": "Compétences",
+      "listHint": "Séparez par des virgules, 10 maximum.",
+      "sector": "Secteur",
+      "commitment": "Disponibilité",
+      "commitments": {
+        "full_time": "Temps plein",
+        "part_time": "Temps partiel",
+        "weekends": "Week-ends"
+      },
+      "visible": "Visible par les autres membres",
+      "save": "Enregistrer le profil",
+      "saved": "Profil enregistré"
+    },
+    "investors": {
+      "title": "Investisseurs",
+      "intro": "Investisseurs vérifiés qui acceptent les mises en relation de fondateurs. Seuls les propriétaires d'une startup publiée peuvent en demander une.",
+      "emptyTitle": "Aucun investisseur vérifié",
+      "emptyBody": "Notre équipe vérifie les investisseurs avant qu'ils n'apparaissent ici.",
+      "ticket": "Ticket",
+      "stageNames": {
+        "idea": "Idée",
+        "mvp": "MVP",
+        "launched": "Lancée",
+        "growing": "En croissance"
+      },
+      "applyTitle": "Vous êtes investisseur ?",
+      "applyIntro": "Demandez à être listé. Notre équipe vérifie chaque investisseur avant que les fondateurs puissent le contacter.",
+      "status": {
+        "pending": "Votre demande est en cours d'examen.",
+        "verified": "Vous êtes vérifié et listé.",
+        "rejected": "Votre demande n'a pas été approuvée."
+      },
+      "firm": "Société ou fonds",
+      "bio": "À propos",
+      "ticketMin": "Ticket minimum (XAF)",
+      "ticketMax": "Ticket maximum (XAF)",
+      "website": "Site web (https)",
+      "sectors": "Secteurs (séparés par des virgules)",
+      "stages": "Stades",
+      "submit": "Envoyer la demande",
+      "submitted": "Demande envoyée"
+    },
+    "intros": {
+      "title": "Mises en relation",
+      "emptyTitle": "Aucune mise en relation",
+      "emptyBody": "Les demandes envoyées ou reçues apparaissent ici.",
+      "from": "De",
+      "to": "À",
+      "startup": "Startup",
+      "noStartup": "Aucune startup",
+      "message": "Écrire",
+      "kinds": {
+        "cofounder": "Cofondateur",
+        "investor": "Investisseur"
+      },
+      "status": {
+        "pending": "En attente",
+        "accepted": "Acceptée",
+        "declined": "Refusée"
+      },
+      "requestCofounder": "Contacter comme cofondateur",
+      "requestInvestor": "Demander une mise en relation",
+      "needStartup": "Publiez d'abord une startup pour contacter des investisseurs.",
+      "send": "Envoyer la demande",
+      "close": "Fermer",
+      "sent": "Demande envoyée",
+      "accept": "Accepter",
+      "decline": "Refuser"
+    },
+    "admin": {
+      "title": "Contenu du hub entrepreneur",
+      "investorQueue": "Demandes d'investisseurs",
+      "noApplications": "Aucune demande en attente.",
+      "verify": "Vérifier",
+      "reject": "Refuser",
+      "startups": "Startups",
+      "hide": "Masquer",
+      "unhide": "Afficher à nouveau",
+      "hideReason": "Motif du masquage",
+      "resources": "Ressources",
+      "funding": "Opportunités de financement",
+      "live": "En ligne",
+      "draft": "Brouillon",
+      "saved": "Enregistré",
+      "addResource": "Ajouter une ressource",
+      "slug": "Adresse (slug)",
+      "kind": "Type",
+      "titleField": "Titre",
+      "summary": "Résumé",
+      "body": "Contenu",
+      "tags": "Étiquettes (séparées par des virgules)",
+      "publish": "Publier maintenant",
+      "saveResource": "Enregistrer la ressource",
+      "resourceKinds": {
+        "guide": "Guide",
+        "template": "Modèle",
+        "tool": "Outil"
+      },
+      "addFunding": "Ajouter une opportunité de financement",
+      "fundingRule": "N'ajoutez que des opportunités vérifiées sur la page officielle, avec son lien.",
+      "organization": "Organisation",
+      "description": "Description",
+      "amountMin": "Minimum (XAF)",
+      "amountMax": "Maximum (XAF)",
+      "deadline": "Date limite",
+      "link": "Lien officiel (https)",
+      "sectors": "Secteurs (séparés par des virgules)",
+      "saveFunding": "Enregistrer l'opportunité",
+      "fundingKinds": {
+        "grant": "Subvention",
+        "competition": "Concours",
+        "investor": "Investisseur",
+        "loan": "Prêt",
+        "accelerator": "Accélérateur"
+      }
     }
   }
 }

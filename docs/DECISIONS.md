@@ -362,3 +362,7 @@ Legal texts are bundled as i18n content and labelled "draft for legal review"; n
 ## D-088 — Gig escrow design (Phase 12)
 
 Milestone payments reuse orders, providers and the ledger. A funded milestone credits `platform_escrow`; releasing it debits escrow, credits the worker's `instructor:<id>` account (90%) and `platform_revenue` (10%, `gig_fee_bps`). The worker withdraws through the existing payout flow. Delivered work is auto-released after 7 days (pg_cron hourly). Disputes freeze a milestone until finance releases it or refunds the client; a refund is recorded in the ledger and must be sent to the client by finance through the provider dashboard (provider refund APIs are not integrated). Milestone products are hidden from everyone except the paying client. Commission and the 7-day window are owner-tunable constants; confirm them before launch.
+
+## D-089 — Entrepreneur Hub content policy (Phase 13)
+
+Funding opportunities are never seeded: staff add only opportunities they verified on the official page (link required, "checked on" date shown, past deadlines hidden after 30 days). Investors appear only after staff verification, and only owners of a published startup can request an introduction, which limits spam. Startups are self-published and reportable, and staff can hide them. Starter guides are original, generic content; the owner should review them. Accepted introductions and quoted gig requests unlock direct messaging through `can_message`.

@@ -31,6 +31,7 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 ## 5. Content and beta
 
+- [ ] Add verified funding opportunities and investors in /admin/hub before promoting the Entrepreneur Hub.
 - [ ] Target 20+ published courses and 100+ active jobs before public launch (admin console + org tools).
 - [ ] 200-user beta: invite cohort by cohort, gating features with flags in `/admin/flags`; watch KPIs in `/admin`.
 - [ ] Run Lighthouse on the deployed URL (local mobile preset: perf 80, a11y/best-practices/SEO 92-100; budget debt in D-085).

@@ -1,5 +1,13 @@
 # Progress
 
+## Phase 13 — Entrepreneur Hub — 2026-12-21
+
+**Status:** complete in staging.
+
+- Migration 0040: curated resource library (3 original starter guides, FR/EN), funding opportunities (curated only, no seeded data), startup showcase with moderation, co-founder profiles, investor profiles with admin verification, introduction requests (accepted introductions unlock messaging).
+- UI: `/hub` (resources, funding, startups, co-founders, investors, introductions) and `/admin/hub` (content CMS, investor queue, startup moderation).
+- Tests: pgTAP `hub.test.sql` (18), Playwright `hub.spec.ts` (three users, axe).
+
 ## Phase 12 — Gigs marketplace — 2026-12-21
 
 **Status:** complete in staging.

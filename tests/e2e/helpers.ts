@@ -46,6 +46,9 @@ const SETS = {
     netB: "699000058",
     gigW: "699000061",
     gigC: "699000062",
+    hubF: "699000065",
+    hubI: "699000066",
+    hubM: "699000067",
   },
   desktop: {
     owner: "699000021",
@@ -73,6 +76,9 @@ const SETS = {
     netB: "699000060",
     gigW: "699000063",
     gigC: "699000064",
+    hubF: "699000068",
+    hubI: "699000069",
+    hubM: "699000070",
   },
 } as const;
 export function phones(info: TestInfo) {
