@@ -61,12 +61,20 @@ export default async function LocaleLayout({
   const t = await getTranslations("common");
   // Only ship the namespaces used by client components (JS budget).
   const all = await getMessages();
-  const messages = { nav: all.nav, shell: all.shell, brand: all.brand };
+  const messages = {
+    nav: all.nav,
+    shell: all.shell,
+    brand: all.brand,
+    auth: all.auth,
+    settings: all.settings,
+    errors: all.errors,
+  };
 
   return (
     <html
       lang={locale}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full">

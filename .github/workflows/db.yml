@@ -1,0 +1,44 @@
+name: Database
+
+on:
+  pull_request:
+    paths: ["supabase/**"]
+  push:
+    branches: [develop]
+    paths: ["supabase/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start local Supabase
+        run: supabase start -x studio,imgproxy,vector,edge-runtime,logflare,mailpit
+      - name: Reset database (applies all migrations)
+        run: supabase db reset
+      - name: pgTAP
+        run: supabase test db
+      - name: Generated types are up to date
+        run: |
+          supabase gen types typescript --local > /tmp/database.types.ts
+          diff -u src/types/database.types.ts /tmp/database.types.ts
+
+  push-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF_STAGING: ${{ secrets.SUPABASE_PROJECT_REF_STAGING }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_REF_STAGING"
+      - run: supabase db push

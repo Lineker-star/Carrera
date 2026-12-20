@@ -81,3 +81,57 @@ Spec: "testimonials placeholder section hidden until real content". Rather than 
 ### D-019 Lite mode not yet built
 
 Reduced-motion is honoured globally. The Lite-mode toggle belongs with the Academy/PWA phases and is not stubbed here.
+
+## 2026-12-20 — Phase 2
+
+### D-020 One Supabase project = "staging"
+
+Only the `Carrera` project (`xupdmbhfxkrtlerwzsqb`, eu-west-2, Postgres 17) exists. It is treated as **staging**; a separate production project is created in Phase 10. The CLI is linked to it. Docker is unavailable, so migrations are applied with `supabase db push` (no local stack), as Section 2 prescribes.
+
+### D-021 RLS helper functions split across migrations
+
+Spec puts `is_platform`, `is_admin`, `has_org_role` in migration 0002. They reference tables that do not exist yet, so: `is_platform`/`is_admin` live in `0003_identity` (right after `platform_roles`); `has_org_role` is created with `organization_members` in Phase 3. 0002 contains only the enums. Migration files: `…0001_extensions`, `…0002_enums`, `…0003_identity`, `…0004_profile_phone_e164`.
+
+### D-022 Column-level grants on `profiles`
+
+`authenticated` may only UPDATE descriptive columns (`handle, full_name, avatar_path, headline, bio, country_code, region, city, locale, date_of_birth, gender, open_to_work, visibility`). `phone` (mirrored from auth), `deleted_at`, `completeness`, `onboarding_step`, `embedding` are not user-writable; deletion goes through `request_account_deletion()` / `restore_account()` (SECURITY DEFINER). There is no INSERT/DELETE policy: rows come from the `handle_new_user` trigger and cascade from `auth.users`. A nightly pg_cron job (`purge_deleted_accounts`) hard-deletes accounts soft-deleted > 30 days ago.
+
+### D-023 pgTAP runs against staging, rolled back
+
+`supabase test db` needs Docker. `pnpm db:test` uses it when Docker exists; otherwise `scripts/db-test.mjs` executes each `supabase/tests/*.test.sql` against the linked project inside a transaction that ends in `ROLLBACK` (pgTAP is installed inside that transaction too, so nothing persists). Failure detection was verified (wrong plan and a deliberately wrong assertion both fail the run). `db:types` uses `--linked` for the same reason.
+
+### D-024 Auth configuration lives in `supabase/config.toml` and is pushed with `supabase config push`
+
+Applied to staging: phone signup on, email confirmations on, Turnstile CAPTCHA on, Send-SMS hook → Edge Function `send-sms`, `site_url=http://localhost:3000`, redirect allow-list `localhost:3000/**`. Side effect found in the diff: the pushed config also touches storage settings (vector buckets), which I turned back off. **TODO before production:** remove `[auth.sms.test_otp]`, set real Turnstile keys, real `site_url`/redirect URLs (Vercel domains), and a real SMS provider.
+
+### D-025 Turnstile uses Cloudflare's public test keys on staging
+
+Site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA` (always pass). This makes e2e possible while exercising the real widget + Supabase server-side verification. Real keys replace them before launch (they live in `.env.local` / `supabase/.env`, never committed).
+
+### D-026 SMS delivery
+
+Hook secret generated locally and set as Edge Function secret `SEND_SMS_HOOK_SECRET`; `SMS_PROVIDER=console` on staging (logs the SMS in function logs). The `android_gateway` adapter targets the "SMS Gateway for Android" `POST /messages` Basic-auth API (`SMS_GATEWAY_URL/USER/TOKEN`); if the pilot uses a different gateway, only `adapters.ts` changes. `twilio`, `africastalking`, `orange_sms` adapters are intentionally not written until contracted. The function was deployed with `--use-api` (no Docker).
+
+### D-027 Google sign-in is flag-gated
+
+No Google OAuth client exists yet. The flow (server action → `signInWithOAuth` → `/auth/callback`) is implemented, but the button only renders when `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`, to avoid shipping a button that fails. Needs a Google client id/secret in Supabase Auth, then flip the flag.
+
+### D-028 Pending OTP phone lives in an httpOnly cookie
+
+`/verify` has no phone in the URL; the number is kept in a 10-minute httpOnly cookie set by the server action (keeps PII out of URLs/logs). Direct visits to `/verify` without it redirect to sign-in.
+
+### D-029 Post-login destination and route classification
+
+No dashboard exists yet, so the default post-login route is `/settings`. `/verify` (OTP page) is an _exact_ auth route; `/verify/[code]` (public credential page, Phase 4) stays public. Redirect targets are validated by `safeNext` (same-origin relative paths only).
+
+### D-030 Deferred from §10
+
+Optional password sign-in, TOTP MFA for admin/finance, per-IP/phone rate limits (Supabase's built-in limits apply for now; Postgres token bucket is Phase 9), consent capture at sign-up (needs legal pages, Phase 10; the `consents` table and RLS exist), data export (Phase 9), `src/server/admin` service-role client (no app code needs it yet; `scripts/seed-admin.mjs` covers the seed).
+
+### D-031 Secret key format
+
+`sb_secret_…` was rejected by `auth.admin` calls in `@supabase/supabase-js@2.120`, so `.env.local` holds the legacy `service_role` JWT instead. Revisit when the SDK/Auth supports the new key for admin endpoints.
+
+### D-032 Email magic link not exercised end to end
+
+Phone OTP is covered by Playwright with a test number. The email path uses the same action/validation/Turnstile code and `/auth/callback` PKCE exchange, but no inbox is reachable from CI/this machine (hosted Supabase has no Mailpit), and the built-in SMTP is rate-limited to a few mails/hour. It needs a one-time manual smoke test; real email delivery needs custom SMTP (Resend) before launch.

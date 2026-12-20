@@ -159,5 +159,90 @@
       "body": "Carrera ouvre progressivement au Cameroun. Découvrez comment ça marche pendant que nous nous préparons à vous accueillir.",
       "button": "Découvrir comment ça marche"
     }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Connectez-vous ou créez votre compte",
+      "subtitle": "Pas de mot de passe. Nous vous envoyons un code ou un lien."
+    },
+    "tabs": {
+      "phone": "Téléphone",
+      "email": "E-mail"
+    },
+    "phone": {
+      "label": "Numéro de téléphone",
+      "help": "Les numéros camerounais fonctionnent sans +237. Exemple : 6 99 00 00 01.",
+      "submit": "Envoyer un code"
+    },
+    "email": {
+      "label": "Adresse e-mail",
+      "submit": "Envoyer un lien"
+    },
+    "or": "ou",
+    "google": "Continuer avec Google",
+    "emailSent": {
+      "title": "Vérifiez votre boîte mail",
+      "body": "Nous avons envoyé un lien de connexion à {email}. Ouvrez-le sur cet appareil."
+    },
+    "verify": {
+      "title": "Saisissez votre code",
+      "sent": "Nous avons envoyé un code à 6 chiffres au {phone}.",
+      "label": "Code à 6 chiffres",
+      "submit": "Vérifier et continuer",
+      "resend": "Envoyer un nouveau code",
+      "resent": "Un nouveau code est en route.",
+      "change": "Utiliser un autre numéro"
+    },
+    "linkInvalid": "Ce lien de connexion est invalide ou a expiré. Demandez-en un nouveau."
+  },
+  "settings": {
+    "title": "Paramètres du compte",
+    "subtitle": "Gérez votre profil, votre langue et votre compte.",
+    "account": {
+      "title": "Identifiants de connexion",
+      "phone": "Téléphone",
+      "email": "E-mail"
+    },
+    "profile": {
+      "title": "Informations de base"
+    },
+    "fields": {
+      "full_name": "Nom complet",
+      "headline": "Titre",
+      "region": "Région",
+      "city": "Ville",
+      "locale": "Langue"
+    },
+    "save": "Enregistrer",
+    "saved": "Modifications enregistrées.",
+    "session": {
+      "title": "Session"
+    },
+    "signOut": "Se déconnecter",
+    "delete": {
+      "title": "Supprimer mon compte",
+      "body": "Votre compte est désactivé immédiatement puis supprimé définitivement après 30 jours. Vous pouvez annuler à tout moment avant.",
+      "button": "Demander la suppression",
+      "confirmTitle": "Supprimer votre compte ?",
+      "confirmBody": "Vous serez déconnecté maintenant. Vos données seront effacées après 30 jours, sauf si vous vous reconnectez pour annuler.",
+      "cancel": "Garder mon compte",
+      "confirm": "Oui, supprimer mon compte",
+      "pendingTitle": "Suppression du compte programmée",
+      "pendingBody": "Votre compte sera supprimé définitivement le {date}.",
+      "restore": "Annuler la suppression"
+    }
+  },
+  "errors": {
+    "invalid_phone": "Saisissez un numéro de téléphone valide.",
+    "invalid_email": "Saisissez une adresse e-mail valide.",
+    "invalid_code": "Ce code n'est pas correct.",
+    "code_expired": "Ce code a expiré. Demandez-en un nouveau.",
+    "rate_limited": "Trop de tentatives. Patientez un instant puis réessayez.",
+    "captcha_failed": "La vérification de sécurité a échoué. Réessayez.",
+    "session_expired": "Votre session a expiré. Recommencez.",
+    "invalid_input": "Vérifiez les informations saisies.",
+    "unauthorized": "Connectez-vous pour continuer.",
+    "provider_disabled": "Cette méthode de connexion n'est pas encore disponible.",
+    "unknown": "Une erreur est survenue. Réessayez."
   }
 }

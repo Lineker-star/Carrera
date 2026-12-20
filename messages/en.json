@@ -159,5 +159,90 @@
       "body": "Carrera is opening step by step in Cameroon. Explore how it works while we get ready for you.",
       "button": "Explore how it works"
     }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sign in or create your account",
+      "subtitle": "No password needed. We send you a code or a link."
+    },
+    "tabs": {
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "phone": {
+      "label": "Phone number",
+      "help": "Cameroon numbers work without +237. Example: 6 99 00 00 01.",
+      "submit": "Send me a code"
+    },
+    "email": {
+      "label": "Email address",
+      "submit": "Send me a link"
+    },
+    "or": "or",
+    "google": "Continue with Google",
+    "emailSent": {
+      "title": "Check your inbox",
+      "body": "We sent a sign-in link to {email}. Open it on this device."
+    },
+    "verify": {
+      "title": "Enter your code",
+      "sent": "We sent a 6-digit code to {phone}.",
+      "label": "6-digit code",
+      "submit": "Verify and continue",
+      "resend": "Send a new code",
+      "resent": "A new code is on its way.",
+      "change": "Use another number"
+    },
+    "linkInvalid": "This sign-in link is invalid or has expired. Please request a new one."
+  },
+  "settings": {
+    "title": "Account settings",
+    "subtitle": "Manage your profile, language and account.",
+    "account": {
+      "title": "Sign-in details",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "profile": {
+      "title": "Profile basics"
+    },
+    "fields": {
+      "full_name": "Full name",
+      "headline": "Headline",
+      "region": "Region",
+      "city": "City",
+      "locale": "Language"
+    },
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "session": {
+      "title": "Session"
+    },
+    "signOut": "Sign out",
+    "delete": {
+      "title": "Delete my account",
+      "body": "Your account is deactivated immediately and permanently deleted after 30 days. You can cancel any time before then.",
+      "button": "Request deletion",
+      "confirmTitle": "Delete your account?",
+      "confirmBody": "You will be signed out now. Your data is erased after 30 days unless you sign back in and cancel.",
+      "cancel": "Keep my account",
+      "confirm": "Yes, delete my account",
+      "pendingTitle": "Account scheduled for deletion",
+      "pendingBody": "Your account will be permanently deleted on {date}.",
+      "restore": "Cancel deletion"
+    }
+  },
+  "errors": {
+    "invalid_phone": "Enter a valid phone number.",
+    "invalid_email": "Enter a valid email address.",
+    "invalid_code": "That code is not correct.",
+    "code_expired": "That code has expired. Request a new one.",
+    "rate_limited": "Too many attempts. Please wait a moment and try again.",
+    "captcha_failed": "Security check failed. Please try again.",
+    "session_expired": "Your session expired. Please start again.",
+    "invalid_input": "Please check the information you entered.",
+    "unauthorized": "Please sign in to continue.",
+    "provider_disabled": "This sign-in method is not available yet.",
+    "unknown": "Something went wrong. Please try again."
   }
 }

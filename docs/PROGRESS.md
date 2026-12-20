@@ -1,5 +1,29 @@
 # Progress
 
+## Phase 2 — Database foundation & auth — 2026-12-20
+
+**Status:** complete on staging; awaiting review. See DECISIONS D-020…D-032.
+
+### Delivered
+
+- Migrations 0001 extensions, 0002 enums, 0003 identity (profiles, user_personas, platform_roles, consents, RLS, column grants, handle_new_user trigger, account deletion/restore/purge + cron), 0004 phone E.164. Applied to staging with `supabase db push`.
+- pgTAP: 34 assertions (anon blocked, owner allowed, other user blocked, admin/moderator rules, trigger, deletion, purge).
+- Types generated (`src/types/database.types.ts`).
+- Auth: phone OTP (+237 default, libphonenumber-js), email magic link, Google (flag-gated), Turnstile on all auth forms, Send-SMS hook Edge Function (console + android_gateway adapters, deployed), `/auth/callback`, `proxy.ts` session refresh + route guards, server guards (`requireUser`, `requirePlatformRole`), sign-in / verify pages, sign-out, settings (profile basics, language, delete/restore account).
+- `pnpm seed:admin` (verified: idempotent, then cleaned up).
+- CI: `db.yml` (local Supabase + pgTAP + types diff; needs Docker on the runner, not run yet).
+
+### Verification
+
+`pnpm typecheck && pnpm lint && pnpm i18n:check && pnpm test && pnpm db:test && pnpm build && pnpm test:e2e` → exit 0: Vitest 6 files / 17 tests; pgTAP 34/34 on staging (rolled back); Playwright 32 passed (mobile + desktop), including phone-OTP sign-in → settings edit → language switch → sign-out and route-guard redirects.
+
+### Open items (owner)
+
+1. ADMIN_EMAIL: run `pnpm seed:admin` with your admin email.
+2. Google OAuth client id/secret → Supabase Auth, then `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
+3. Manual smoke test of the email magic link (D-032).
+4. Real Turnstile keys, SMS provider, SMTP and `site_url` before any real users (D-024, D-025).
+
 ## Phase 1 — Design system & app shell — 2026-12-20
 
 **Status:** complete locally; awaiting review.

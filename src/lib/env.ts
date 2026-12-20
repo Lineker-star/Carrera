@@ -1,15 +1,21 @@
 import { z } from "zod";
 
 /**
- * Zod-validated environment. Phase 0 only requires the public Supabase pair
- * and the site URL; later phases extend `serverSchema` as features land.
- * Importing `serverEnv()` from client code is a build error (server-only).
+ * Zod-validated environment. Public values are safe for the browser; server
+ * values are read through `src/server/env.ts` (server-only).
  */
 
 const publicSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
+  /** Cloudflare Turnstile site key. Leave empty only if Supabase CAPTCHA is off. */
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+  /** Show the Google button only once the provider is configured in Supabase. */
+  NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
 });
 
 const serverSchema = z.object({
@@ -35,7 +41,10 @@ export function parsePublicEnv(
 export function parseServerEnv(
   source: Record<string, string | undefined>,
 ): ServerEnv {
-  const result = serverSchema.safeParse(source);
+  const cleaned = Object.fromEntries(
+    Object.entries(source).map(([k, v]) => [k, v === "" ? undefined : v]),
+  );
+  const result = serverSchema.safeParse(cleaned);
   if (!result.success) {
     throw new Error(
       `Invalid server environment: ${z.prettifyError(result.error)}`,
@@ -50,5 +59,9 @@ export function publicEnv(): PublicEnv {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || undefined,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY:
+      process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined,
+    NEXT_PUBLIC_GOOGLE_AUTH_ENABLED:
+      process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED || undefined,
   });
 }

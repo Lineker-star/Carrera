@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
+import { Toaster } from "@/components/ui/sonner";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 import { BottomNav, SidebarNav } from "./nav-links";
@@ -36,6 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <BottomNav />
+      <Toaster />
     </div>
   );
 }
