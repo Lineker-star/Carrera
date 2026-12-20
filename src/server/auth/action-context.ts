@@ -71,6 +71,8 @@ const KNOWN = [
   "payout_too_small",
   "insufficient_balance",
   "reference_required",
+  "blocked",
+  "rate_limited",
 ] as const;
 
 /** Maps Postgres/PostgREST errors to stable, i18n-able codes. */

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
 import { Link } from "@/i18n/navigation";
+import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
 import { OrgSwitcher, type SwitcherOrg } from "./org-switcher";
 import { LanguageSwitcher } from "./language-switcher";
@@ -16,12 +17,14 @@ export function AppShell({
   children,
   orgs,
   unread = 0,
+  messageUnread = 0,
   userId,
   locale,
 }: {
   children: ReactNode;
   orgs: SwitcherOrg[];
   unread?: number;
+  messageUnread?: number;
   userId: string;
   locale: "fr" | "en";
 }) {
@@ -43,6 +46,7 @@ export function AppShell({
             <OrgSwitcher orgs={orgs} />
           </div>
           <div className="ms-auto flex items-center gap-2">
+            <MessagesLink unread={messageUnread} userId={userId} />
             <NotificationBell unread={unread} userId={userId} locale={locale} />
             <LanguageSwitcher />
             <ThemeToggle />

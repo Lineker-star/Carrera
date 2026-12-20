@@ -319,3 +319,11 @@ Every in-app notification (created by SQL through `notify_user`) records the cha
 ### D-079 `/dashboard` existed only in the nav
 
 The "Home" navigation item pointed at `/dashboard` since Phase 1 and nothing served it. It is now a real page (profile completeness, active applications, unread notifications, next interview, courses in progress, matched jobs, quick links). Post-login still lands on `/settings` (D-0xx) because many tests depend on it.
+
+## D-080 — Messaging model (Phase 9b)
+
+- Two conversation kinds: `application` (one thread per application, applicant plus whoever manages the job) and `direct` (only between two people who already share an application or a talent invite, via `can_message`). There is no cold messaging, which keeps harassment and scam outreach out of the product.
+- Clients never insert messages. `send_message` (security definer) enforces access, blocks, a 60/min rate limit and creates the notification (`message.new`, category messages; one unread notification per conversation to avoid spam).
+- Staff are not members of an application thread until they open or write in it; `can_access_conversation` lets anyone passing `can_manage_application` read it. Opening marks them as a member so read receipts and unread counts work.
+- Read receipts use `conversation_members.last_read_at`, streamed through Realtime (`messages` and `conversation_members` are in the publication); the thread also refreshes every 20 s as a safety net for dropped sockets.
+- Block is per user and symmetric for messaging (either side blocked means no sending). Reports copy the message text into `reports.details` so moderators see it after the fact.

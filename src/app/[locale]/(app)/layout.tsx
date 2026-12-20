@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/app-shell";
 import { requireOnboardedUser } from "@/server/auth/guards";
 import { countUnreadNotifications } from "@/server/queries/jobs";
+import { unreadMessageCount } from "@/server/queries/messages";
 import { listMyOrgs } from "@/server/queries/orgs";
 
 export default async function AppLayout({
@@ -12,13 +13,15 @@ export default async function AppLayout({
   setRequestLocale(locale);
   // Defence in depth: proxy.ts redirects first, this re-verifies with getUser().
   const { user } = await requireOnboardedUser();
-  const [orgs, unread] = await Promise.all([
+  const [orgs, unread, messages] = await Promise.all([
     listMyOrgs(user.id),
     countUnreadNotifications(user.id),
+    unreadMessageCount(),
   ]);
   return (
     <AppShell
       unread={unread}
+      messageUnread={messages}
       userId={user.id}
       locale={locale === "en" ? "en" : "fr"}
       orgs={orgs.map((o) => ({

@@ -41,7 +41,9 @@
     "notifications": "Notifications",
     "notificationsUnread": "Notifications, {count} unread",
     "assistant": "Assistant",
-    "payouts": "Payouts"
+    "payouts": "Payouts",
+    "messages": "Messages",
+    "messagesUnread": "Messages, {count} unread"
   },
   "brand": {
     "verified": "Verified",
@@ -398,7 +400,8 @@
     "already_enrolled": "You are already enrolled in this course.",
     "payout_too_small": "The minimum payout is 5,000 XAF.",
     "insufficient_balance": "This is more than your available balance.",
-    "reference_required": "Enter the mobile money transaction reference."
+    "reference_required": "Enter the mobile money transaction reference.",
+    "blocked": "You can't message this person."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -1896,6 +1899,38 @@
       "passport": "My passport",
       "jobs": "Find jobs",
       "plus": "Carrera Plus"
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "emptyTitle": "No conversations yet",
+    "emptyBody": "Open a message from one of your applications or candidates to start talking.",
+    "unknownPerson": "Carrera member",
+    "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+    "back": "All messages",
+    "log": "Conversation",
+    "threadEmpty": "Say hello to start the conversation.",
+    "seen": "Seen",
+    "report": "Report",
+    "reportReason": "Why are you reporting this message?",
+    "alsoBlock": "Also block this person",
+    "sendReport": "Send report",
+    "cancel": "Cancel",
+    "reported": "Thanks, our team will review it.",
+    "youBlocked": "You blocked this person. They can't message you.",
+    "blockedYou": "You can't reply to this conversation.",
+    "unblock": "Unblock",
+    "composerLabel": "Your message",
+    "hint": "Ctrl+Enter to send. Never pay money to get a job.",
+    "send": "Send",
+    "messageButton": "Message",
+    "reasons": {
+      "scam": "Scam or fraud",
+      "payment_request": "Asks for payment",
+      "discrimination": "Discrimination",
+      "spam": "Spam",
+      "inappropriate": "Inappropriate",
+      "other": "Other"
     }
   }
 }

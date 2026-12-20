@@ -41,7 +41,9 @@
     "notifications": "Notifications",
     "notificationsUnread": "Notifications, {count} non lues",
     "assistant": "Assistant",
-    "payouts": "Retraits"
+    "payouts": "Retraits",
+    "messages": "Messages",
+    "messagesUnread": "Messages, {count} non lus"
   },
   "brand": {
     "verified": "Vérifié",
@@ -398,7 +400,8 @@
     "already_enrolled": "Vous êtes déjà inscrit à ce cours.",
     "payout_too_small": "Le retrait minimum est de 5 000 XAF.",
     "insufficient_balance": "Ce montant dépasse votre solde disponible.",
-    "reference_required": "Saisissez la référence de la transaction mobile money."
+    "reference_required": "Saisissez la référence de la transaction mobile money.",
+    "blocked": "Vous ne pouvez pas écrire à cette personne."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -1896,6 +1899,38 @@
       "passport": "Mon passeport",
       "jobs": "Trouver un emploi",
       "plus": "Carrera Plus"
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "emptyTitle": "Aucune conversation pour l'instant",
+    "emptyBody": "Ouvrez un message depuis l'une de vos candidatures ou l'un de vos candidats pour discuter.",
+    "unknownPerson": "Membre Carrera",
+    "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
+    "back": "Tous les messages",
+    "log": "Conversation",
+    "threadEmpty": "Dites bonjour pour démarrer la conversation.",
+    "seen": "Vu",
+    "report": "Signaler",
+    "reportReason": "Pourquoi signalez-vous ce message ?",
+    "alsoBlock": "Bloquer aussi cette personne",
+    "sendReport": "Envoyer le signalement",
+    "cancel": "Annuler",
+    "reported": "Merci, notre équipe va l'examiner.",
+    "youBlocked": "Vous avez bloqué cette personne. Elle ne peut plus vous écrire.",
+    "blockedYou": "Vous ne pouvez pas répondre à cette conversation.",
+    "unblock": "Débloquer",
+    "composerLabel": "Votre message",
+    "hint": "Ctrl+Entrée pour envoyer. Ne payez jamais pour obtenir un emploi.",
+    "send": "Envoyer",
+    "messageButton": "Écrire",
+    "reasons": {
+      "scam": "Arnaque ou fraude",
+      "payment_request": "Demande de paiement",
+      "discrimination": "Discrimination",
+      "spam": "Spam",
+      "inappropriate": "Inapproprié",
+      "other": "Autre"
     }
   }
 }

@@ -6,6 +6,7 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
+import { MessageApplicationButton } from "@/features/messages/message-button";
 import { WithdrawButton } from "@/features/jobs/job-actions";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -135,7 +136,10 @@ export default async function ApplicationPage({
           <p className="text-sm whitespace-pre-line">{a.cover_letter}</p>
         </section>
       ) : null}
-      {active ? <WithdrawButton applicationId={id} /> : null}
+      <div className="flex flex-wrap gap-2">
+        <MessageApplicationButton applicationId={id} />
+        {active ? <WithdrawButton applicationId={id} /> : null}
+      </div>
     </div>
   );
 }

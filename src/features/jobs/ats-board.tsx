@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { MessageApplicationButton } from "@/features/messages/message-button";
 import {
   Sheet,
   SheetContent,
@@ -440,6 +441,9 @@ function CandidateDrawer({
                   </span>
                 ) : null}
               </p>
+              <div className="pt-1">
+                <MessageApplicationButton applicationId={c.application.id} />
+              </div>
               {c.profile.phone ? (
                 <p>
                   <a className="underline" href={`tel:${c.profile.phone}`}>

@@ -555,6 +555,75 @@ export type Database = {
         }
         Relationships: []
       }
+      conversation_members: {
+        Row: {
+          conversation_id: string
+          joined_at: string
+          last_read_at: string
+          muted: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id: string
+          joined_at?: string
+          last_read_at?: string
+          muted?: boolean
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          joined_at?: string
+          last_read_at?: string
+          muted?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_members_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          application_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          last_message_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          application_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: string
+          last_message_at?: string | null
+        }
+        Update: {
+          application_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          last_message_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_modules: {
         Row: {
           course_id: string
@@ -1579,6 +1648,39 @@ export type Database = {
             columns: ["module_id"]
             isOneToOne: false
             referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
             referencedColumns: ["id"]
           },
         ]
@@ -2670,6 +2772,25 @@ export type Database = {
           },
         ]
       }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       user_personas: {
         Row: {
           created_at: string
@@ -2838,13 +2959,16 @@ export type Database = {
       }
       archive_course: { Args: { p_course: string }; Returns: undefined }
       assignment_course: { Args: { p_assignment: string }; Returns: string }
+      block_user: { Args: { p_user: string }; Returns: undefined }
       bulk_reject: {
         Args: { p_apps: string[]; p_message: string }
         Returns: number
       }
       bump_job_view: { Args: { p_job: string }; Returns: undefined }
+      can_access_conversation: { Args: { p_conv: string }; Returns: boolean }
       can_manage_application: { Args: { p_app: string }; Returns: boolean }
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
+      can_message: { Args: { a: string; b: string }; Returns: boolean }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
       claim_embedding_batch: {
         Args: { p_limit?: number }
@@ -2888,6 +3012,7 @@ export type Database = {
         }[]
       }
       complete_lesson: { Args: { p_lesson: string }; Returns: Json }
+      conversation_info: { Args: { p_conv: string }; Returns: Json }
       course_analytics: { Args: { p_course: string }; Returns: Json }
       course_is_published: { Args: { p_course: string }; Returns: boolean }
       course_outline: {
@@ -3051,6 +3176,7 @@ export type Database = {
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_applicant: { Args: { p_app: string }; Returns: boolean }
+      is_blocked_between: { Args: { a: string; b: string }; Returns: boolean }
       is_course_staff: { Args: { p_course: string }; Returns: boolean }
       is_enrolled: { Args: { p_course: string }; Returns: boolean }
       is_finance: { Args: Record<PropertyKey, never>; Returns: boolean }
@@ -3106,6 +3232,7 @@ export type Database = {
       }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
+      mark_conversation_read: { Args: { p_conv: string }; Returns: undefined }
       mark_lesson_done: {
         Args: { p_lesson: string; p_user: string }
         Returns: Json
@@ -3168,6 +3295,19 @@ export type Database = {
           org_verified: boolean
           status: Database["public"]["Enums"]["application_status"]
           updated_at: string
+        }[]
+      }
+      my_conversations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          application_id: string
+          counterpart: string
+          id: string
+          kind: string
+          last_message_at: string
+          last_preview: string
+          title: string
+          unread: number
         }[]
       }
       my_earnings: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -3271,6 +3411,10 @@ export type Database = {
       quiz_course: { Args: { p_quiz: string }; Returns: string }
       rate_application: {
         Args: { p_app: string; p_rating: number }
+        Returns: undefined
+      }
+      report_message: {
+        Args: { p_details?: string; p_message: string; p_reason: string }
         Returns: undefined
       }
       report_target: {
@@ -3456,6 +3600,10 @@ export type Database = {
           similarity: number
         }[]
       }
+      send_message: {
+        Args: { p_body: string; p_conv: string }
+        Returns: string
+      }
       set_embedding: {
         Args: { p_id: string; p_type: string; p_vec: string }
         Returns: undefined
@@ -3473,6 +3621,8 @@ export type Database = {
         Returns: string
       }
       slugify: { Args: { p: string }; Returns: string }
+      start_application_thread: { Args: { p_app: string }; Returns: string }
+      start_direct: { Args: { p_user: string }; Returns: string }
       storage_course_id: { Args: { p_name: string }; Returns: string }
       storage_org_id: { Args: { p_name: string }; Returns: string }
       submit_assignment: {
@@ -3503,6 +3653,10 @@ export type Database = {
           debits: number
           order_id: string
         }[]
+      }
+      unread_message_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       verify_credential: {
         Args: { p_code: string }
