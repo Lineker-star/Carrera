@@ -21,6 +21,7 @@ export default defineConfig({
         command: `pnpm exec next dev --port ${port}`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
+        env: { AI_PROVIDER: "mock", CRON_SECRET: "e2e-cron-secret-0123456789" },
         timeout: 120_000,
       },
 });

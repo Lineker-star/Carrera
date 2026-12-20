@@ -21,6 +21,7 @@ import {
 import { formatSalary } from "@/features/jobs/format";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
+import { aiConfigured } from "@/server/ai/provider";
 import { MarkdownLite } from "@/lib/markdown-lite";
 import { cn } from "@/lib/utils";
 import { getCurrentUser } from "@/server/auth/guards";
@@ -311,6 +312,7 @@ export default async function PublicJobPage({
         ) : job.apply_method === "platform" ? (
           user ? (
             <ApplyPanel
+              aiEnabled={aiConfigured()}
               jobId={id}
               questions={job.screening_questions}
               documents={docs.map((d) => ({

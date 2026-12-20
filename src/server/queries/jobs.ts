@@ -33,7 +33,28 @@ export async function searchJobs(p: JobSearchParams) {
     p_offset: (page - 1) * JOB_PAGE_SIZE,
   });
   if (error) throw new Error(`search_jobs failed: ${error.message}`);
-  const rows = data ?? [];
+  const base = data ?? [];
+  const { data: matches } =
+    base.length > 0
+      ? await supabase.rpc("my_job_matches", { p_ids: base.map((r) => r.id) })
+      : { data: [] };
+  const byId = new Map((matches ?? []).map((m) => [m.job_id, m]));
+  const rows = base.map((r) => {
+    const m = byId.get(r.id);
+    return {
+      ...r,
+      match: m
+        ? {
+            score: m.score,
+            matched: m.matched,
+            partial: m.partial,
+            missing: m.missing,
+            total: m.total,
+            semantic: m.semantic,
+          }
+        : null,
+    };
+  });
   return {
     rows,
     total: Number(rows[0]?.total ?? 0),

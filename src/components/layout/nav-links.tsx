@@ -5,6 +5,7 @@ import {
   Briefcase,
   Home,
   IdCard,
+  Sparkles,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -12,12 +13,14 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-export type AppNavKey = "home" | "learn" | "jobs" | "passport" | "me";
+export type AppNavKey =
+  "home" | "learn" | "jobs" | "assistant" | "passport" | "me";
 
 export const appNav: { key: AppNavKey; href: string; icon: LucideIcon }[] = [
   { key: "home", href: "/dashboard", icon: Home },
   { key: "learn", href: "/learn", icon: BookOpen },
   { key: "jobs", href: "/jobs", icon: Briefcase },
+  { key: "assistant", href: "/assistant", icon: Sparkles },
   { key: "passport", href: "/passport", icon: IdCard },
   { key: "me", href: "/settings", icon: UserRound },
 ];
@@ -89,13 +92,14 @@ export function BottomNav() {
   );
 }
 
-export type AdminNavKey = "orgs" | "courses" | "jobsQueue" | "reports";
+export type AdminNavKey = "orgs" | "courses" | "jobsQueue" | "reports" | "ai";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "orgs", href: "/admin/orgs" },
   { key: "courses", href: "/admin/courses" },
   { key: "jobsQueue", href: "/admin/jobs" },
   { key: "reports", href: "/admin/reports" },
+  { key: "ai", href: "/admin/ai" },
 ];
 
 export function AdminNav() {

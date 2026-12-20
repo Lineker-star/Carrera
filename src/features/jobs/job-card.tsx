@@ -18,6 +18,14 @@ export type JobCardData = {
   currency?: string;
   salary_period?: string;
   match_score?: number | null;
+  match?: {
+    score: number;
+    matched: number;
+    partial: number;
+    missing: number;
+    total: number;
+    semantic: boolean;
+  } | null;
   status?: string;
 };
 
@@ -49,6 +57,12 @@ export async function JobCard({
             }),
         )
       : null;
+  const score =
+    typeof job.match?.score === "number"
+      ? job.match.score
+      : typeof job.match_score === "number"
+        ? job.match_score
+        : null;
   return (
     <li className="rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
@@ -68,12 +82,12 @@ export async function JobCard({
             ) : null}
           </p>
         </div>
-        {typeof job.match_score === "number" ? (
+        {score !== null ? (
           <span
             className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-xs font-semibold text-brand-text"
-            aria-label={t("matchAria", { score: job.match_score })}
+            aria-label={t("matchAria", { score })}
           >
-            {job.match_score}%
+            {score}%
           </span>
         ) : null}
       </div>
@@ -99,6 +113,18 @@ export async function JobCard({
           </li>
         ) : null}
       </ul>
+      {job.match && job.match.total > 0 ? (
+        <p className="mt-2 text-xs text-muted-foreground">
+          {t("matchExplain", {
+            matched: job.match.matched,
+            total: job.match.total,
+          })}
+          {job.match.partial > 0
+            ? ` · ${t("matchPartial", { count: job.match.partial })}`
+            : ""}
+          {job.match.semantic ? ` · ${t("matchSemantic")}` : ""}
+        </p>
+      ) : null}
       {action ? <div className="mt-3">{action}</div> : null}
     </li>
   );

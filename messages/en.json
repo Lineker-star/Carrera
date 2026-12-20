@@ -39,7 +39,8 @@
     "audit": "Audit log",
     "flags": "Feature flags",
     "notifications": "Notifications",
-    "notificationsUnread": "Notifications, {count} unread"
+    "notificationsUnread": "Notifications, {count} unread",
+    "assistant": "Assistant"
   },
   "brand": {
     "verified": "Verified",
@@ -334,7 +335,12 @@
     "already_invited": "This candidate was already invited.",
     "report_limit": "You have reached today's report limit.",
     "already_reported": "You already reported this.",
-    "alert_limit": "You can have up to 10 alerts."
+    "alert_limit": "You can have up to 10 alerts.",
+    "ai_unavailable": "The AI assistant is not available right now.",
+    "ai_budget_reached": "The AI assistant is paused for this month.",
+    "ai_quota_reached": "You have reached today's AI limit.",
+    "ai_failed": "The AI could not answer. Please try again.",
+    "cv_unreadable": "We could not read any text in this file. Try a text-based PDF or a DOCX."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -1156,7 +1162,9 @@
       "yes": "Yes",
       "no": "No",
       "submit": "Send application",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "draftWithAi": "Draft with AI",
+      "drafted": "Draft ready. Review and edit it before sending."
     },
     "report": {
       "open": "Report this job",
@@ -1492,7 +1500,10 @@
       "takedown": "Take down job",
       "resolved": "Report resolved"
     },
-    "sections": "Job sections"
+    "sections": "Job sections",
+    "matchExplain": "{matched} of {total} skills match",
+    "matchPartial": "{count} to level up",
+    "matchSemantic": "similar to your profile"
   },
   "notifications": {
     "title": "Notifications",
@@ -1500,5 +1511,148 @@
     "emptyTitle": "You're all caught up",
     "emptyBody": "Updates about applications, interviews and jobs appear here.",
     "unread": "Unread"
+  },
+  "assistant": {
+    "title": "Career assistant",
+    "subtitle": "Ask about jobs and courses, improve your CV, plan your learning and practise interviews.",
+    "unavailable": "The AI assistant is not switched on yet on this platform. Everything else keeps working.",
+    "quotaReached": "You have used today's {limit} AI requests. They reset at midnight UTC.",
+    "tabs": {
+      "label": "Assistant sections",
+      "chat": "Chat",
+      "cv": "CV analyzer",
+      "path": "Career path",
+      "coach": "Interview coach"
+    },
+    "chat": {
+      "title": "Chat with the assistant",
+      "welcome": "Hello! I am your Carrera career assistant.",
+      "scope": "I only use real jobs and courses from Carrera. I cannot help with topics outside careers.",
+      "s1": "Find me welding jobs in Douala",
+      "s2": "Which courses can help me become an accountant?",
+      "s3": "What skills am I missing for a data analyst job?",
+      "s4": "Help me prepare for an interview",
+      "inputLabel": "Your message",
+      "placeholder": "Ask about jobs, courses, your CV…",
+      "send": "Send",
+      "stop": "Stop",
+      "thinking": "Thinking…",
+      "working": "Looking things up…",
+      "you": "You",
+      "assistant": "Assistant",
+      "quota": "{used} of {limit} requests used today",
+      "disclaimer": "Phone numbers and e-mails are removed before text is sent to the AI. Answers may contain mistakes; check details on the job page.",
+      "recent": "Recent conversations",
+      "untitled": "Untitled conversation"
+    },
+    "cv": {
+      "intro": "Upload your CV (PDF or Word) to get a score, concrete suggestions and your details ready to add to your passport.",
+      "file": "CV file",
+      "fileHint": "PDF or DOCX, up to 5 MB, French or English.",
+      "analyze": "Analyze my CV",
+      "analyzing": "Analyzing…",
+      "privacy": "Your phone number and e-mail are removed before analysis. The file itself is not stored; only the results are.",
+      "done": "Analysis ready",
+      "history": "Your analyses",
+      "emptyTitle": "No analyses yet",
+      "emptyBody": "Upload a CV above to see your first score.",
+      "overall": "Overall score {score}/100",
+      "appliedBadge": "applied to passport",
+      "back": "Back to analyses",
+      "scores": "Scores",
+      "score": {
+        "clarity": "Clarity",
+        "impact": "Impact",
+        "ats": "ATS-readiness",
+        "skills": "Skills coverage"
+      },
+      "feedback": "Suggestions",
+      "extracted": "What we found in your CV",
+      "headline": "Headline",
+      "apply": "Apply to my passport",
+      "applyAgain": "Apply again",
+      "applyHint": "Applying adds missing skills (level 2), experience and education. It never overwrites what you already wrote.",
+      "applied": "Added {skills} skills, {experiences} experiences and {education} education entries.",
+      "delete": "Delete analysis",
+      "deleteConfirm": "Delete this analysis?",
+      "deleted": "Analysis deleted"
+    },
+    "path": {
+      "intro": "Pick a target role. We compare it with your skills and build an ordered path from real Carrera courses.",
+      "role": "Target role",
+      "rolePlaceholder": "e.g. welder, accountant, web developer",
+      "analyze": "Build my path",
+      "notFound": "We could not find that role. Try another title.",
+      "noDataTitle": "Not enough data for this role",
+      "noDataBody": "There are not enough open jobs with skills for this role yet. Try a broader title.",
+      "resultTitle": "Path to: {target}",
+      "readiness": "ready",
+      "readinessAria": "{score}% ready",
+      "group": {
+        "matched": "You have",
+        "partial": "Level up",
+        "missing": "Missing"
+      },
+      "levelNeed": "needs L{level}",
+      "levelHave": "you: L{level}",
+      "pathTitle": "Learning path",
+      "totalWeeks": "about {weeks} weeks",
+      "weeks": "about {weeks} weeks at 4 h per week",
+      "noGap": "You already meet this role's skills.",
+      "noCourses": "No Carrera course covers these skills yet.",
+      "uncovered": "No course yet for: {skills}",
+      "coaching": "Get a coaching plan"
+    },
+    "coach": {
+      "intro": "Practise with questions for your target role and get feedback on structure, clarity and content.",
+      "role": "Role",
+      "rolePlaceholder": "e.g. site supervisor",
+      "orJob": "…or a saved job",
+      "language": "Language",
+      "count": "Number of questions",
+      "start": "Start practice",
+      "history": "Your sessions",
+      "emptyTitle": "No sessions yet",
+      "emptyBody": "Start a practice session above.",
+      "inProgress": "in progress",
+      "back": "Back to sessions",
+      "sessionTitle": "Interview practice: {role}",
+      "kind": {
+        "behavioural": "Behavioural",
+        "technical": "Technical"
+      },
+      "questionN": "Question {n} of {total}",
+      "yourAnswer": "Your answer",
+      "submitAnswer": "Get feedback",
+      "finish": "Finish and get summary",
+      "feedback": "Feedback",
+      "scores": "Structure {structure}/10 · Clarity {clarity}/10 · Content {content}/10",
+      "strengths": "Strengths",
+      "improvements": "To improve",
+      "example": "Example",
+      "summary": "Session summary",
+      "nextSteps": "Next steps",
+      "delete": "Delete session",
+      "deleteConfirm": "Delete this session?"
+    },
+    "admin": {
+      "title": "AI usage",
+      "provider": "Provider {provider} · chat model {chat} · fast model {fast}",
+      "notConfigured": "No AI provider is configured.",
+      "emptyTitle": "No AI calls yet",
+      "emptyBody": "Usage and costs appear here once people use the assistant.",
+      "budget": "Monthly budget",
+      "budgetLine": "{spent} of {budget} used this month. AI stops at 100%.",
+      "calls": "Calls",
+      "cost": "Cost",
+      "tokens": "Tokens",
+      "users": "Users",
+      "errors": "Errors",
+      "byDay": "Calls per day (30 days)",
+      "dayLine": "{calls} calls · {cost}",
+      "byFeature": "By feature",
+      "byModel": "By model",
+      "name": "Name"
+    }
   }
 }

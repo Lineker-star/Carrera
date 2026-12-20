@@ -1,7 +1,7 @@
 "use client";
 
 import { Bookmark, BookmarkCheck, Flag, Loader2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import {
   type ScreeningQuestion,
 } from "@/features/jobs/schemas";
 import { useRouter } from "@/i18n/navigation";
+import { draftCoverLetterAction } from "@/server/actions/ai";
 import {
   applyToJob,
   createJobAlert,
@@ -81,12 +82,16 @@ export function ApplyPanel({
   jobId,
   questions,
   documents,
+  aiEnabled = false,
 }: {
   jobId: string;
   questions: ScreeningQuestion[];
   documents: { id: string; name: string }[];
+  aiEnabled?: boolean;
 }) {
   const t = useTranslations("jobs.apply");
+  const locale = useLocale() === "en" ? "en" : "fr";
+  const [drafting, startDraft] = useTransition();
   const err = useErrMsg();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -130,6 +135,31 @@ export function ApplyPanel({
       <p className="rounded-lg bg-muted p-3 text-sm">{t("passportNote")}</p>
       <div className="space-y-1">
         <Label htmlFor="ap-cover">{t("cover")}</Label>
+        {aiEnabled ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="ms-3 min-h-11"
+            disabled={drafting}
+            onClick={() =>
+              startDraft(async () => {
+                const res = await draftCoverLetterAction({
+                  jobId,
+                  language: locale,
+                });
+                if (!res.ok) return void toast.error(err(res.error.code));
+                setCover(res.data.text);
+                toast.success(t("drafted"));
+              })
+            }
+          >
+            {drafting ? (
+              <Loader2 className="animate-spin" aria-hidden="true" />
+            ) : null}
+            {t("draftWithAi")}
+          </Button>
+        ) : null}
         <Textarea
           id="ap-cover"
           rows={5}

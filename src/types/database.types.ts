@@ -39,6 +39,167 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          messages: NonNullable<Json>
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          messages?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          messages?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ai_interviews: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          id: string
+          job_id: string | null
+          language: string
+          questions: NonNullable<Json>
+          status: string
+          summary: Json | null
+          target_role: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          job_id?: string | null
+          language?: string
+          questions?: NonNullable<Json>
+          status?: string
+          summary?: Json | null
+          target_role: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          job_id?: string | null
+          language?: string
+          questions?: NonNullable<Json>
+          status?: string
+          summary?: Json | null
+          target_role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_interviews_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_messages: {
+        Row: {
+          conversation_id: string | null
+          cost_micro_usd: number
+          created_at: string
+          error: string | null
+          feature: string
+          id: string
+          input_tokens: number
+          latency_ms: number
+          model: string
+          output_tokens: number
+          status: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id?: string | null
+          cost_micro_usd?: number
+          created_at?: string
+          error?: string | null
+          feature: string
+          id?: string
+          input_tokens?: number
+          latency_ms?: number
+          model?: string
+          output_tokens?: number
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          conversation_id?: string | null
+          cost_micro_usd?: number
+          created_at?: string
+          error?: string | null
+          feature?: string
+          id?: string
+          input_tokens?: number
+          latency_ms?: number
+          model?: string
+          output_tokens?: number
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "ai_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_usage_daily: {
+        Row: {
+          cost_micro_usd: number
+          day: string
+          input_tokens: number
+          messages: number
+          output_tokens: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost_micro_usd?: number
+          day?: string
+          input_tokens?: number
+          messages?: number
+          output_tokens?: number
+          user_id: string
+        }
+        Update: {
+          cost_micro_usd?: number
+          day?: string
+          input_tokens?: number
+          messages?: number
+          output_tokens?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       application_events: {
         Row: {
           actor_id: string | null
@@ -499,6 +660,7 @@ export type Database = {
           created_at: string
           currency: string
           description: string
+          embedding: string | null
           enrollment_count: number
           est_data_mb: number
           est_minutes: number
@@ -528,6 +690,7 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string
+          embedding?: string | null
           enrollment_count?: number
           est_data_mb?: number
           est_minutes?: number
@@ -556,6 +719,7 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string
+          embedding?: string | null
           enrollment_count?: number
           est_data_mb?: number
           est_minutes?: number
@@ -662,6 +826,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      cv_analyses: {
+        Row: {
+          applied_at: string | null
+          created_at: string
+          feedback: NonNullable<Json>
+          file_name: string
+          id: string
+          language: string
+          parsed: NonNullable<Json>
+          scores: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          applied_at?: string | null
+          created_at?: string
+          feedback: NonNullable<Json>
+          file_name: string
+          id?: string
+          language?: string
+          parsed: NonNullable<Json>
+          scores: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          applied_at?: string | null
+          created_at?: string
+          feedback?: NonNullable<Json>
+          file_name?: string
+          id?: string
+          language?: string
+          parsed?: NonNullable<Json>
+          scores?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
       }
       documents: {
         Row: {
@@ -784,6 +985,31 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      embedding_queue: {
+        Row: {
+          attempts: number
+          entity_id: string
+          entity_type: string
+          last_error: string | null
+          queued_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          entity_id: string
+          entity_type: string
+          last_error?: string | null
+          queued_at?: string
+        }
+        Update: {
+          attempts?: number
+          entity_id?: string
+          entity_type?: string
+          last_error?: string | null
+          queued_at?: string
+        }
+        Relationships: []
       }
       endorsements: {
         Row: {
@@ -1885,6 +2111,7 @@ export type Database = {
           category_id: string | null
           created_at: string
           description: Json | null
+          embedding: string | null
           esco_uri: string | null
           id: string
           is_custom: boolean
@@ -1899,6 +2126,7 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           description?: Json | null
+          embedding?: string | null
           esco_uri?: string | null
           id?: string
           is_custom?: boolean
@@ -1912,6 +2140,7 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           description?: Json | null
+          embedding?: string | null
           esco_uri?: string | null
           id?: string
           is_custom?: boolean
@@ -2148,6 +2377,25 @@ export type Database = {
         Args: { p_app: string; p_body: string }
         Returns: undefined
       }
+      ai_consume_quota: { Args: { p_user: string }; Returns: Json }
+      ai_daily_limit: { Args: { p_user: string }; Returns: number }
+      ai_month_cost_micro: { Args: Record<PropertyKey, never>; Returns: number }
+      ai_record_call: {
+        Args: {
+          p_conversation?: string
+          p_cost: number
+          p_error?: string
+          p_feature: string
+          p_in: number
+          p_latency: number
+          p_model: string
+          p_out: number
+          p_status?: string
+          p_user: string
+        }
+        Returns: undefined
+      }
+      ai_usage_summary: { Args: { p_days?: number }; Returns: Json }
       application_document_path: { Args: { p_app: string }; Returns: string }
       application_job: { Args: { p_app: string }; Returns: string }
       application_status_label: {
@@ -2181,6 +2429,13 @@ export type Database = {
       can_manage_application: { Args: { p_app: string }; Returns: boolean }
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
+      claim_embedding_batch: {
+        Args: { p_limit?: number }
+        Returns: {
+          entity_id: string
+          entity_type: string
+        }[]
+      }
       cohort_progress: {
         Args: { p_cohort: string }
         Returns: {
@@ -2245,6 +2500,14 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      embedding_failed: {
+        Args: { p_error: string; p_id: string; p_type: string }
+        Returns: undefined
+      }
+      embedding_source: {
+        Args: { p_id: string; p_type: string }
+        Returns: string
       }
       emit_event: {
         Args: { p_payload: Json; p_type: string }
@@ -2322,6 +2585,24 @@ export type Database = {
           rank: number
         }[]
       }
+      jobs_by_ids: {
+        Args: { p_ids: string[] }
+        Returns: {
+          city: string
+          currency: string
+          id: string
+          match_score: number
+          org_name: string
+          org_verified: boolean
+          salary_max_minor: number
+          salary_min_minor: number
+          salary_period: string
+          salary_visible: boolean
+          title: string
+          type: Database["public"]["Enums"]["job_type"]
+          workplace: Database["public"]["Enums"]["workplace_type"]
+        }[]
+      }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
       mark_lesson_done: {
@@ -2370,6 +2651,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      my_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json }
       my_applications: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2385,6 +2667,18 @@ export type Database = {
           org_verified: boolean
           status: Database["public"]["Enums"]["application_status"]
           updated_at: string
+        }[]
+      }
+      my_job_matches: {
+        Args: { p_ids: string[] }
+        Returns: {
+          job_id: string
+          matched: number
+          missing: number
+          partial: number
+          score: number
+          semantic: boolean
+          total: number
         }[]
       }
       my_profile_completeness: {
@@ -2536,6 +2830,7 @@ export type Database = {
           created_at: string
           currency: string
           description: string
+          embedding: string | null
           enrollment_count: number
           est_data_mb: number
           est_minutes: number
@@ -2622,6 +2917,24 @@ export type Database = {
           total: number
           user_id: string
         }[]
+      }
+      semantic_courses: {
+        Args: { p_embedding: string; p_limit?: number }
+        Returns: {
+          id: string
+          similarity: number
+        }[]
+      }
+      semantic_jobs: {
+        Args: { p_embedding: string; p_limit?: number }
+        Returns: {
+          id: string
+          similarity: number
+        }[]
+      }
+      set_embedding: {
+        Args: { p_id: string; p_type: string; p_vec: string }
+        Returns: undefined
       }
       set_job_status: {
         Args: {

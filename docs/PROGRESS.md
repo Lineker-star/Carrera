@@ -1,5 +1,21 @@
 # Progress
 
+## Phase 7 — AI Career Assistant — 2026-12-20
+
+**Status:** complete (provider keys are owner actions; everything is verified with the mock model).
+
+### Delivered
+
+- Migrations `0018_ai`, `0019_ai_system_calls`, `0020_ai_chat_ids_match_summary`: `ai_conversations`, `ai_messages` (call log), `ai_usage_daily`, quota/budget RPCs, `cv_analyses`, `ai_interviews`, `embedding_queue` + triggers, `semantic_jobs/courses`, `jobs_by_ids`, vector part of `job_match`, `my_job_matches`, `ai_usage_summary`. RLS everywhere; clients cannot write the log or consume quota.
+- `src/server/ai/`: provider abstraction (google, groq, openrouter, openai, mock), pricing, PII scrubbing, quota/budget guard, versioned prompts, Zod schemas, tools (searchJobs, getJobDetails, searchCourses, getMyPassport, computeSkillGap, buildLearningPath, draftCoverLetter, saveJob, estimateSalaryRange), CV extraction, embedding worker, deterministic skill gap + learning path, mock model.
+- Streaming chat `/api/ai/chat` with tools and persisted conversations; pages `/assistant` (chat), `/assistant/cv` (+ result, apply to passport), `/assistant/path`, `/assistant/coach` (+ session), cover-letter drafting on the apply form, match explanations on job cards, `/admin/ai` usage and cost dashboard, `/api/cron/embeddings` + `vercel.json`.
+- EN + FR strings (1310 keys). Decisions D-060 to D-068.
+- Tests: pgTAP `ai.test.sql` (25 assertions); Vitest `ai.test.ts` (CV PDF and DOCX in FR and EN, PII, link grounding with an inventing model, pricing, embeddings); Playwright `assistant.spec.ts` (grounded chat incl. fake job, quota 429, CV PDF+DOCX to passport, embedding worker + semantic match, career path, coach, cover letter, admin usage) on desktop and mobile.
+
+### Owner actions
+
+Set `AI_PROVIDER` plus its API key (and optionally the model ids), `AI_MONTHLY_BUDGET_USD` and `CRON_SECRET` in Vercel; check the default model ids against the current list of the chosen provider.
+
 ## Phase 6 — JobLink & ATS — 2026-12-20
 
 **Status:** complete.

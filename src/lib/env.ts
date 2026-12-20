@@ -24,6 +24,26 @@ const serverSchema = z.object({
   /** Ed25519 private key, base64 PKCS#8 DER. Signs credentials; never leaves the server. */
   CREDENTIAL_SIGNING_KEY: z.string().min(40).optional(),
   CREDENTIAL_KEY_ID: z.string().min(1).default("k1"),
+  /** AI provider. `mock` is a deterministic offline model for tests and demos; refused in production. */
+  AI_PROVIDER: z
+    .enum(["google", "groq", "openrouter", "openai", "mock"])
+    .optional(),
+  AI_MODEL_CHAT: z.string().min(1).optional(),
+  AI_MODEL_FAST: z.string().min(1).optional(),
+  AI_MODEL_EMBED: z.string().min(1).optional(),
+  /** Embedding provider when the chat provider has no embedding API (groq/openrouter). */
+  AI_EMBED_PROVIDER: z.enum(["google", "openai"]).optional(),
+  AI_EMBED_DIM: z.coerce.number().int().default(768),
+  /** Global kill-switch: AI calls stop once this month's spend reaches the budget. */
+  AI_MONTHLY_BUDGET_USD: z.coerce.number().positive().default(50),
+  AI_PRICE_IN_PER_M: z.coerce.number().nonnegative().optional(),
+  AI_PRICE_OUT_PER_M: z.coerce.number().nonnegative().optional(),
+  GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1).optional(),
+  GROQ_API_KEY: z.string().min(1).optional(),
+  OPENROUTER_API_KEY: z.string().min(1).optional(),
+  OPENAI_API_KEY: z.string().min(1).optional(),
+  /** Shared secret for scheduled routes such as /api/cron/embeddings. */
+  CRON_SECRET: z.string().min(16).optional(),
 });
 
 export type PublicEnv = z.infer<typeof publicSchema>;

@@ -243,3 +243,39 @@ CVs are in a private bucket; the server authorizes through an RPC (`application_
 ### D-059 Column-level grants and `select *`
 
 `jobs.risk_score`, `risk_flags` and `embedding` are not granted to clients, so `select("*")` on `jobs` fails with permission denied. Queries list columns explicitly. Client-module constants must not be imported into Server Components (they become references), so form defaults live in `job-defaults.ts`.
+
+### D-060 AI SDK 7 and provider defaults
+
+The installed AI SDK is v7 (`ai@7`, `@ai-sdk/react@4`): streaming uses `toUIMessageStream` + `createUIMessageStreamResponse`, stop conditions use `isStepCount`, tests use `MockLanguageModelV4` from `ai/test`. Providers (`google`, `groq`, `openrouter`, `openai`) are selected by `AI_PROVIDER`; groq and openrouter go through the OpenAI-compatible chat API. Default model ids in `src/server/ai/provider.ts` are only starting points (no network access to provider docs here): set `AI_MODEL_CHAT`, `AI_MODEL_FAST` and `AI_MODEL_EMBED` after checking each provider's current model list. Embeddings are always 768-dimensional (`AI_EMBED_DIM`).
+
+### D-061 AI is off until configured; `mock` is for tests only
+
+With no `AI_PROVIDER` or key every AI surface shows an honest "not switched on" notice and the API returns 503. `AI_PROVIDER=mock` is a deterministic offline model (it reads the real prompt, so CV extraction, tool calls and embeddings are exercised end to end) and is refused when `NODE_ENV=production` unless `ALLOW_MOCK_AI=1`.
+
+### D-062 Quotas, budget and logging are server-side only
+
+`ai_consume_quota` (atomic, service role only) enforces 30 requests/day (Plus = 300 once Phase 8 replaces `ai_daily_limit`). `AI_MONTHLY_BUDGET_USD` is a kill-switch against the logged cost of the month, including embedding calls. Every call writes `ai_messages` (tokens, cost in micro-USD, latency, status) through a service-role RPC; clients have no insert path. Costs come from a price table (`pricing.ts`) overridable with `AI_PRICE_IN_PER_M` / `AI_PRICE_OUT_PER_M`; unknown models use a conservative fallback.
+
+### D-063 Grounding: tools only, links verified at render time
+
+Jobs and courses reach the model only through typed tools that run as the signed-in user (RLS applies). Because a model can still write a made-up URL, the chat UI shows a job or course link only if a tool returned it in that conversation (`stripUnverifiedLinks`); anything else is rendered as plain text. Tested in Vitest and Playwright with a mock model that deliberately invents a job.
+
+### D-064 Skill gap and learning path are deterministic
+
+The skill gap, readiness score and ordered course path are computed in SQL/TypeScript from real job skills and published courses (greedy set cover, 4 h/week estimate). The model only adds an optional short coaching paragraph. This makes the feature testable, cheap and incapable of inventing courses.
+
+### D-065 CV analyzer
+
+PDF (`pdf-parse`) and DOCX (`mammoth`) are read on the server after signature checks (5 MB limit); contact details are scrubbed before the model sees the text; the file is not stored, only the structured result. "Apply to passport" only fills gaps: skills must exist in the catalogue (level 2, self-declared), experiences need a company and a start date, education needs a degree and start year; nothing is overwritten or invented.
+
+### D-066 Embedding worker is a scheduled route, not an Edge Function
+
+Spec 11.1 asked for an Edge Function + cron. Edge Functions cannot be built or deployed here without Docker, and would duplicate the provider code. The worker is `GET /api/cron/embeddings` (Bearer `CRON_SECRET`), scheduled every 15 minutes by `vercel.json` (needs a Vercel plan that allows that frequency, or any external scheduler). Database triggers queue changed jobs, courses, skills and profiles in `embedding_queue`; failures retry up to 5 times. Vector similarity joins `job_match` (0.5 skills, 0.3 vector, 0.1 location, 0.1 recency) only when both embeddings exist; otherwise the Phase 6 formula applies.
+
+### D-067 Job match explanations on cards
+
+`my_job_matches(ids)` returns score and matched/partial/missing counts for a page of jobs; cards show "x of y skills match" and whether the semantic part contributed.
+
+### D-068 Phone scrubbing must not eat year ranges
+
+The first PII regex matched "2019 - 2023" as a phone number. Cameroon mobile numbers are now matched as nine digits starting with 6; international numbers require a `+` or `00` prefix. Covered by a CV test.

@@ -39,7 +39,8 @@
     "audit": "Journal d'audit",
     "flags": "Fonctionnalités",
     "notifications": "Notifications",
-    "notificationsUnread": "Notifications, {count} non lues"
+    "notificationsUnread": "Notifications, {count} non lues",
+    "assistant": "Assistant"
   },
   "brand": {
     "verified": "Vérifié",
@@ -334,7 +335,12 @@
     "already_invited": "Ce candidat a déjà été invité.",
     "report_limit": "Vous avez atteint la limite de signalements du jour.",
     "already_reported": "Vous avez déjà signalé ceci.",
-    "alert_limit": "Vous pouvez avoir jusqu'à 10 alertes."
+    "alert_limit": "Vous pouvez avoir jusqu'à 10 alertes.",
+    "ai_unavailable": "L'assistant IA n'est pas disponible pour le moment.",
+    "ai_budget_reached": "L'assistant IA est en pause pour ce mois.",
+    "ai_quota_reached": "Vous avez atteint la limite IA du jour.",
+    "ai_failed": "L'IA n'a pas pu répondre. Veuillez réessayer.",
+    "cv_unreadable": "Nous n'avons trouvé aucun texte dans ce fichier. Essayez un PDF texte ou un DOCX."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -1156,7 +1162,9 @@
       "yes": "Oui",
       "no": "Non",
       "submit": "Envoyer la candidature",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "draftWithAi": "Rédiger avec l'IA",
+      "drafted": "Brouillon prêt. Relisez et modifiez-le avant l'envoi."
     },
     "report": {
       "open": "Signaler cette offre",
@@ -1492,7 +1500,10 @@
       "takedown": "Retirer l'offre",
       "resolved": "Signalement traité"
     },
-    "sections": "Sections des offres"
+    "sections": "Sections des offres",
+    "matchExplain": "{matched} compétences sur {total} correspondent",
+    "matchPartial": "{count} à améliorer",
+    "matchSemantic": "proche de votre profil"
   },
   "notifications": {
     "title": "Notifications",
@@ -1500,5 +1511,148 @@
     "emptyTitle": "Vous êtes à jour",
     "emptyBody": "Les mises à jour sur vos candidatures, entretiens et offres apparaissent ici.",
     "unread": "Non lue"
+  },
+  "assistant": {
+    "title": "Assistant carrière",
+    "subtitle": "Posez vos questions sur les offres et les cours, améliorez votre CV, planifiez votre formation et entraînez-vous aux entretiens.",
+    "unavailable": "L'assistant IA n'est pas encore activé sur cette plateforme. Le reste fonctionne normalement.",
+    "quotaReached": "Vous avez utilisé vos {limit} requêtes IA du jour. Elles reviennent à minuit UTC.",
+    "tabs": {
+      "label": "Sections de l'assistant",
+      "chat": "Discussion",
+      "cv": "Analyse de CV",
+      "path": "Parcours",
+      "coach": "Coach d'entretien"
+    },
+    "chat": {
+      "title": "Discuter avec l'assistant",
+      "welcome": "Bonjour ! Je suis votre assistant carrière Carrera.",
+      "scope": "Je n'utilise que de vraies offres et formations de Carrera. Je ne peux pas aider hors du domaine de la carrière.",
+      "s1": "Trouve-moi des emplois de soudeur à Douala",
+      "s2": "Quels cours m'aideraient à devenir comptable ?",
+      "s3": "Quelles compétences me manquent pour un poste d'analyste de données ?",
+      "s4": "Aide-moi à préparer un entretien",
+      "inputLabel": "Votre message",
+      "placeholder": "Posez une question sur les offres, les cours, votre CV…",
+      "send": "Envoyer",
+      "stop": "Arrêter",
+      "thinking": "Réflexion…",
+      "working": "Recherche en cours…",
+      "you": "Vous",
+      "assistant": "Assistant",
+      "quota": "{used} requêtes sur {limit} utilisées aujourd'hui",
+      "disclaimer": "Les numéros de téléphone et e-mails sont retirés avant l'envoi à l'IA. Les réponses peuvent comporter des erreurs ; vérifiez les détails sur la page de l'offre.",
+      "recent": "Conversations récentes",
+      "untitled": "Conversation sans titre"
+    },
+    "cv": {
+      "intro": "Téléversez votre CV (PDF ou Word) pour obtenir une note, des conseils concrets et vos informations prêtes à ajouter à votre passeport.",
+      "file": "Fichier CV",
+      "fileHint": "PDF ou DOCX, 5 Mo maximum, en français ou en anglais.",
+      "analyze": "Analyser mon CV",
+      "analyzing": "Analyse en cours…",
+      "privacy": "Votre téléphone et votre e-mail sont retirés avant l'analyse. Le fichier n'est pas conservé ; seuls les résultats le sont.",
+      "done": "Analyse prête",
+      "history": "Vos analyses",
+      "emptyTitle": "Aucune analyse",
+      "emptyBody": "Téléversez un CV ci-dessus pour voir votre première note.",
+      "overall": "Note globale {score}/100",
+      "appliedBadge": "appliquée au passeport",
+      "back": "Retour aux analyses",
+      "scores": "Notes",
+      "score": {
+        "clarity": "Clarté",
+        "impact": "Impact",
+        "ats": "Compatibilité ATS",
+        "skills": "Couverture des compétences"
+      },
+      "feedback": "Suggestions",
+      "extracted": "Ce que nous avons trouvé dans votre CV",
+      "headline": "Titre",
+      "apply": "Appliquer à mon passeport",
+      "applyAgain": "Appliquer à nouveau",
+      "applyHint": "L'application ajoute les compétences manquantes (niveau 2), l'expérience et la formation. Elle n'écrase jamais ce que vous avez déjà écrit.",
+      "applied": "{skills} compétences, {experiences} expériences et {education} formations ajoutées.",
+      "delete": "Supprimer l'analyse",
+      "deleteConfirm": "Supprimer cette analyse ?",
+      "deleted": "Analyse supprimée"
+    },
+    "path": {
+      "intro": "Choisissez un métier visé. Nous le comparons à vos compétences et construisons un parcours ordonné avec de vrais cours Carrera.",
+      "role": "Métier visé",
+      "rolePlaceholder": "ex. soudeur, comptable, développeur web",
+      "analyze": "Construire mon parcours",
+      "notFound": "Nous n'avons pas trouvé ce métier. Essayez un autre intitulé.",
+      "noDataTitle": "Pas assez de données pour ce métier",
+      "noDataBody": "Il n'y a pas encore assez d'offres ouvertes avec compétences pour ce métier. Essayez un intitulé plus large.",
+      "resultTitle": "Parcours vers : {target}",
+      "readiness": "prêt",
+      "readinessAria": "{score} % prêt",
+      "group": {
+        "matched": "Vous avez",
+        "partial": "À améliorer",
+        "missing": "Manquantes"
+      },
+      "levelNeed": "requiert N{level}",
+      "levelHave": "vous : N{level}",
+      "pathTitle": "Parcours d'apprentissage",
+      "totalWeeks": "environ {weeks} semaines",
+      "weeks": "environ {weeks} semaines à 4 h par semaine",
+      "noGap": "Vous avez déjà les compétences de ce métier.",
+      "noCourses": "Aucun cours Carrera ne couvre encore ces compétences.",
+      "uncovered": "Pas encore de cours pour : {skills}",
+      "coaching": "Obtenir un plan de coaching"
+    },
+    "coach": {
+      "intro": "Entraînez-vous avec des questions pour votre métier visé et recevez un retour sur la structure, la clarté et le contenu.",
+      "role": "Métier",
+      "rolePlaceholder": "ex. chef de chantier",
+      "orJob": "…ou une offre enregistrée",
+      "language": "Langue",
+      "count": "Nombre de questions",
+      "start": "Commencer l'entraînement",
+      "history": "Vos sessions",
+      "emptyTitle": "Aucune session",
+      "emptyBody": "Lancez une session d'entraînement ci-dessus.",
+      "inProgress": "en cours",
+      "back": "Retour aux sessions",
+      "sessionTitle": "Entraînement à l'entretien : {role}",
+      "kind": {
+        "behavioural": "Comportementale",
+        "technical": "Technique"
+      },
+      "questionN": "Question {n} sur {total}",
+      "yourAnswer": "Votre réponse",
+      "submitAnswer": "Obtenir un retour",
+      "finish": "Terminer et voir le bilan",
+      "feedback": "Retour",
+      "scores": "Structure {structure}/10 · Clarté {clarity}/10 · Contenu {content}/10",
+      "strengths": "Points forts",
+      "improvements": "À améliorer",
+      "example": "Exemple",
+      "summary": "Bilan de la session",
+      "nextSteps": "Prochaines étapes",
+      "delete": "Supprimer la session",
+      "deleteConfirm": "Supprimer cette session ?"
+    },
+    "admin": {
+      "title": "Usage de l'IA",
+      "provider": "Fournisseur {provider} · modèle de chat {chat} · modèle rapide {fast}",
+      "notConfigured": "Aucun fournisseur d'IA n'est configuré.",
+      "emptyTitle": "Aucun appel IA",
+      "emptyBody": "L'usage et les coûts apparaîtront ici quand l'assistant sera utilisé.",
+      "budget": "Budget mensuel",
+      "budgetLine": "{spent} sur {budget} utilisés ce mois-ci. L'IA s'arrête à 100 %.",
+      "calls": "Appels",
+      "cost": "Coût",
+      "tokens": "Jetons",
+      "users": "Utilisateurs",
+      "errors": "Erreurs",
+      "byDay": "Appels par jour (30 jours)",
+      "dayLine": "{calls} appels · {cost}",
+      "byFeature": "Par fonctionnalité",
+      "byModel": "Par modèle",
+      "name": "Nom"
+    }
   }
 }

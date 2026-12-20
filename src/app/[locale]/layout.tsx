@@ -78,6 +78,12 @@ export default async function LocaleLayout({
       ),
     ),
     notifications: all.notifications,
+    // admin dashboard strings are server-rendered
+    assistant: Object.fromEntries(
+      Object.entries(all.assistant as Record<string, unknown>).filter(
+        ([k]) => k !== "admin",
+      ),
+    ),
     // job search/detail/org pages are server-rendered
     jobs: Object.fromEntries(
       Object.entries(all.jobs as Record<string, unknown>).filter(
