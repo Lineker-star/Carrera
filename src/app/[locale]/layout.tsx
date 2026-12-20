@@ -90,6 +90,7 @@ export default async function LocaleLayout({
       ),
     ),
     notifications: all.notifications,
+    network: all.network,
     messages: all.messages,
     errorPage: all.errorPage,
     consent: all.consent,

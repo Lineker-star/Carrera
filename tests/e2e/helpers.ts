@@ -42,6 +42,8 @@ const SETS = {
     msgB: "699000051",
     admAdmin: "699000053",
     admTarget: "699000055",
+    netA: "699000057",
+    netB: "699000058",
   },
   desktop: {
     owner: "699000021",
@@ -65,6 +67,8 @@ const SETS = {
     msgB: "699000052",
     admAdmin: "699000054",
     admTarget: "699000056",
+    netA: "699000059",
+    netB: "699000060",
   },
 } as const;
 export function phones(info: TestInfo) {

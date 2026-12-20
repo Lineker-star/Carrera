@@ -1,5 +1,15 @@
 # Progress
 
+## Phase 11 — Workforce Network — 2026-12-21
+
+**Status:** complete in staging.
+
+- Migrations 0037 and 0038: connections, follows, feed (posts, likes, comments), open groups, events with RSVPs and capacity, Q&A with accepted answers, mentor profiles and session booking, generic content reports. All writes go through rate-limited, block-aware RPCs; reads expose only name, handle and headline of people who took part.
+- Connections and confirmed mentorship now allow direct messaging (`can_message`).
+- UI under `/network` (feed, people, groups, events, questions, mentors), network entry in sidebar and mobile header, EN and FR strings, loading-free server pages with empty and error states.
+- Notifications for connection requests, answers and session updates.
+- Tests: pgTAP `network.test.sql` (25), Playwright `network.spec.ts` (axe-checked).
+
 ## Phase 10 — Launch prep — 2026-12-20
 
 **Status:** code complete; owner-only items are in `docs/LAUNCH.md`.

@@ -228,6 +228,42 @@ export type Database = {
         }
         Relationships: []
       }
+      answers: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          question_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       application_events: {
         Row: {
           actor_id: string | null
@@ -554,6 +590,34 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      connections: {
+        Row: {
+          addressee_id: string
+          created_at: string
+          id: string
+          requester_id: string
+          responded_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          addressee_id: string
+          created_at?: string
+          id?: string
+          requester_id: string
+          responded_at?: string | null
+          status?: string
+        }
+        Update: {
+          addressee_id?: string
+          created_at?: string
+          id?: string
+          requester_id?: string
+          responded_at?: string | null
+          status?: string
+        }
+        Relationships: []
       }
       consents: {
         Row: {
@@ -1219,6 +1283,93 @@ export type Database = {
           },
         ]
       }
+      event_rsvps: {
+        Row: {
+          created_at: string
+          event_id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_rsvps_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          cancelled_at: string | null
+          capacity: number | null
+          created_at: string
+          description: string
+          ends_at: string | null
+          group_id: string | null
+          host_id: string
+          id: string
+          location: string | null
+          mode: string
+          starts_at: string
+          title: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          capacity?: number | null
+          created_at?: string
+          description?: string
+          ends_at?: string | null
+          group_id?: string | null
+          host_id: string
+          id?: string
+          location?: string | null
+          mode: string
+          starts_at: string
+          title: string
+          url?: string | null
+        }
+        Update: {
+          cancelled_at?: string | null
+          capacity?: number | null
+          created_at?: string
+          description?: string
+          ends_at?: string | null
+          group_id?: string | null
+          host_id?: string
+          id?: string
+          location?: string | null
+          mode?: string
+          starts_at?: string
+          title?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       experiences: {
         Row: {
           company: string
@@ -1314,6 +1465,83 @@ export type Database = {
           enabled?: boolean
           key?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      follows: {
+        Row: {
+          created_at: string
+          followee_id: string
+          follower_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          followee_id: string
+          follower_id: string
+        }
+        Update: {
+          created_at?: string
+          followee_id?: string
+          follower_id?: string
+        }
+        Relationships: []
+      }
+      group_members: {
+        Row: {
+          group_id: string
+          joined_at: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          group_id: string
+          joined_at?: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          group_id?: string
+          joined_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      groups: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string
+          id: string
+          name: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          name?: string
+          slug?: string
         }
         Relationships: []
       }
@@ -1726,6 +1954,74 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      mentor_profiles: {
+        Row: {
+          active: boolean
+          bio: string
+          expertise: string[]
+          headline: string
+          languages: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          bio?: string
+          expertise?: string[]
+          headline: string
+          languages?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          bio?: string
+          expertise?: string[]
+          headline?: string
+          languages?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mentorship_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          mentee_id: string
+          mentor_id: string
+          minutes: number
+          responded_at: string | null
+          starts_at: string
+          status: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          mentee_id: string
+          mentor_id: string
+          minutes: number
+          responded_at?: string | null
+          starts_at: string
+          status?: string
+          topic: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mentee_id?: string
+          mentor_id?: string
+          minutes?: number
+          responded_at?: string | null
+          starts_at?: string
+          status?: string
+          topic?: string
+        }
+        Relationships: []
       }
       messages: {
         Row: {
@@ -2268,6 +2564,105 @@ export type Database = {
         }
         Relationships: []
       }
+      post_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          post_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          post_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          post_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_likes: {
+        Row: {
+          created_at: string
+          post_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          deleted_at: string | null
+          group_id: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          deleted_at?: string | null
+          group_id?: string | null
+          id?: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          group_id?: string | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           active: boolean
@@ -2424,6 +2819,45 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      questions: {
+        Row: {
+          accepted_answer_id: string | null
+          author_id: string
+          body: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_answer_id?: string | null
+          author_id: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          title: string
+        }
+        Update: {
+          accepted_answer_id?: string | null
+          author_id?: string
+          body?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "questions_accepted_fk"
+            columns: ["accepted_answer_id"]
+            isOneToOne: false
+            referencedRelation: "answers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       quiz_answer_keys: {
         Row: {
@@ -3024,12 +3458,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_answer: { Args: { p_answer: string }; Returns: undefined }
       accept_cohort_invite: { Args: { p_token: string }; Returns: string }
       accept_org_invite: { Args: { p_token: string }; Returns: string }
       add_application_note: {
         Args: { p_app: string; p_body: string }
         Returns: undefined
       }
+      add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
       admin_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_delete_banner: { Args: { p_id: string }; Returns: undefined }
       admin_delete_faq: { Args: { p_id: string }; Returns: undefined }
@@ -3104,6 +3540,10 @@ export type Database = {
         Returns: undefined
       }
       ai_usage_summary: { Args: { p_days?: number }; Returns: Json }
+      answer_question: {
+        Args: { p_body: string; p_question: string }
+        Returns: string
+      }
       application_document_path: { Args: { p_app: string }; Returns: string }
       application_job: { Args: { p_app: string }; Returns: string }
       application_status_label: {
@@ -3128,6 +3568,10 @@ export type Database = {
         Returns: string
       }
       archive_course: { Args: { p_course: string }; Returns: undefined }
+      ask_question: {
+        Args: { p_body: string; p_title: string }
+        Returns: string
+      }
       assignment_course: { Args: { p_assignment: string }; Returns: string }
       block_user: { Args: { p_user: string }; Returns: undefined }
       bulk_reject: {
@@ -3139,6 +3583,7 @@ export type Database = {
       can_manage_application: { Args: { p_app: string }; Returns: boolean }
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
+      cancel_event: { Args: { p_event: string }; Returns: undefined }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
       claim_analytics_events: {
         Args: { p_limit?: number }
@@ -3209,6 +3654,24 @@ export type Database = {
           size_mb: number
           type: Database["public"]["Enums"]["lesson_type"]
         }[]
+      }
+      create_event: {
+        Args: {
+          p_capacity: number
+          p_description: string
+          p_ends: string
+          p_group: string
+          p_location: string
+          p_mode: string
+          p_starts: string
+          p_title: string
+          p_url: string
+        }
+        Returns: string
+      }
+      create_group: {
+        Args: { p_description: string; p_name: string }
+        Returns: string
       }
       create_order: {
         Args: {
@@ -3285,6 +3748,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      create_post: {
+        Args: { p_body: string; p_group?: string }
+        Returns: string
+      }
       decide_payout: {
         Args: {
           p_action: string
@@ -3292,6 +3759,12 @@ export type Database = {
           p_payout: string
           p_ref?: string
         }
+        Returns: undefined
+      }
+      delete_comment: { Args: { p_comment: string }; Returns: undefined }
+      delete_post: { Args: { p_post: string }; Returns: undefined }
+      delete_question_content: {
+        Args: { p_id: string; p_kind: string }
         Returns: undefined
       }
       embedding_failed: {
@@ -3324,6 +3797,10 @@ export type Database = {
       finance_summary: { Args: { p_days?: number }; Returns: Json }
       fulfil_order: { Args: { p_fee?: number; p_order: string }; Returns: Json }
       get_candidate: { Args: { p_app: string }; Returns: Json }
+      get_feed: {
+        Args: { p_before?: string; p_group?: string; p_scope?: string }
+        Returns: Json
+      }
       get_invite_preview: {
         Args: { p_token: string }
         Returns: {
@@ -3335,8 +3812,10 @@ export type Database = {
         }[]
       }
       get_my_application: { Args: { p_id: string }; Returns: Json }
+      get_post: { Args: { p_post: string }; Returns: Json }
       get_public_job: { Args: { p_id: string }; Returns: Json }
       get_public_profile: { Args: { p_handle: string }; Returns: Json }
+      get_question: { Args: { p_id: string }; Returns: Json }
       grade_submission: {
         Args: { p_feedback: string; p_grade: number; p_submission: string }
         Returns: Json
@@ -3349,6 +3828,7 @@ export type Database = {
         Returns: boolean
       }
       has_plus: { Args: { p_user: string }; Returns: boolean }
+      hidden_from_me: { Args: { author: string }; Returns: boolean }
       immutable_unaccent: { Args: { p: string }; Returns: string }
       instructor_earnings: { Args: { p_user: string }; Returns: Json }
       invite_candidate: {
@@ -3413,6 +3893,10 @@ export type Database = {
       }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
+      list_events: { Args: { p_past?: boolean }; Returns: Json }
+      list_groups: { Args: Record<PropertyKey, never>; Returns: Json }
+      list_mentors: { Args: { p_q?: string }; Returns: Json }
+      list_questions: { Args: { p_q?: string }; Returns: Json }
       mark_analytics_sent: { Args: { p_ids: number[] }; Returns: undefined }
       mark_conversation_read: { Args: { p_conv: string }; Returns: undefined }
       mark_lesson_done: {
@@ -3509,6 +3993,8 @@ export type Database = {
           total: number
         }[]
       }
+      my_mentor_profile: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_network: { Args: Record<PropertyKey, never>; Returns: Json }
       my_profile_completeness: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -3528,6 +4014,7 @@ export type Database = {
           workplace: Database["public"]["Enums"]["workplace_type"]
         }[]
       }
+      my_sessions: { Args: Record<PropertyKey, never>; Returns: Json }
       my_suspended: { Args: Record<PropertyKey, never>; Returns: boolean }
       notification_category: { Args: { p_kind: string }; Returns: string }
       notify_user: {
@@ -3576,6 +4063,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      person_json: { Args: { u: string }; Returns: Json }
       portfolio_paths_ok: {
         Args: { p_paths: string[]; p_user: string }
         Returns: boolean
@@ -3600,6 +4088,16 @@ export type Database = {
         Args: { p_app: string; p_rating: number }
         Returns: undefined
       }
+      remove_connection: { Args: { p_user: string }; Returns: undefined }
+      report_content: {
+        Args: {
+          p_details?: string
+          p_id: string
+          p_reason: string
+          p_type: string
+        }
+        Returns: undefined
+      }
       report_message: {
         Args: { p_details?: string; p_message: string; p_reason: string }
         Returns: undefined
@@ -3617,10 +4115,21 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      request_connection: { Args: { p_user: string }; Returns: string }
       request_payout: {
         Args: { p_amount: number; p_destination: string; p_method: string }
         Returns: string
       }
+      request_session: {
+        Args: {
+          p_mentor: string
+          p_minutes: number
+          p_starts: string
+          p_topic: string
+        }
+        Returns: string
+      }
+      require_user: { Args: Record<PropertyKey, never>; Returns: string }
       resolve_report: {
         Args: {
           p_dismiss: boolean
@@ -3628,6 +4137,10 @@ export type Database = {
           p_resolution: string
           p_takedown?: boolean
         }
+        Returns: undefined
+      }
+      respond_connection: {
+        Args: { p_accept: boolean; p_user: string }
         Returns: undefined
       }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
@@ -3647,8 +4160,22 @@ export type Database = {
         Args: { p_code: string; p_reason: string }
         Returns: undefined
       }
+      rsvp_event: {
+        Args: { p_event: string; p_status: string }
+        Returns: undefined
+      }
       save_lesson_position: {
         Args: { p_lesson: string; p_sec: number }
+        Returns: undefined
+      }
+      save_mentor_profile: {
+        Args: {
+          p_active: boolean
+          p_bio: string
+          p_expertise: string[]
+          p_headline: string
+          p_languages: string[]
+        }
         Returns: undefined
       }
       save_notification_preferences: {
@@ -3744,6 +4271,7 @@ export type Database = {
           workplace: Database["public"]["Enums"]["workplace_type"]
         }[]
       }
+      search_people: { Args: { p_q?: string }; Returns: Json }
       search_skills: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -3796,6 +4324,14 @@ export type Database = {
         Args: { p_id: string; p_type: string; p_vec: string }
         Returns: undefined
       }
+      set_follow: {
+        Args: { p_follow: boolean; p_user: string }
+        Returns: undefined
+      }
+      set_group_membership: {
+        Args: { p_group: string; p_join: boolean }
+        Returns: undefined
+      }
       set_job_status: {
         Args: {
           p_job: string
@@ -3834,6 +4370,7 @@ export type Database = {
         Returns: string
       }
       to_e164: { Args: { p: string }; Returns: string }
+      toggle_like: { Args: { p_post: string }; Returns: boolean }
       track_event: {
         Args: { p_event: string; p_props?: Json; p_user: string }
         Returns: undefined
@@ -3853,6 +4390,10 @@ export type Database = {
       unread_message_count: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      update_session: {
+        Args: { p_action: string; p_session: string }
+        Returns: undefined
       }
       verify_credential: {
         Args: { p_code: string }

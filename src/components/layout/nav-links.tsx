@@ -5,6 +5,7 @@ import {
   Briefcase,
   Home,
   IdCard,
+  Users,
   Sparkles,
   UserRound,
   type LucideIcon,
@@ -14,12 +15,13 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export type AppNavKey =
-  "home" | "learn" | "jobs" | "assistant" | "passport" | "me";
+  "home" | "learn" | "jobs" | "network" | "assistant" | "passport" | "me";
 
 export const appNav: { key: AppNavKey; href: string; icon: LucideIcon }[] = [
   { key: "home", href: "/dashboard", icon: Home },
   { key: "learn", href: "/learn", icon: BookOpen },
   { key: "jobs", href: "/jobs", icon: Briefcase },
+  { key: "network", href: "/network", icon: Users },
   { key: "assistant", href: "/assistant", icon: Sparkles },
   { key: "passport", href: "/passport", icon: IdCard },
   { key: "me", href: "/settings", icon: UserRound },
@@ -69,24 +71,26 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-5">
-        {appNav.map(({ key, href, icon: Icon }) => {
-          const active = isActive(pathname, href);
-          return (
-            <li key={key}>
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium",
-                  active ? "text-brand-text" : "text-muted-foreground",
-                )}
-              >
-                <Icon className="size-5" aria-hidden="true" />
-                {t(key)}
-              </Link>
-            </li>
-          );
-        })}
+        {appNav
+          .filter((n) => n.key !== "network")
+          .map(({ key, href, icon: Icon }) => {
+            const active = isActive(pathname, href);
+            return (
+              <li key={key}>
+                <Link
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium",
+                    active ? "text-brand-text" : "text-muted-foreground",
+                  )}
+                >
+                  <Icon className="size-5" aria-hidden="true" />
+                  {t(key)}
+                </Link>
+              </li>
+            );
+          })}
       </ul>
     </nav>
   );

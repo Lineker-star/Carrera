@@ -1,0 +1,194 @@
+import "server-only";
+import { createClient } from "../supabase/server";
+
+export type Person = {
+  id: string;
+  name: string | null;
+  handle: string | null;
+  headline: string | null;
+};
+
+export type FeedPost = {
+  id: string;
+  body: string;
+  created_at: string;
+  author_id: string;
+  author: Person;
+  group_id: string | null;
+  group_name: string | null;
+  group_slug: string | null;
+  likes: number;
+  comments: number;
+  liked: boolean;
+};
+
+export type PostDetail = Omit<FeedPost, "comments"> & {
+  comment_list: {
+    id: string;
+    body: string;
+    created_at: string;
+    author_id: string;
+    author: Person;
+  }[];
+};
+
+export type PersonResult = Person & {
+  relation: "none" | "connected" | "sent" | "received";
+  following: boolean;
+};
+
+export type MyNetwork = {
+  connections: Person[];
+  incoming: Person[];
+  outgoing: Person[];
+  following: Person[];
+};
+
+export type NetworkGroup = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  members: number;
+  joined: boolean;
+};
+
+export type NetworkEvent = {
+  id: string;
+  title: string;
+  description: string;
+  mode: "online" | "offline";
+  location: string | null;
+  url: string | null;
+  starts_at: string;
+  ends_at: string | null;
+  capacity: number | null;
+  host_id: string;
+  host: Person;
+  group_name: string | null;
+  going: number;
+  my_status: "going" | "interested" | null;
+};
+
+export type QuestionRow = {
+  id: string;
+  title: string;
+  created_at: string;
+  author: Person;
+  answers: number;
+  solved: boolean;
+};
+
+export type QuestionDetail = {
+  id: string;
+  title: string;
+  body: string;
+  created_at: string;
+  author_id: string;
+  author: Person;
+  accepted_answer_id: string | null;
+  answer_list: {
+    id: string;
+    body: string;
+    created_at: string;
+    author_id: string;
+    author: Person;
+    accepted: boolean;
+  }[];
+};
+
+export type Mentor = {
+  id: string;
+  name: string | null;
+  headline: string;
+  bio: string;
+  expertise: string[];
+  languages: string[];
+};
+
+export type MentorProfile = {
+  user_id: string;
+  headline: string;
+  bio: string;
+  expertise: string[];
+  languages: string[];
+  active: boolean;
+};
+
+export type MentorSession = {
+  id: string;
+  starts_at: string;
+  minutes: number;
+  topic: string;
+  status: "requested" | "confirmed" | "declined" | "cancelled" | "completed";
+  mentor_id: string;
+  mentee_id: string;
+  i_am_mentor: boolean;
+  other: Person;
+};
+
+async function rpc<T>(
+  name: string,
+  args: Record<string, unknown> = {},
+): Promise<T | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc(name as never, args as never);
+  if (error) return null;
+  return (data ?? null) as T | null;
+}
+
+export async function getFeed(
+  scope: "all" | "following" | "group",
+  groupId?: string,
+): Promise<FeedPost[]> {
+  return (
+    (await rpc<FeedPost[]>("get_feed", {
+      p_scope: scope,
+      p_group: groupId ?? null,
+      p_before: null,
+    })) ?? []
+  );
+}
+
+export const getPost = (id: string) =>
+  rpc<PostDetail>("get_post", { p_post: id });
+
+export async function searchPeople(q: string): Promise<PersonResult[]> {
+  return (await rpc<PersonResult[]>("search_people", { p_q: q || null })) ?? [];
+}
+
+export async function getMyNetwork(): Promise<MyNetwork> {
+  return (
+    (await rpc<MyNetwork>("my_network")) ?? {
+      connections: [],
+      incoming: [],
+      outgoing: [],
+      following: [],
+    }
+  );
+}
+
+export async function listGroups(): Promise<NetworkGroup[]> {
+  return (await rpc<NetworkGroup[]>("list_groups")) ?? [];
+}
+
+export async function listEvents(past = false): Promise<NetworkEvent[]> {
+  return (await rpc<NetworkEvent[]>("list_events", { p_past: past })) ?? [];
+}
+
+export async function listQuestions(q = ""): Promise<QuestionRow[]> {
+  return (await rpc<QuestionRow[]>("list_questions", { p_q: q || null })) ?? [];
+}
+
+export const getQuestion = (id: string) =>
+  rpc<QuestionDetail>("get_question", { p_id: id });
+
+export async function listMentors(q = ""): Promise<Mentor[]> {
+  return (await rpc<Mentor[]>("list_mentors", { p_q: q || null })) ?? [];
+}
+
+export const getMyMentorProfile = () => rpc<MentorProfile>("my_mentor_profile");
+
+export async function getMySessions(): Promise<MentorSession[]> {
+  return (await rpc<MentorSession[]>("my_sessions")) ?? [];
+}
