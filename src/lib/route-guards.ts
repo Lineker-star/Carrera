@@ -16,6 +16,8 @@ const PROTECTED_PREFIXES = [
   "/org",
   "/onboarding",
   "/invite",
+  "/cohort-invite",
+  "/studio",
   "/admin",
 ];
 

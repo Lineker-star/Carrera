@@ -27,6 +27,9 @@ const SETS = {
     fresh: "699000014",
     pOwner: "699000015",
     pViewer: "699000016",
+    aInstructor: "699000017",
+    aLearner: "699000018",
+    aAdmin: "699000019",
   },
   desktop: {
     owner: "699000021",
@@ -35,6 +38,9 @@ const SETS = {
     fresh: "699000024",
     pOwner: "699000025",
     pViewer: "699000026",
+    aInstructor: "699000027",
+    aLearner: "699000028",
+    aAdmin: "699000029",
   },
 } as const;
 export function phones(info: TestInfo) {

@@ -22,6 +22,8 @@ describe("route guards", () => {
     expect(classifyPath("/admin/users")).toBe("protected");
     expect(classifyPath("/onboarding")).toBe("protected");
     expect(classifyPath("/invite/abc")).toBe("protected");
+    expect(classifyPath("/cohort-invite/abc")).toBe("protected");
+    expect(classifyPath("/studio/abc")).toBe("protected");
     expect(classifyPath("/sign-in")).toBe("auth");
     expect(classifyPath("/verify")).toBe("auth");
     // /verify/[code] is the public credential page, not the OTP page.

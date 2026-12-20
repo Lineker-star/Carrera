@@ -71,6 +71,12 @@ export default async function LocaleLayout({
     onboarding: all.onboarding,
     org: all.org,
     admin: all.admin,
+    // catalog/card/learn strings are only used by server components
+    academy: Object.fromEntries(
+      Object.entries(all.academy as Record<string, unknown>).filter(
+        ([k]) => !["card", "catalog", "learn"].includes(k),
+      ),
+    ),
     // public/verify pages are server-rendered, so their strings stay out of the client bundle
     passport: Object.fromEntries(
       Object.entries(all.passport as Record<string, unknown>).filter(

@@ -39,6 +39,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      assignments: {
+        Row: {
+          id: string
+          instructions: string
+          lesson_id: string
+          max_points: number
+          pass_percent: number
+          rubric: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          instructions?: string
+          lesson_id: string
+          max_points?: number
+          pass_percent?: number
+          rubric?: NonNullable<Json>
+        }
+        Update: {
+          id?: string
+          instructions?: string
+          lesson_id?: string
+          max_points?: number
+          pass_percent?: number
+          rubric?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assignments_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: true
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -79,6 +115,124 @@ export type Database = {
         }
         Relationships: []
       }
+      cohort_invites: {
+        Row: {
+          accepted_at: string | null
+          cohort_id: string
+          created_at: string
+          email: string | null
+          id: string
+          phone: string | null
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          cohort_id: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          phone?: string | null
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          cohort_id?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          phone?: string | null
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cohort_invites_cohort_id_fkey"
+            columns: ["cohort_id"]
+            isOneToOne: false
+            referencedRelation: "cohorts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cohort_members: {
+        Row: {
+          cohort_id: string
+          joined_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cohort_id: string
+          joined_at?: string
+          user_id: string
+        }
+        Update: {
+          cohort_id?: string
+          joined_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cohort_members_cohort_id_fkey"
+            columns: ["cohort_id"]
+            isOneToOne: false
+            referencedRelation: "cohorts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cohorts: {
+        Row: {
+          course_id: string
+          created_at: string
+          created_by: string | null
+          ends_on: string | null
+          id: string
+          name: string
+          org_id: string
+          seat_limit: number | null
+          starts_on: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          name: string
+          org_id: string
+          seat_limit?: number | null
+          starts_on?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          name?: string
+          org_id?: string
+          seat_limit?: number | null
+          starts_on?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cohorts_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cohorts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       consents: {
         Row: {
           created_at: string
@@ -106,6 +260,206 @@ export type Database = {
           version?: string
         }
         Relationships: []
+      }
+      course_modules: {
+        Row: {
+          course_id: string
+          id: string
+          position: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          id?: string
+          position?: number
+          title: string
+        }
+        Update: {
+          course_id?: string
+          id?: string
+          position?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_modules_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_reviews: {
+        Row: {
+          comment: string | null
+          course_id: string
+          created_at: string
+          rating: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          course_id: string
+          created_at?: string
+          rating: number
+          user_id: string
+        }
+        Update: {
+          comment?: string | null
+          course_id?: string
+          created_at?: string
+          rating?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_reviews_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_skills: {
+        Row: {
+          course_id: string
+          level_gained: number
+          skill_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          level_gained?: number
+          skill_id: string
+        }
+        Update: {
+          course_id?: string
+          level_gained?: number
+          skill_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_skills_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_skills_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          category_id: string | null
+          certificate_enabled: boolean
+          cover_path: string | null
+          created_at: string
+          currency: string
+          description: string
+          enrollment_count: number
+          est_data_mb: number
+          est_minutes: number
+          id: string
+          instructor_id: string
+          instructor_name: string | null
+          language: string
+          level: string
+          owner_org_id: string | null
+          price_minor: number
+          published_at: string | null
+          rating_avg: number
+          rating_count: number
+          review_notes: string | null
+          search: unknown
+          slug: string
+          status: Database["public"]["Enums"]["content_status"]
+          subtitle: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_id?: string | null
+          certificate_enabled?: boolean
+          cover_path?: string | null
+          created_at?: string
+          currency?: string
+          description?: string
+          enrollment_count?: number
+          est_data_mb?: number
+          est_minutes?: number
+          id?: string
+          instructor_id: string
+          instructor_name?: string | null
+          language?: string
+          level?: string
+          owner_org_id?: string | null
+          price_minor?: number
+          published_at?: string | null
+          rating_avg?: number
+          rating_count?: number
+          review_notes?: string | null
+          search?: never
+          slug: string
+          status?: Database["public"]["Enums"]["content_status"]
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          certificate_enabled?: boolean
+          cover_path?: string | null
+          created_at?: string
+          currency?: string
+          description?: string
+          enrollment_count?: number
+          est_data_mb?: number
+          est_minutes?: number
+          id?: string
+          instructor_id?: string
+          instructor_name?: string | null
+          language?: string
+          level?: string
+          owner_org_id?: string | null
+          price_minor?: number
+          published_at?: string | null
+          rating_avg?: number
+          rating_count?: number
+          review_notes?: string | null
+          search?: never
+          slug?: string
+          status?: Database["public"]["Enums"]["content_status"]
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "courses_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "skill_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "courses_owner_org_id_fkey"
+            columns: ["owner_org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       credentials: {
         Row: {
@@ -300,6 +654,65 @@ export type Database = {
           },
         ]
       }
+      enrollments: {
+        Row: {
+          cohort_id: string | null
+          completed_at: string | null
+          course_id: string
+          created_at: string
+          id: string
+          last_lesson_id: string | null
+          progress_pct: number
+          source: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cohort_id?: string | null
+          completed_at?: string | null
+          course_id: string
+          created_at?: string
+          id?: string
+          last_lesson_id?: string | null
+          progress_pct?: number
+          source?: string
+          user_id: string
+        }
+        Update: {
+          cohort_id?: string | null
+          completed_at?: string | null
+          course_id?: string
+          created_at?: string
+          id?: string
+          last_lesson_id?: string | null
+          progress_pct?: number
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_cohort_id_fkey"
+            columns: ["cohort_id"]
+            isOneToOne: false
+            referencedRelation: "cohorts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enrollments_last_lesson_id_fkey"
+            columns: ["last_lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       experiences: {
         Row: {
           company: string
@@ -347,6 +760,126 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feature_flags: {
+        Row: {
+          enabled: boolean
+          key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      lesson_progress: {
+        Row: {
+          completed_at: string | null
+          enrollment_id: string
+          lesson_id: string
+          position_sec: number
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          enrollment_id: string
+          lesson_id: string
+          position_sec?: number
+        }
+        Update: {
+          completed_at?: string | null
+          enrollment_id?: string
+          lesson_id?: string
+          position_sec?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_progress_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lessons: {
+        Row: {
+          content: NonNullable<Json>
+          course_id: string
+          created_at: string
+          duration_sec: number
+          id: string
+          is_preview: boolean
+          media_path: string | null
+          media_url: string | null
+          module_id: string
+          position: number
+          size_mb: number
+          title: string
+          type: Database["public"]["Enums"]["lesson_type"]
+        }
+        ComputedFields: never
+        Insert: {
+          content?: NonNullable<Json>
+          course_id: string
+          created_at?: string
+          duration_sec?: number
+          id?: string
+          is_preview?: boolean
+          media_path?: string | null
+          media_url?: string | null
+          module_id: string
+          position?: number
+          size_mb?: number
+          title: string
+          type: Database["public"]["Enums"]["lesson_type"]
+        }
+        Update: {
+          content?: NonNullable<Json>
+          course_id?: string
+          created_at?: string
+          duration_sec?: number
+          id?: string
+          is_preview?: boolean
+          media_path?: string | null
+          media_url?: string | null
+          module_id?: string
+          position?: number
+          size_mb?: number
+          title?: string
+          type?: Database["public"]["Enums"]["lesson_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lessons_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lessons_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
             referencedColumns: ["id"]
           },
         ]
@@ -653,6 +1186,144 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_answer_keys: {
+        Row: {
+          answer: NonNullable<Json>
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: NonNullable<Json>
+          question_id: string
+        }
+        Update: {
+          answer?: NonNullable<Json>
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_answer_keys_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "quiz_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_attempts: {
+        Row: {
+          answers: NonNullable<Json>
+          id: string
+          passed: boolean
+          quiz_id: string
+          score: number
+          submitted_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers: NonNullable<Json>
+          id?: string
+          passed: boolean
+          quiz_id: string
+          score: number
+          submitted_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          id?: string
+          passed?: boolean
+          quiz_id?: string
+          score?: number
+          submitted_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          explanation: string | null
+          id: string
+          kind: string
+          options: NonNullable<Json>
+          points: number
+          position: number
+          prompt: string
+          quiz_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          explanation?: string | null
+          id?: string
+          kind: string
+          options?: NonNullable<Json>
+          points?: number
+          position?: number
+          prompt: string
+          quiz_id: string
+        }
+        Update: {
+          explanation?: string | null
+          id?: string
+          kind?: string
+          options?: NonNullable<Json>
+          points?: number
+          position?: number
+          prompt?: string
+          quiz_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_questions_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quizzes: {
+        Row: {
+          id: string
+          lesson_id: string
+          max_attempts: number
+          pass_mark: number
+          shuffle: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          lesson_id: string
+          max_attempts?: number
+          pass_mark?: number
+          shuffle?: boolean
+        }
+        Update: {
+          id?: string
+          lesson_id?: string
+          max_attempts?: number
+          pass_mark?: number
+          shuffle?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quizzes_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: true
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       skill_categories: {
         Row: {
           created_at: string
@@ -733,6 +1404,57 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "skill_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      submissions: {
+        Row: {
+          assignment_id: string
+          body: string | null
+          feedback: string | null
+          file_path: string | null
+          grade: number | null
+          graded_at: string | null
+          grader_id: string | null
+          id: string
+          status: string
+          submitted_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          body?: string | null
+          feedback?: string | null
+          file_path?: string | null
+          grade?: number | null
+          graded_at?: string | null
+          grader_id?: string | null
+          id?: string
+          status?: string
+          submitted_at?: string
+          user_id: string
+        }
+        Update: {
+          assignment_id?: string
+          body?: string | null
+          feedback?: string | null
+          file_path?: string | null
+          grade?: number | null
+          graded_at?: string | null
+          grader_id?: string | null
+          id?: string
+          status?: string
+          submitted_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "submissions_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "assignments"
             referencedColumns: ["id"]
           },
         ]
@@ -855,7 +1577,37 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_cohort_invite: { Args: { p_token: string }; Returns: string }
       accept_org_invite: { Args: { p_token: string }; Returns: string }
+      archive_course: { Args: { p_course: string }; Returns: undefined }
+      assignment_course: { Args: { p_assignment: string }; Returns: string }
+      cohort_progress: {
+        Args: { p_cohort: string }
+        Returns: {
+          completed_at: string
+          full_name: string
+          progress_pct: number
+          user_id: string
+        }[]
+      }
+      complete_lesson: { Args: { p_lesson: string }; Returns: Json }
+      course_analytics: { Args: { p_course: string }; Returns: Json }
+      course_is_published: { Args: { p_course: string }; Returns: boolean }
+      course_outline: {
+        Args: { p_course: string }
+        Returns: {
+          duration_sec: number
+          is_preview: boolean
+          lesson_id: string
+          lesson_position: number
+          lesson_title: string
+          module_id: string
+          module_position: number
+          module_title: string
+          size_mb: number
+          type: Database["public"]["Enums"]["lesson_type"]
+        }[]
+      }
       create_organization: {
         Args: {
           p_city?: string
@@ -898,6 +1650,7 @@ export type Database = {
         Args: { p_comment?: string; p_skill: string; p_user: string }
         Returns: undefined
       }
+      enroll_in_course: { Args: { p_course: string }; Returns: string }
       get_invite_preview: {
         Args: { p_token: string }
         Returns: {
@@ -909,6 +1662,10 @@ export type Database = {
         }[]
       }
       get_public_profile: { Args: { p_handle: string }; Returns: Json }
+      grade_submission: {
+        Args: { p_feedback: string; p_grade: number; p_submission: string }
+        Returns: Json
+      }
       has_org_role: {
         Args: {
           p_org: string
@@ -918,12 +1675,21 @@ export type Database = {
       }
       immutable_unaccent: { Args: { p: string }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_course_staff: { Args: { p_course: string }; Returns: boolean }
+      is_enrolled: { Args: { p_course: string }; Returns: boolean }
       is_org_member: { Args: { p_org: string }; Returns: boolean }
       is_platform: {
         Args: { role_name: Database["public"]["Enums"]["platform_role"] }
         Returns: boolean
       }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      lesson_course: { Args: { p_lesson: string }; Returns: string }
+      lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
+      mark_lesson_done: {
+        Args: { p_lesson: string; p_user: string }
+        Returns: Json
+      }
+      module_course: { Args: { p_module: string }; Returns: string }
       my_profile_completeness: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -955,11 +1721,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      question_course: { Args: { p_question: string }; Returns: string }
+      quiz_course: { Args: { p_quiz: string }; Returns: string }
       request_account_deletion: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
+      review_course: {
+        Args: { p_approve: boolean; p_course: string; p_notes: string }
+        Returns: undefined
+      }
       review_verification_request: {
         Args: { p_approve: boolean; p_notes?: string; p_request: string }
         Returns: undefined
@@ -967,6 +1739,56 @@ export type Database = {
       revoke_credential: {
         Args: { p_code: string; p_reason: string }
         Returns: undefined
+      }
+      save_lesson_position: {
+        Args: { p_lesson: string; p_sec: number }
+        Returns: undefined
+      }
+      search_courses: {
+        Args: {
+          p_category?: string
+          p_language?: string
+          p_level?: string
+          p_limit?: number
+          p_offset?: number
+          p_price?: string
+          p_query?: string
+          p_sort?: string
+        }
+        Returns: {
+          category_id: string | null
+          certificate_enabled: boolean
+          cover_path: string | null
+          created_at: string
+          currency: string
+          description: string
+          enrollment_count: number
+          est_data_mb: number
+          est_minutes: number
+          id: string
+          instructor_id: string
+          instructor_name: string | null
+          language: string
+          level: string
+          owner_org_id: string | null
+          price_minor: number
+          published_at: string | null
+          rating_avg: number
+          rating_count: number
+          review_notes: string | null
+          search: unknown
+          slug: string
+          status: Database["public"]["Enums"]["content_status"]
+          subtitle: string | null
+          title: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "courses"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       search_skills: {
         Args: { p_limit?: number; p_query: string }
@@ -982,7 +1804,20 @@ export type Database = {
         Returns: string
       }
       slugify: { Args: { p: string }; Returns: string }
+      storage_course_id: { Args: { p_name: string }; Returns: string }
       storage_org_id: { Args: { p_name: string }; Returns: string }
+      submit_assignment: {
+        Args: { p_assignment: string; p_body: string; p_file_path?: string }
+        Returns: string
+      }
+      submit_course_for_review: {
+        Args: { p_course: string }
+        Returns: undefined
+      }
+      submit_quiz_attempt: {
+        Args: { p_answers: Json; p_quiz: string }
+        Returns: Json
+      }
       submit_verification_request: {
         Args: { p_documents: string[]; p_org: string }
         Returns: string

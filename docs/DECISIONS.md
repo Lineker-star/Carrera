@@ -191,3 +191,27 @@ lucide-react no longer ships Facebook/LinkedIn glyphs, so share buttons use text
 ### D-046 Lighthouse for the public profile
 
 Mobile run against the production build on this (noisy) Windows machine: a11y 100, best practices 100, SEO 100, performance 89-90 (the home page measures 88 in the same session; the earlier 92 was a quieter run). LCP is the h1 text (no hero image); the JS budget gap from D-017 still applies.
+
+### D-047 Quiz answers live in a separate table
+
+`quiz_questions` holds prompts/options only; the keys are in `quiz_answer_keys` (staff-only RLS). Learners reach answers only through `submit_quiz_attempt` (security definer), which grades server-side and returns per-question correctness + explanations. An e2e test asserts the player payload has no key material.
+
+### D-048 Lesson media access
+
+Uploaded lesson media sits in a private bucket. The server reads the lesson through the caller's RLS session first (enrolled / staff / published preview); only then does it mint a 1 h signed URL with the admin client (`signedMediaUrl`). External videos are https links (YouTube/Vimeo embed via nocookie, or direct files).
+
+### D-049 Course certificates
+
+Completion is detected in SQL (`mark_lesson_done` returns `completed_now`); the server action then calls `finalizeCourseCompletion`, which upserts course skills into the passport (source `course`) and issues the signed credential idempotently (`sourceRef = courseId`).
+
+### D-050 INSERT … RETURNING and RLS
+
+A security-definer visibility helper cannot see a row inserted by the same statement, so `INSERT … RETURNING` failed for new courses and lessons. Added direct select policies (`courses_select_own`, `lessons_read_staff`) and pgTAP regressions.
+
+### D-051 Deviations
+
+(1) Cloudflare R2 presigned multipart upload for media >50 MB is not implemented: no R2 credentials exist yet. Instructors upload up to 50 MB to Supabase Storage or link larger media by https. (2) Paid courses can be drafted but `review_course` refuses to publish them until the `payments_live` flag is true (Phase 8). (3) Lite mode is a cookie (`carrera-lite`) read by the player (audio-only when an audio version exists, click-to-load video); full offline caching arrives with the Phase 9 service worker.
+
+### D-052 e2e on production builds
+
+`waitForLoadState("networkidle")` never settles against `next start` (prefetch traffic), so Playwright specs avoid it for new pages and CI-style runs use the default dev web server.

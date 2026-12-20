@@ -16,6 +16,7 @@ export function OrgTabs({
   const tabs = [
     { key: "dashboard", href: `/org/${slug}` },
     { key: "members", href: `/org/${slug}/members` },
+    { key: "cohorts", href: `/org/${slug}/cohorts` },
     ...(canSettings
       ? [{ key: "settings", href: `/org/${slug}/settings` }]
       : []),

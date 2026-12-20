@@ -89,10 +89,11 @@ export function BottomNav() {
   );
 }
 
-export type AdminNavKey = "orgs";
+export type AdminNavKey = "orgs" | "courses";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "orgs", href: "/admin/orgs" },
+  { key: "courses", href: "/admin/courses" },
 ];
 
 export function AdminNav() {

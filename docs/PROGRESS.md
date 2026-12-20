@@ -1,5 +1,27 @@
 # Progress
 
+## Phase 5 — Skill Academy — 2026-12-20
+
+**Status:** complete (R2 large-media upload deferred, see D-051).
+
+### Delivered
+
+- **DB** (0011-0014): `courses`, `course_skills`, `course_modules`, `lessons`, `quizzes`, `quiz_questions` (no answers), `quiz_answer_keys` (staff only), `quiz_attempts`, `assignments`, `submissions`, `cohorts`, `cohort_members`, `cohort_invites`, `enrollments`, `lesson_progress`, `course_reviews`, `feature_flags`; RPCs for catalog search (FTS), enrolment, lesson completion, quiz grading (security definer), assignment grading, review workflow, analytics, cohort progress; `course-media` (50 MB) and `submissions` (10 MB) private buckets. pgTAP: 32 assertions (anon/learner/instructor/moderator, answer keys hidden, enrolment gate, review workflow, INSERT…RETURNING regression).
+- **Catalogue** `/courses` (filters, FTS, pagination) and public course page `/courses/[slug]` (Course JSON-LD, outline with previews, reviews).
+- **Learner**: `/learn` list, lesson player (video/audio/text/PDF/quiz/assignment, resume position, playback speed, Lite mode with audio-only + click-to-load video + save-data suggestion), quiz player (shuffle, attempts, explanations), assignment submit with optional file, progress, certificate on completion (signed credential, course skills added to the passport with source `course`).
+- **Instructor studio** `/studio`: create, details, skills, drag-and-drop (pointer + keyboard + up/down buttons) modules/lessons, lesson editors per type, media upload (magic-byte sniffed), quiz editor, assignment settings, submit for review/archive/delete, learner analytics with drop-off chart, submissions grading.
+- **Admin** `/admin/courses` review queue (approve/reject with notes, audited). **Cohorts** `/org/[slug]/cohorts` (create, CSV/paste invites with personal links, progress dashboard) and `/cohort-invite/[token]`.
+- EN + FR strings (810 keys).
+
+### Verification
+
+- typecheck, lint, i18n parity (810 keys), unit tests (32), pgTAP (5 files), build: pass.
+- Playwright desktop + mobile (42 tests): full learn flow — instructor builds course in the UI, moderator approves, learner enrols, completes a text lesson, fails then passes a quiz, certificate verifies at `/verify/CODE`, passport shows the course skill; the player HTML contains no answer keys.
+
+### Open items
+
+Large-media (>50 MB) upload via R2 needs credentials (D-051). Paid courses stay unpublishable until Phase 8 flips `payments_live`. Cohort invite delivery by email/SMS lands with notifications (Phase 9); links are shown to the organiser meanwhile.
+
 ## Phase 4 — Skill Passport — 2026-12-20
 
 **Status:** complete.
