@@ -1,0 +1,145 @@
+"use client";
+
+import {
+  BookOpen,
+  Briefcase,
+  Home,
+  IdCard,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+
+export type AppNavKey = "home" | "learn" | "jobs" | "passport" | "me";
+
+export const appNav: { key: AppNavKey; href: string; icon: LucideIcon }[] = [
+  { key: "home", href: "/dashboard", icon: Home },
+  { key: "learn", href: "/learn", icon: BookOpen },
+  { key: "jobs", href: "/jobs", icon: Briefcase },
+  { key: "passport", href: "/passport", icon: IdCard },
+  { key: "me", href: "/settings", icon: UserRound },
+];
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function SidebarNav() {
+  const t = useTranslations("shell");
+  const pathname = usePathname();
+  return (
+    <nav aria-label={t("primaryNav")}>
+      <ul className="space-y-1">
+        {appNav.map(({ key, href, icon: Icon }) => {
+          const active = isActive(pathname, href);
+          return (
+            <li key={key}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium",
+                  active
+                    ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                    : "text-sidebar-foreground hover:bg-sidebar-accent",
+                )}
+              >
+                <Icon className="size-5" aria-hidden="true" />
+                {t(key)}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+export function BottomNav() {
+  const t = useTranslations("shell");
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label={t("primaryNav")}
+      className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+    >
+      <ul className="grid grid-cols-5">
+        {appNav.map(({ key, href, icon: Icon }) => {
+          const active = isActive(pathname, href);
+          return (
+            <li key={key}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium",
+                  active ? "text-brand-text" : "text-muted-foreground",
+                )}
+              >
+                <Icon className="size-5" aria-hidden="true" />
+                {t(key)}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+export type AdminNavKey =
+  | "overview"
+  | "users"
+  | "orgs"
+  | "jobsQueue"
+  | "courses"
+  | "reports"
+  | "payments"
+  | "ai"
+  | "audit"
+  | "flags";
+
+export const adminNav: { key: AdminNavKey; href: string }[] = [
+  { key: "overview", href: "/admin/overview" },
+  { key: "users", href: "/admin/users" },
+  { key: "orgs", href: "/admin/orgs" },
+  { key: "jobsQueue", href: "/admin/jobs" },
+  { key: "courses", href: "/admin/courses" },
+  { key: "reports", href: "/admin/reports" },
+  { key: "payments", href: "/admin/payments" },
+  { key: "ai", href: "/admin/ai" },
+  { key: "audit", href: "/admin/audit" },
+  { key: "flags", href: "/admin/flags" },
+];
+
+export function AdminNav() {
+  const t = useTranslations("shell");
+  const pathname = usePathname();
+  return (
+    <nav aria-label={t("adminNav")}>
+      <ul className="flex gap-1 overflow-x-auto md:block md:space-y-1 md:overflow-visible">
+        {adminNav.map(({ key, href }) => {
+          const active = isActive(pathname, href);
+          return (
+            <li key={key}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-10 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap",
+                  active
+                    ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                    : "text-sidebar-foreground hover:bg-sidebar-accent",
+                )}
+              >
+                {t(key)}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

@@ -1,5 +1,29 @@
 # Progress
 
+## Phase 1 — Design system & app shell — 2026-12-20
+
+**Status:** complete locally; awaiting review.
+
+### Delivered
+
+- Tokens (navy/teal/gold, semantic light + dark, radii, fonts via next/font) in `globals.css`; shadcn (Radix) components restyled through tokens: button, input, label, badge, card, avatar, tabs, dialog, sheet, dropdown-menu, skeleton, separator, sonner, progress.
+- Brand components: Logo, TrustBadge, VerifiedBadge, MatchScore, ProgressRing, EmptyState, StatCard, Pattern.
+- Layouts: marketing (header, footer, language switcher, theme toggle, no-JS mobile menu), app shell (bottom nav + sidebar), admin shell.
+- `/[locale]/design` (dev only; 404 in production build, verified).
+- Home page (hero, 4 pillars, how it works, employers, institutions, FAQ, CTA), EN + FR. Testimonials omitted (D-018).
+- PWA manifest + generated icons (192/512/maskable, apple, favicon). Service worker is Phase 9.
+
+### Verification
+
+- `pnpm typecheck && pnpm lint && pnpm i18n:check && pnpm test && pnpm build`: see result below.
+- Playwright (mobile + desktop): home in fr/en (hero, pillars, FAQ, no horizontal overflow, language + theme switch), manifest, design page, locale detection.
+- Lighthouse mobile (prod build): perf 92 / a11y 100 / BP 100 / SEO 100 on /fr and /en.
+- Visual check at 360px and 1280px in light and dark.
+
+### Known gaps
+
+See D-017: JS 171.5 KB vs 170 KB budget, LCP ≈ 3.3 s vs 2.5 s. CI on GitHub still unverified (Phase 0 open item).
+
 ## Phase 0 — Project bootstrap & guardrails — 2026-12-20
 
 **Status:** complete locally. Two DoD items need the owner (see "Open items").

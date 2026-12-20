@@ -1,0 +1,41 @@
+import type { ReactNode } from "react";
+import { Logo } from "@/components/brand/logo";
+import { Link } from "@/i18n/navigation";
+import { LanguageSwitcher } from "./language-switcher";
+import { BottomNav, SidebarNav } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
+
+/**
+ * Signed-in app shell: top bar + desktop sidebar + mobile bottom nav.
+ * The organisation context switcher is added in Phase 3.
+ */
+export function AppShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh">
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
+        <Link href="/dashboard" aria-label="Carrera">
+          <Logo />
+        </Link>
+        <SidebarNav />
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/90 px-4 backdrop-blur">
+          <Link href="/dashboard" aria-label="Carrera" className="md:hidden">
+            <Logo size={28} />
+          </Link>
+          <div className="ms-auto flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
+        </header>
+        <main
+          id="main"
+          className="mx-auto w-full max-w-5xl flex-1 p-4 pb-24 md:p-8 md:pb-8"
+        >
+          {children}
+        </main>
+      </div>
+      <BottomNav />
+    </div>
+  );
+}

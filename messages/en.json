@@ -1,10 +1,163 @@
 {
   "common": {
     "brand": "Carrera",
-    "slogan": "Learn. Prove. Work. Grow."
+    "slogan": "Learn. Prove. Work. Grow.",
+    "skipToContent": "Skip to content"
+  },
+  "meta": {
+    "title": "Carrera — Learn. Prove. Work. Grow.",
+    "description": "Africa's career operating system: learn skills, prove them with verifiable credentials, get hired or get clients, and grow a business."
+  },
+  "nav": {
+    "pillars": "Platform",
+    "how": "How it works",
+    "employers": "For employers",
+    "institutions": "For institutions",
+    "faq": "FAQ",
+    "menu": "Menu",
+    "main": "Main navigation",
+    "language": "Language",
+    "theme": "Switch theme"
+  },
+  "shell": {
+    "home": "Home",
+    "learn": "Learn",
+    "jobs": "Jobs",
+    "passport": "Passport",
+    "me": "Me",
+    "primaryNav": "Primary navigation",
+    "adminNav": "Admin navigation",
+    "admin": "Admin",
+    "overview": "Overview",
+    "users": "Users",
+    "orgs": "Organizations",
+    "jobsQueue": "Jobs",
+    "courses": "Courses",
+    "reports": "Reports",
+    "payments": "Payments",
+    "ai": "AI usage",
+    "audit": "Audit log",
+    "flags": "Feature flags"
+  },
+  "brand": {
+    "verified": "Verified",
+    "trust": {
+      "self": "Self-declared",
+      "course": "Course completed",
+      "assessment": "Assessment passed",
+      "endorsement": "Endorsed",
+      "org_verified": "Verified by organization"
+    },
+    "match": {
+      "aria": "Match score {score}%, {tier}",
+      "high": "Strong match",
+      "medium": "Partial match",
+      "low": "Weak match"
+    },
+    "progress": "Progress",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "When there is something to show, it will appear here."
+  },
+  "footer": {
+    "tagline": "Africa's career operating system.",
+    "product": "Platform",
+    "company": "Company",
+    "owner": "A product of Mega J Technologies.",
+    "rights": "© {year} Mega J Technologies. All rights reserved.",
+    "pilot": "Pilot market: Cameroon"
   },
   "home": {
-    "title": "Carrera",
-    "description": "Africa's career operating system: learn skills, prove them with verifiable credentials, get hired or get clients, and grow a business."
+    "hero": {
+      "eyebrow": "Africa's career operating system",
+      "title": "Learn it. Prove it. Get the work. Grow.",
+      "body": "Build skills on your phone, earn credentials employers can verify in seconds, find real jobs and clients, and grow your business — all in one place.",
+      "ctaPrimary": "See how it works",
+      "ctaSecondary": "For employers",
+      "note": "Built for Cameroon first. French and English. Light on mobile data."
+    },
+    "pillars": {
+      "title": "One loop. Four steps. Your career.",
+      "subtitle": "Everything you do on Carrera feeds your Skill Passport, and your Passport opens doors.",
+      "learn": {
+        "title": "Learn",
+        "body": "Affordable courses in French and English, designed for phones, with lite mode and downloads for low-data days."
+      },
+      "prove": {
+        "title": "Prove",
+        "body": "Every skill carries its evidence. Certificates are signed and checkable by anyone with a link or QR code."
+      },
+      "work": {
+        "title": "Work",
+        "body": "Real jobs, internships and gigs from verified employers. See how well you match before you apply, then apply in one tap."
+      },
+      "grow": {
+        "title": "Grow",
+        "body": "Close skill gaps with a personalised learning path, then take on bigger roles — or build your own business."
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "subtitle": "From first sign-up to first offer, in four simple moves.",
+      "s1": {
+        "title": "Create your profile",
+        "body": "Tell us your language, location and skills in under three minutes. Add your CV and we do the typing."
+      },
+      "s2": {
+        "title": "Build proof",
+        "body": "Finish courses and assessments. Each result is added to your Skill Passport with a trust badge."
+      },
+      "s3": {
+        "title": "Get matched",
+        "body": "See jobs ranked by how well your verified skills fit, with a clear explanation of what is missing."
+      },
+      "s4": {
+        "title": "Apply and grow",
+        "body": "Apply with your Passport, track every step, and follow a learning path toward your next role."
+      }
+    },
+    "employers": {
+      "title": "Hire people whose skills are proven",
+      "body": "Post jobs to candidates with verifiable credentials. Every employer is checked, and jobs may never charge applicants — so good candidates trust you.",
+      "p1": "Verified employer badge and moderated listings",
+      "p2": "Pipeline to manage applicants from first look to hire",
+      "p3": "Search talent who opted in, with proof behind every skill",
+      "cta": "See how it works"
+    },
+    "institutions": {
+      "title": "Issue credentials that carry weight",
+      "body": "Schools, universities and training centres can publish courses, run cohorts and issue signed certificates that graduates carry into every application.",
+      "p1": "Publish courses and run cohorts",
+      "p2": "Signed, verifiable certificates with QR codes",
+      "p3": "See cohort progress and completion at a glance",
+      "cta": "See how it works"
+    },
+    "faq": {
+      "title": "Questions, answered",
+      "q1": {
+        "q": "Is Carrera free?",
+        "a": "Creating a profile and building your Skill Passport is free. Some courses are free and others are paid. Paid options will be announced before they open."
+      },
+      "q2": {
+        "q": "Will it use a lot of mobile data?",
+        "a": "No. Carrera is designed to be light: pages are small, and a lite mode and downloadable lessons are planned for slow connections."
+      },
+      "q3": {
+        "q": "How do I know a job is real?",
+        "a": "Employers are verified, listings are screened for scam signals, and any job can be reported. A job may never ask you to pay to apply."
+      },
+      "q4": {
+        "q": "Can employers trust my certificates?",
+        "a": "Yes. Credentials are digitally signed and anyone can check them through a public verification link or QR code."
+      },
+      "q5": {
+        "q": "Which languages are supported?",
+        "a": "French and English, with more languages planned for other countries."
+      }
+    },
+    "cta": {
+      "title": "Your next step starts with proof",
+      "body": "Carrera is opening step by step in Cameroon. Explore how it works while we get ready for you.",
+      "button": "Explore how it works"
+    }
   }
 }

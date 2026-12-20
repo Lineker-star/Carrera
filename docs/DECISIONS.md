@@ -47,3 +47,37 @@ D-004 resolved: re-ran `shadcn init -b radix` (style `radix-nova`, `radix-ui` pa
 ### D-011 jsdom pinned to 26
 
 `jsdom@31` pulls `undici@8`, which crashes on the dev machine's Node 22.14 (`Cannot read properties of undefined (reading 'bind')`), so Vitest could not start workers. Pinned `jsdom@26`; revisit when Node LTS is upgraded.
+
+## 2026-12-20 — Phase 1
+
+### D-012 Semantic `accent` keeps shadcn meaning; teal is `brand`
+
+Spec §8.2 maps `--accent` to teal-600. shadcn components use `accent` for hover/selected surfaces, where a solid teal would be heavy and fail contrast with white. `--accent` is therefore a subtle navy tint; teal is exposed as `bg-brand` / `text-brand-foreground` (fills carry navy text) and `text-brand-text` (teal-700 light / teal-300 dark) for text. `--highlight` is gold as specified. Gold/teal-500 are never used as text on white.
+
+### D-013 CTAs are in-page anchors until auth exists
+
+No sign-up/sign-in routes exist before Phase 2, and rule 1 forbids dead buttons. Home CTAs therefore scroll to `#how` / `#employers`. Phase 2 repoints the primary CTAs to sign-up.
+
+### D-014 Shell layouts exist without pages
+
+`(app)` and `(admin)` route-group layouts (sidebar, bottom nav, admin nav) are built now as the spec asks, but have no pages or guards; nav targets (`/dashboard`, `/learn`, …) are created in later phases. The org context switcher is omitted until Phase 3. Guards arrive with auth in Phase 2.
+
+### D-015 Dev-only design page is English-only
+
+`/[locale]/design` returns 404 in production (`NODE_ENV`), so its copy is not i18n'd. Portalled components (dialog, sheet, menu, toast) follow the global theme toggle; inline components are shown side by side in light and dark.
+
+### D-016 Client i18n messages trimmed
+
+The root layout passes only `nav`, `shell`, `brand` to `NextIntlClientProvider`; page copy stays server-side.
+
+### D-017 Performance gap (to close in Phase 9)
+
+Lighthouse mobile on production build: performance 92, accessibility 100, best-practices 100, SEO 100 on both `/fr` and `/en` (meets DoD ≥ 90). Against the Section 2 budget: first-load JS ≈ 171.5 KB transferred (budget 170 KB, framework chunks ≈ 118 KB) and simulated LCP ≈ 3.3 s (budget 2.5 s). `font-display: optional` did not change LCP, so it was reverted to `swap` (§8.3). Revisit in the Phase 9 performance pass.
+
+### D-018 Testimonials section omitted
+
+Spec: "testimonials placeholder section hidden until real content". Rather than ship hidden markup, no section exists; a comment marks the slot in the home page.
+
+### D-019 Lite mode not yet built
+
+Reduced-motion is honoured globally. The Lite-mode toggle belongs with the Academy/PWA phases and is not stubbed here.

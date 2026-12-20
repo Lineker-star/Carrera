@@ -1,0 +1,54 @@
+import { getTranslations } from "next-intl/server";
+import { Logo } from "@/components/brand/logo";
+import { Link } from "@/i18n/navigation";
+import { LanguageSwitcher } from "./language-switcher";
+
+export async function MarketingFooter() {
+  const [t, n] = await Promise.all([
+    getTranslations("footer"),
+    getTranslations("nav"),
+  ]);
+  const year = new Date().getFullYear();
+  return (
+    <footer className="border-t bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.5fr_1fr_auto]">
+        <div className="space-y-3">
+          <Logo />
+          <p className="max-w-xs text-sm text-muted-foreground">
+            {t("tagline")}
+          </p>
+          <p className="text-sm text-muted-foreground">{t("pilot")}</p>
+        </div>
+        <nav aria-label={t("product")}>
+          <h2 className="mb-3 text-sm font-semibold">{t("product")}</h2>
+          <ul className="space-y-2 text-sm">
+            {(
+              [
+                ["how", "/#how"],
+                ["employers", "/#employers"],
+                ["institutions", "/#institutions"],
+                ["faq", "/#faq"],
+              ] as const
+            ).map(([key, href]) => (
+              <li key={key}>
+                <Link
+                  href={href}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  {n(key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <LanguageSwitcher className="md:justify-end" />
+      </div>
+      <div className="border-t">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+          <p>{t("rights", { year })}</p>
+          <p>{t("owner")}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

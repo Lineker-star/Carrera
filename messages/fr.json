@@ -1,10 +1,163 @@
 {
   "common": {
     "brand": "Carrera",
-    "slogan": "Apprendre. Prouver. Travailler. Grandir."
+    "slogan": "Apprendre. Prouver. Travailler. Grandir.",
+    "skipToContent": "Aller au contenu"
+  },
+  "meta": {
+    "title": "Carrera — Apprendre. Prouver. Travailler. Grandir.",
+    "description": "Le système d'exploitation de carrière de l'Afrique : apprenez, prouvez vos compétences avec des certificats vérifiables, trouvez un emploi ou des clients, et développez votre activité."
+  },
+  "nav": {
+    "pillars": "Plateforme",
+    "how": "Comment ça marche",
+    "employers": "Employeurs",
+    "institutions": "Établissements",
+    "faq": "FAQ",
+    "menu": "Menu",
+    "main": "Navigation principale",
+    "language": "Langue",
+    "theme": "Changer de thème"
+  },
+  "shell": {
+    "home": "Accueil",
+    "learn": "Apprendre",
+    "jobs": "Emplois",
+    "passport": "Passeport",
+    "me": "Moi",
+    "primaryNav": "Navigation principale",
+    "adminNav": "Navigation d'administration",
+    "admin": "Administration",
+    "overview": "Vue d'ensemble",
+    "users": "Utilisateurs",
+    "orgs": "Organisations",
+    "jobsQueue": "Emplois",
+    "courses": "Cours",
+    "reports": "Signalements",
+    "payments": "Paiements",
+    "ai": "Usage IA",
+    "audit": "Journal d'audit",
+    "flags": "Fonctionnalités"
+  },
+  "brand": {
+    "verified": "Vérifié",
+    "trust": {
+      "self": "Déclaré",
+      "course": "Cours terminé",
+      "assessment": "Évaluation réussie",
+      "endorsement": "Recommandé",
+      "org_verified": "Vérifié par une organisation"
+    },
+    "match": {
+      "aria": "Score de correspondance {score} %, {tier}",
+      "high": "Très bonne correspondance",
+      "medium": "Correspondance partielle",
+      "low": "Faible correspondance"
+    },
+    "progress": "Progression",
+    "emptyTitle": "Rien ici pour le moment",
+    "emptyBody": "Dès qu'il y aura quelque chose à afficher, cela apparaîtra ici."
+  },
+  "footer": {
+    "tagline": "Le système d'exploitation de carrière de l'Afrique.",
+    "product": "Plateforme",
+    "company": "Entreprise",
+    "owner": "Un produit de Mega J Technologies.",
+    "rights": "© {year} Mega J Technologies. Tous droits réservés.",
+    "pilot": "Marché pilote : Cameroun"
   },
   "home": {
-    "title": "Carrera",
-    "description": "Le système d'exploitation de carrière de l'Afrique : apprenez, prouvez vos compétences, trouvez du travail et développez votre activité."
+    "hero": {
+      "eyebrow": "Le système d'exploitation de carrière de l'Afrique",
+      "title": "Apprenez. Prouvez. Travaillez. Grandissez.",
+      "body": "Développez vos compétences sur votre téléphone, obtenez des certificats que les employeurs vérifient en quelques secondes, trouvez de vrais emplois et clients, et faites grandir votre activité — au même endroit.",
+      "ctaPrimary": "Voir comment ça marche",
+      "ctaSecondary": "Pour les employeurs",
+      "note": "Conçu d'abord pour le Cameroun. En français et en anglais. Léger en données mobiles."
+    },
+    "pillars": {
+      "title": "Une boucle. Quatre étapes. Votre carrière.",
+      "subtitle": "Tout ce que vous faites sur Carrera alimente votre Passeport de compétences, et votre Passeport vous ouvre des portes.",
+      "learn": {
+        "title": "Apprendre",
+        "body": "Des cours abordables en français et en anglais, pensés pour le téléphone, avec un mode léger et des téléchargements pour les jours de faible connexion."
+      },
+      "prove": {
+        "title": "Prouver",
+        "body": "Chaque compétence porte sa preuve. Les certificats sont signés et vérifiables par quiconque dispose d'un lien ou d'un code QR."
+      },
+      "work": {
+        "title": "Travailler",
+        "body": "De vrais emplois, stages et missions d'employeurs vérifiés. Voyez votre niveau de correspondance avant de postuler, puis postulez en un geste."
+      },
+      "grow": {
+        "title": "Grandir",
+        "body": "Comblez vos lacunes avec un parcours d'apprentissage personnalisé, puis visez des postes plus ambitieux — ou lancez votre propre activité."
+      }
+    },
+    "how": {
+      "title": "Comment ça marche",
+      "subtitle": "De l'inscription à la première offre, en quatre étapes simples.",
+      "s1": {
+        "title": "Créez votre profil",
+        "body": "Indiquez votre langue, votre lieu et vos compétences en moins de trois minutes. Ajoutez votre CV et nous saisissons à votre place."
+      },
+      "s2": {
+        "title": "Constituez vos preuves",
+        "body": "Terminez des cours et des évaluations. Chaque résultat rejoint votre Passeport avec un badge de confiance."
+      },
+      "s3": {
+        "title": "Soyez mis en relation",
+        "body": "Découvrez les emplois classés selon l'adéquation de vos compétences vérifiées, avec une explication claire de ce qui manque."
+      },
+      "s4": {
+        "title": "Postulez et progressez",
+        "body": "Postulez avec votre Passeport, suivez chaque étape et suivez un parcours d'apprentissage vers votre prochain poste."
+      }
+    },
+    "employers": {
+      "title": "Recrutez des personnes aux compétences prouvées",
+      "body": "Publiez vos offres auprès de candidats dotés de certificats vérifiables. Chaque employeur est contrôlé, et une offre ne peut jamais faire payer les candidats — pour que les meilleurs vous fassent confiance.",
+      "p1": "Badge d'employeur vérifié et offres modérées",
+      "p2": "Un pipeline pour suivre les candidats, de la première lecture à l'embauche",
+      "p3": "Recherchez des talents consentants, avec une preuve derrière chaque compétence",
+      "cta": "Voir comment ça marche"
+    },
+    "institutions": {
+      "title": "Délivrez des certificats qui comptent",
+      "body": "Écoles, universités et centres de formation peuvent publier des cours, gérer des promotions et délivrer des certificats signés que les diplômés présentent dans chaque candidature.",
+      "p1": "Publiez des cours et gérez des promotions",
+      "p2": "Certificats signés et vérifiables avec code QR",
+      "p3": "Suivez la progression et l'achèvement d'un coup d'œil",
+      "cta": "Voir comment ça marche"
+    },
+    "faq": {
+      "title": "Vos questions, nos réponses",
+      "q1": {
+        "q": "Carrera est-il gratuit ?",
+        "a": "Créer un profil et construire votre Passeport de compétences est gratuit. Certains cours sont gratuits, d'autres payants. Les options payantes seront annoncées avant leur ouverture."
+      },
+      "q2": {
+        "q": "Cela consomme-t-il beaucoup de données mobiles ?",
+        "a": "Non. Carrera est conçu pour être léger : les pages sont petites, et un mode léger ainsi que des leçons téléchargeables sont prévus pour les connexions lentes."
+      },
+      "q3": {
+        "q": "Comment savoir qu'une offre est réelle ?",
+        "a": "Les employeurs sont vérifiés, les offres sont analysées pour détecter les arnaques, et chaque offre peut être signalée. Une offre ne peut jamais exiger de paiement pour postuler."
+      },
+      "q4": {
+        "q": "Les employeurs peuvent-ils se fier à mes certificats ?",
+        "a": "Oui. Les certificats sont signés numériquement et chacun peut les vérifier via un lien public ou un code QR."
+      },
+      "q5": {
+        "q": "Quelles langues sont disponibles ?",
+        "a": "Le français et l'anglais, avec d'autres langues prévues pour d'autres pays."
+      }
+    },
+    "cta": {
+      "title": "Votre prochaine étape commence par une preuve",
+      "body": "Carrera ouvre progressivement au Cameroun. Découvrez comment ça marche pendant que nous nous préparons à vous accueillir.",
+      "button": "Découvrir comment ça marche"
+    }
   }
 }

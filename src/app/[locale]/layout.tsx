@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
+import { ThemeProvider } from "@/components/layout/theme-provider";
 import { routing } from "@/i18n/routing";
+import { publicSiteUrl } from "@/lib/site";
 import "../globals.css";
 
 const inter = Inter({
@@ -18,6 +24,13 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#112D4E" },
+    { media: "(prefers-color-scheme: dark)", color: "#071327" },
+  ],
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -26,8 +39,16 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "home" });
-  return { title: t("title"), description: t("description") };
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return {
+    metadataBase: new URL(publicSiteUrl()),
+    title: { default: t("title"), template: "%s · Carrera" },
+    description: t("description"),
+    applicationName: "Carrera",
+    alternates: {
+      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
+    },
+  };
 }
 
 export default async function LocaleLayout({
@@ -37,14 +58,34 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations("common");
+  // Only ship the namespaces used by client components (JS budget).
+  const all = await getMessages();
+  const messages = { nav: all.nav, shell: all.shell, brand: all.brand };
 
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <body className="min-h-full">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <NextIntlClientProvider messages={messages}>
+            <a
+              href="#main"
+              className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+            >
+              {t("skipToContent")}
+            </a>
+            {children}
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
