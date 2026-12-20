@@ -1,0 +1,44 @@
+import "server-only";
+import type { PostgrestError } from "@supabase/supabase-js";
+import { fail, type ActionResult } from "@/lib/result";
+import { createClient } from "../supabase/server";
+import { getCurrentUser } from "./guards";
+
+/** Signed-in user + RLS-bound client for server actions, or a typed failure. */
+export async function authedContext() {
+  const user = await getCurrentUser();
+  if (!user)
+    return {
+      ok: false as const,
+      error: fail("unauthorized", "Sign in required"),
+    };
+  return { ok: true as const, user, supabase: await createClient() };
+}
+
+const KNOWN = [
+  "org_limit_reached",
+  "last_owner",
+  "only_owner_can_change_owner",
+  "invite_not_found",
+  "invite_used",
+  "invite_expired",
+  "invite_mismatch",
+  "registration_number_required",
+  "verification_not_allowed",
+  "invalid_document_path",
+  "notes_required",
+  "request_not_pending",
+] as const;
+
+/** Maps Postgres/PostgREST errors to stable, i18n-able codes. */
+export function mapDbError(
+  error: Pick<PostgrestError, "code" | "message">,
+): ActionResult<never> {
+  const known = KNOWN.find((k) => error.message.includes(k));
+  if (known) return fail(known, error.message);
+  if (error.code === "42501") return fail("forbidden", error.message);
+  if (error.code === "23505") return fail("conflict", error.message);
+  if (error.code === "23514" || error.code === "22P02")
+    return fail("invalid_input", error.message);
+  return fail("unknown", error.message);
+}

@@ -45,6 +45,7 @@ export const requestEmailLinkSchema = z.object({
 export const profileSchema = z.object({
   full_name: z.string().trim().max(120),
   headline: z.string().trim().max(160),
+  bio: z.string().trim().max(2000),
   region: z.string().trim().max(80),
   city: z.string().trim().max(80),
   locale: z.enum(["fr", "en"]),

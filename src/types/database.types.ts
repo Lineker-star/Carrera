@@ -39,6 +39,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          id: string
+          ip: unknown
+          target_id: string | null
+          target_type: string
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          id?: string
+          ip?: unknown
+          target_id?: string | null
+          target_type: string
+          user_agent?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          id?: string
+          ip?: unknown
+          target_id?: string | null
+          target_type?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       consents: {
         Row: {
           created_at: string
@@ -64,6 +104,209 @@ export type Database = {
           kind?: string
           user_id?: string
           version?: string
+        }
+        Relationships: []
+      }
+      documents: {
+        Row: {
+          ai_feedback: Json | null
+          created_at: string
+          id: string
+          kind: string
+          mime_type: string | null
+          original_name: string | null
+          parsed: Json | null
+          size_bytes: number | null
+          storage_path: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_feedback?: Json | null
+          created_at?: string
+          id?: string
+          kind: string
+          mime_type?: string | null
+          original_name?: string | null
+          parsed?: Json | null
+          size_bytes?: number | null
+          storage_path: string
+          user_id: string
+        }
+        Update: {
+          ai_feedback?: Json | null
+          created_at?: string
+          id?: string
+          kind?: string
+          mime_type?: string | null
+          original_name?: string | null
+          parsed?: Json | null
+          size_bytes?: number | null
+          storage_path?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      organization_invites: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          email: string | null
+          expires_at: string
+          id: string
+          invited_by: string | null
+          org_id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["org_member_role"]
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          email?: string | null
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          org_id: string
+          phone?: string | null
+          role: Database["public"]["Enums"]["org_member_role"]
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          email?: string | null
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          org_id?: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["org_member_role"]
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_invites_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_members: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          invited_by: string | null
+          org_id: string
+          role: Database["public"]["Enums"]["org_member_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          invited_by?: string | null
+          org_id: string
+          role: Database["public"]["Enums"]["org_member_role"]
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          invited_by?: string | null
+          org_id?: string
+          role?: Database["public"]["Enums"]["org_member_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_members_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          address: string | null
+          city: string | null
+          country_code: string
+          cover_path: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          email: string | null
+          id: string
+          industry: string | null
+          logo_path: string | null
+          name: string
+          phone: string | null
+          registration_number: string | null
+          size_range: string | null
+          slug: string
+          type: Database["public"]["Enums"]["org_type"]
+          updated_at: string
+          verification: Database["public"]["Enums"]["verification_status"]
+          verified_at: string | null
+          verified_by: string | null
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          city?: string | null
+          country_code?: string
+          cover_path?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          email?: string | null
+          id?: string
+          industry?: string | null
+          logo_path?: string | null
+          name: string
+          phone?: string | null
+          registration_number?: string | null
+          size_range?: string | null
+          slug: string
+          type: Database["public"]["Enums"]["org_type"]
+          updated_at?: string
+          verification?: Database["public"]["Enums"]["verification_status"]
+          verified_at?: string | null
+          verified_by?: string | null
+          website?: string | null
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          country_code?: string
+          cover_path?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          email?: string | null
+          id?: string
+          industry?: string | null
+          logo_path?: string | null
+          name?: string
+          phone?: string | null
+          registration_number?: string | null
+          size_range?: string | null
+          slug?: string
+          type?: Database["public"]["Enums"]["org_type"]
+          updated_at?: string
+          verification?: Database["public"]["Enums"]["verification_status"]
+          verified_at?: string | null
+          verified_by?: string | null
+          website?: string | null
         }
         Relationships: []
       }
@@ -102,6 +345,7 @@ export type Database = {
           embedding: string | null
           full_name: string | null
           gender: string | null
+          goals: string[]
           handle: string | null
           headline: string | null
           id: string
@@ -112,8 +356,9 @@ export type Database = {
           region: string | null
           updated_at: string
           visibility: NonNullable<Json>
+          profile_completeness: Json | null
         }
-        ComputedFields: never
+        ComputedFields: "profile_completeness"
         Insert: {
           avatar_path?: string | null
           bio?: string | null
@@ -126,6 +371,7 @@ export type Database = {
           embedding?: string | null
           full_name?: string | null
           gender?: string | null
+          goals?: string[]
           handle?: string | null
           headline?: string | null
           id: string
@@ -149,6 +395,7 @@ export type Database = {
           embedding?: string | null
           full_name?: string | null
           gender?: string | null
+          goals?: string[]
           handle?: string | null
           headline?: string | null
           id?: string
@@ -161,6 +408,90 @@ export type Database = {
           visibility?: NonNullable<Json>
         }
         Relationships: []
+      }
+      skill_categories: {
+        Row: {
+          created_at: string
+          id: string
+          name: NonNullable<Json>
+          parent_id: string | null
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: NonNullable<Json>
+          parent_id?: string | null
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: NonNullable<Json>
+          parent_id?: string | null
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skill_categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "skill_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skills: {
+        Row: {
+          aliases: string[]
+          category_id: string | null
+          created_at: string
+          description: Json | null
+          esco_uri: string | null
+          id: string
+          is_custom: boolean
+          name: NonNullable<Json>
+          search: unknown
+          search_text: string | null
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          aliases?: string[]
+          category_id?: string | null
+          created_at?: string
+          description?: Json | null
+          esco_uri?: string | null
+          id?: string
+          is_custom?: boolean
+          name: NonNullable<Json>
+          search?: never
+          search_text?: never
+          slug: string
+        }
+        Update: {
+          aliases?: string[]
+          category_id?: string | null
+          created_at?: string
+          description?: Json | null
+          esco_uri?: string | null
+          id?: string
+          is_custom?: boolean
+          name?: NonNullable<Json>
+          search?: never
+          search_text?: never
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skills_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "skill_categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_personas: {
         Row: {
@@ -181,15 +512,191 @@ export type Database = {
         }
         Relationships: []
       }
+      user_skills: {
+        Row: {
+          created_at: string
+          endorsement_count: number
+          evidence_ref: string | null
+          level: number
+          skill_id: string
+          source: Database["public"]["Enums"]["skill_source"]
+          user_id: string
+          verified_by_org: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          endorsement_count?: number
+          evidence_ref?: string | null
+          level?: number
+          skill_id: string
+          source?: Database["public"]["Enums"]["skill_source"]
+          user_id: string
+          verified_by_org?: string | null
+        }
+        Update: {
+          created_at?: string
+          endorsement_count?: number
+          evidence_ref?: string | null
+          level?: number
+          skill_id?: string
+          source?: Database["public"]["Enums"]["skill_source"]
+          user_id?: string
+          verified_by_org?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_skills_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_skills_verified_by_org_fkey"
+            columns: ["verified_by_org"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      verification_requests: {
+        Row: {
+          created_at: string
+          documents: string[]
+          id: string
+          notes: string | null
+          org_id: string
+          requested_by: string | null
+          reviewed_at: string | null
+          reviewer_id: string | null
+          status: Database["public"]["Enums"]["verification_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          documents: string[]
+          id?: string
+          notes?: string | null
+          org_id: string
+          requested_by?: string | null
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          status?: Database["public"]["Enums"]["verification_status"]
+        }
+        Update: {
+          created_at?: string
+          documents?: string[]
+          id?: string
+          notes?: string | null
+          org_id?: string
+          requested_by?: string | null
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          status?: Database["public"]["Enums"]["verification_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verification_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      accept_org_invite: { Args: { p_token: string }; Returns: string }
+      create_organization: {
+        Args: {
+          p_city?: string
+          p_country?: string
+          p_name: string
+          p_type: Database["public"]["Enums"]["org_type"]
+        }
+        Returns: {
+          address: string | null
+          city: string | null
+          country_code: string
+          cover_path: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          email: string | null
+          id: string
+          industry: string | null
+          logo_path: string | null
+          name: string
+          phone: string | null
+          registration_number: string | null
+          size_range: string | null
+          slug: string
+          type: Database["public"]["Enums"]["org_type"]
+          updated_at: string
+          verification: Database["public"]["Enums"]["verification_status"]
+          verified_at: string | null
+          verified_by: string | null
+          website: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "organizations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      get_invite_preview: {
+        Args: { p_token: string }
+        Returns: {
+          org_name: string
+          org_slug: string
+          reason: string
+          role: Database["public"]["Enums"]["org_member_role"]
+          valid: boolean
+        }[]
+      }
+      has_org_role: {
+        Args: {
+          p_org: string
+          p_roles: Database["public"]["Enums"]["org_member_role"][]
+        }
+        Returns: boolean
+      }
+      immutable_unaccent: { Args: { p: string }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_org_member: { Args: { p_org: string }; Returns: boolean }
       is_platform: {
         Args: { role_name: Database["public"]["Enums"]["platform_role"] }
         Returns: boolean
+      }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_profile_completeness: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      org_roster: {
+        Args: { p_org: string }
+        Returns: {
+          contact: string
+          display_name: string
+          joined_at: string
+          role: Database["public"]["Enums"]["org_member_role"]
+          user_id: string
+        }[]
+      }
+      profile_completeness: {
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["profiles"]["Row"],
+            Database["public"]["Tables"]["profiles"]["ComputedFields"]
+          >
+        }
+        Returns: Json
       }
       purge_deleted_accounts: {
         Args: Record<PropertyKey, never>
@@ -200,7 +707,40 @@ export type Database = {
         Returns: string
       }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
+      review_verification_request: {
+        Args: { p_approve: boolean; p_notes?: string; p_request: string }
+        Returns: undefined
+      }
+      search_skills: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          category_id: string
+          id: string
+          name: Json
+          slug: string
+        }[]
+      }
+      skill_search_text: {
+        Args: { p_aliases: string[]; p_name: Json }
+        Returns: string
+      }
+      slugify: { Args: { p: string }; Returns: string }
+      storage_org_id: { Args: { p_name: string }; Returns: string }
+      submit_verification_request: {
+        Args: { p_documents: string[]; p_org: string }
+        Returns: string
+      }
       to_e164: { Args: { p: string }; Returns: string }
+      write_audit_log: {
+        Args: {
+          p_action: string
+          p_after: Json
+          p_before: Json
+          p_target_id: string
+          p_target_type: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       application_status:

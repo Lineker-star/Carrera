@@ -211,7 +211,8 @@
       "headline": "Titre",
       "region": "Région",
       "city": "Ville",
-      "locale": "Langue"
+      "locale": "Langue",
+      "bio": "À propos de vous"
     },
     "save": "Enregistrer",
     "saved": "Modifications enregistrées.",
@@ -230,6 +231,34 @@
       "pendingTitle": "Suppression du compte programmée",
       "pendingBody": "Votre compte sera supprimé définitivement le {date}.",
       "restore": "Annuler la suppression"
+    },
+    "completeness": {
+      "label": "Complétude du profil",
+      "title": "Profil complété à {score} %",
+      "done": "Votre profil est complet.",
+      "missing": {
+        "full_name": "Ajoutez votre nom complet",
+        "headline": "Ajoutez un titre",
+        "bio": "Rédigez une courte présentation",
+        "location": "Ajoutez votre localisation",
+        "contact": "Ajoutez un téléphone ou un e-mail",
+        "skills": "Ajoutez au moins 5 compétences",
+        "goals": "Choisissez vos objectifs",
+        "cv": "Ajoutez votre CV"
+      }
+    },
+    "orgs": {
+      "title": "Mes organisations",
+      "empty": "Vous n'appartenez à aucune organisation.",
+      "create": "Créer une organisation",
+      "adminLink": "Ouvrir la console d'administration",
+      "roles": {
+        "owner": "Propriétaire",
+        "admin": "Administrateur",
+        "recruiter": "Recruteur",
+        "instructor": "Formateur",
+        "member": "Membre"
+      }
     }
   },
   "errors": {
@@ -243,6 +272,271 @@
     "invalid_input": "Vérifiez les informations saisies.",
     "unauthorized": "Connectez-vous pour continuer.",
     "provider_disabled": "Cette méthode de connexion n'est pas encore disponible.",
-    "unknown": "Une erreur est survenue. Réessayez."
+    "unknown": "Une erreur est survenue. Réessayez.",
+    "forbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",
+    "conflict": "Cet élément existe déjà.",
+    "org_limit_reached": "Vous avez atteint la limite d'organisations que vous pouvez posséder.",
+    "last_owner": "Une organisation doit avoir au moins un propriétaire.",
+    "only_owner_can_change_owner": "Seul un propriétaire peut modifier un propriétaire.",
+    "invite_not_found": "Cette invitation est introuvable.",
+    "invite_used": "Cette invitation a déjà été utilisée.",
+    "invite_expired": "Cette invitation a expiré.",
+    "invite_mismatch": "Cette invitation a été envoyée à une autre adresse e-mail ou un autre numéro.",
+    "registration_number_required": "Ajoutez d'abord un numéro d'enregistrement.",
+    "verification_not_allowed": "La vérification ne peut pas être demandée pour le moment.",
+    "invalid_document_path": "Document invalide.",
+    "notes_required": "Veuillez expliquer le motif du refus.",
+    "request_not_pending": "Cette demande a déjà été traitée.",
+    "file_too_large": "Ce fichier est trop volumineux.",
+    "file_type": "Ce type de fichier n'est pas pris en charge.",
+    "file_count": "Envoyez entre 1 et 5 fichiers.",
+    "upload_failed": "L'envoi a échoué. Veuillez réessayer.",
+    "skill_limit": "Vous avez atteint la limite de compétences.",
+    "invalid_contact": "Saisissez un e-mail ou un numéro de téléphone valide.",
+    "invalid_website": "Saisissez une adresse web valide commençant par http(s)://."
+  },
+  "onboarding": {
+    "meta": "Configurez votre profil",
+    "progress": "Étape {current} sur {total}",
+    "progressLabel": "Progression de l'inscription",
+    "back": "Retour",
+    "skip": "Passer pour l'instant",
+    "continue": "Continuer",
+    "finish": "Terminer",
+    "language": {
+      "title": "Choisissez votre langue",
+      "subtitle": "Vous pourrez la modifier à tout moment dans les paramètres."
+    },
+    "personas": {
+      "title": "Qu'est-ce qui vous amène sur Carrera ?",
+      "subtitle": "Choisissez tout ce qui vous correspond. Cela personnalise ce que nous vous montrons.",
+      "options": {
+        "learner": {
+          "label": "Je veux apprendre",
+          "hint": "Cours et compétences"
+        },
+        "job_seeker": {
+          "label": "Je cherche du travail",
+          "hint": "Emplois et candidatures"
+        },
+        "worker": {
+          "label": "Je travaille",
+          "hint": "Construire un parcours vérifié"
+        },
+        "mentor": {
+          "label": "Je peux accompagner d'autres personnes",
+          "hint": "Partagez votre expérience"
+        },
+        "entrepreneur": {
+          "label": "Je dirige une entreprise",
+          "hint": "Trouver des talents et des clients"
+        }
+      }
+    },
+    "location": {
+      "title": "Où êtes-vous basé(e) ?",
+      "subtitle": "Pour vous montrer des emplois et des cours près de chez vous.",
+      "region": "Région",
+      "city": "Ville",
+      "choose": "Sélectionner"
+    },
+    "skills": {
+      "title": "Dans quoi êtes-vous bon(ne) ?",
+      "subtitle": "Ajoutez les compétences que vous avez déjà. Vous pourrez en ajouter d'autres plus tard.",
+      "search": "Rechercher une compétence",
+      "placeholder": "ex. soudure, comptabilité, React",
+      "searching": "Recherche…",
+      "count": "{count} sur {max} compétences",
+      "empty": "Aucune compétence ajoutée.",
+      "selected": "Compétences sélectionnées",
+      "remove": "Retirer {name}"
+    },
+    "goals": {
+      "title": "Que souhaitez-vous accomplir ?",
+      "subtitle": "Choisissez vos objectifs principaux.",
+      "options": {
+        "find_job": "Trouver un emploi",
+        "get_clients": "Trouver des clients",
+        "learn_skills": "Apprendre de nouvelles compétences",
+        "get_certified": "Obtenir une certification",
+        "start_business": "Lancer une activité",
+        "find_mentor": "Trouver un mentor"
+      }
+    },
+    "cv": {
+      "title": "Ajoutez votre CV",
+      "subtitle": "Facultatif. PDF ou Word, 5 Mo maximum. Nous l'utiliserons plus tard pour construire votre profil.",
+      "choose": "Choisir un fichier",
+      "uploading": "Envoi en cours…",
+      "hint": "PDF ou DOCX, 5 Mo max",
+      "uploaded": "Envoyé : {name}"
+    }
+  },
+  "org": {
+    "switcher": {
+      "label": "Changer de contexte",
+      "personal": "Personnel",
+      "create": "Créer une organisation"
+    },
+    "types": {
+      "company": "Entreprise",
+      "institution": "Institution"
+    },
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "recruiter": "Recruteur",
+      "instructor": "Formateur",
+      "member": "Membre"
+    },
+    "tabs": {
+      "label": "Sections de l'organisation",
+      "dashboard": "Aperçu",
+      "members": "Membres",
+      "settings": "Paramètres"
+    },
+    "create": {
+      "title": "Créer une organisation",
+      "subtitle": "Recrutez des talents ou publiez des formations, en tant qu'entreprise ou institution.",
+      "name": "Nom de l'organisation",
+      "type": "Type",
+      "city": "Ville",
+      "submit": "Créer l'organisation",
+      "types": {
+        "company": {
+          "label": "Entreprise",
+          "hint": "Publiez des offres et recrutez des talents vérifiés."
+        },
+        "institution": {
+          "label": "Institution",
+          "hint": "École, centre de formation ou ONG qui délivre des cours et des attestations."
+        }
+      }
+    },
+    "dashboard": {
+      "members": "Membres",
+      "verification": "Vérification",
+      "status": {
+        "unverified": "Non vérifiée",
+        "pending": "En cours d'examen",
+        "verified": "Vérifiée",
+        "rejected": "Refusée"
+      },
+      "whyVerify": {
+        "title": "Faites-vous vérifier",
+        "body": "Les organisations vérifiées gagnent la confiance des candidats et peuvent publier. Envoyez vos documents d'enregistrement pour examen."
+      },
+      "startVerification": "Démarrer la vérification",
+      "pendingNote": "Vos documents sont en cours d'examen. Cela prend généralement 1 à 2 jours ouvrables.",
+      "rejectedNotes": "Remarques du vérificateur :",
+      "next": {
+        "title": "Prochaines étapes",
+        "body": "Invitez votre équipe depuis l'onglet Membres. Les offres d'emploi et les cours arrivent dans les prochaines versions."
+      }
+    },
+    "members": {
+      "title": "Membres",
+      "you": "vous",
+      "inviteTitle": "Inviter quelqu'un",
+      "inviteHelp": "Créez un lien et partagez-le. La personne invitée doit se connecter avec le même e-mail ou numéro de téléphone.",
+      "inviteBy": "Inviter par",
+      "by": {
+        "email": "E-mail",
+        "phone": "Téléphone"
+      },
+      "role": "Rôle",
+      "invite": "Créer un lien d'invitation",
+      "inviteCreated": "Lien d'invitation créé. Partagez-le avec la personne invitée :",
+      "linkLabel": "Lien d'invitation",
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "revoke": "Révoquer",
+      "pending": "Invitations en attente",
+      "noPending": "Aucune invitation en attente.",
+      "expires": "expire le {date}",
+      "changeRole": "Changer le rôle",
+      "leave": "Quitter",
+      "remove": "Retirer",
+      "roles": {
+        "owner": "Propriétaire",
+        "admin": "Administrateur",
+        "recruiter": "Recruteur",
+        "instructor": "Formateur",
+        "member": "Membre"
+      }
+    },
+    "settings": {
+      "title": "Informations de l'organisation",
+      "saved": "Organisation enregistrée.",
+      "save": "Enregistrer",
+      "fields": {
+        "name": "Nom",
+        "description": "Description",
+        "website": "Site web",
+        "email": "E-mail de contact",
+        "phone": "Téléphone",
+        "city": "Ville",
+        "address": "Adresse",
+        "industry": "Secteur",
+        "size_range": "Taille (employés)",
+        "registration_number": "Numéro d'enregistrement"
+      }
+    },
+    "verification": {
+      "title": "Vérification",
+      "intro": "Envoyez votre certificat d'enregistrement ou des documents officiels équivalents (PDF, JPG ou PNG, 10 Mo maximum chacun).",
+      "statusLabel": "Statut :",
+      "status": {
+        "unverified": "Non vérifiée",
+        "pending": "En cours d'examen",
+        "verified": "Vérifiée",
+        "rejected": "Refusée"
+      },
+      "rejectedNotes": "Remarques du vérificateur :",
+      "pendingBody": "Votre demande est en cours d'examen. Cette page sera mise à jour une fois terminée.",
+      "verifiedBody": "Votre organisation est vérifiée.",
+      "needRegistration": "Ajoutez votre numéro d'enregistrement dans les informations ci-dessus et enregistrez avant d'envoyer des documents.",
+      "files": "Documents",
+      "filesHint": "5 fichiers maximum.",
+      "submit": "Envoyer pour examen",
+      "submitted": "Envoyé pour examen."
+    },
+    "invite": {
+      "title": "Rejoindre {org}",
+      "body": "Vous êtes invité(e) à rejoindre l'organisation en tant que {role}.",
+      "accept": "Accepter l'invitation",
+      "invalidTitle": "Cette invitation est inutilisable",
+      "home": "Aller à mon compte",
+      "reasons": {
+        "not_found": "Ce lien n'est pas valide.",
+        "used": "Cette invitation a déjà été utilisée.",
+        "expired": "Cette invitation a expiré.",
+        "revoked": "Cette invitation a été révoquée.",
+        "mismatch": "Cette invitation a été envoyée à une autre adresse e-mail ou un autre numéro."
+      }
+    }
+  },
+  "admin": {
+    "orgs": {
+      "title": "Vérification des organisations",
+      "subtitle": "{count} demande(s) en attente",
+      "emptyTitle": "File vide",
+      "emptyBody": "Aucune demande de vérification en attente.",
+      "submitted": "Envoyée le {date}",
+      "registration": "Numéro d'enregistrement",
+      "city": "Ville",
+      "website": "Site web",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "documents": "Documents",
+      "notes": "Motif du refus",
+      "notesHelp": "Affiché à l'organisation.",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "confirmReject": "Confirmer le refus",
+      "cancel": "Annuler",
+      "approved": "Organisation approuvée.",
+      "rejected": "Demande refusée."
+    }
   }
 }

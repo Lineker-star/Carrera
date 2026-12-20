@@ -68,6 +68,9 @@ export default async function LocaleLayout({
     auth: all.auth,
     settings: all.settings,
     errors: all.errors,
+    onboarding: all.onboarding,
+    org: all.org,
+    admin: all.admin,
   };
 
   return (

@@ -10,8 +10,25 @@ import {
   SignOutButton,
 } from "@/features/settings/account-actions";
 import { ProfileForm } from "@/features/settings/profile-form";
-import { requireUser } from "@/server/auth/guards";
-import { getMyProfile } from "@/server/queries/profile";
+import { Plus } from "lucide-react";
+import { ProgressRing } from "@/components/brand/progress-ring";
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { getPlatformRoles, requireOnboardedUser } from "@/server/auth/guards";
+import { getMyCompleteness } from "@/server/queries/onboarding";
+import { listMyOrgs } from "@/server/queries/orgs";
+
+const MISSING_HREF: Record<string, string> = {
+  full_name: "/settings#profile-h",
+  headline: "/settings#profile-h",
+  bio: "/settings#profile-h",
+  location: "/settings#profile-h",
+  contact: "/settings",
+  skills: "/onboarding?edit=1&step=4",
+  goals: "/onboarding?edit=1&step=5",
+  cv: "/onboarding?edit=1&step=6",
+};
 
 export async function generateMetadata({
   params,
@@ -26,12 +43,15 @@ export default async function SettingsPage({
 }: PageProps<"/[locale]/settings">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const user = await requireUser("/settings");
-  const [t, format, profile] = await Promise.all([
+  const { user, profile } = await requireOnboardedUser("/settings");
+  const [t, format, completeness, orgs, roles] = await Promise.all([
     getTranslations("settings"),
     getFormatter(),
-    getMyProfile(user.id),
+    getMyCompleteness(),
+    listMyOrgs(user.id),
+    getPlatformRoles(user.id),
   ]);
+  const isStaff = roles.some((r) => r === "admin" || r === "moderator");
 
   const purgeDate = profile.deleted_at
     ? new Date(new Date(profile.deleted_at).getTime() + 30 * 86_400_000)
@@ -58,6 +78,82 @@ export default async function SettingsPage({
           <RestoreAccount />
         </section>
       ) : null}
+
+      <section
+        aria-labelledby="complete-h"
+        className="flex flex-wrap items-start gap-4 rounded-xl border bg-card p-5"
+      >
+        <ProgressRing
+          value={completeness.score}
+          label={t("completeness.label")}
+          size={72}
+        />
+        <div className="min-w-0 flex-1 space-y-2">
+          <h2 id="complete-h" className="text-lg font-semibold">
+            {t("completeness.title", { score: completeness.score })}
+          </h2>
+          {completeness.missing.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {t("completeness.done")}
+            </p>
+          ) : (
+            <ul className="space-y-1 text-sm">
+              {completeness.missing.map((m) => (
+                <li key={m}>
+                  <Link
+                    href={MISSING_HREF[m] ?? "/settings"}
+                    className="inline-flex min-h-11 items-center underline"
+                  >
+                    {t(`completeness.missing.${m}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="orgs-h"
+        className="space-y-3 rounded-xl border bg-card p-5"
+      >
+        <h2 id="orgs-h" className="text-lg font-semibold">
+          {t("orgs.title")}
+        </h2>
+        {orgs.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("orgs.empty")}</p>
+        ) : (
+          <ul className="divide-y">
+            {orgs.map((o) => (
+              <li key={o.id}>
+                <Link
+                  href={`/org/${o.slug}`}
+                  className="flex min-h-11 items-center justify-between gap-2 text-sm hover:underline"
+                >
+                  <span className="font-medium">{o.name}</span>
+                  <span className="text-muted-foreground">
+                    {t(`orgs.roles.${o.role}`)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link
+          href="/org/new"
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          <Plus aria-hidden="true" />
+          {t("orgs.create")}
+        </Link>
+        {isStaff ? (
+          <p>
+            <Link href="/admin/orgs" className="text-sm underline">
+              {t("orgs.adminLink")}
+            </Link>
+          </p>
+        ) : null}
+      </section>
 
       <section
         aria-labelledby="account-h"
@@ -93,6 +189,7 @@ export default async function SettingsPage({
           defaults={{
             full_name: profile.full_name ?? "",
             headline: profile.headline ?? "",
+            bio: profile.bio ?? "",
             region: profile.region ?? "",
             city: profile.city ?? "",
             locale: profile.locale === "en" ? "en" : "fr",

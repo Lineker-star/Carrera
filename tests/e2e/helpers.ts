@@ -1,0 +1,122 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { expect, type Page, type TestInfo } from "@playwright/test";
+import { existsSync } from "node:fs";
+
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+
+export const OTP = "123456";
+
+let cached: SupabaseClient | null = null;
+/** Service-role client: tests only, never shipped to the app. */
+export function admin(): SupabaseClient {
+  if (!cached) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) throw new Error("Supabase env vars missing for e2e");
+    cached = createClient(url, key, { auth: { persistSession: false } });
+  }
+  return cached;
+}
+
+/** Test OTP numbers (supabase/config.toml [auth.sms.test_otp]); one set per Playwright project. */
+const SETS = {
+  mobile: {
+    owner: "699000011",
+    invitee: "699000012",
+    reviewer: "699000013",
+    fresh: "699000014",
+  },
+  desktop: {
+    owner: "699000021",
+    invitee: "699000022",
+    reviewer: "699000023",
+    fresh: "699000024",
+  },
+} as const;
+export function phones(info: TestInfo) {
+  return SETS[info.project.name as keyof typeof SETS] ?? SETS.desktop;
+}
+
+async function findByPhone(national: string) {
+  const full = `237${national}`;
+  for (let page = 1; page < 50; page++) {
+    const { data, error } = await admin().auth.admin.listUsers({
+      page,
+      perPage: 200,
+    });
+    if (error) throw error;
+    const hit = data.users.find((u) => u.phone === full);
+    if (hit) return hit;
+    if (data.users.length < 200) return null;
+  }
+  return null;
+}
+
+export async function deleteUser(national: string) {
+  const u = await findByPhone(national);
+  if (u) await admin().auth.admin.deleteUser(u.id);
+}
+
+/** Creates (or reuses) a user; optionally marks onboarding complete and grants the admin role. */
+export async function ensureUser(
+  national: string,
+  opts: { onboarded?: boolean; role?: "admin" } = {},
+) {
+  let u = await findByPhone(national);
+  if (!u) {
+    const { data, error } = await admin().auth.admin.createUser({
+      phone: `237${national}`,
+      phone_confirm: true,
+    });
+    if (error) throw error;
+    u = data.user;
+  }
+  if (opts.onboarded) {
+    const { error } = await admin()
+      .from("profiles")
+      .update({ onboarding_step: 6, full_name: `E2E ${national}` })
+      .eq("id", u.id);
+    if (error) throw error;
+  }
+  if (opts.role) {
+    await admin()
+      .from("platform_roles")
+      .upsert(
+        { user_id: u.id, role: opts.role },
+        { onConflict: "user_id,role" },
+      );
+  }
+  return u;
+}
+
+export async function deleteOrgsOwnedBy(national: string) {
+  const u = await findByPhone(national);
+  if (!u) return;
+  const { data } = await admin()
+    .from("organization_members")
+    .select("org_id")
+    .eq("user_id", u.id)
+    .eq("role", "owner");
+  for (const m of data ?? [])
+    await admin().from("organizations").delete().eq("id", m.org_id);
+}
+
+/** Phone OTP sign-in through the UI. Lands wherever the app sends the user. */
+export async function signIn(page: Page, national: string, next?: string) {
+  const q = next ? `?next=${encodeURIComponent(next)}` : "";
+  await page.goto(`/en/sign-in${q}`);
+  await page.getByLabel("Phone number").fill(national);
+  const send = page.getByRole("button", { name: "Send me a code" });
+  await expect(send).toBeEnabled({ timeout: 30_000 });
+  await send.click();
+  await expect(page).toHaveURL(/\/en\/verify/);
+  await page.getByLabel("6-digit code").fill(OTP);
+  await page.getByRole("button", { name: "Verify and continue" }).click();
+}
+
+export async function signOut(page: Page) {
+  await page.goto("/en/settings");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/en$/);
+}

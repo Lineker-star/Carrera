@@ -135,3 +135,35 @@ Optional password sign-in, TOTP MFA for admin/finance, per-IP/phone rate limits 
 ### D-032 Email magic link not exercised end to end
 
 Phone OTP is covered by Playwright with a test number. The email path uses the same action/validation/Turnstile code and `/auth/callback` PKCE exchange, but no inbox is reachable from CI/this machine (hosted Supabase has no Mailpit), and the built-in SMTP is rate-limited to a few mails/hour. It needs a one-time manual smoke test; real email delivery needs custom SMTP (Resend) before launch.
+
+### D-033 Org helper functions live in migration 0005
+
+`has_org_role`, `is_org_member` and `is_staff` are defined in `20261220000005_organizations.sql` (not 0003) because they need `organization_members`. All are `security definer`, `search_path = ''`, so policies on those tables don't recurse (follow-up to D-021).
+
+### D-034 Skills taxonomy is reference data in a migration
+
+499 skills in 32 categories (EN/FR, trades, agriculture, health, IT, finance, admin, education, hospitality, construction) are seeded by `20261220000007_skills_seed.sql`, generated from `scripts/data/skills.mjs` by `scripts/generate-skills-migration.mjs` (idempotent upsert on slug). **No ESCO URIs were added**: the spec says "where available" and I will not invent URIs; the `esco_uri` column stays null until mapped from the official ESCO dataset. Search is accent-insensitive (`immutable_unaccent` + generated `tsvector` + trigram) through `search_skills()`.
+
+### D-035 Organizations are created and reviewed only through RPCs
+
+`create_organization` (max 5 owned orgs, unique slug suffixing) is the only way to insert an org; direct INSERT is not granted. Authenticated users may UPDATE only descriptive columns (name, logo/cover path, description, contact, location, size, industry, registration_number). `verification` is never user-editable: `submit_verification_request` (owner/admin, needs registration number and 1-5 documents under `{orgId}/`) and `review_verification_request` (platform admin/moderator; rejection needs notes) change it and write to `audit_logs`, which is insert-only (no UPDATE/DELETE grants) and readable by admins only.
+
+### D-036 Invites are shareable links, not delivered messages
+
+Invites carry a 48-hex token and expire after 7 days. Email/SMS delivery needs Resend/SMS templates (Phase 9), so the UI shows a copyable link. Acceptance is bound to identity: the accepting user's auth email or phone (normalised with `to_e164`) must equal the invite's contact, so a leaked link is useless to anyone else. Invites cannot grant `owner`.
+
+### D-037 Owner protection and orphaned orgs
+
+`guard_member_change` blocks removing/demoting the last owner and lets only owners change owners. It deliberately does not fire on cascade deletes, so hard-deleting an auth user (account purge after 30 days) can leave an org without an owner. Acceptable for now; revisit with ownership-transfer in Phase 9.
+
+### D-038 Onboarding gate and completeness
+
+`profiles.onboarding_step` (0-6; 6 = done) is the single source of truth. `requireOnboardedUser` in the `(app)` and `(org)` layouts redirects to `/onboarding` until it reaches 6; every step except language is skippable. Users can re-enter a step with `/onboarding?edit=1&step=N` from the completeness list. `profile_completeness()` runs in a before-insert/update trigger so the score cannot drift (weights: name 15, headline 10, location 10, bio 10, 5+ skills 25, goals 10, CV 10, contact 10). The CV is only stored (private `documents` bucket, magic-byte check); parsing is Phase 7.
+
+### D-039 Scope trims for Phase 3
+
+No org logo/cover upload UI yet (columns and storage paths exist; arrives with the public org page). The admin console exposes only the implemented page (`/admin/orgs`); the other nav entries return in the phases that build them (no routes without features). The admin layout returns the 404 UI for non-staff but the HTTP status can be 200 once streaming starts; data is protected by RLS regardless.
+
+### D-040 e2e test data
+
+Playwright uses service-role access (from `.env.local`, tests only) to reset users and grant the admin role to test number `…013`/`…023`. Test OTP numbers `237699000011-14` (mobile) and `…021-24` (desktop) were added to `[auth.sms.test_otp]`; remove all test numbers before launch (see RUNBOOK).

@@ -14,6 +14,8 @@ const PROTECTED_PREFIXES = [
   "/settings",
   "/notifications",
   "/org",
+  "/onboarding",
+  "/invite",
   "/admin",
 ];
 

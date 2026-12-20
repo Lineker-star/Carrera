@@ -23,6 +23,7 @@ export async function updateProfile(
     .update({
       full_name: v.full_name || null,
       headline: v.headline || null,
+      bio: v.bio || null,
       region: v.region || null,
       city: v.city || null,
       locale: v.locale,

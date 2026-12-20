@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ensureUser } from "./helpers";
 
 // Staging test number configured in supabase/config.toml [auth.sms.test_otp].
 const TEST_PHONE = "699000001";
@@ -41,6 +42,7 @@ test("phone OTP sign-in, settings edit, language switch and sign-out", async ({
   page,
 }) => {
   test.slow();
+  await ensureUser(TEST_PHONE, { onboarded: true });
   await page.goto("/en/sign-in");
   await page.getByLabel("Phone number").fill(TEST_PHONE);
   const send = page.getByRole("button", { name: "Send me a code" });

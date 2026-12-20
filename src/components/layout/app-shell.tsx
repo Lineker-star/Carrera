@@ -2,21 +2,29 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
 import { Link } from "@/i18n/navigation";
+import { OrgSwitcher, type SwitcherOrg } from "./org-switcher";
 import { LanguageSwitcher } from "./language-switcher";
 import { BottomNav, SidebarNav } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 /**
  * Signed-in app shell: top bar + desktop sidebar + mobile bottom nav.
- * The organisation context switcher is added in Phase 3.
+ * The org switcher swaps between the personal and organisation contexts.
  */
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  orgs,
+}: {
+  children: ReactNode;
+  orgs: SwitcherOrg[];
+}) {
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
         <Link href="/dashboard" aria-label="Carrera">
           <Logo />
         </Link>
+        <OrgSwitcher orgs={orgs} />
         <SidebarNav />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -24,6 +32,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/dashboard" aria-label="Carrera" className="md:hidden">
             <Logo size={28} />
           </Link>
+          <div className="ms-2 w-40 md:hidden">
+            <OrgSwitcher orgs={orgs} />
+          </div>
           <div className="ms-auto flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />

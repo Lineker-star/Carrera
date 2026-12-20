@@ -187,6 +187,8 @@
     @apply font-sans;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    /* keep focused controls clear of the fixed mobile bottom nav (WCAG 2.4.11) */
+    scroll-padding-bottom: 5rem;
   }
   body {
     @apply bg-background text-foreground;

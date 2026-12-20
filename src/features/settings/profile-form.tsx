@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { profileSchema, type ProfileInput } from "@/features/auth/schemas";
@@ -68,6 +69,15 @@ export function ProfileForm({ defaults }: Props) {
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {field("full_name", "name")}
       {field("headline")}
+      <div className="space-y-2">
+        <Label htmlFor="bio">{t("fields.bio")}</Label>
+        <Textarea
+          id="bio"
+          rows={4}
+          maxLength={2000}
+          {...form.register("bio")}
+        />
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {field("region", "address-level1")}
         {field("city", "address-level2")}

@@ -1,5 +1,44 @@
 # Progress
 
+## Phase 3 — Onboarding, organizations & skills — 2026-12-20
+
+**Status:** complete; awaiting review. Applied to the linked Supabase project (treated as staging).
+
+### Delivered
+
+- **DB** (migrations 0005-0008): `audit_logs`, `organizations`, `organization_members`, `organization_invites`, `verification_requests`, `skill_categories`, `skills` (499 seeded, EN/FR), `user_skills`, `documents`, profile `goals`/`onboarding_step`/completeness; RLS on every table; private buckets `verification-docs` and `documents`; RPCs for create/accept/review and `org_roster`.
+- **Onboarding wizard** (`/onboarding`): language, personas, location (Cameroon regions/cities), skills autocomplete, goals, CV upload; progress bar, skippable, resumable, profile completeness with next-best actions on `/settings`.
+- **Organizations**: create (company/institution), dashboard, members + roles, invite links (email/phone), org settings, verification request upload, org context switcher (sidebar + mobile header), invite acceptance page.
+- **Admin**: `/admin/orgs` verification queue (signed document links, approve, reject with notes) writing to the audit log.
+- EN + FR strings for everything (370 keys, parity checked); `bio` added to the profile form.
+
+### Verification (local, Windows)
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm i18n:check`: pass
+- `pnpm test`: 7 files, 22 tests passed
+- `pnpm db:test` (pgTAP against staging, rolled back): identity 34, organizations 60, skills/onboarding 23 assertions, all pass
+- `pnpm build`: success (new routes: onboarding, invite/[token], org/new, org/[slug]{,/members,/settings}, admin, admin/orgs)
+- Playwright desktop 19/19 and mobile (organizations 3/3, rest green): onboarding completes well under 3 min (about 25-35 s scripted), org create -> phone invite -> accept by a second user -> member blocked from settings -> admin approves -> owner sees Verified, non-staff cannot see the console.
+
+### DoD check
+
+- New user completes onboarding in < 3 minutes: covered by e2e. OK
+- Org created, member invited and accepted: e2e. OK
+- Admin verifies org: e2e (+ audit log row in pgTAP). OK
+- All RLS tests pass: OK
+
+### Fixed along the way
+
+- Fixed-bottom mobile nav could cover focused controls: added `scroll-padding-bottom`.
+- `updateOrganization` re-validated already-transformed form values; the client now sends raw values.
+
+### Open items
+
+1. ESCO URIs are not populated (D-034).
+2. Invite delivery by email/SMS is Phase 9 (D-036); links are copied manually.
+3. Org logo upload UI deferred (D-039).
+4. Carried over: run `pnpm seed:admin` with your own `ADMIN_EMAIL`; Google OAuth client; email magic-link smoke test; real Turnstile keys/SMS provider/SMTP; remove test OTP numbers before launch; JS/LCP budget gaps (D-017).
+
 ## Phase 2 — Database foundation & auth — 2026-12-20
 
 **Status:** complete on staging; awaiting review. See DECISIONS D-020…D-032.

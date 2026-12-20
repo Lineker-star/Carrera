@@ -89,29 +89,10 @@ export function BottomNav() {
   );
 }
 
-export type AdminNavKey =
-  | "overview"
-  | "users"
-  | "orgs"
-  | "jobsQueue"
-  | "courses"
-  | "reports"
-  | "payments"
-  | "ai"
-  | "audit"
-  | "flags";
+export type AdminNavKey = "orgs";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
-  { key: "overview", href: "/admin/overview" },
-  { key: "users", href: "/admin/users" },
   { key: "orgs", href: "/admin/orgs" },
-  { key: "jobsQueue", href: "/admin/jobs" },
-  { key: "courses", href: "/admin/courses" },
-  { key: "reports", href: "/admin/reports" },
-  { key: "payments", href: "/admin/payments" },
-  { key: "ai", href: "/admin/ai" },
-  { key: "audit", href: "/admin/audit" },
-  { key: "flags", href: "/admin/flags" },
 ];
 
 export function AdminNav() {

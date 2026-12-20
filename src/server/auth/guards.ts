@@ -45,3 +45,15 @@ export async function requirePlatformRole(allowed: PlatformRole[]) {
   if (!roles.some((r) => allowed.includes(r))) notFound();
   return { user, roles };
 }
+
+/** Signed-in user who has finished (or skipped through) onboarding. */
+export async function requireOnboardedUser(next?: string) {
+  const user = await requireUser(next);
+  const { getProfileState } = await import("../queries/onboarding");
+  const profile = await getProfileState(user.id);
+  if (profile.onboarding_step < 6) {
+    const locale = await getLocale();
+    redirect({ href: "/onboarding", locale });
+  }
+  return { user, profile };
+}
