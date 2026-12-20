@@ -1,0 +1,222 @@
+import type { Metadata } from "next";
+import {
+  getFormatter,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
+import { ProgressRing } from "@/components/brand/progress-ring";
+import { buttonVariants } from "@/components/ui/button";
+import { JobCard } from "@/features/jobs/job-card";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { requireOnboardedUser } from "@/server/auth/guards";
+import { listMyEnrollments } from "@/server/queries/academy";
+import {
+  countUnreadNotifications,
+  listMyApplications,
+  searchJobs,
+} from "@/server/queries/jobs";
+import { getMyCompleteness } from "@/server/queries/onboarding";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/dashboard">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "dashboard" });
+  return { title: t("title"), robots: { index: false } };
+}
+
+export default async function DashboardPage({
+  params,
+}: PageProps<"/[locale]/dashboard">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { user, profile } = await requireOnboardedUser("/dashboard");
+  const [t, format, completeness, enrollments, applications, unread, jobs] =
+    await Promise.all([
+      getTranslations("dashboard"),
+      getFormatter(),
+      getMyCompleteness(),
+      listMyEnrollments(user.id),
+      listMyApplications(),
+      countUnreadNotifications(user.id),
+      searchJobs({ sort: "match" }),
+    ]);
+  const active = applications.filter(
+    (a) => !["rejected", "withdrawn", "hired"].includes(a.status),
+  );
+  const upcoming = applications
+    .filter((a) => a.next_interview && new Date(a.next_interview) > new Date())
+    .sort(
+      (a, b) =>
+        new Date(a.next_interview).getTime() -
+        new Date(b.next_interview).getTime(),
+    )[0];
+  const inProgress = enrollments.filter((e) => !e.completed_at).slice(0, 3);
+  const name = profile.full_name?.split(" ")[0];
+  return (
+    <div className="space-y-8">
+      <header>
+        <h1 className="text-2xl font-bold md:text-3xl">
+          {name ? t("hello", { name }) : t("helloAnon")}
+        </h1>
+        <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>
+      </header>
+
+      <section
+        aria-label={t("overview")}
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <Link
+          href="/settings"
+          className="flex items-center gap-3 rounded-xl border bg-card p-4 hover:bg-muted/50"
+        >
+          <ProgressRing
+            value={completeness.score}
+            label={t("profile")}
+            size={56}
+          />
+          <span>
+            <span className="block text-sm text-muted-foreground">
+              {t("profile")}
+            </span>
+            <span className="font-semibold">
+              {completeness.missing.length === 0
+                ? t("profileDone")
+                : t("profileTodo", { count: completeness.missing.length })}
+            </span>
+          </span>
+        </Link>
+        <Link
+          href="/applications"
+          className="rounded-xl border bg-card p-4 hover:bg-muted/50"
+        >
+          <span className="block text-sm text-muted-foreground">
+            {t("applications")}
+          </span>
+          <span className="text-2xl font-bold">{active.length}</span>
+          <span className="ms-2 text-sm text-muted-foreground">
+            {t("active")}
+          </span>
+        </Link>
+        <Link
+          href="/notifications"
+          className="rounded-xl border bg-card p-4 hover:bg-muted/50"
+        >
+          <span className="block text-sm text-muted-foreground">
+            {t("notifications")}
+          </span>
+          <span className="text-2xl font-bold">{unread}</span>
+          <span className="ms-2 text-sm text-muted-foreground">
+            {t("unread")}
+          </span>
+        </Link>
+        <div className="rounded-xl border bg-card p-4">
+          <span className="block text-sm text-muted-foreground">
+            {t("nextInterview")}
+          </span>
+          {upcoming ? (
+            <Link
+              href={`/applications/${upcoming.id}`}
+              className="font-semibold underline"
+            >
+              {format.dateTime(new Date(upcoming.next_interview), {
+                dateStyle: "medium",
+                timeStyle: "short",
+                timeZone: "Africa/Douala",
+              })}
+            </Link>
+          ) : (
+            <span className="text-muted-foreground">{t("noInterview")}</span>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="learn-h" className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="learn-h" className="text-lg font-semibold">
+            {t("continueLearning")}
+          </h2>
+          <Link href="/learn" className="text-sm underline">
+            {t("browseCourses")}
+          </Link>
+        </div>
+        {inProgress.length === 0 ? (
+          <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+            {t("noCourses")}
+          </p>
+        ) : (
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {inProgress.map((e) => (
+              <li key={e.id}>
+                <Link
+                  href={`/learn/${e.courses!.slug}`}
+                  className="block rounded-xl border bg-card p-4 hover:bg-muted/50"
+                >
+                  <span className="block font-semibold">
+                    {e.courses!.title}
+                  </span>
+                  <span className="mt-2 block h-2 overflow-hidden rounded-full bg-muted">
+                    <span
+                      className="block h-full bg-brand"
+                      style={{ width: `${Number(e.progress_pct)}%` }}
+                    />
+                  </span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {t("progress", { pct: Math.round(Number(e.progress_pct)) })}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="jobs-h" className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="jobs-h" className="text-lg font-semibold">
+            {t("jobsForYou")}
+          </h2>
+          <Link href="/jobs?sort=match" className="text-sm underline">
+            {t("allJobs")}
+          </Link>
+        </div>
+        {jobs.rows.length === 0 ? (
+          <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+            {t("noJobs")}
+          </p>
+        ) : (
+          <ul className="grid gap-3 md:grid-cols-2">
+            {jobs.rows.slice(0, 4).map((j) => (
+              <JobCard key={j.id} job={j} />
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="quick-h" className="space-y-3">
+        <h2 id="quick-h" className="text-lg font-semibold">
+          {t("quick")}
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ["/assistant", "assistant"],
+              ["/passport", "passport"],
+              ["/jobs", "jobs"],
+              ["/plus", "plus"],
+            ] as const
+          ).map(([href, key]) => (
+            <Link
+              key={key}
+              href={href}
+              className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
+            >
+              {t(`links.${key}`)}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

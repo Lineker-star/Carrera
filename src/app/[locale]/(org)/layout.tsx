@@ -18,6 +18,8 @@ export default async function OrgGroupLayout({
   return (
     <AppShell
       unread={unread}
+      userId={user.id}
+      locale={locale === "en" ? "en" : "fr"}
       orgs={orgs.map((o) => ({
         id: o.id,
         name: o.name,

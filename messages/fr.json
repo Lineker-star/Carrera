@@ -265,9 +265,53 @@
       }
     },
     "billing": {
-      "title": "Facturation",
+      "title": "Facturation et notifications",
       "plus": "Carrera Plus",
-      "orders": "Mes commandes et reçus"
+      "orders": "Mes commandes et reçus",
+      "notifications": "Préférences de notification"
+    },
+    "notifications": {
+      "title": "Préférences de notification",
+      "back": "Retour aux paramètres",
+      "intro": "Choisissez comment Carrera vous contacte pour chaque type de mise à jour. Les reçus de paiement restent toujours disponibles dans l'application.",
+      "category": "Catégorie",
+      "save": "Enregistrer les préférences",
+      "saved": "Préférences enregistrées",
+      "channels": {
+        "in_app": "Dans l'application",
+        "email": "E-mail",
+        "push": "Push"
+      },
+      "categories": {
+        "applications": {
+          "label": "Candidatures",
+          "hint": "Changements de statut et nouveaux candidats"
+        },
+        "interviews": {
+          "label": "Entretiens",
+          "hint": "Invitations, modifications et rappels"
+        },
+        "alerts": {
+          "label": "Alertes emploi",
+          "hint": "Nouvelles offres de vos recherches enregistrées (chaque alerte a aussi ses propres canaux)"
+        },
+        "jobs": {
+          "label": "Offres d'emploi",
+          "hint": "Revues, invitations et retraits"
+        },
+        "payments": {
+          "label": "Paiements",
+          "hint": "Reçus, ventes et retraits"
+        },
+        "messages": {
+          "label": "Messages",
+          "hint": "Nouvelles conversations et réponses"
+        },
+        "account": {
+          "label": "Compte",
+          "hint": "Tout le reste"
+        }
+      }
     }
   },
   "errors": {
@@ -1822,6 +1866,36 @@
       "markPaid": "Marquer payé",
       "note": "Note",
       "payoutRef": "Référence de transaction"
+    }
+  },
+  "dashboard": {
+    "title": "Accueil",
+    "hello": "Bonjour, {name}",
+    "helloAnon": "Bon retour",
+    "subtitle": "Votre carrière en un coup d'œil.",
+    "overview": "Aperçu",
+    "profile": "Profil",
+    "profileDone": "Complet",
+    "profileTodo": "{count} à compléter",
+    "applications": "Candidatures",
+    "active": "en cours",
+    "notifications": "Notifications",
+    "unread": "non lues",
+    "nextInterview": "Prochain entretien",
+    "noInterview": "Aucun prévu",
+    "continueLearning": "Reprendre ma formation",
+    "browseCourses": "Parcourir les cours",
+    "noCourses": "Aucun cours en cours. Trouvez-en un pour commencer.",
+    "progress": "{pct} % terminé",
+    "jobsForYou": "Offres pour vous",
+    "allJobs": "Voir toutes les offres",
+    "noJobs": "Aucune offre à afficher pour le moment. Complétez votre profil pour obtenir des correspondances.",
+    "quick": "Raccourcis",
+    "links": {
+      "assistant": "Assistant IA",
+      "passport": "Mon passeport",
+      "jobs": "Trouver un emploi",
+      "plus": "Carrera Plus"
     }
   }
 }

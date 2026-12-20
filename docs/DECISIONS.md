@@ -307,3 +307,15 @@ Orders cannot be created while the flag is off, paid courses cannot be published
 ### D-076 Receipts
 
 Each paid order gets a number `CAR-YYYY-NNNNNN`, a PDF (`/api/receipts/{id}`, RLS decides access) and, when `RESEND_API_KEY` is set and the buyer has an email address, an email with the PDF attached (plain HTML now; React Email templates arrive with Phase 9).
+
+### D-077 Notification delivery is driven by `notifications` rows
+
+Every in-app notification (created by SQL through `notify_user`) records the channels the user wants for its category (`notification_preferences`: applications, interviews, alerts, jobs, payments, messages, account × in-app, email, push). A worker (`GET /api/cron/notifications`, every 5 minutes, Bearer `CRON_SECRET`) claims pending rows (`claim_notification_deliveries`, `skip locked`, 5 attempts) and sends email and web push, so one template and one preference model cover every event. Job alerts keep their own channel list and override the category preferences. Emails use `@react-email/components` (FR/EN, one notification template plus digest, interview with an `.ics` attachment, receipt with the PDF) and Resend with an idempotency key per notification; without `RESEND_API_KEY` or an email address the state is `skipped`. `@react-email/components` 1.0.12 is flagged deprecated on npm in favour of the larger `react-email` package, which is a dev-tool bundle; the components still render correctly and the dependency is isolated to `src/server/email`, so the swap is cheap later.
+
+### D-078 Realtime needs the user's JWT before it subscribes
+
+`@supabase/ssr` joined the Realtime channel as `anon`, so RLS-protected tables refused it ("invalid column for filter"). Client code calls `authorizeRealtime()` (getSession then `realtime.setAuth`) before subscribing; used by the notification bell and the order status page.
+
+### D-079 `/dashboard` existed only in the nav
+
+The "Home" navigation item pointed at `/dashboard` since Phase 1 and nothing served it. It is now a real page (profile completeness, active applications, unread notifications, next interview, courses in progress, matched jobs, quick links). Post-login still lands on `/settings` (D-0xx) because many tests depend on it.

@@ -265,9 +265,53 @@
       }
     },
     "billing": {
-      "title": "Billing",
+      "title": "Billing and notifications",
       "plus": "Carrera Plus",
-      "orders": "My orders and receipts"
+      "orders": "My orders and receipts",
+      "notifications": "Notification preferences"
+    },
+    "notifications": {
+      "title": "Notification preferences",
+      "back": "Back to settings",
+      "intro": "Choose how Carrera reaches you for each kind of update. Security and payment receipts are always available in the app.",
+      "category": "Category",
+      "save": "Save preferences",
+      "saved": "Preferences saved",
+      "channels": {
+        "in_app": "In the app",
+        "email": "Email",
+        "push": "Push"
+      },
+      "categories": {
+        "applications": {
+          "label": "Applications",
+          "hint": "Status changes and new applicants"
+        },
+        "interviews": {
+          "label": "Interviews",
+          "hint": "Invitations, changes and reminders"
+        },
+        "alerts": {
+          "label": "Job alerts",
+          "hint": "New jobs for your saved searches (each alert also has its own channels)"
+        },
+        "jobs": {
+          "label": "Job postings",
+          "hint": "Reviews, invitations and removals"
+        },
+        "payments": {
+          "label": "Payments",
+          "hint": "Receipts, sales and payouts"
+        },
+        "messages": {
+          "label": "Messages",
+          "hint": "New conversations and replies"
+        },
+        "account": {
+          "label": "Account",
+          "hint": "Everything else"
+        }
+      }
     }
   },
   "errors": {
@@ -1822,6 +1866,36 @@
       "markPaid": "Mark as paid",
       "note": "Note",
       "payoutRef": "Transaction reference"
+    }
+  },
+  "dashboard": {
+    "title": "Home",
+    "hello": "Hello, {name}",
+    "helloAnon": "Welcome back",
+    "subtitle": "Your career at a glance.",
+    "overview": "Overview",
+    "profile": "Profile",
+    "profileDone": "Complete",
+    "profileTodo": "{count} to finish",
+    "applications": "Applications",
+    "active": "active",
+    "notifications": "Notifications",
+    "unread": "unread",
+    "nextInterview": "Next interview",
+    "noInterview": "None scheduled",
+    "continueLearning": "Continue learning",
+    "browseCourses": "Browse courses",
+    "noCourses": "You have no course in progress. Find one to start.",
+    "progress": "{pct}% complete",
+    "jobsForYou": "Jobs for you",
+    "allJobs": "See all jobs",
+    "noJobs": "No jobs to show yet. Complete your profile to get matches.",
+    "quick": "Quick links",
+    "links": {
+      "assistant": "AI assistant",
+      "passport": "My passport",
+      "jobs": "Find jobs",
+      "plus": "Carrera Plus"
     }
   }
 }

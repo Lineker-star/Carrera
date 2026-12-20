@@ -12,6 +12,8 @@ const publicSchema = z.object({
   /** Cloudflare Turnstile site key. Leave empty only if Supabase CAPTCHA is off. */
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
   /** Show the Google button only once the provider is configured in Supabase. */
+  /** VAPID public key for web push (base64url). Leave empty to hide the push switch. */
+  NEXT_PUBLIC_VAPID_PUBLIC_KEY: z.string().min(40).optional(),
   NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: z
     .enum(["true", "false"])
     .default("false")
@@ -59,6 +61,9 @@ const serverSchema = z.object({
   MOCK_WEBHOOK_SECRET: z.string().min(16).optional(),
   /** Estimated provider fee in basis points, recorded on the ledger when the provider does not report one. */
   PAYMENT_FEE_BPS: z.coerce.number().int().min(0).max(1000).default(200),
+  VAPID_PRIVATE_KEY: z.string().min(20).optional(),
+  /** mailto: or https: contact for push services, e.g. mailto:ops@your-domain */
+  VAPID_SUBJECT: z.string().min(8).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   EMAIL_FROM: z.string().min(3).default("Carrera <noreply@carrera.africa>"),
 });
@@ -101,6 +106,8 @@ export function publicEnv(): PublicEnv {
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_TURNSTILE_SITE_KEY:
       process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined,
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY:
+      process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || undefined,
     NEXT_PUBLIC_GOOGLE_AUTH_ENABLED:
       process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED || undefined,
   });

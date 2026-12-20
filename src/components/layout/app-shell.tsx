@@ -1,9 +1,8 @@
-import { Bell } from "lucide-react";
-import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
 import { Link } from "@/i18n/navigation";
+import { NotificationBell } from "./notification-bell";
 import { OrgSwitcher, type SwitcherOrg } from "./org-switcher";
 import { LanguageSwitcher } from "./language-switcher";
 import { BottomNav, SidebarNav } from "./nav-links";
@@ -13,16 +12,19 @@ import { ThemeToggle } from "./theme-toggle";
  * Signed-in app shell: top bar + desktop sidebar + mobile bottom nav.
  * The org switcher swaps between the personal and organisation contexts.
  */
-export async function AppShell({
+export function AppShell({
   children,
   orgs,
   unread = 0,
+  userId,
+  locale,
 }: {
   children: ReactNode;
   orgs: SwitcherOrg[];
   unread?: number;
+  userId: string;
+  locale: "fr" | "en";
 }) {
-  const t = await getTranslations("shell");
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
@@ -41,25 +43,7 @@ export async function AppShell({
             <OrgSwitcher orgs={orgs} />
           </div>
           <div className="ms-auto flex items-center gap-2">
-            <Link
-              href="/notifications"
-              aria-label={
-                unread > 0
-                  ? t("notificationsUnread", { count: unread })
-                  : t("notifications")
-              }
-              className="relative inline-flex size-11 items-center justify-center rounded-md hover:bg-muted"
-            >
-              <Bell className="size-5" aria-hidden="true" />
-              {unread > 0 ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute end-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground"
-                >
-                  {unread > 9 ? "9+" : unread}
-                </span>
-              ) : null}
-            </Link>
+            <NotificationBell unread={unread} userId={userId} locale={locale} />
             <LanguageSwitcher />
             <ThemeToggle />
           </div>

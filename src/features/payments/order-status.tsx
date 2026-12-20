@@ -7,7 +7,10 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { cancelOrder, checkOrder } from "@/server/actions/payments";
-import { createBrowserSupabase } from "@/server/supabase/browser";
+import {
+  authorizeRealtime,
+  createBrowserSupabase,
+} from "@/server/supabase/browser";
 
 const POLL_MS = 3000;
 const POLL_LIMIT_MS = 2 * 60_000;
@@ -68,24 +71,30 @@ export function OrderStatus({
   useEffect(() => {
     const supabase = createBrowserSupabase();
     const channelName = `order:${orderId}`;
-    const sub = supabase
-      .channel(channelName)
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "orders",
-          filter: `id=eq.${orderId}`,
-        },
-        (payload) =>
-          apply(
-            String((payload.new as { status?: string }).status ?? "pending"),
-          ),
-      )
-      .subscribe();
+    let cancelled = false;
+    let sub: ReturnType<typeof supabase.channel> | undefined;
+    void authorizeRealtime(supabase).then(() => {
+      if (cancelled) return;
+      sub = supabase
+        .channel(channelName)
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "orders",
+            filter: `id=eq.${orderId}`,
+          },
+          (payload) =>
+            apply(
+              String((payload.new as { status?: string }).status ?? "pending"),
+            ),
+        )
+        .subscribe();
+    });
     return () => {
-      void supabase.removeChannel(sub);
+      cancelled = true;
+      if (sub) void supabase.removeChannel(sub);
     };
   }, [orderId, apply]);
 

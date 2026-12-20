@@ -1,0 +1,36 @@
+-- pgTAP: notification categories, preferences and delivery state
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(12);
+
+insert into auth.users (id, aud, role, email) values
+  ('90000000-0000-0000-0000-00000000000a', 'authenticated', 'authenticated', 'n1@t.local'),
+  ('90000000-0000-0000-0000-00000000000b', 'authenticated', 'authenticated', 'n2@t.local');
+
+select is(public.notification_category('application.status'), 'applications', 'application kinds map to applications');
+select is(public.notification_category('job.alert'), 'alerts', 'alerts have their own category');
+select is(public.notification_category('payout.paid'), 'payments', 'payouts are payments');
+select is(public.notification_category('something.else'), 'account', 'unknown kinds fall back to account');
+
+select public.notify_user('90000000-0000-0000-0000-00000000000a', 'application.status', '{"en":"a","fr":"a"}', '{"en":"","fr":""}', '/applications', '{}');
+select is((select email_state || '/' || push_state || '/' || in_app::text from public.notifications where user_id = '90000000-0000-0000-0000-00000000000a'), 'pending/pending/true', 'defaults deliver on every channel');
+
+insert into public.notification_preferences (user_id, category, in_app, email, push)
+  values ('90000000-0000-0000-0000-00000000000a', 'payments', false, false, true);
+select public.notify_user('90000000-0000-0000-0000-00000000000a', 'payment.succeeded', '{"en":"p","fr":"p"}', '{"en":"","fr":""}', '/orders', '{}');
+select is((select email_state || '/' || push_state || '/' || in_app::text from public.notifications where user_id = '90000000-0000-0000-0000-00000000000a' and kind = 'payment.succeeded'), 'skipped/pending/false', 'preferences switch channels off per category');
+
+select public.notify_user_channels('90000000-0000-0000-0000-00000000000a', 'job.alert', '{"en":"x","fr":"x"}', '{"en":"","fr":""}', '/jobs/alerts', '{}', '{email}');
+select is((select email_state || '/' || push_state || '/' || in_app::text from public.notifications where user_id = '90000000-0000-0000-0000-00000000000a' and kind = 'job.alert'), 'pending/skipped/false', 'explicit alert channels override preferences');
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"90000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+select is((select count(*)::int from public.notifications), 1, 'in-app hidden notifications are not visible to the user');
+select throws_ok($$select public.notify_user('90000000-0000-0000-0000-00000000000a', 'x', '{"en":"a","fr":"a"}', '{}', null, '{}')$$, '42501', null, 'clients cannot create notifications');
+select throws_ok($$insert into public.notification_preferences (user_id, category) values ('90000000-0000-0000-0000-00000000000b', 'jobs')$$, '42501', null, 'users cannot write other users preferences');
+select is((select count(*)::int from public.notification_preferences), 1, 'users read only their own preferences');
+reset role;
+select set_config('request.jwt.claims', '', true);
+select is((select count(*)::int from public.claim_notification_deliveries(10) where user_id = '90000000-0000-0000-0000-00000000000a'), 3, 'the worker claims pending deliveries');
+select * from finish();
+rollback;

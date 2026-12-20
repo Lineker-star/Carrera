@@ -37,6 +37,9 @@ const SETS = {
     payBuyer: "699000035",
     payInstructor: "699000036",
     payFinance: "699000037",
+    notifUser: "699000038",
+    msgA: "699000039",
+    msgB: "699000051",
   },
   desktop: {
     owner: "699000021",
@@ -55,6 +58,9 @@ const SETS = {
     payBuyer: "699000045",
     payInstructor: "699000046",
     payFinance: "699000047",
+    notifUser: "699000048",
+    msgA: "699000049",
+    msgB: "699000052",
   },
 } as const;
 export function phones(info: TestInfo) {

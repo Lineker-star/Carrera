@@ -1583,14 +1583,47 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          category: string
+          email: boolean
+          in_app: boolean
+          push: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          email?: boolean
+          in_app?: boolean
+          push?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          email?: boolean
+          in_app?: boolean
+          push?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           body: NonNullable<Json>
+          category: string
           created_at: string
           data: NonNullable<Json>
+          delivery_attempts: number
+          email_state: string
           id: string
+          in_app: boolean
           kind: string
           link: string | null
+          push_state: string
           read_at: string | null
           title: NonNullable<Json>
           user_id: string
@@ -1598,22 +1631,32 @@ export type Database = {
         ComputedFields: never
         Insert: {
           body?: NonNullable<Json>
+          category?: string
           created_at?: string
           data?: NonNullable<Json>
+          delivery_attempts?: number
+          email_state?: string
           id?: string
+          in_app?: boolean
           kind: string
           link?: string | null
+          push_state?: string
           read_at?: string | null
           title: NonNullable<Json>
           user_id: string
         }
         Update: {
           body?: NonNullable<Json>
+          category?: string
           created_at?: string
           data?: NonNullable<Json>
+          delivery_attempts?: number
+          email_state?: string
           id?: string
+          in_app?: boolean
           kind?: string
           link?: string | null
+          push_state?: string
           read_at?: string | null
           title?: NonNullable<Json>
           user_id?: string
@@ -2165,6 +2208,37 @@ export type Database = {
           region?: string | null
           updated_at?: string
           visibility?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          user_agent: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          user_agent?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -2779,6 +2853,31 @@ export type Database = {
           entity_type: string
         }[]
       }
+      claim_notification_deliveries: {
+        Args: { p_limit?: number }
+        Returns: {
+          body: NonNullable<Json>
+          category: string
+          created_at: string
+          data: NonNullable<Json>
+          delivery_attempts: number
+          email_state: string
+          id: string
+          in_app: boolean
+          kind: string
+          link: string | null
+          push_state: string
+          read_at: string | null
+          title: NonNullable<Json>
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "notifications"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       cohort_progress: {
         Args: { p_cohort: string }
         Returns: {
@@ -3103,10 +3202,23 @@ export type Database = {
           workplace: Database["public"]["Enums"]["workplace_type"]
         }[]
       }
+      notification_category: { Args: { p_kind: string }; Returns: string }
       notify_user: {
         Args: {
           p_body: Json
           p_data?: Json
+          p_kind: string
+          p_link: string
+          p_title: Json
+          p_user: string
+        }
+        Returns: undefined
+      }
+      notify_user_channels: {
+        Args: {
+          p_body: Json
+          p_channels: string[]
+          p_data: Json
           p_kind: string
           p_link: string
           p_title: Json
@@ -3206,6 +3318,10 @@ export type Database = {
       }
       save_lesson_position: {
         Args: { p_lesson: string; p_sec: number }
+        Returns: undefined
+      }
+      save_notification_preferences: {
+        Args: { p_prefs: Json }
         Returns: undefined
       }
       schedule_interview: {
