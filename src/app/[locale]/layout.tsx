@@ -77,6 +77,13 @@ export default async function LocaleLayout({
         ([k]) => !["card", "catalog", "learn"].includes(k),
       ),
     ),
+    notifications: all.notifications,
+    // job search/detail/org pages are server-rendered
+    jobs: Object.fromEntries(
+      Object.entries(all.jobs as Record<string, unknown>).filter(
+        ([k]) => !["search", "detail", "org"].includes(k),
+      ),
+    ),
     // public/verify pages are server-rendered, so their strings stay out of the client bundle
     passport: Object.fromEntries(
       Object.entries(all.passport as Record<string, unknown>).filter(

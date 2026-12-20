@@ -1,0 +1,25 @@
+import type { JobFormInitial } from "./job-form";
+
+export const EMPTY_JOB: JobFormInitial = {
+  id: null,
+  title: "",
+  description: "",
+  responsibilities: "",
+  requirements: "",
+  type: "full_time",
+  workplace: "onsite",
+  region: "",
+  city: "",
+  salary_min_minor: "",
+  salary_max_minor: "",
+  salary_period: "month",
+  salary_visible: true,
+  experience_level: "",
+  education_level: "",
+  openings: "1",
+  apply_method: "platform",
+  apply_url: "",
+  screening_questions: [],
+  expires_days: "30",
+  skills: [],
+};

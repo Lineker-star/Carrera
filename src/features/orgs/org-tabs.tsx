@@ -16,6 +16,8 @@ export function OrgTabs({
   const tabs = [
     { key: "dashboard", href: `/org/${slug}` },
     { key: "members", href: `/org/${slug}/members` },
+    { key: "jobs", href: `/org/${slug}/jobs` },
+    { key: "talent", href: `/org/${slug}/talent` },
     { key: "cohorts", href: `/org/${slug}/cohorts` },
     ...(canSettings
       ? [{ key: "settings", href: `/org/${slug}/settings` }]
@@ -25,7 +27,9 @@ export function OrgTabs({
     <nav aria-label={t("label")} className="-mx-1 overflow-x-auto">
       <ul className="flex gap-1 border-b px-1">
         {tabs.map((tab) => {
-          const active = pathname === tab.href;
+          const active =
+            pathname === tab.href ||
+            (tab.key !== "dashboard" && pathname.startsWith(tab.href + "/"));
           return (
             <li key={tab.key}>
               <Link

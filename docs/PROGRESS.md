@@ -1,5 +1,26 @@
 # Progress
 
+## Phase 6 — JobLink & ATS — 2026-12-20
+
+**Status:** complete.
+
+### Delivered
+
+- Migrations `0015_joblink`, `0016_job_risk_fix`, `0017_joblink_reads`: jobs (+skills, risk trigger, moderation RPCs, search/match RPCs, saved jobs, alerts + cron), applications (+reviews, events, interviews, bulk reject, ratings, notes), talent search/invites, reports, notifications and the `domain_events` outbox. RLS on every table; column grants hide `risk_score`, `risk_flags`, `embedding`.
+- Seeker: `/jobs` search (filters, sorts, pagination, saved search alerts), `/jobs/saved`, `/jobs/alerts`, public `/j/[id]` (JobPosting JSON-LD, skill match, 1-tap apply with cover letter/CV/answers, report), `/applications` + timeline + ICS, `/notifications` with a bell in the shell.
+- Employer: `/org/[slug]/jobs` (list, new, edit, status actions), ATS kanban with dnd-kit and a candidate drawer (passport, CV signed URL, answers, private notes and rating, timeline, interview scheduling, bulk reject with templates), suggested candidates, `/org/[slug]/talent` (verified orgs, opted-in candidates only).
+- Admin: `/admin/jobs` moderation queue with risk flags, `/admin/reports`.
+- EN + FR strings (1176 keys, parity checked). Decisions D-053 to D-059.
+- Tests: pgTAP `jobs.test.sql` (42 assertions, including that candidates cannot see notes, ratings or other applicants); unit tests for search parsing and ICS; Playwright `jobs.spec.ts` covers post → publish → search → apply → ATS note + move → candidate sees status but not the note (desktop and mobile).
+
+### Verification
+
+`pnpm typecheck`, `pnpm lint`, `pnpm i18n:check`, `pnpm test` (35 passed), `pnpm db:test` (6 files pass), `pnpm build` all green. Playwright result is recorded below.
+
+### Known gaps
+
+Email/ICS e-mail delivery and alert digests wait for Phase 9 (D-055). Vector matching waits for Phase 7 (D-057).
+
 ## Phase 5 — Skill Academy — 2026-12-20
 
 **Status:** complete (R2 large-media upload deferred, see D-051).

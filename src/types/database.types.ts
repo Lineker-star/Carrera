@@ -39,6 +39,139 @@ export type Database = {
   }
   public: {
     Tables: {
+      application_events: {
+        Row: {
+          actor_id: string | null
+          application_id: string
+          body: string | null
+          created_at: string
+          from_status: Database["public"]["Enums"]["application_status"] | null
+          id: string
+          kind: string
+          to_status: Database["public"]["Enums"]["application_status"] | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          application_id: string
+          body?: string | null
+          created_at?: string
+          from_status?: Database["public"]["Enums"]["application_status"] | null
+          id?: string
+          kind: string
+          to_status?: Database["public"]["Enums"]["application_status"] | null
+        }
+        Update: {
+          actor_id?: string | null
+          application_id?: string
+          body?: string | null
+          created_at?: string
+          from_status?: Database["public"]["Enums"]["application_status"] | null
+          id?: string
+          kind?: string
+          to_status?: Database["public"]["Enums"]["application_status"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "application_events_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      application_reviews: {
+        Row: {
+          application_id: string
+          rating: number | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          rating?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          application_id?: string
+          rating?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "application_reviews_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      applications: {
+        Row: {
+          answers: NonNullable<Json>
+          applicant_id: string
+          cover_letter: string | null
+          created_at: string
+          document_id: string | null
+          id: string
+          job_id: string
+          match_explanation: Json | null
+          match_score: number | null
+          source: string
+          status: Database["public"]["Enums"]["application_status"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          applicant_id: string
+          cover_letter?: string | null
+          created_at?: string
+          document_id?: string | null
+          id?: string
+          job_id: string
+          match_explanation?: Json | null
+          match_score?: number | null
+          source?: string
+          status?: Database["public"]["Enums"]["application_status"]
+          updated_at?: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          applicant_id?: string
+          cover_letter?: string | null
+          created_at?: string
+          document_id?: string | null
+          id?: string
+          job_id?: string
+          match_explanation?: Json | null
+          match_score?: number | null
+          source?: string
+          status?: Database["public"]["Enums"]["application_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assignments: {
         Row: {
           id: string
@@ -570,6 +703,37 @@ export type Database = {
         }
         Relationships: []
       }
+      domain_events: {
+        Row: {
+          attempts: number
+          created_at: string
+          id: number
+          last_error: string | null
+          payload: NonNullable<Json>
+          processed_at: string | null
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          id?: never
+          last_error?: string | null
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          type: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          id?: never
+          last_error?: string | null
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          type?: string
+        }
+        Relationships: []
+      }
       educations: {
         Row: {
           created_at: string
@@ -783,6 +947,257 @@ export type Database = {
         }
         Relationships: []
       }
+      interviews: {
+        Row: {
+          application_id: string
+          created_at: string
+          created_by: string | null
+          duration_min: number
+          id: string
+          interviewer_ids: string[]
+          location_or_link: string | null
+          mode: string
+          scheduled_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          created_at?: string
+          created_by?: string | null
+          duration_min?: number
+          id?: string
+          interviewer_ids?: string[]
+          location_or_link?: string | null
+          mode: string
+          scheduled_at: string
+          status?: string
+        }
+        Update: {
+          application_id?: string
+          created_at?: string
+          created_by?: string | null
+          duration_min?: number
+          id?: string
+          interviewer_ids?: string[]
+          location_or_link?: string | null
+          mode?: string
+          scheduled_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "interviews_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_alerts: {
+        Row: {
+          active: boolean
+          channels: string[]
+          created_at: string
+          filters: NonNullable<Json>
+          frequency: string
+          id: string
+          last_sent_at: string | null
+          name: string
+          query: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          channels?: string[]
+          created_at?: string
+          filters?: NonNullable<Json>
+          frequency?: string
+          id?: string
+          last_sent_at?: string | null
+          name: string
+          query?: string | null
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          channels?: string[]
+          created_at?: string
+          filters?: NonNullable<Json>
+          frequency?: string
+          id?: string
+          last_sent_at?: string | null
+          name?: string
+          query?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      job_skills: {
+        Row: {
+          job_id: string
+          min_level: number
+          required: boolean
+          skill_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          job_id: string
+          min_level?: number
+          required?: boolean
+          skill_id: string
+        }
+        Update: {
+          job_id?: string
+          min_level?: number
+          required?: boolean
+          skill_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_skills_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "job_skills_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          application_count: number
+          apply_method: string
+          apply_url: string | null
+          city: string | null
+          country_code: string
+          created_at: string
+          currency: string
+          description: string
+          education_level: string | null
+          embedding: string | null
+          experience_level: string | null
+          expires_at: string | null
+          id: string
+          languages: string[]
+          openings: number
+          org_id: string
+          posted_by: string | null
+          published_at: string | null
+          region: string | null
+          requirements: string
+          responsibilities: string
+          review_notes: string | null
+          risk_flags: string[]
+          risk_score: number
+          salary_max_minor: number | null
+          salary_min_minor: number | null
+          salary_period: string
+          salary_visible: boolean
+          screening_questions: NonNullable<Json>
+          search: unknown
+          status: Database["public"]["Enums"]["job_status"]
+          title: string
+          type: Database["public"]["Enums"]["job_type"]
+          updated_at: string
+          view_count: number
+          workplace: Database["public"]["Enums"]["workplace_type"]
+        }
+        ComputedFields: never
+        Insert: {
+          application_count?: number
+          apply_method?: string
+          apply_url?: string | null
+          city?: string | null
+          country_code?: string
+          created_at?: string
+          currency?: string
+          description?: string
+          education_level?: string | null
+          embedding?: string | null
+          experience_level?: string | null
+          expires_at?: string | null
+          id?: string
+          languages?: string[]
+          openings?: number
+          org_id: string
+          posted_by?: string | null
+          published_at?: string | null
+          region?: string | null
+          requirements?: string
+          responsibilities?: string
+          review_notes?: string | null
+          risk_flags?: string[]
+          risk_score?: number
+          salary_max_minor?: number | null
+          salary_min_minor?: number | null
+          salary_period?: string
+          salary_visible?: boolean
+          screening_questions?: NonNullable<Json>
+          search?: never
+          status?: Database["public"]["Enums"]["job_status"]
+          title: string
+          type?: Database["public"]["Enums"]["job_type"]
+          updated_at?: string
+          view_count?: number
+          workplace?: Database["public"]["Enums"]["workplace_type"]
+        }
+        Update: {
+          application_count?: number
+          apply_method?: string
+          apply_url?: string | null
+          city?: string | null
+          country_code?: string
+          created_at?: string
+          currency?: string
+          description?: string
+          education_level?: string | null
+          embedding?: string | null
+          experience_level?: string | null
+          expires_at?: string | null
+          id?: string
+          languages?: string[]
+          openings?: number
+          org_id?: string
+          posted_by?: string | null
+          published_at?: string | null
+          region?: string | null
+          requirements?: string
+          responsibilities?: string
+          review_notes?: string | null
+          risk_flags?: string[]
+          risk_score?: number
+          salary_max_minor?: number | null
+          salary_min_minor?: number | null
+          salary_period?: string
+          salary_visible?: boolean
+          screening_questions?: NonNullable<Json>
+          search?: never
+          status?: Database["public"]["Enums"]["job_status"]
+          title?: string
+          type?: Database["public"]["Enums"]["job_type"]
+          updated_at?: string
+          view_count?: number
+          workplace?: Database["public"]["Enums"]["workplace_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jobs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_progress: {
         Row: {
           completed_at: string | null
@@ -883,6 +1298,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      notifications: {
+        Row: {
+          body: NonNullable<Json>
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          kind: string
+          link: string | null
+          read_at: string | null
+          title: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: NonNullable<Json>
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          kind: string
+          link?: string | null
+          read_at?: string | null
+          title: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          body?: NonNullable<Json>
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          kind?: string
+          link?: string | null
+          read_at?: string | null
+          title?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
       }
       organization_invites: {
         Row: {
@@ -1324,6 +1776,76 @@ export type Database = {
           },
         ]
       }
+      reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          reason: string
+          reporter_id: string
+          resolution: string | null
+          resolved_at: string | null
+          resolver_id: string | null
+          status: string
+          target_id: string
+          target_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          reason: string
+          reporter_id: string
+          resolution?: string | null
+          resolved_at?: string | null
+          resolver_id?: string | null
+          status?: string
+          target_id: string
+          target_type: string
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          reason?: string
+          reporter_id?: string
+          resolution?: string | null
+          resolved_at?: string | null
+          resolver_id?: string | null
+          status?: string
+          target_id?: string
+          target_type?: string
+        }
+        Relationships: []
+      }
+      saved_jobs: {
+        Row: {
+          created_at: string
+          job_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          job_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          job_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_jobs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       skill_categories: {
         Row: {
           created_at: string
@@ -1459,6 +1981,49 @@ export type Database = {
           },
         ]
       }
+      talent_invites: {
+        Row: {
+          created_at: string
+          id: string
+          invited_by: string | null
+          job_id: string
+          org_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          invited_by?: string | null
+          job_id: string
+          org_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invited_by?: string | null
+          job_id?: string
+          org_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talent_invites_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talent_invites_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_personas: {
         Row: {
           created_at: string
@@ -1579,8 +2144,43 @@ export type Database = {
     Functions: {
       accept_cohort_invite: { Args: { p_token: string }; Returns: string }
       accept_org_invite: { Args: { p_token: string }; Returns: string }
+      add_application_note: {
+        Args: { p_app: string; p_body: string }
+        Returns: undefined
+      }
+      application_document_path: { Args: { p_app: string }; Returns: string }
+      application_job: { Args: { p_app: string }; Returns: string }
+      application_status_label: {
+        Args: { p_status: Database["public"]["Enums"]["application_status"] }
+        Returns: Json
+      }
+      apply_status_change: {
+        Args: {
+          p_app: string
+          p_body: string
+          p_status: Database["public"]["Enums"]["application_status"]
+        }
+        Returns: undefined
+      }
+      apply_to_job: {
+        Args: {
+          p_answers: Json
+          p_cover: string
+          p_document: string
+          p_job: string
+        }
+        Returns: string
+      }
       archive_course: { Args: { p_course: string }; Returns: undefined }
       assignment_course: { Args: { p_assignment: string }; Returns: string }
+      bulk_reject: {
+        Args: { p_apps: string[]; p_message: string }
+        Returns: number
+      }
+      bump_job_view: { Args: { p_job: string }; Returns: undefined }
+      can_manage_application: { Args: { p_app: string }; Returns: boolean }
+      can_manage_job: { Args: { p_job: string }; Returns: boolean }
+      cancel_interview: { Args: { p_interview: string }; Returns: undefined }
       cohort_progress: {
         Args: { p_cohort: string }
         Returns: {
@@ -1646,11 +2246,17 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      emit_event: {
+        Args: { p_payload: Json; p_type: string }
+        Returns: undefined
+      }
       endorse_skill: {
         Args: { p_comment?: string; p_skill: string; p_user: string }
         Returns: undefined
       }
       enroll_in_course: { Args: { p_course: string }; Returns: string }
+      expire_jobs: { Args: Record<PropertyKey, never>; Returns: number }
+      get_candidate: { Args: { p_app: string }; Returns: Json }
       get_invite_preview: {
         Args: { p_token: string }
         Returns: {
@@ -1661,6 +2267,8 @@ export type Database = {
           valid: boolean
         }[]
       }
+      get_my_application: { Args: { p_id: string }; Returns: Json }
+      get_public_job: { Args: { p_id: string }; Returns: Json }
       get_public_profile: { Args: { p_handle: string }; Returns: Json }
       grade_submission: {
         Args: { p_feedback: string; p_grade: number; p_submission: string }
@@ -1674,7 +2282,12 @@ export type Database = {
         Returns: boolean
       }
       immutable_unaccent: { Args: { p: string }; Returns: string }
+      invite_candidate: {
+        Args: { p_job: string; p_user: string }
+        Returns: undefined
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_applicant: { Args: { p_app: string }; Returns: boolean }
       is_course_staff: { Args: { p_course: string }; Returns: boolean }
       is_enrolled: { Args: { p_course: string }; Returns: boolean }
       is_org_member: { Args: { p_org: string }; Returns: boolean }
@@ -1683,16 +2296,139 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      job_applications: {
+        Args: { p_job: string }
+        Returns: {
+          applicant_id: string
+          city: string
+          created_at: string
+          full_name: string
+          headline: string
+          id: string
+          match_score: number
+          next_interview: string
+          rating: number
+          status: Database["public"]["Enums"]["application_status"]
+          updated_at: string
+        }[]
+      }
+      job_is_open: { Args: { p_job: string }; Returns: boolean }
+      job_match: { Args: { p_job: string; p_user: string }; Returns: Json }
+      job_org: { Args: { p_job: string }; Returns: string }
+      job_search_ids: {
+        Args: { p_filters: Json; p_query: string; p_since?: string }
+        Returns: {
+          id: string
+          rank: number
+        }[]
+      }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
       mark_lesson_done: {
         Args: { p_lesson: string; p_user: string }
         Returns: Json
       }
+      mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number }
+      match_candidates_for_job: {
+        Args: { p_job: string; p_limit?: number }
+        Returns: {
+          city: string
+          full_name: string
+          headline: string
+          matched: number
+          score: number
+          total: number
+          user_id: string
+        }[]
+      }
+      match_job_for_me: { Args: { p_job: string }; Returns: Json }
+      moderation_queue: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          apply_method: string
+          apply_url: string
+          city: string
+          created_at: string
+          description: string
+          id: string
+          org_id: string
+          org_name: string
+          org_slug: string
+          org_verified: boolean
+          risk_flags: string[]
+          risk_score: number
+          title: string
+          type: Database["public"]["Enums"]["job_type"]
+        }[]
+      }
       module_course: { Args: { p_module: string }; Returns: string }
+      move_application: {
+        Args: {
+          p_app: string
+          p_note?: string
+          p_status: Database["public"]["Enums"]["application_status"]
+        }
+        Returns: undefined
+      }
+      my_applications: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          id: string
+          job_id: string
+          job_status: Database["public"]["Enums"]["job_status"]
+          job_title: string
+          match_score: number
+          next_interview: string
+          org_name: string
+          org_slug: string
+          org_verified: boolean
+          status: Database["public"]["Enums"]["application_status"]
+          updated_at: string
+        }[]
+      }
       my_profile_completeness: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      my_saved_jobs: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          city: string
+          id: string
+          org_name: string
+          org_slug: string
+          org_verified: boolean
+          saved_at: string
+          status: Database["public"]["Enums"]["job_status"]
+          title: string
+          type: Database["public"]["Enums"]["job_type"]
+          workplace: Database["public"]["Enums"]["workplace_type"]
+        }[]
+      }
+      notify_user: {
+        Args: {
+          p_body: Json
+          p_data?: Json
+          p_kind: string
+          p_link: string
+          p_title: Json
+          p_user: string
+        }
+        Returns: undefined
+      }
+      open_reports: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          details: string
+          id: string
+          reason: string
+          reports_on_target: number
+          target_id: string
+          target_label: string
+          target_type: string
+        }[]
       }
       org_roster: {
         Args: { p_org: string }
@@ -1708,6 +2444,7 @@ export type Database = {
         Args: { p_paths: string[]; p_user: string }
         Returns: boolean
       }
+      process_job_alerts: { Args: { p_frequency: string }; Returns: number }
       profile_completeness: {
         Args: {
           p: Omit<
@@ -1723,13 +2460,39 @@ export type Database = {
       }
       question_course: { Args: { p_question: string }; Returns: string }
       quiz_course: { Args: { p_quiz: string }; Returns: string }
+      rate_application: {
+        Args: { p_app: string; p_rating: number }
+        Returns: undefined
+      }
+      report_target: {
+        Args: {
+          p_details?: string
+          p_id: string
+          p_reason: string
+          p_type: string
+        }
+        Returns: undefined
+      }
       request_account_deletion: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      resolve_report: {
+        Args: {
+          p_dismiss: boolean
+          p_report: string
+          p_resolution: string
+          p_takedown?: boolean
+        }
+        Returns: undefined
+      }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       review_course: {
         Args: { p_approve: boolean; p_course: string; p_notes: string }
+        Returns: undefined
+      }
+      review_job: {
+        Args: { p_approve: boolean; p_job: string; p_notes?: string }
         Returns: undefined
       }
       review_verification_request: {
@@ -1743,6 +2506,17 @@ export type Database = {
       save_lesson_position: {
         Args: { p_lesson: string; p_sec: number }
         Returns: undefined
+      }
+      schedule_interview: {
+        Args: {
+          p_app: string
+          p_at: string
+          p_duration: number
+          p_interviewers: string[]
+          p_location: string
+          p_mode: string
+        }
+        Returns: string
       }
       search_courses: {
         Args: {
@@ -1790,6 +2564,36 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      search_jobs: {
+        Args: {
+          p_filters?: Json
+          p_limit?: number
+          p_offset?: number
+          p_query?: string
+          p_sort?: string
+        }
+        Returns: {
+          city: string
+          currency: string
+          id: string
+          match_score: number
+          org_id: string
+          org_name: string
+          org_slug: string
+          org_verified: boolean
+          published_at: string
+          region: string
+          salary_max_minor: number
+          salary_min_minor: number
+          salary_period: string
+          salary_visible: boolean
+          saved: boolean
+          title: string
+          total: number
+          type: Database["public"]["Enums"]["job_type"]
+          workplace: Database["public"]["Enums"]["workplace_type"]
+        }[]
+      }
       search_skills: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -1798,6 +2602,33 @@ export type Database = {
           name: Json
           slug: string
         }[]
+      }
+      search_talent: {
+        Args: {
+          p_city?: string
+          p_limit?: number
+          p_offset?: number
+          p_org: string
+          p_query?: string
+          p_skill_ids?: string[]
+        }
+        Returns: {
+          city: string
+          full_name: string
+          handle: string
+          headline: string
+          region: string
+          skills: Json
+          total: number
+          user_id: string
+        }[]
+      }
+      set_job_status: {
+        Args: {
+          p_job: string
+          p_status: Database["public"]["Enums"]["job_status"]
+        }
+        Returns: undefined
       }
       skill_search_text: {
         Args: { p_aliases: string[]; p_name: Json }
@@ -1813,6 +2644,10 @@ export type Database = {
       submit_course_for_review: {
         Args: { p_course: string }
         Returns: undefined
+      }
+      submit_job: {
+        Args: { p_job: string }
+        Returns: Database["public"]["Enums"]["job_status"]
       }
       submit_quiz_attempt: {
         Args: { p_answers: Json; p_quiz: string }
@@ -1840,6 +2675,7 @@ export type Database = {
           verification_code: string
         }[]
       }
+      withdraw_application: { Args: { p_app: string }; Returns: undefined }
       write_audit_log: {
         Args: {
           p_action: string

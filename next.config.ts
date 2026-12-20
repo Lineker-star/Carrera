@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       : [],
   },
   reactStrictMode: true,
+  // the dev badge overlaps bottom-left controls and intercepts pointer events in e2e
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

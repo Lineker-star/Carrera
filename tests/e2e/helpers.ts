@@ -30,6 +30,8 @@ const SETS = {
     aInstructor: "699000017",
     aLearner: "699000018",
     aAdmin: "699000019",
+    jEmployer: "699000031",
+    jSeeker: "699000032",
   },
   desktop: {
     owner: "699000021",
@@ -41,6 +43,8 @@ const SETS = {
     aInstructor: "699000027",
     aLearner: "699000028",
     aAdmin: "699000029",
+    jEmployer: "699000041",
+    jSeeker: "699000042",
   },
 } as const;
 export function phones(info: TestInfo) {

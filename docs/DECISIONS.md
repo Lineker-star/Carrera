@@ -215,3 +215,31 @@ A security-definer visibility helper cannot see a row inserted by the same state
 ### D-052 e2e on production builds
 
 `waitForLoadState("networkidle")` never settles against `next start` (prefetch traffic), so Playwright specs avoid it for new pages and CI-style runs use the default dev web server.
+
+### D-053 Application ratings live in `application_reviews`
+
+The spec put `rating` on `applications`. Candidates can read their own application row, so a rating there would leak. Ratings (and private notes, `application_events.kind = 'note'`) are staff-only: `application_reviews` has no applicant policy and `application_events` hides notes from applicants. pgTAP proves candidates see neither.
+
+### D-054 "Rich text" is a Markdown subset
+
+Job descriptions use plain text with paragraphs, `- ` bullets and `**bold**`, rendered by `src/lib/markdown-lite.tsx` (no `dangerouslySetInnerHTML`, no HTML parsing). A WYSIWYG editor would add JS weight and an XSS surface for no pilot benefit.
+
+### D-055 Notifications table now, email delivery in Phase 9
+
+`notifications` (in-app, Realtime-ready) and the `domain_events` outbox exist from Phase 6 so every ATS action notifies the candidate. Email/ICS delivery and alert digests consume `domain_events` in Phase 9 (React Email templates). Until then interview invites are an in-app notification plus a downloadable `.ics` (`/api/ics/[id]`).
+
+### D-056 Job risk scoring and moderation
+
+`job_risk_before` scores asks-payment (+50), personal e-mail (+15), WhatsApp-only (+20), unrealistic salary (+25), thin description (+10) and unverified org (+10). `submit_job` publishes immediately only for a verified org with risk < 40; everything else goes to `/admin/jobs`. Unverified orgs may have 3 open jobs. Editing a live job of an unverified org (or risk >= 40) sends it back to review. Three open reports auto-move a job to review.
+
+### D-057 Talent search is consented and verified-only
+
+`search_talent` requires a verified organization and candidates with `open_to_work = true`, returns only passport-level data, and invites are rate-limited. Vector similarity in `job_match` arrives with embeddings in Phase 7; Phase 6 matching is skill overlap (0.7), location (0.2), recency (0.1).
+
+### D-058 Recruiter CV access and `/jobs` visibility
+
+CVs are in a private bucket; the server authorizes through an RPC (`application_document_path`) and only then mints a short-lived signed URL with the admin client. `/jobs` search stays behind sign-in as in the spec, while `/j/[id]` is public with `JobPosting` JSON-LD.
+
+### D-059 Column-level grants and `select *`
+
+`jobs.risk_score`, `risk_flags` and `embedding` are not granted to clients, so `select("*")` on `jobs` fails with permission denied. Queries list columns explicitly. Client-module constants must not be imported into Server Components (they become references), so form defaults live in `job-defaults.ts`.
