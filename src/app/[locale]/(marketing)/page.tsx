@@ -56,6 +56,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Hero */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">
         <Pattern className="opacity-[0.06]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <p className="mb-4 inline-block rounded-full bg-highlight px-3 py-1 text-xs font-semibold text-highlight-foreground">
             {t("hero.eyebrow")}

@@ -23,7 +23,7 @@ export async function AdminShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center justify-end gap-2 border-b px-4">
-          <LanguageSwitcher />
+          <LanguageSwitcher collapse />
           <ThemeToggle />
         </header>
         <main id="main" className="flex-1 p-4 md:p-8">

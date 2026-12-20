@@ -42,10 +42,25 @@ for (const c of cases) {
     test("switches language and theme", async ({ page }) => {
       await page.goto(`/${c.locale}`);
       const other = c.locale === "fr" ? "en" : "fr";
-      await page
+      const nav = page
         .getByRole("navigation", { name: /Langue|Language/ })
+        .first();
+      // phones get a compact menu instead of the four pills
+      const compact = nav.locator("summary");
+      if (await compact.isVisible()) await compact.click();
+      await nav
+        .getByRole("link", {
+          name: new RegExp(
+            `^${other}$|\\(${other === "fr" ? "Français" : "English"}\\)`,
+            "i",
+          ),
+        })
+        .or(
+          nav.getByRole("link", {
+            name: other === "fr" ? "Français" : "English",
+          }),
+        )
         .first()
-        .getByRole("link", { name: other, exact: true })
         .click();
       await expect(page).toHaveURL(new RegExp(`/${other}$`));
 

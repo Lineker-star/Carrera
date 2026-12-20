@@ -38,7 +38,7 @@ export async function MarketingHeader() {
         </nav>
 
         <div className="ms-auto flex items-center gap-2">
-          <LanguageSwitcher />
+          <LanguageSwitcher collapse />
           <ThemeToggle />
           {/* Mobile menu: native <details>, zero JavaScript. */}
           <details className="group relative lg:hidden">

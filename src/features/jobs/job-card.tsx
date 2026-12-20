@@ -65,7 +65,7 @@ export async function JobCard({
         ? job.match_score
         : null;
   return (
-    <li className="rounded-xl border bg-card p-4">
+    <li className="card-hover rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {job.featured ? (

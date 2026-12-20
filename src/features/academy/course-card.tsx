@@ -14,7 +14,7 @@ export async function CourseCardView({ course }: { course: CourseCard }) {
           maximumFractionDigits: 0,
         }).format(course.price_minor);
   return (
-    <li className="flex flex-col rounded-xl border bg-card p-4">
+    <li className="flex card-hover flex-col rounded-xl border bg-card p-4">
       <p className="text-xs font-medium tracking-wide text-brand-text uppercase">
         {t(`level.${course.level}` as "level.beginner")} ·{" "}
         {course.language.toUpperCase()}

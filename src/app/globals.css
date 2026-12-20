@@ -192,6 +192,44 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    /* long user-generated words/URLs wrap instead of widening the page */
+    overflow-wrap: break-word;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 30%, transparent);
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* wide tables and code never push the page sideways */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  pre,
+  code {
+    overflow-wrap: anywhere;
+  }
+  /* 16px minimum stops iOS from zooming into focused fields */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+  @media (min-width: 768px) {
+    input,
+    select,
+    textarea {
+      font-size: inherit;
+    }
   }
   h1,
   h2,
@@ -241,4 +279,35 @@ html[data-lite="true"] *::before,
 html[data-lite="true"] *::after {
   animation: none !important;
   transition: none !important;
+}
+
+/* Soft brand glow behind hero sections. */
+@utility bg-hero-glow {
+  background-image:
+    radial-gradient(
+      60rem 28rem at 85% -10%,
+      color-mix(in oklab, var(--color-teal-500) 28%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      40rem 24rem at 0% 110%,
+      color-mix(in oklab, var(--color-gold-500) 14%, transparent),
+      transparent 60%
+    );
+}
+html[data-lite="true"] .bg-hero-glow {
+  background-image: none;
+}
+
+/* Interactive cards lift a little on hover/focus (no motion in reduced-motion or lite mode). */
+@utility card-hover {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+  &:hover,
+  &:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -12px
+      color-mix(in oklab, var(--foreground) 35%, transparent);
+  }
 }
