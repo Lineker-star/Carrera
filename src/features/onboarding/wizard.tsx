@@ -360,14 +360,16 @@ export function OnboardingWizard({ initial }: { initial: WizardInitial }) {
   );
 }
 
-function SkillPicker({
+export function SkillPicker({
   skills,
   setSkills,
   onError,
+  showSelected = true,
 }: {
   skills: SkillHit[];
   setSkills: React.Dispatch<React.SetStateAction<SkillHit[]>>;
   onError: (code: string | null) => void;
+  showSelected?: boolean;
 }) {
   const t = useTranslations("onboarding.skills");
   const locale = useLocale() as "fr" | "en";
@@ -493,7 +495,7 @@ function SkillPicker({
         ) : null}
       </div>
 
-      <div>
+      <div hidden={!showSelected}>
         <p className="mb-2 text-sm text-muted-foreground">
           {t("count", { count: skills.length, max: MAX_ONBOARDING_SKILLS })}
         </p>

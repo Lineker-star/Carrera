@@ -293,7 +293,18 @@
     "upload_failed": "Upload failed. Please try again.",
     "skill_limit": "You've reached the skill limit.",
     "invalid_contact": "Enter a valid email or phone number.",
-    "invalid_website": "Enter a valid web address starting with http(s)://."
+    "invalid_website": "Enter a valid web address starting with http(s)://.",
+    "handle_invalid": "Use 3–30 lowercase letters, numbers, - or _.",
+    "handle_reserved": "That address is reserved.",
+    "handle_taken": "That address is already taken.",
+    "handle_required": "Choose a public address first.",
+    "cannot_endorse_self": "You can't endorse yourself.",
+    "endorsement_limit": "Daily endorsement limit reached. Try again tomorrow.",
+    "onboarding_required": "Finish your own profile setup before endorsing others.",
+    "not_found": "We couldn't find that.",
+    "signing_unavailable": "Credential signing is not available right now.",
+    "org_not_verified": "Your organization must be verified first.",
+    "invalid_date": "Check the dates."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -393,7 +404,8 @@
       "label": "Organization sections",
       "dashboard": "Overview",
       "members": "Members",
-      "settings": "Settings"
+      "settings": "Settings",
+      "credentials": "Credentials"
     },
     "create": {
       "title": "Create an organization",
@@ -514,6 +526,28 @@
         "revoked": "This invitation was revoked.",
         "mismatch": "This invitation was sent to a different email or phone number."
       }
+    },
+    "credentials": {
+      "title": "Credentials",
+      "intro": "Verified organizations can issue signed attestations (certificates, training completion) that holders keep in their Skill Passport.",
+      "needsVerification": "Only verified organizations can issue credentials.",
+      "goVerify": "Start verification",
+      "handle": "Recipient's public address",
+      "titleEn": "Title (English)",
+      "titleFr": "Title (French)",
+      "issue": "Issue credential",
+      "issued": "Credential issued. Verification code: {code}",
+      "issuedTitle": "Issued credentials",
+      "none": "You haven't issued any credentials yet.",
+      "status": {
+        "active": "valid",
+        "revoked": "revoked",
+        "expired": "expired"
+      },
+      "revoke": "Revoke",
+      "reason": "Reason",
+      "confirmRevoke": "Confirm revocation",
+      "cancel": "Cancel"
     }
   },
   "admin": {
@@ -537,6 +571,182 @@
       "cancel": "Cancel",
       "approved": "Organization approved.",
       "rejected": "Request rejected."
+    }
+  },
+  "passport": {
+    "title": "My Skill Passport",
+    "subtitle": "Your verified skills, experience and credentials in one place.",
+    "viewPublic": "View public profile",
+    "exportCv": "Download CV ({lang})",
+    "identity": {
+      "title": "Profile link & privacy",
+      "intro": "Choose your public address and what the world can see. Nothing is public until you switch it on."
+    },
+    "share": {
+      "title": "Share your profile",
+      "label": "Share",
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "copy": "Copy link",
+      "copied": "Copied"
+    },
+    "handle": {
+      "label": "Public address",
+      "save": "Save address",
+      "saved": "Address saved.",
+      "help": "3–30 characters: lowercase letters, numbers, - and _."
+    },
+    "avatar": {
+      "label": "Profile photo",
+      "hint": "JPG, PNG or WebP, max 200 KB.",
+      "saved": "Photo updated."
+    },
+    "privacy": {
+      "profilePublic": "Make my profile public",
+      "profilePublicHelp": "Anyone with the link can see the sections selected below.",
+      "needHandle": "Choose a public address first.",
+      "sections": "Visible sections",
+      "openToWork": "Show that I'm open to work",
+      "save": "Save privacy settings",
+      "saved": "Privacy settings saved.",
+      "section": {
+        "bio": "About me",
+        "skills": "Skills",
+        "experience": "Experience",
+        "education": "Education",
+        "portfolio": "Portfolio",
+        "credentials": "Credentials"
+      }
+    },
+    "skills": {
+      "title": "Skills",
+      "intro": "Rate yourself honestly. Skills proven by courses, assessments, endorsements or organizations show a trust badge.",
+      "empty": "No skills yet. Search above to add your first one.",
+      "remove": "Remove {name}",
+      "endorsements": "{count, plural, one {# endorsement} other {# endorsements}}",
+      "level": "Level",
+      "levels": {
+        "1": "Beginner",
+        "2": "Basic",
+        "3": "Competent",
+        "4": "Advanced",
+        "5": "Expert"
+      }
+    },
+    "experience": {
+      "title": "Experience",
+      "jobTitle": "Job title",
+      "empty": "Add your work experience.",
+      "add": "Add experience",
+      "company": "Company",
+      "location": "Location",
+      "start": "Start date",
+      "end": "End date (leave empty if current)",
+      "description": "Description",
+      "present": "Present"
+    },
+    "education": {
+      "title": "Education",
+      "empty": "Add your education and training.",
+      "add": "Add education",
+      "institution": "Institution",
+      "degree": "Degree or certificate",
+      "field": "Field of study",
+      "start": "Start year",
+      "end": "End year",
+      "present": "Present"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "intro": "Show your projects with photos, PDFs or links.",
+      "empty": "No portfolio items yet.",
+      "add": "Add project",
+      "itemTitle": "Project title",
+      "description": "Description",
+      "url": "Link",
+      "media": "Photos or PDF",
+      "mediaHint": "{count}/6 files · JPG, PNG, WebP or PDF, max 3 MB each",
+      "removeMedia": "Remove file",
+      "showPublic": "Show on my public profile",
+      "private": "private"
+    },
+    "wallet": {
+      "title": "Credentials wallet",
+      "intro": "Certificates and attestations you have earned. Each one can be verified by anyone.",
+      "empty": "Credentials from courses and verified organizations will appear here.",
+      "copy": "Copy verify link",
+      "copied": "Link copied.",
+      "showOnProfile": "Show on my profile",
+      "status": {
+        "active": "Valid",
+        "revoked": "Revoked",
+        "expired": "Expired"
+      }
+    },
+    "entry": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "endorse": {
+      "do": "Endorse {skill}",
+      "undo": "Remove endorsement for {skill}",
+      "short": "Endorse",
+      "endorsed": "Endorsed"
+    },
+    "public": {
+      "metaSuffix": "Carrera Skill Passport",
+      "metaDescription": "Verified skills, experience and credentials on Carrera.",
+      "openToWork": "Open to work",
+      "about": "About",
+      "skills": "Skills",
+      "level": "Level {level}/5",
+      "levelAria": "Level {level} out of 5",
+      "endorsements": "{count, plural, one {# endorsement} other {# endorsements}}",
+      "experience": "Experience",
+      "education": "Education",
+      "portfolio": "Portfolio",
+      "credentials": "Credentials",
+      "present": "Present",
+      "openLink": "Open link",
+      "verify": "Verify",
+      "share": "Share this profile"
+    },
+    "verify": {
+      "title": "Verify a credential",
+      "credential": "Credential",
+      "holder": "Awarded to",
+      "issuer": "Issued by",
+      "issued": "Issued",
+      "expires": "Expires",
+      "revokedReason": "Reason",
+      "code": "Code",
+      "qrAlt": "QR code linking to this verification page",
+      "addToLinkedIn": "Add to LinkedIn profile",
+      "state": {
+        "valid": {
+          "title": "Valid credential",
+          "body": "The signature matches and this credential has not been revoked."
+        },
+        "revoked": {
+          "title": "Credential revoked",
+          "body": "The issuer has revoked this credential. It should no longer be relied on."
+        },
+        "expired": {
+          "title": "Credential expired",
+          "body": "This credential was valid but has passed its expiry date."
+        },
+        "tampered": {
+          "title": "Verification failed",
+          "body": "The signature does not match the credential data. Do not trust this credential."
+        },
+        "not_found": {
+          "title": "Credential not found",
+          "body": "No credential matches this code. Check the code and try again."
+        }
+      }
     }
   }
 }

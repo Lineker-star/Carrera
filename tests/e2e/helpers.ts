@@ -25,12 +25,16 @@ const SETS = {
     invitee: "699000012",
     reviewer: "699000013",
     fresh: "699000014",
+    pOwner: "699000015",
+    pViewer: "699000016",
   },
   desktop: {
     owner: "699000021",
     invitee: "699000022",
     reviewer: "699000023",
     fresh: "699000024",
+    pOwner: "699000025",
+    pViewer: "699000026",
   },
 } as const;
 export function phones(info: TestInfo) {
@@ -119,4 +123,10 @@ export async function signOut(page: Page) {
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/en$/);
+}
+
+export async function userIdOf(national: string): Promise<string> {
+  const u = await findByPhone(national);
+  if (!u) throw new Error(`no test user ${national}`);
+  return u.id;
 }

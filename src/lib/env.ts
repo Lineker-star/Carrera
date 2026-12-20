@@ -21,6 +21,9 @@ const publicSchema = z.object({
 const serverSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
   ADMIN_EMAIL: z.email().optional(),
+  /** Ed25519 private key, base64 PKCS#8 DER. Signs credentials; never leaves the server. */
+  CREDENTIAL_SIGNING_KEY: z.string().min(40).optional(),
+  CREDENTIAL_KEY_ID: z.string().min(1).default("k1"),
 });
 
 export type PublicEnv = z.infer<typeof publicSchema>;

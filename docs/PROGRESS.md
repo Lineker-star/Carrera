@@ -1,5 +1,27 @@
 # Progress
 
+## Phase 4 — Skill Passport — 2026-12-20
+
+**Status:** complete.
+
+### Delivered
+
+- **DB** (0009-0010): `experiences`, `educations`, `portfolio_items`, `endorsements` (+ `endorse_skill` RPC with anti-abuse limits), `credentials` (server-signed; users cannot mint), `verify_credential`, `revoke_credential`, `get_public_profile`, handle guard, `avatars` + `portfolio-media` buckets. pgTAP: 29 new assertions (anon blocked, owner/other/admin, privacy omissions, tamper-proof status).
+- **Passport editor** `/passport`: public address + privacy per section, avatar, skills with level and trust badges, experience, education, portfolio (photo/PDF uploads), credentials wallet, share buttons, CV export (ATS-friendly PDF, FR/EN, react-pdf).
+- **Public profile** `/u/[handle]` (opt-in, per-section visibility, Person JSON-LD, endorse button, share).
+- **Credentials**: Ed25519 signing (`src/lib/credentials.ts`), VC-shaped payload, `/verify/[code]` with QR + LinkedIn link, `/.well-known/carrera-keys`, org attestation issue/revoke UI (`/org/[slug]/credentials`).
+- EN + FR strings (528 keys).
+
+### Verification
+
+- typecheck, lint, i18n parity, unit tests (incl. credential sign/verify/tamper, 7 tests), pgTAP (4 files), build: pass.
+- Playwright desktop + mobile: passport flow (privacy, endorsement, CV PDF %PDF-, genuine credential valid, tampered payload fails, unknown code), plus all earlier specs.
+- Lighthouse (public profile, mobile, prod build): a11y 100 / BP 100 / SEO 100 / perf 89-90 (see D-046).
+
+### Open items
+
+Single-key verification only (D-041). CV parsing is Phase 7.
+
 ## Phase 3 — Onboarding, organizations & skills — 2026-12-20
 
 **Status:** complete; awaiting review. Applied to the linked Supabase project (treated as staging).

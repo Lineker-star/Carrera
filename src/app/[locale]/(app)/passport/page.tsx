@@ -1,0 +1,170 @@
+import { Download, ExternalLink } from "lucide-react";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  AvatarUpload,
+  CredentialsWallet,
+  EducationSection,
+  ExperienceSection,
+  HandleForm,
+  PassportSkills,
+  PortfolioSection,
+  VisibilityForm,
+  type VisibilityState,
+} from "@/features/passport/passport-forms";
+import { ShareButtons } from "@/features/passport/share-buttons";
+import { VISIBILITY_SECTIONS } from "@/features/passport/schemas";
+import { Link } from "@/i18n/navigation";
+import { publicEnv } from "@/lib/env";
+import { cn } from "@/lib/utils";
+import { requireOnboardedUser } from "@/server/auth/guards";
+import { getPassport } from "@/server/queries/passport";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/passport">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "passport" });
+  return { title: t("title") };
+}
+
+function Section({
+  id,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="space-y-3 rounded-xl border bg-card p-5"
+    >
+      <div>
+        <h2 id={id} className="text-lg font-semibold">
+          {title}
+        </h2>
+        {intro ? (
+          <p className="mt-1 text-sm text-muted-foreground">{intro}</p>
+        ) : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export default async function PassportPage({
+  params,
+}: PageProps<"/[locale]/passport">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { user } = await requireOnboardedUser("/passport");
+  const [t, p] = await Promise.all([
+    getTranslations("passport"),
+    getPassport(user.id),
+  ]);
+  const siteUrl = publicEnv().NEXT_PUBLIC_SITE_URL;
+  const vis = (p.profile.visibility ?? {}) as Record<string, string>;
+  const visState: VisibilityState = {
+    profile: vis.profile === "public" ? "public" : "private",
+    sections: Object.fromEntries(
+      VISIBILITY_SECTIONS.map((s) => [
+        s,
+        vis[s] === "private" ? "private" : "public",
+      ]),
+    ) as VisibilityState["sections"],
+    open_to_work: p.profile.open_to_work,
+    hasHandle: Boolean(p.profile.handle),
+  };
+  const publicUrl = p.profile.handle
+    ? `${siteUrl}/${locale}/u/${p.profile.handle}`
+    : null;
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
+          <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {visState.profile === "public" && p.profile.handle ? (
+            <Link
+              href={`/u/${p.profile.handle}`}
+              className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
+            >
+              <ExternalLink aria-hidden="true" />
+              {t("viewPublic")}
+            </Link>
+          ) : null}
+          {(["fr", "en"] as const).map((lang) => (
+            <a
+              key={lang}
+              href={`/api/cv?lang=${lang}`}
+              className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
+            >
+              <Download aria-hidden="true" />
+              {t("exportCv", { lang: lang.toUpperCase() })}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <Section
+        id="identity-h"
+        title={t("identity.title")}
+        intro={t("identity.intro")}
+      >
+        <HandleForm
+          handle={p.profile.handle}
+          publicUrlBase={`${siteUrl}`.replace(/^https?:\/\//, "")}
+        />
+        <AvatarUpload />
+        <VisibilityForm initial={visState} />
+        {publicUrl && visState.profile === "public" ? (
+          <div className="space-y-2 border-t pt-3">
+            <p className="text-sm font-medium">{t("share.title")}</p>
+            <ShareButtons url={publicUrl} text={p.profile.full_name ?? ""} />
+          </div>
+        ) : null}
+      </Section>
+
+      <Section
+        id="skills-h"
+        title={t("skills.title")}
+        intro={t("skills.intro")}
+      >
+        <PassportSkills skills={p.skills} />
+      </Section>
+
+      <Section id="exp-h" title={t("experience.title")}>
+        <ExperienceSection rows={p.experiences} />
+      </Section>
+
+      <Section id="edu-h" title={t("education.title")}>
+        <EducationSection rows={p.educations} />
+      </Section>
+
+      <Section
+        id="port-h"
+        title={t("portfolio.title")}
+        intro={t("portfolio.intro")}
+      >
+        <PortfolioSection rows={p.portfolio} />
+      </Section>
+
+      <Section
+        id="wallet-h"
+        title={t("wallet.title")}
+        intro={t("wallet.intro")}
+      >
+        <CredentialsWallet rows={p.credentials} siteUrl={siteUrl} />
+      </Section>
+    </div>
+  );
+}

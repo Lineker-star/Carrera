@@ -107,6 +107,75 @@ export type Database = {
         }
         Relationships: []
       }
+      credentials: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          id: string
+          is_public: boolean
+          issued_at: string
+          issuer_name: string
+          issuer_org_id: string | null
+          key_id: string
+          payload: NonNullable<Json>
+          revoked_reason: string | null
+          signature: string
+          source_ref: string | null
+          status: Database["public"]["Enums"]["credential_status"]
+          title: NonNullable<Json>
+          type: string
+          user_id: string
+          verification_code: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          is_public?: boolean
+          issued_at?: string
+          issuer_name: string
+          issuer_org_id?: string | null
+          key_id: string
+          payload: NonNullable<Json>
+          revoked_reason?: string | null
+          signature: string
+          source_ref?: string | null
+          status?: Database["public"]["Enums"]["credential_status"]
+          title: NonNullable<Json>
+          type: string
+          user_id: string
+          verification_code: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          is_public?: boolean
+          issued_at?: string
+          issuer_name?: string
+          issuer_org_id?: string | null
+          key_id?: string
+          payload?: NonNullable<Json>
+          revoked_reason?: string | null
+          signature?: string
+          source_ref?: string | null
+          status?: Database["public"]["Enums"]["credential_status"]
+          title?: NonNullable<Json>
+          type?: string
+          user_id?: string
+          verification_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credentials_issuer_org_id_fkey"
+            columns: ["issuer_org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       documents: {
         Row: {
           ai_feedback: Json | null
@@ -146,6 +215,141 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      educations: {
+        Row: {
+          created_at: string
+          degree: string
+          description: string | null
+          end_year: number | null
+          field: string | null
+          id: string
+          institution: string
+          org_id: string | null
+          start_year: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          degree: string
+          description?: string | null
+          end_year?: number | null
+          field?: string | null
+          id?: string
+          institution: string
+          org_id?: string | null
+          start_year: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          degree?: string
+          description?: string | null
+          end_year?: number | null
+          field?: string | null
+          id?: string
+          institution?: string
+          org_id?: string | null
+          start_year?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "educations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      endorsements: {
+        Row: {
+          comment: string | null
+          created_at: string
+          endorser_id: string
+          skill_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          endorser_id: string
+          skill_id: string
+          user_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          endorser_id?: string
+          skill_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "endorsements_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      experiences: {
+        Row: {
+          company: string
+          created_at: string
+          description: string | null
+          end_date: string | null
+          id: string
+          location: string | null
+          org_id: string | null
+          start_date: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          location?: string | null
+          org_id?: string | null
+          start_date: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          location?: string | null
+          org_id?: string | null
+          start_date?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "experiences_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       organization_invites: {
         Row: {
@@ -329,6 +533,46 @@ export type Database = {
           granted_by?: string | null
           role?: Database["public"]["Enums"]["platform_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      portfolio_items: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          media_paths: string[]
+          skills: string[]
+          title: string
+          updated_at: string
+          url: string | null
+          user_id: string
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          media_paths?: string[]
+          skills?: string[]
+          title: string
+          updated_at?: string
+          url?: string | null
+          user_id: string
+          visibility?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          media_paths?: string[]
+          skills?: string[]
+          title?: string
+          updated_at?: string
+          url?: string | null
+          user_id?: string
+          visibility?: string
         }
         Relationships: []
       }
@@ -650,6 +894,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      endorse_skill: {
+        Args: { p_comment?: string; p_skill: string; p_user: string }
+        Returns: undefined
+      }
       get_invite_preview: {
         Args: { p_token: string }
         Returns: {
@@ -660,6 +908,7 @@ export type Database = {
           valid: boolean
         }[]
       }
+      get_public_profile: { Args: { p_handle: string }; Returns: Json }
       has_org_role: {
         Args: {
           p_org: string
@@ -689,6 +938,10 @@ export type Database = {
           user_id: string
         }[]
       }
+      portfolio_paths_ok: {
+        Args: { p_paths: string[]; p_user: string }
+        Returns: boolean
+      }
       profile_completeness: {
         Args: {
           p: Omit<
@@ -711,6 +964,10 @@ export type Database = {
         Args: { p_approve: boolean; p_notes?: string; p_request: string }
         Returns: undefined
       }
+      revoke_credential: {
+        Args: { p_code: string; p_reason: string }
+        Returns: undefined
+      }
       search_skills: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -731,6 +988,23 @@ export type Database = {
         Returns: string
       }
       to_e164: { Args: { p: string }; Returns: string }
+      verify_credential: {
+        Args: { p_code: string }
+        Returns: {
+          expires_at: string
+          holder_name: string
+          issued_at: string
+          issuer_name: string
+          key_id: string
+          payload: Json
+          revoked_reason: string
+          signature: string
+          status: Database["public"]["Enums"]["credential_status"]
+          title: Json
+          type: string
+          verification_code: string
+        }[]
+      }
       write_audit_log: {
         Args: {
           p_action: string

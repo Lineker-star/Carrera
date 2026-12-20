@@ -28,6 +28,11 @@ const KNOWN = [
   "invalid_document_path",
   "notes_required",
   "request_not_pending",
+  "handle_reserved",
+  "cannot_endorse_self",
+  "endorsement_limit",
+  "onboarding_required",
+  "not_found",
 ] as const;
 
 /** Maps Postgres/PostgREST errors to stable, i18n-able codes. */

@@ -167,3 +167,27 @@ No org logo/cover upload UI yet (columns and storage paths exist; arrives with t
 ### D-040 e2e test data
 
 Playwright uses service-role access (from `.env.local`, tests only) to reset users and grant the admin role to test number `…013`/`…023`. Test OTP numbers `237699000011-14` (mobile) and `…021-24` (desktop) were added to `[auth.sms.test_otp]`; remove all test numbers before launch (see RUNBOOK).
+
+### D-041 Credential signing runs in the Next.js server, not an Edge Function
+
+The spec names a `credential-sign` Edge Function. Credentials are issued from authenticated server actions (org attestation now, course completion in Phase 5), so signing happens in `src/server/credentials/issue.ts` with `node:crypto` Ed25519 and the key from `CREDENTIAL_SIGNING_KEY` (server env only). This avoids a pg_net hop and a second implementation of the canonical-JSON rules. Inserts into `credentials` have no RLS policy for end users: only the service role (after an explicit permission check) can mint. The public key is published at `/.well-known/carrera-keys` as a JWK (`kid` = `CREDENTIAL_KEY_ID`) so third parties can verify offline. Rotating keys = new `kid`; old credentials keep their `key_id` (multi-key verification is a follow-up; today only the current key verifies).
+
+### D-042 Verification is signature + database state
+
+`/verify/[code]` loads the row through the anon-callable `verify_credential` RPC (limited fields) and re-verifies the Ed25519 signature over the canonicalised stored payload. States: valid, revoked, expired, tampered, not found. Tampering with the stored payload fails verification even if the status column says active. Revocation (`revoke_credential`) is limited to platform admins and the issuing org's owner/admin and writes the audit log.
+
+### D-043 Public profiles are opt-in and served by one RPC
+
+`profiles` still has no public SELECT policy. `/u/[handle]` calls `get_public_profile`, which returns nothing unless `visibility.profile = 'public'`, and includes each section only if its visibility is not `private`. Contact data, DOB and gender are never returned. Avatars and portfolio media live in two public-read buckets (`avatars` 200 KB, `portfolio-media` 3 MB, magic-byte checked); a portfolio item's `private` flag hides it from the profile, but the object URL itself is unguessable, not access-controlled. Do not store sensitive documents there (use `documents`).
+
+### D-044 Endorsement anti-abuse
+
+`endorse_skill` is the only insert path: endorser must be onboarded, not the subject, the subject must hold the skill and have a public profile, max 10 endorsements/day overall and 3/day per person, one per (endorser, person, skill). Three endorsements upgrade the skill source `self -> endorsement` (and drop back below 3). Skills verified by an org or a course are locked from self-editing/deleting.
+
+### D-045 Brand icons
+
+lucide-react no longer ships Facebook/LinkedIn glyphs, so share buttons use text + a generic share icon.
+
+### D-046 Lighthouse for the public profile
+
+Mobile run against the production build on this (noisy) Windows machine: a11y 100, best practices 100, SEO 100, performance 89-90 (the home page measures 88 in the same session; the earlier 92 was a quieter run). LCP is the h1 text (no hero image); the JS budget gap from D-017 still applies.

@@ -293,7 +293,18 @@
     "upload_failed": "L'envoi a échoué. Veuillez réessayer.",
     "skill_limit": "Vous avez atteint la limite de compétences.",
     "invalid_contact": "Saisissez un e-mail ou un numéro de téléphone valide.",
-    "invalid_website": "Saisissez une adresse web valide commençant par http(s)://."
+    "invalid_website": "Saisissez une adresse web valide commençant par http(s)://.",
+    "handle_invalid": "3 à 30 lettres minuscules, chiffres, - ou _.",
+    "handle_reserved": "Cette adresse est réservée.",
+    "handle_taken": "Cette adresse est déjà prise.",
+    "handle_required": "Choisissez d'abord une adresse publique.",
+    "cannot_endorse_self": "Vous ne pouvez pas vous recommander vous-même.",
+    "endorsement_limit": "Limite quotidienne de recommandations atteinte. Réessayez demain.",
+    "onboarding_required": "Terminez la configuration de votre profil avant de recommander.",
+    "not_found": "Introuvable.",
+    "signing_unavailable": "La signature des attestations est indisponible pour le moment.",
+    "org_not_verified": "Votre organisation doit d'abord être vérifiée.",
+    "invalid_date": "Vérifiez les dates."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -393,7 +404,8 @@
       "label": "Sections de l'organisation",
       "dashboard": "Aperçu",
       "members": "Membres",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "credentials": "Attestations"
     },
     "create": {
       "title": "Créer une organisation",
@@ -514,6 +526,28 @@
         "revoked": "Cette invitation a été révoquée.",
         "mismatch": "Cette invitation a été envoyée à une autre adresse e-mail ou un autre numéro."
       }
+    },
+    "credentials": {
+      "title": "Attestations",
+      "intro": "Les organisations vérifiées peuvent délivrer des attestations signées (certificats, fin de formation) que les titulaires conservent dans leur Passeport.",
+      "needsVerification": "Seules les organisations vérifiées peuvent délivrer des attestations.",
+      "goVerify": "Démarrer la vérification",
+      "handle": "Adresse publique du bénéficiaire",
+      "titleEn": "Titre (anglais)",
+      "titleFr": "Titre (français)",
+      "issue": "Délivrer l'attestation",
+      "issued": "Attestation délivrée. Code de vérification : {code}",
+      "issuedTitle": "Attestations délivrées",
+      "none": "Vous n'avez encore délivré aucune attestation.",
+      "status": {
+        "active": "valide",
+        "revoked": "révoquée",
+        "expired": "expirée"
+      },
+      "revoke": "Révoquer",
+      "reason": "Motif",
+      "confirmRevoke": "Confirmer la révocation",
+      "cancel": "Annuler"
     }
   },
   "admin": {
@@ -537,6 +571,182 @@
       "cancel": "Annuler",
       "approved": "Organisation approuvée.",
       "rejected": "Demande refusée."
+    }
+  },
+  "passport": {
+    "title": "Mon Passeport de compétences",
+    "subtitle": "Vos compétences, expériences et attestations vérifiées au même endroit.",
+    "viewPublic": "Voir mon profil public",
+    "exportCv": "Télécharger le CV ({lang})",
+    "identity": {
+      "title": "Lien du profil et confidentialité",
+      "intro": "Choisissez votre adresse publique et ce que le monde peut voir. Rien n'est public tant que vous ne l'activez pas."
+    },
+    "share": {
+      "title": "Partager votre profil",
+      "label": "Partager",
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "copy": "Copier le lien",
+      "copied": "Copié"
+    },
+    "handle": {
+      "label": "Adresse publique",
+      "save": "Enregistrer l'adresse",
+      "saved": "Adresse enregistrée.",
+      "help": "3 à 30 caractères : lettres minuscules, chiffres, - et _."
+    },
+    "avatar": {
+      "label": "Photo de profil",
+      "hint": "JPG, PNG ou WebP, 200 Ko max.",
+      "saved": "Photo mise à jour."
+    },
+    "privacy": {
+      "profilePublic": "Rendre mon profil public",
+      "profilePublicHelp": "Toute personne ayant le lien peut voir les sections cochées ci-dessous.",
+      "needHandle": "Choisissez d'abord une adresse publique.",
+      "sections": "Sections visibles",
+      "openToWork": "Indiquer que je suis ouvert(e) aux opportunités",
+      "save": "Enregistrer la confidentialité",
+      "saved": "Paramètres de confidentialité enregistrés.",
+      "section": {
+        "bio": "À propos",
+        "skills": "Compétences",
+        "experience": "Expérience",
+        "education": "Formation",
+        "portfolio": "Portfolio",
+        "credentials": "Attestations"
+      }
+    },
+    "skills": {
+      "title": "Compétences",
+      "intro": "Évaluez-vous honnêtement. Les compétences prouvées par des cours, évaluations, recommandations ou organisations affichent un badge de confiance.",
+      "empty": "Aucune compétence pour l'instant. Recherchez ci-dessus pour ajouter la première.",
+      "remove": "Retirer {name}",
+      "endorsements": "{count, plural, one {# recommandation} other {# recommandations}}",
+      "level": "Niveau",
+      "levels": {
+        "1": "Débutant",
+        "2": "Élémentaire",
+        "3": "Compétent",
+        "4": "Avancé",
+        "5": "Expert"
+      }
+    },
+    "experience": {
+      "title": "Expérience",
+      "jobTitle": "Intitulé du poste",
+      "empty": "Ajoutez votre expérience professionnelle.",
+      "add": "Ajouter une expérience",
+      "company": "Entreprise",
+      "location": "Lieu",
+      "start": "Date de début",
+      "end": "Date de fin (vide si en cours)",
+      "description": "Description",
+      "present": "Présent"
+    },
+    "education": {
+      "title": "Formation",
+      "empty": "Ajoutez vos études et formations.",
+      "add": "Ajouter une formation",
+      "institution": "Établissement",
+      "degree": "Diplôme ou certificat",
+      "field": "Domaine d'études",
+      "start": "Année de début",
+      "end": "Année de fin",
+      "present": "Présent"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "intro": "Présentez vos réalisations avec photos, PDF ou liens.",
+      "empty": "Aucun projet pour l'instant.",
+      "add": "Ajouter un projet",
+      "itemTitle": "Titre du projet",
+      "description": "Description",
+      "url": "Lien",
+      "media": "Photos ou PDF",
+      "mediaHint": "{count}/6 fichiers · JPG, PNG, WebP ou PDF, 3 Mo max chacun",
+      "removeMedia": "Retirer le fichier",
+      "showPublic": "Afficher sur mon profil public",
+      "private": "privé"
+    },
+    "wallet": {
+      "title": "Portefeuille d'attestations",
+      "intro": "Les certificats et attestations que vous avez obtenus. Chacun peut être vérifié par n'importe qui.",
+      "empty": "Les attestations issues de cours et d'organisations vérifiées apparaîtront ici.",
+      "copy": "Copier le lien de vérification",
+      "copied": "Lien copié.",
+      "showOnProfile": "Afficher sur mon profil",
+      "status": {
+        "active": "Valide",
+        "revoked": "Révoquée",
+        "expired": "Expirée"
+      }
+    },
+    "entry": {
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "save": "Enregistrer",
+      "cancel": "Annuler"
+    },
+    "endorse": {
+      "do": "Recommander {skill}",
+      "undo": "Retirer la recommandation pour {skill}",
+      "short": "Recommander",
+      "endorsed": "Recommandé"
+    },
+    "public": {
+      "metaSuffix": "Passeport de compétences Carrera",
+      "metaDescription": "Compétences, expériences et attestations vérifiées sur Carrera.",
+      "openToWork": "Ouvert(e) aux opportunités",
+      "about": "À propos",
+      "skills": "Compétences",
+      "level": "Niveau {level}/5",
+      "levelAria": "Niveau {level} sur 5",
+      "endorsements": "{count, plural, one {# recommandation} other {# recommandations}}",
+      "experience": "Expérience",
+      "education": "Formation",
+      "portfolio": "Portfolio",
+      "credentials": "Attestations",
+      "present": "Présent",
+      "openLink": "Ouvrir le lien",
+      "verify": "Vérifier",
+      "share": "Partager ce profil"
+    },
+    "verify": {
+      "title": "Vérifier une attestation",
+      "credential": "Attestation",
+      "holder": "Décernée à",
+      "issuer": "Délivrée par",
+      "issued": "Délivrée le",
+      "expires": "Expire le",
+      "revokedReason": "Motif",
+      "code": "Code",
+      "qrAlt": "QR code vers cette page de vérification",
+      "addToLinkedIn": "Ajouter à mon profil LinkedIn",
+      "state": {
+        "valid": {
+          "title": "Attestation valide",
+          "body": "La signature correspond et cette attestation n'a pas été révoquée."
+        },
+        "revoked": {
+          "title": "Attestation révoquée",
+          "body": "L'émetteur a révoqué cette attestation. Elle ne doit plus être prise en compte."
+        },
+        "expired": {
+          "title": "Attestation expirée",
+          "body": "Cette attestation était valide mais sa date d'expiration est dépassée."
+        },
+        "tampered": {
+          "title": "Échec de la vérification",
+          "body": "La signature ne correspond pas aux données de l'attestation. Ne lui faites pas confiance."
+        },
+        "not_found": {
+          "title": "Attestation introuvable",
+          "body": "Aucune attestation ne correspond à ce code. Vérifiez le code et réessayez."
+        }
+      }
     }
   }
 }
