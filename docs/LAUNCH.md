@@ -4,7 +4,7 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 ## 1. Infrastructure
 
-- [ ] Create a **production** Supabase project (paid tier, daily backups + PITR). Link CLI, `supabase db push`, `pnpm db:test` against a staging copy first.
+- [~] Production Supabase project: the existing `Carrera` project (`xupdmbhfxkrtlerwzsqb`, eu-west-2) is the production target; all 42 migrations are applied. Still to do: upgrade the organization to Pro for backups + PITR, delete leftover e2e users/rows (numbers 699000xxx, 'E2E' content), and generated secrets are in the gitignored `.env.production.local` (copy to Vercel).
 - [ ] Run a **backup restore drill** into a scratch project and record the result in RUNBOOK.
 - [ ] Vercel Pro project, production env vars (table below), custom domain, HTTPS + HSTS check.
 - [ ] Email: Resend domain with SPF, DKIM, DMARC; set Supabase SMTP and `site_url`.
@@ -14,7 +14,7 @@ Everything below needs an account, dashboard or decision that only the owner has
 ## 2. Auth
 
 - [ ] `pnpm seed:admin` with your own `ADMIN_EMAIL` (kept blank in the repo on purpose).
-- [ ] Remove every `[auth.sms.test_otp]` number from `supabase/config.toml` and push config.
+- [x] Test OTP numbers removed from `supabase/config.toml` and pushed (2026-12-21). Consequence: e2e sign-in no longer works against this project; run e2e against a separate staging project.
 - [ ] Real SMS provider, Turnstile keys, Google OAuth credentials.
 
 ## 3. Payments and AI
