@@ -1,0 +1,7 @@
+.next
+node_modules
+pnpm-lock.yaml
+coverage
+supabase/.temp
+src/types/database.types.ts
+docs/MASTER_SPEC.md
