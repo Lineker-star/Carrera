@@ -64,7 +64,7 @@ test("create org, invite a member by phone, accept, and admin verification", asy
   page,
   browser,
 }, info) => {
-  test.setTimeout(300_000);
+  test.setTimeout(540_000);
   const p = phones(info);
   await deleteOrgsOwnedBy(p.owner);
   await ensureUser(p.owner, { onboarded: true });

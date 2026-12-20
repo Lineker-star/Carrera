@@ -47,6 +47,10 @@ export default async function OrderPage({
       .maybeSingle();
     nextHref = data ? `/learn/${data.slug}` : "/learn";
     retryHref = data ? `/courses/${data.slug}` : "/learn";
+  } else if (order.product?.kind === "gig_milestone") {
+    const quoteId = (order.metadata as { quote_id?: string } | null)?.quote_id;
+    nextHref = quoteId ? `/gigs/quotes/${quoteId}` : "/gigs/quotes";
+    retryHref = nextHref;
   } else if (order.product?.kind === "subscription") {
     nextHref = "/assistant";
     retryHref = "/plus";

@@ -5,6 +5,7 @@ import {
   Briefcase,
   Home,
   IdCard,
+  Hammer,
   Users,
   Sparkles,
   UserRound,
@@ -15,13 +16,21 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export type AppNavKey =
-  "home" | "learn" | "jobs" | "network" | "assistant" | "passport" | "me";
+  | "home"
+  | "learn"
+  | "jobs"
+  | "network"
+  | "gigs"
+  | "assistant"
+  | "passport"
+  | "me";
 
 export const appNav: { key: AppNavKey; href: string; icon: LucideIcon }[] = [
   { key: "home", href: "/dashboard", icon: Home },
   { key: "learn", href: "/learn", icon: BookOpen },
   { key: "jobs", href: "/jobs", icon: Briefcase },
   { key: "network", href: "/network", icon: Users },
+  { key: "gigs", href: "/gigs", icon: Hammer },
   { key: "assistant", href: "/assistant", icon: Sparkles },
   { key: "passport", href: "/passport", icon: IdCard },
   { key: "me", href: "/settings", icon: UserRound },
@@ -108,7 +117,8 @@ export type AdminNavKey =
   | "reports"
   | "ai"
   | "payments"
-  | "payouts";
+  | "payouts"
+  | "disputes";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "overview", href: "/admin" },
@@ -120,6 +130,7 @@ export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "ai", href: "/admin/ai" },
   { key: "payments", href: "/admin/payments" },
   { key: "payouts", href: "/admin/payouts" },
+  { key: "disputes", href: "/admin/disputes" },
   { key: "content", href: "/admin/content" },
   { key: "flags", href: "/admin/flags" },
   { key: "audit", href: "/admin/audit" },

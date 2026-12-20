@@ -1487,6 +1487,215 @@ export type Database = {
         }
         Relationships: []
       }
+      gig_listings: {
+        Row: {
+          base_price_minor: number
+          category: string
+          city: string | null
+          created_at: string
+          currency: string
+          deleted_at: string | null
+          description: string
+          id: string
+          status: string
+          title: string
+          updated_at: string
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_price_minor: number
+          category: string
+          city?: string | null
+          created_at?: string
+          currency?: string
+          deleted_at?: string | null
+          description?: string
+          id?: string
+          status?: string
+          title: string
+          updated_at?: string
+          worker_id: string
+        }
+        Update: {
+          base_price_minor?: number
+          category?: string
+          city?: string | null
+          created_at?: string
+          currency?: string
+          deleted_at?: string | null
+          description?: string
+          id?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          worker_id?: string
+        }
+        Relationships: []
+      }
+      gig_milestones: {
+        Row: {
+          amount_minor: number
+          created_at: string
+          delivered_at: string | null
+          delivery_note: string | null
+          dispute_reason: string | null
+          funded_at: string | null
+          id: string
+          order_id: string | null
+          position: number
+          quote_id: string
+          released_at: string | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_minor: number
+          created_at?: string
+          delivered_at?: string | null
+          delivery_note?: string | null
+          dispute_reason?: string | null
+          funded_at?: string | null
+          id?: string
+          order_id?: string | null
+          position: number
+          quote_id: string
+          released_at?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          amount_minor?: number
+          created_at?: string
+          delivered_at?: string | null
+          delivery_note?: string | null
+          dispute_reason?: string | null
+          funded_at?: string | null
+          id?: string
+          order_id?: string | null
+          position?: number
+          quote_id?: string
+          released_at?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gig_milestones_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gig_milestones_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "gig_quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gig_quotes: {
+        Row: {
+          accepted_at: string | null
+          brief: string
+          client_id: string
+          completed_at: string | null
+          created_at: string
+          currency: string
+          delivery_days: number | null
+          id: string
+          listing_id: string
+          note: string | null
+          quoted_at: string | null
+          status: string
+          total_minor: number | null
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          brief: string
+          client_id: string
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          delivery_days?: number | null
+          id?: string
+          listing_id: string
+          note?: string | null
+          quoted_at?: string | null
+          status?: string
+          total_minor?: number | null
+          worker_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          brief?: string
+          client_id?: string
+          completed_at?: string | null
+          created_at?: string
+          currency?: string
+          delivery_days?: number | null
+          id?: string
+          listing_id?: string
+          note?: string | null
+          quoted_at?: string | null
+          status?: string
+          total_minor?: number | null
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gig_quotes_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "gig_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gig_reviews: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          quote_id: string
+          rating: number
+          reviewee_id: string
+          reviewer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          quote_id: string
+          rating: number
+          reviewee_id: string
+          reviewer_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          quote_id?: string
+          rating?: number
+          reviewee_id?: string
+          reviewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gig_reviews_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "gig_quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_members: {
         Row: {
           group_id: string
@@ -3573,6 +3782,10 @@ export type Database = {
         Returns: string
       }
       assignment_course: { Args: { p_assignment: string }; Returns: string }
+      auto_release_gig_milestones: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       block_user: { Args: { p_user: string }; Returns: undefined }
       bulk_reject: {
         Args: { p_apps: string[]; p_message: string }
@@ -3584,6 +3797,7 @@ export type Database = {
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
       cancel_event: { Args: { p_event: string }; Returns: undefined }
+      cancel_gig_quote: { Args: { p_quote: string }; Returns: undefined }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
       claim_analytics_events: {
         Args: { p_limit?: number }
@@ -3762,9 +3976,22 @@ export type Database = {
         Returns: undefined
       }
       delete_comment: { Args: { p_comment: string }; Returns: undefined }
+      delete_gig_listing: { Args: { p_id: string }; Returns: undefined }
       delete_post: { Args: { p_post: string }; Returns: undefined }
       delete_question_content: {
         Args: { p_id: string; p_kind: string }
+        Returns: undefined
+      }
+      deliver_gig_milestone: {
+        Args: { p_milestone: string; p_note: string }
+        Returns: undefined
+      }
+      dispute_gig_milestone: {
+        Args: { p_milestone: string; p_reason: string }
+        Returns: undefined
+      }
+      do_release_milestone: {
+        Args: { p_milestone: string; p_reason: string }
         Returns: undefined
       }
       embedding_failed: {
@@ -3801,6 +4028,8 @@ export type Database = {
         Args: { p_before?: string; p_group?: string; p_scope?: string }
         Returns: Json
       }
+      get_gig: { Args: { p_id: string }; Returns: Json }
+      get_gig_quote: { Args: { p_id: string }; Returns: Json }
       get_invite_preview: {
         Args: { p_token: string }
         Returns: {
@@ -3816,6 +4045,7 @@ export type Database = {
       get_public_job: { Args: { p_id: string }; Returns: Json }
       get_public_profile: { Args: { p_handle: string }; Returns: Json }
       get_question: { Args: { p_id: string }; Returns: Json }
+      gig_fee_bps: { Args: Record<PropertyKey, never>; Returns: number }
       grade_submission: {
         Args: { p_feedback: string; p_grade: number; p_submission: string }
         Returns: Json
@@ -3891,9 +4121,15 @@ export type Database = {
           workplace: Database["public"]["Enums"]["workplace_type"]
         }[]
       }
+      leave_gig_review: {
+        Args: { p_body: string; p_quote: string; p_rating: number }
+        Returns: undefined
+      }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
       list_events: { Args: { p_past?: boolean }; Returns: Json }
+      list_gig_disputes: { Args: Record<PropertyKey, never>; Returns: Json }
+      list_gigs: { Args: { p_category?: string; p_q?: string }; Returns: Json }
       list_groups: { Args: Record<PropertyKey, never>; Returns: Json }
       list_mentors: { Args: { p_q?: string }; Returns: Json }
       list_questions: { Args: { p_q?: string }; Returns: Json }
@@ -3981,6 +4217,8 @@ export type Database = {
         }[]
       }
       my_earnings: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_gig_listings: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_gig_quotes: { Args: Record<PropertyKey, never>; Returns: Json }
       my_job_matches: {
         Args: { p_ids: string[] }
         Returns: {
@@ -4088,6 +4326,10 @@ export type Database = {
         Args: { p_app: string; p_rating: number }
         Returns: undefined
       }
+      release_gig_milestone: {
+        Args: { p_milestone: string }
+        Returns: undefined
+      }
       remove_connection: { Args: { p_user: string }; Returns: undefined }
       report_content: {
         Args: {
@@ -4116,6 +4358,10 @@ export type Database = {
         Returns: string
       }
       request_connection: { Args: { p_user: string }; Returns: string }
+      request_gig_quote: {
+        Args: { p_brief: string; p_listing: string }
+        Returns: string
+      }
       request_payout: {
         Args: { p_amount: number; p_destination: string; p_method: string }
         Returns: string
@@ -4130,6 +4376,10 @@ export type Database = {
         Returns: string
       }
       require_user: { Args: Record<PropertyKey, never>; Returns: string }
+      resolve_gig_dispute: {
+        Args: { p_action: string; p_milestone: string; p_note: string }
+        Returns: undefined
+      }
       resolve_report: {
         Args: {
           p_dismiss: boolean
@@ -4141,6 +4391,10 @@ export type Database = {
       }
       respond_connection: {
         Args: { p_accept: boolean; p_user: string }
+        Returns: undefined
+      }
+      respond_gig_quote: {
+        Args: { p_accept: boolean; p_quote: string }
         Returns: undefined
       }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
@@ -4163,6 +4417,18 @@ export type Database = {
       rsvp_event: {
         Args: { p_event: string; p_status: string }
         Returns: undefined
+      }
+      save_gig_listing: {
+        Args: {
+          p_category: string
+          p_city: string
+          p_description: string
+          p_id: string
+          p_price: number
+          p_status: string
+          p_title: string
+        }
+        Returns: string
       }
       save_lesson_position: {
         Args: { p_lesson: string; p_sec: number }
@@ -4357,6 +4623,15 @@ export type Database = {
         Args: { p_course: string }
         Returns: undefined
       }
+      submit_gig_quote: {
+        Args: {
+          p_days: number
+          p_milestones: Json
+          p_note: string
+          p_quote: string
+        }
+        Returns: undefined
+      }
       submit_job: {
         Args: { p_job: string }
         Returns: Database["public"]["Enums"]["job_status"]
@@ -4413,6 +4688,7 @@ export type Database = {
         }[]
       }
       withdraw_application: { Args: { p_app: string }; Returns: undefined }
+      worker_rating: { Args: { p_user: string }; Returns: Json }
       write_audit_log: {
         Args: {
           p_action: string

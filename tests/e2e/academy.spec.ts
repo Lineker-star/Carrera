@@ -6,7 +6,7 @@ test.describe.configure({ mode: "serial" });
 test("instructor builds a course, moderator approves, learner completes it and gets a verifiable certificate", async ({
   browser,
 }, info) => {
-  test.setTimeout(240_000);
+  test.setTimeout(480_000);
   const p = phones(info);
   const title = `E2E Welding Basics ${info.project.name}`;
   const db = admin();

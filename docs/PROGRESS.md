@@ -1,5 +1,13 @@
 # Progress
 
+## Phase 12 — Gigs marketplace — 2026-12-21
+
+**Status:** complete in staging.
+
+- Migration 0039: service listings, quote requests, quotes with up to 5 milestones, escrow-style milestone payments through the existing orders pipeline (new product kind `gig_milestone`, ledger account `platform_escrow`), release with 10% commission into the worker's existing earnings account (payouts unchanged), delivery, disputes resolved by finance, 7-day auto-release (pg_cron), reviews with rating aggregates.
+- UI: `/gigs` (browse, listing detail, quotes and jobs, my listings), `/admin/disputes`; checkout and order pages handle milestones.
+- Tests: pgTAP `gigs.test.sql` (20, includes ledger balance), Playwright `gigs.spec.ts` (two users, mock mobile money, axe).
+
 ## Phase 11 — Workforce Network — 2026-12-21
 
 **Status:** complete in staging.

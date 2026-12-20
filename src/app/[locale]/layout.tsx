@@ -91,6 +91,7 @@ export default async function LocaleLayout({
     ),
     notifications: all.notifications,
     network: all.network,
+    gigs: all.gigs,
     messages: all.messages,
     errorPage: all.errorPage,
     consent: all.consent,

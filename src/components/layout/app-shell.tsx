@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
-import { Users } from "lucide-react";
+import { Hammer, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { MessagesLink } from "./messages-link";
@@ -55,6 +55,13 @@ export function AppShell({
               className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted md:hidden"
             >
               <Users className="size-5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/gigs"
+              aria-label={t("gigs")}
+              className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted md:hidden"
+            >
+              <Hammer className="size-5" aria-hidden="true" />
             </Link>
             <MessagesLink unread={messageUnread} userId={userId} />
             <NotificationBell unread={unread} userId={userId} locale={locale} />

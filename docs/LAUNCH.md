@@ -25,6 +25,7 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 ## 4. Legal
 
+- [ ] Confirm the gig commission (10%) and 7-day auto-release window; finance sends gig refunds manually through the provider dashboard.
 - [ ] Lawyer review of the five drafts in `messages/*.json` (`legal.*`); then bump `LEGAL_VERSION` in `src/lib/legal.ts` so users re-consent.
 - [ ] Set `NEXT_PUBLIC_SUPPORT_EMAIL`.
 

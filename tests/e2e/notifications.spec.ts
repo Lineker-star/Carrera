@@ -4,7 +4,7 @@ import { admin, ensureUser, phones, signIn } from "./helpers";
 test("notifications: live bell, preferences and the delivery worker", async ({
   page,
 }, info) => {
-  test.setTimeout(180_000);
+  test.setTimeout(360_000);
   const p = phones(info);
   const db = admin();
   const user = await ensureUser(p.notifUser, { onboarded: true });

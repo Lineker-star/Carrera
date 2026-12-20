@@ -358,3 +358,7 @@ A `loading.tsx` makes Next stream the shell before the page resolves, which comm
 ## D-087 — Legal drafts, consent log and support email (Phase 10)
 
 Legal texts are bundled as i18n content and labelled "draft for legal review"; no policy terms were invented beyond what the product does. Acceptance of terms and privacy is required in onboarding and recorded per `LEGAL_VERSION` in the append-only `consents` table; marketing consent is a separate opt-in. Users onboarded before this have no rows (owner can bump the version to force re-consent). Contact address comes from `NEXT_PUBLIC_SUPPORT_EMAIL` so none is hard-coded.
+
+## D-088 — Gig escrow design (Phase 12)
+
+Milestone payments reuse orders, providers and the ledger. A funded milestone credits `platform_escrow`; releasing it debits escrow, credits the worker's `instructor:<id>` account (90%) and `platform_revenue` (10%, `gig_fee_bps`). The worker withdraws through the existing payout flow. Delivered work is auto-released after 7 days (pg_cron hourly). Disputes freeze a milestone until finance releases it or refunds the client; a refund is recorded in the ledger and must be sent to the client by finance through the provider dashboard (provider refund APIs are not integrated). Milestone products are hidden from everyone except the paying client. Commission and the 7-day window are owner-tunable constants; confirm them before launch.

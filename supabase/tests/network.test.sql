@@ -21,7 +21,7 @@ select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-0000000
 select is(public.request_connection('b0000000-0000-0000-0000-00000000000b'), 'pending', 'connection request is pending');
 select throws_ok($$select public.request_connection('b0000000-0000-0000-0000-00000000000a')$$, 'P0001', null, 'cannot connect to yourself');
 select ok(not public.can_message('b0000000-0000-0000-0000-00000000000a', 'b0000000-0000-0000-0000-00000000000b'), 'pending connection cannot message');
-select is(jsonb_array_length(public.search_people('Bob')), 1, 'search finds public profiles');
+select is(jsonb_array_length(public.search_people('Bob Net')), 1, 'search finds public profiles');
 select is(jsonb_array_length(public.search_people('Carl')), 0, 'search hides non-public profiles');
 
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
@@ -33,21 +33,21 @@ select ok(public.can_message('b0000000-0000-0000-0000-00000000000a', 'b0000000-0
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
 select ok(public.create_post('Hello network') is not null, 'create post');
 select throws_ok($$select public.create_post('   ')$$, 'P0001', null, 'blank post rejected');
-select is(jsonb_array_length(public.get_feed('all')), 1, 'feed shows the post');
+select is((select count(*)::int from jsonb_array_elements(public.get_feed('all')) e where e ->> 'author_id' = 'b0000000-0000-0000-0000-00000000000a'), 1, 'feed shows the post');
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
-select is(jsonb_array_length(public.get_feed('following')), 1, 'connections appear in the following feed');
-select ok(public.toggle_like((select id from public.posts limit 1)), 'like a post');
-select ok(public.add_comment((select id from public.posts limit 1), 'Nice') is not null, 'comment on a post');
-select throws_ok($$select public.delete_post((select id from public.posts limit 1))$$, 'P0001', null, 'only author deletes a post');
+select is((select count(*)::int from jsonb_array_elements(public.get_feed('following')) e where e ->> 'author_id' = 'b0000000-0000-0000-0000-00000000000a'), 1, 'connections appear in the following feed');
+select ok(public.toggle_like((select id from public.posts where body = 'Hello network')), 'like a post');
+select ok(public.add_comment((select id from public.posts where body = 'Hello network'), 'Nice') is not null, 'comment on a post');
+select throws_ok($$select public.delete_post((select id from public.posts where body = 'Hello network'))$$, 'P0001', null, 'only author deletes a post');
 
 -- blocking hides content
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
-select is(jsonb_array_length(public.get_feed('following')), 0, 'stranger sees nothing in the following feed');
+select is((select count(*)::int from jsonb_array_elements(public.get_feed('following')) e where e ->> 'author_id' = 'b0000000-0000-0000-0000-00000000000a'), 0, 'stranger sees nothing in the following feed');
 reset role;
 insert into public.user_blocks (blocker_id, blocked_id) values ('b0000000-0000-0000-0000-00000000000c', 'b0000000-0000-0000-0000-00000000000a');
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
-select is(jsonb_array_length(public.get_feed('all')), 0, 'blocked author is hidden');
+select is((select count(*)::int from jsonb_array_elements(public.get_feed('all')) e where e ->> 'author_id' = 'b0000000-0000-0000-0000-00000000000a'), 0, 'blocked author is hidden');
 
 -- groups, events
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
@@ -56,11 +56,11 @@ select throws_ok($$select public.create_event('Meetup', '', 'online', null, 'htt
   'P0001', null, 'events must be in the future');
 select ok(public.create_event('Meetup', '', 'online', null, 'https://example.com', now() + interval '2 days', null, 1, null) is not null, 'create event');
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
-select throws_ok($$select public.rsvp_event((select id from public.events limit 1), 'going')$$, 'P0001', null, 'capacity is enforced');
+select throws_ok($$select public.rsvp_event((select id from public.events where title = 'Meetup'), 'going')$$, 'P0001', null, 'capacity is enforced');
 
 -- Q&A
 select ok(public.ask_question('How do I write a CV?', 'Help') is not null, 'ask a question');
-select ok(public.answer_question((select id from public.questions limit 1), 'Keep it short') is not null, 'answer a question');
+select ok(public.answer_question((select id from public.questions where title = 'How do I write a CV?'), 'Keep it short') is not null, 'answer a question');
 
 -- mentorship
 select lives_ok($$select public.save_mentor_profile('Senior engineer', 'bio', array['react'], array['en'], true)$$, 'become a mentor');
