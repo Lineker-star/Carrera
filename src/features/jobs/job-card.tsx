@@ -27,6 +27,7 @@ export type JobCardData = {
     semantic: boolean;
   } | null;
   status?: string;
+  featured?: boolean;
 };
 
 export async function JobCard({
@@ -67,6 +68,11 @@ export async function JobCard({
     <li className="rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
+          {job.featured ? (
+            <p className="mb-1 inline-block rounded-full bg-highlight/20 px-2 py-0.5 text-xs font-semibold text-foreground">
+              {t("featured")}
+            </p>
+          ) : null}
           <h2 className="text-lg font-semibold">
             <Link href={`/j/${job.id}`} className="hover:underline">
               {job.title}

@@ -84,6 +84,12 @@ export default async function LocaleLayout({
         ([k]) => k !== "admin",
       ),
     ),
+    // only the checkout, order status, payout and finance forms run on the client
+    payments: Object.fromEntries(
+      Object.entries(all.payments as Record<string, unknown>).filter(
+        ([k]) => !["orders", "plus", "billing", "featured"].includes(k),
+      ),
+    ),
     // job search/detail/org pages are server-rendered
     jobs: Object.fromEntries(
       Object.entries(all.jobs as Record<string, unknown>).filter(

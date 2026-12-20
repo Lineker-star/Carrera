@@ -92,7 +92,8 @@ export function BottomNav() {
   );
 }
 
-export type AdminNavKey = "orgs" | "courses" | "jobsQueue" | "reports" | "ai";
+export type AdminNavKey =
+  "orgs" | "courses" | "jobsQueue" | "reports" | "ai" | "payments" | "payouts";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "orgs", href: "/admin/orgs" },
@@ -100,6 +101,8 @@ export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "jobsQueue", href: "/admin/jobs" },
   { key: "reports", href: "/admin/reports" },
   { key: "ai", href: "/admin/ai" },
+  { key: "payments", href: "/admin/payments" },
+  { key: "payouts", href: "/admin/payouts" },
 ];
 
 export function AdminNav() {

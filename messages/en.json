@@ -40,7 +40,8 @@
     "flags": "Feature flags",
     "notifications": "Notifications",
     "notificationsUnread": "Notifications, {count} unread",
-    "assistant": "Assistant"
+    "assistant": "Assistant",
+    "payouts": "Payouts"
   },
   "brand": {
     "verified": "Verified",
@@ -262,10 +263,15 @@
         "instructor": "Instructor",
         "member": "Member"
       }
+    },
+    "billing": {
+      "title": "Billing",
+      "plus": "Carrera Plus",
+      "orders": "My orders and receipts"
     }
   },
   "errors": {
-    "invalid_phone": "Enter a valid phone number.",
+    "invalid_phone": "Enter a valid MTN or Orange Cameroon number.",
     "invalid_email": "Enter a valid email address.",
     "invalid_code": "That code is not correct.",
     "code_expired": "That code has expired. Request a new one.",
@@ -340,7 +346,15 @@
     "ai_budget_reached": "The AI assistant is paused for this month.",
     "ai_quota_reached": "You have reached today's AI limit.",
     "ai_failed": "The AI could not answer. Please try again.",
-    "cv_unreadable": "We could not read any text in this file. Try a text-based PDF or a DOCX."
+    "cv_unreadable": "We could not read any text in this file. Try a text-based PDF or a DOCX.",
+    "phone_operator_mismatch": "This number does not belong to the selected operator.",
+    "payment_channel_unavailable": "This payment method is not available right now.",
+    "payment_provider_error": "The payment provider did not respond. No money was taken. Please try again.",
+    "payment_limit": "Too many pending payments. Wait a few minutes and try again.",
+    "already_enrolled": "You are already enrolled in this course.",
+    "payout_too_small": "The minimum payout is 5,000 XAF.",
+    "insufficient_balance": "This is more than your available balance.",
+    "reference_required": "Enter the mobile money transaction reference."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -444,7 +458,8 @@
       "credentials": "Credentials",
       "cohorts": "Cohorts",
       "jobs": "Jobs",
-      "talent": "Talent"
+      "talent": "Talent",
+      "billing": "Billing"
     },
     "create": {
       "title": "Create an organization",
@@ -847,7 +862,8 @@
         "published": "Published",
         "archived": "Archived",
         "rejected": "Rejected"
-      }
+      },
+      "buy": "Buy for {price}"
     },
     "reviews": {
       "yourRating": "Your rating",
@@ -1046,7 +1062,8 @@
       "grade": "Grade (max {max})",
       "feedback": "Feedback",
       "saveGrade": "Save grade",
-      "graded": "Grade saved."
+      "graded": "Grade saved.",
+      "earnings": "Earnings and payouts"
     },
     "admin": {
       "title": "Course review",
@@ -1503,7 +1520,8 @@
     "sections": "Job sections",
     "matchExplain": "{matched} of {total} skills match",
     "matchPartial": "{count} to level up",
-    "matchSemantic": "similar to your profile"
+    "matchSemantic": "similar to your profile",
+    "featured": "Featured"
   },
   "notifications": {
     "title": "Notifications",
@@ -1653,6 +1671,157 @@
       "byFeature": "By feature",
       "byModel": "By model",
       "name": "Name"
+    }
+  },
+  "payments": {
+    "checkout": {
+      "title": "Checkout",
+      "summary": "Order summary",
+      "method": "Payment method",
+      "channels": {
+        "mtn_momo": "MTN Mobile Money",
+        "orange_money": "Orange Money",
+        "card": "Card"
+      },
+      "phone": "Mobile money number",
+      "phoneHelp": "You will receive a prompt on this phone to approve the payment.",
+      "phoneInvalid": "Enter a valid Cameroon mobile number.",
+      "phoneMismatch": "This number is not an {operator} number.",
+      "cardHelp": "You will be redirected to a secure page to enter your card details.",
+      "pay": "Pay {amount}",
+      "starting": "Starting payment…",
+      "secure": "Payments are processed by our payment partner. Carrera never sees your PIN or card number.",
+      "notLive": "Payments are not open yet. Please check back soon.",
+      "noChannels": "No payment method is available right now. Please try again later.",
+      "myOrders": "My orders"
+    },
+    "order": {
+      "title": "Order",
+      "status": {
+        "pending": "Pending",
+        "succeeded": "Paid",
+        "failed": "Failed",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "pendingTitle": "Waiting for your confirmation",
+      "pendingMomo": "Approve the payment on your phone {phone}. This page updates by itself.",
+      "pendingCard": "Complete the payment on the secure page. This page updates by itself.",
+      "slowTitle": "Still waiting",
+      "slowBody": "We have not received confirmation yet. If you approved the payment, it will be applied automatically and you will be notified. You can also check again.",
+      "checkNow": "Check now",
+      "cancel": "Cancel payment",
+      "successTitle": "Payment received",
+      "successBody": "Thank you. Your purchase is active and your receipt is ready.",
+      "continue": "Continue",
+      "downloadReceipt": "Download receipt (PDF)",
+      "failedTitle": "Payment not completed",
+      "cancelledTitle": "Payment cancelled",
+      "failedBody": "No money was taken. You can try again.",
+      "tryAgain": "Try again",
+      "item": "Item",
+      "amount": "Amount",
+      "date": "Date",
+      "receiptNo": "Receipt no.",
+      "allOrders": "All my orders"
+    },
+    "orders": {
+      "title": "My orders",
+      "empty": "You have no orders yet."
+    },
+    "plus": {
+      "title": "Carrera Plus",
+      "intro": "More AI help, more visibility, and professional CV tools.",
+      "perMonth": "/ month",
+      "benefits": {
+        "ai": "10 times more AI assistant messages every day (300 instead of 30)",
+        "visibility": "Priority visibility with employers who search for talent",
+        "cv": "Early access to new CV templates and tools"
+      },
+      "subscribe": "Subscribe",
+      "extend": "Add one more month",
+      "active": "Your Plus plan is active until {date}.",
+      "soon": "Subscriptions open soon."
+    },
+    "earnings": {
+      "title": "Earnings and payouts",
+      "intro": "You earn 70% of every course sale. Request a payout to your mobile money account; finance approves and sends it manually.",
+      "back": "Back to studio",
+      "stats": {
+        "available": "Available",
+        "pending": "Payout in progress",
+        "paidOut": "Paid out",
+        "lifetime": "Total earned"
+      },
+      "requestTitle": "Request a payout",
+      "amount": "Amount (XAF)",
+      "method": "Method",
+      "phone": "Mobile money number",
+      "minimum": "Minimum payout: 5,000 XAF.",
+      "submit": "Request payout",
+      "requested": "Payout requested. Finance will review it.",
+      "payouts": "Payout requests",
+      "noPayouts": "No payout requests yet.",
+      "status": {
+        "requested": "Requested",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "paid": "Paid"
+      },
+      "ledger": "Earnings ledger",
+      "noEntries": "No earnings yet. Your share appears here after each sale."
+    },
+    "billing": {
+      "title": "Billing",
+      "creditsTitle": "Job credits",
+      "creditsHint": "Your organization can keep {free} jobs open for free. Each extra job uses one credit.",
+      "packs": "Buy job credits",
+      "buy": "Buy",
+      "soon": "Purchases open soon.",
+      "history": "Payment history",
+      "empty": "No payments yet."
+    },
+    "featured": {
+      "cta": "Feature this job",
+      "extend": "Extend featured period",
+      "until": "Featured until {date}"
+    },
+    "admin": {
+      "title": "Payments",
+      "intro": "Orders, ledger and reconciliation for the last 30 days.",
+      "reconcile": "Reconcile pending",
+      "reconciled": "Checked {checked}, settled {settled}.",
+      "liveLabel": "Payments are",
+      "liveOn": "live",
+      "liveOff": "off",
+      "switchOn": "Switch payments on",
+      "switchOff": "Switch payments off",
+      "kpi": {
+        "gross": "Gross sales",
+        "fees": "Provider fees",
+        "platformRevenue": "Platform revenue",
+        "instructorLiability": "Owed to instructors",
+        "pendingPayouts": "Payouts in progress"
+      },
+      "ledgerBalanced": "Ledger balanced: debits {debits} = credits {credits}.",
+      "ledgerUnbalanced": "Ledger unbalanced: {count} orders need attention.",
+      "unprocessed": "{count} webhook events not processed",
+      "orders": "Recent orders",
+      "cols": {
+        "date": "Date",
+        "item": "Item",
+        "amount": "Amount",
+        "provider": "Provider",
+        "status": "Status"
+      },
+      "payoutsTitle": "Payout requests",
+      "payoutsIntro": "Approve a request, send the money by mobile money, then mark it paid with the transaction reference.",
+      "noPayouts": "No payout requests.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "markPaid": "Mark as paid",
+      "note": "Note",
+      "payoutRef": "Transaction reference"
     }
   }
 }

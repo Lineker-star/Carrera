@@ -44,6 +44,23 @@ const serverSchema = z.object({
   OPENAI_API_KEY: z.string().min(1).optional(),
   /** Shared secret for scheduled routes such as /api/cron/embeddings. */
   CRON_SECRET: z.string().min(16).optional(),
+  /** Primary payment provider. `mock` is an offline sandbox for tests; refused in production. */
+  PAYMENT_PROVIDER: z.enum(["notchpay", "campay", "mock"]).optional(),
+  /** Used when the primary provider refuses to start a payment. */
+  PAYMENT_FALLBACK_PROVIDER: z.enum(["notchpay", "campay"]).optional(),
+  NOTCHPAY_PUBLIC_KEY: z.string().min(1).optional(),
+  /** Notch Pay webhook hash key (Business suite > Settings > API keys). */
+  NOTCHPAY_WEBHOOK_SECRET: z.string().min(8).optional(),
+  CAMPAY_USERNAME: z.string().min(1).optional(),
+  CAMPAY_PASSWORD: z.string().min(1).optional(),
+  CAMPAY_BASE_URL: z.url().default("https://demo.campay.net"),
+  CAMPAY_WEBHOOK_KEY: z.string().min(8).optional(),
+  /** Shared secret that signs sandbox webhooks of the mock provider. */
+  MOCK_WEBHOOK_SECRET: z.string().min(16).optional(),
+  /** Estimated provider fee in basis points, recorded on the ledger when the provider does not report one. */
+  PAYMENT_FEE_BPS: z.coerce.number().int().min(0).max(1000).default(200),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  EMAIL_FROM: z.string().min(3).default("Carrera <noreply@carrera.africa>"),
 });
 
 export type PublicEnv = z.infer<typeof publicSchema>;

@@ -1306,12 +1306,14 @@ export type Database = {
           city: string | null
           country_code: string
           created_at: string
+          credit_spent: boolean
           currency: string
           description: string
           education_level: string | null
           embedding: string | null
           experience_level: string | null
           expires_at: string | null
+          featured_until: string | null
           id: string
           languages: string[]
           openings: number
@@ -1345,12 +1347,14 @@ export type Database = {
           city?: string | null
           country_code?: string
           created_at?: string
+          credit_spent?: boolean
           currency?: string
           description?: string
           education_level?: string | null
           embedding?: string | null
           experience_level?: string | null
           expires_at?: string | null
+          featured_until?: string | null
           id?: string
           languages?: string[]
           openings?: number
@@ -1383,12 +1387,14 @@ export type Database = {
           city?: string | null
           country_code?: string
           created_at?: string
+          credit_spent?: boolean
           currency?: string
           description?: string
           education_level?: string | null
           embedding?: string | null
           experience_level?: string | null
           expires_at?: string | null
+          featured_until?: string | null
           id?: string
           languages?: string[]
           openings?: number
@@ -1420,6 +1426,58 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ledger_entries: {
+        Row: {
+          account: string
+          amount_minor: number
+          created_at: string
+          currency: string
+          direction: string
+          id: number
+          memo: string | null
+          order_id: string | null
+          payout_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          account: string
+          amount_minor: number
+          created_at?: string
+          currency: string
+          direction: string
+          id?: never
+          memo?: string | null
+          order_id?: string | null
+          payout_id?: string | null
+        }
+        Update: {
+          account?: string
+          amount_minor?: number
+          created_at?: string
+          currency?: string
+          direction?: string
+          id?: never
+          memo?: string | null
+          order_id?: string | null
+          payout_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ledger_entries_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ledger_payout_fk"
+            columns: ["payout_id"]
+            isOneToOne: false
+            referencedRelation: "payouts"
             referencedColumns: ["id"]
           },
         ]
@@ -1561,6 +1619,121 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      orders: {
+        Row: {
+          amount_minor: number
+          channel: string | null
+          created_at: string
+          currency: string
+          failure_reason: string | null
+          fee_minor: number
+          fulfilled_at: string | null
+          id: string
+          idempotency_key: string
+          metadata: NonNullable<Json>
+          org_id: string | null
+          paid_at: string | null
+          phone_masked: string | null
+          product_id: string
+          provider: string | null
+          provider_ref: string | null
+          receipt_emailed_at: string | null
+          receipt_no: string | null
+          status: Database["public"]["Enums"]["payment_status"]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_minor: number
+          channel?: string | null
+          created_at?: string
+          currency: string
+          failure_reason?: string | null
+          fee_minor?: number
+          fulfilled_at?: string | null
+          id?: string
+          idempotency_key: string
+          metadata?: NonNullable<Json>
+          org_id?: string | null
+          paid_at?: string | null
+          phone_masked?: string | null
+          product_id: string
+          provider?: string | null
+          provider_ref?: string | null
+          receipt_emailed_at?: string | null
+          receipt_no?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_minor?: number
+          channel?: string | null
+          created_at?: string
+          currency?: string
+          failure_reason?: string | null
+          fee_minor?: number
+          fulfilled_at?: string | null
+          id?: string
+          idempotency_key?: string
+          metadata?: NonNullable<Json>
+          org_id?: string | null
+          paid_at?: string | null
+          phone_masked?: string | null
+          product_id?: string
+          provider?: string | null
+          provider_ref?: string | null
+          receipt_emailed_at?: string | null
+          receipt_no?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_job_credits: {
+        Row: {
+          balance: number
+          org_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          org_id: string
+          updated_at?: string
+        }
+        Update: {
+          balance?: number
+          org_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_job_credits_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       organization_invites: {
         Row: {
@@ -1725,6 +1898,94 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_events: {
+        Row: {
+          event_id: string
+          id: string
+          order_id: string | null
+          payload: NonNullable<Json>
+          processed_at: string | null
+          provider: string
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          id?: string
+          order_id?: string | null
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          provider: string
+          received_at?: string
+        }
+        Update: {
+          event_id?: string
+          id?: string
+          order_id?: string | null
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          provider?: string
+          received_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payouts: {
+        Row: {
+          amount_minor: number
+          approved_by: string | null
+          created_at: string
+          currency: string
+          decided_at: string | null
+          destination: string
+          id: string
+          instructor_id: string
+          method: string
+          note: string | null
+          paid_at: string | null
+          payout_ref: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_minor: number
+          approved_by?: string | null
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          destination: string
+          id?: string
+          instructor_id: string
+          method: string
+          note?: string | null
+          paid_at?: string | null
+          payout_ref?: string | null
+          status?: string
+        }
+        Update: {
+          amount_minor?: number
+          approved_by?: string | null
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          destination?: string
+          id?: string
+          instructor_id?: string
+          method?: string
+          note?: string | null
+          paid_at?: string | null
+          payout_ref?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       platform_roles: {
         Row: {
           created_at: string
@@ -1784,6 +2045,49 @@ export type Database = {
           url?: string | null
           user_id?: string
           visibility?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          active: boolean
+          attributes: NonNullable<Json>
+          code: string
+          created_at: string
+          currency: string
+          id: string
+          kind: string
+          name: NonNullable<Json>
+          price_minor: number
+          ref_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          attributes?: NonNullable<Json>
+          code: string
+          created_at?: string
+          currency?: string
+          id?: string
+          kind: string
+          name: NonNullable<Json>
+          price_minor: number
+          ref_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          attributes?: NonNullable<Json>
+          code?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          kind?: string
+          name?: NonNullable<Json>
+          price_minor?: number
+          ref_id?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -2210,6 +2514,45 @@ export type Database = {
           },
         ]
       }
+      subscriptions: {
+        Row: {
+          created_at: string
+          current_period_end: string
+          id: string
+          last_order_id: string | null
+          plan: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          current_period_end: string
+          id?: string
+          last_order_id?: string | null
+          plan?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_period_end?: string
+          id?: string
+          last_order_id?: string | null
+          plan?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_last_order_id_fkey"
+            columns: ["last_order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       talent_invites: {
         Row: {
           created_at: string
@@ -2463,6 +2806,43 @@ export type Database = {
           type: Database["public"]["Enums"]["lesson_type"]
         }[]
       }
+      create_order: {
+        Args: {
+          p_key: string
+          p_meta?: Json
+          p_org?: string
+          p_product: string
+        }
+        Returns: {
+          amount_minor: number
+          channel: string | null
+          created_at: string
+          currency: string
+          failure_reason: string | null
+          fee_minor: number
+          fulfilled_at: string | null
+          id: string
+          idempotency_key: string
+          metadata: NonNullable<Json>
+          org_id: string | null
+          paid_at: string | null
+          phone_masked: string | null
+          product_id: string
+          provider: string | null
+          provider_ref: string | null
+          receipt_emailed_at: string | null
+          receipt_no: string | null
+          status: Database["public"]["Enums"]["payment_status"]
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       create_organization: {
         Args: {
           p_city?: string
@@ -2501,6 +2881,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      decide_payout: {
+        Args: {
+          p_action: string
+          p_note?: string
+          p_payout: string
+          p_ref?: string
+        }
+        Returns: undefined
+      }
       embedding_failed: {
         Args: { p_error: string; p_id: string; p_type: string }
         Returns: undefined
@@ -2519,6 +2908,16 @@ export type Database = {
       }
       enroll_in_course: { Args: { p_course: string }; Returns: string }
       expire_jobs: { Args: Record<PropertyKey, never>; Returns: number }
+      fail_order: {
+        Args: {
+          p_order: string
+          p_reason?: string
+          p_status: Database["public"]["Enums"]["payment_status"]
+        }
+        Returns: Json
+      }
+      finance_summary: { Args: { p_days?: number }; Returns: Json }
+      fulfil_order: { Args: { p_fee?: number; p_order: string }; Returns: Json }
       get_candidate: { Args: { p_app: string }; Returns: Json }
       get_invite_preview: {
         Args: { p_token: string }
@@ -2544,7 +2943,9 @@ export type Database = {
         }
         Returns: boolean
       }
+      has_plus: { Args: { p_user: string }; Returns: boolean }
       immutable_unaccent: { Args: { p: string }; Returns: string }
+      instructor_earnings: { Args: { p_user: string }; Returns: Json }
       invite_candidate: {
         Args: { p_job: string; p_user: string }
         Returns: undefined
@@ -2553,6 +2954,7 @@ export type Database = {
       is_applicant: { Args: { p_app: string }; Returns: boolean }
       is_course_staff: { Args: { p_course: string }; Returns: boolean }
       is_enrolled: { Args: { p_course: string }; Returns: boolean }
+      is_finance: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_org_member: { Args: { p_org: string }; Returns: boolean }
       is_platform: {
         Args: { role_name: Database["public"]["Enums"]["platform_role"] }
@@ -2669,6 +3071,7 @@ export type Database = {
           updated_at: string
         }[]
       }
+      my_earnings: { Args: Record<PropertyKey, never>; Returns: Json }
       my_job_matches: {
         Args: { p_ids: string[] }
         Returns: {
@@ -2771,6 +3174,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      request_payout: {
+        Args: { p_amount: number; p_destination: string; p_method: string }
+        Returns: string
+      }
       resolve_report: {
         Args: {
           p_dismiss: boolean
@@ -2870,6 +3277,7 @@ export type Database = {
         Returns: {
           city: string
           currency: string
+          featured: boolean
           id: string
           match_score: number
           org_id: string
@@ -2943,6 +3351,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_payments_live: { Args: { p_live: boolean }; Returns: undefined }
       skill_search_text: {
         Args: { p_aliases: string[]; p_name: Json }
         Returns: string
@@ -2971,6 +3380,14 @@ export type Database = {
         Returns: string
       }
       to_e164: { Args: { p: string }; Returns: string }
+      unbalanced_orders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          credits: number
+          debits: number
+          order_id: string
+        }[]
+      }
       verify_credential: {
         Args: { p_code: string }
         Returns: {

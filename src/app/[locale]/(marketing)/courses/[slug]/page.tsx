@@ -27,6 +27,7 @@ import {
   getOutline,
   getReviews,
 } from "@/server/queries/academy";
+import { getProductByCode, paymentsLive } from "@/server/queries/payments";
 
 const ICONS = {
   video: PlayCircle,
@@ -74,6 +75,10 @@ export default async function CoursePage({
   ]);
   const enrollment = user ? await getMyEnrollment(course.id, user.id) : null;
   const isPublished = course.status === "published";
+  const paidProductId =
+    course.price_minor > 0 && (await paymentsLive())
+      ? ((await getProductByCode(`course:${course.id}`))?.id ?? null)
+      : null;
   const url = `${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/courses/${course.slug}`;
   const skills = (course.course_skills ?? []).filter((s) => s.skills);
   const lessonsCount = outline.reduce((n, m) => n + m.lessons.length, 0);
@@ -173,7 +178,20 @@ export default async function CoursePage({
                 {enrollment.completed_at ? t("review") : t("continue")}
               </Link>
             ) : course.price_minor > 0 ? (
-              <p className="text-sm text-muted-foreground">{t("paidSoon")}</p>
+              paidProductId ? (
+                <Link
+                  href={
+                    user
+                      ? `/checkout/${paidProductId}`
+                      : `/sign-in?next=${encodeURIComponent(`/courses/${course.slug}`)}`
+                  }
+                  className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
+                >
+                  {user ? t("buy", { price }) : t("signInToEnroll")}
+                </Link>
+              ) : (
+                <p className="text-sm text-muted-foreground">{t("paidSoon")}</p>
+              )
             ) : (
               <EnrollButton
                 courseId={course.id}

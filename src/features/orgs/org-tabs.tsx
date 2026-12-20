@@ -20,7 +20,10 @@ export function OrgTabs({
     { key: "talent", href: `/org/${slug}/talent` },
     { key: "cohorts", href: `/org/${slug}/cohorts` },
     ...(canSettings
-      ? [{ key: "settings", href: `/org/${slug}/settings` }]
+      ? [
+          { key: "billing", href: `/org/${slug}/billing` },
+          { key: "settings", href: `/org/${slug}/settings` },
+        ]
       : []),
   ];
   return (

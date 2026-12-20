@@ -27,7 +27,7 @@ insert into public.quiz_answer_keys (question_id, answer) values
 
 -- anon -------------------------------------------------------------------
 set local role anon;
-select is((select count(*)::int from public.courses), 0, 'anon cannot see draft courses');
+select is((select count(*)::int from public.courses where slug = 'test-course'), 0, 'anon cannot see draft courses');
 select throws_ok($$select * from public.lessons$$, '42501', null, 'anon cannot read lessons');
 select throws_ok($$select * from public.quiz_answer_keys$$, '42501', null, 'anon cannot read answer keys');
 reset role;
@@ -35,7 +35,7 @@ reset role;
 -- instructor -----------------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"40000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
-select is((select count(*)::int from public.courses), 1, 'instructor sees own draft');
+select is((select count(*)::int from public.courses where slug = 'test-course'), 1, 'instructor sees own draft');
 select is((select count(*)::int from public.quiz_answer_keys), 2, 'instructor reads answer keys');
 select throws_ok($$update public.courses set status = 'published'$$, '42501', null, 'instructor cannot publish directly');
 select lives_ok($$update public.courses set subtitle = 'Sub'$$, 'instructor edits own course');
@@ -44,13 +44,13 @@ reset role;
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"40000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
 select lives_ok($$select public.submit_course_for_review('50000000-0000-0000-0000-000000000001')$$, 'instructor submits for review');
-select is((select status::text from public.courses), 'in_review', 'course is in review');
+select is((select status::text from public.courses where slug = 'test-course'), 'in_review', 'course is in review');
 reset role;
 
 -- other instructor ------------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"40000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
-select is((select count(*)::int from public.courses), 0, 'other users cannot see an in-review course');
+select is((select count(*)::int from public.courses where slug = 'test-course'), 0, 'other users cannot see an in-review course');
 select throws_ok($$select public.review_course('50000000-0000-0000-0000-000000000001', true, null)$$, '42501', null, 'non-staff cannot review');
 reset role;
 
@@ -65,7 +65,7 @@ select is((select count(*)::int from public.audit_logs where action = 'course.ap
 -- learner ------------------------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"40000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
-select is((select count(*)::int from public.courses), 1, 'learner sees the published course');
+select is((select count(*)::int from public.courses where slug = 'test-course'), 1, 'learner sees the published course');
 select is((select count(*)::int from public.lessons), 0, 'learner cannot read lessons before enrolling');
 select throws_ok($$select public.submit_quiz_attempt('53000000-0000-0000-0000-000000000001', '{}')$$, '42501', null, 'cannot take a quiz without enrolling');
 select lives_ok($$select public.enroll_in_course('50000000-0000-0000-0000-000000000001')$$, 'learner enrolls in a free course');

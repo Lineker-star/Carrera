@@ -34,6 +34,9 @@ const SETS = {
     jSeeker: "699000032",
     aiUser: "699000033",
     aiAdmin: "699000034",
+    payBuyer: "699000035",
+    payInstructor: "699000036",
+    payFinance: "699000037",
   },
   desktop: {
     owner: "699000021",
@@ -49,6 +52,9 @@ const SETS = {
     jSeeker: "699000042",
     aiUser: "699000043",
     aiAdmin: "699000044",
+    payBuyer: "699000045",
+    payInstructor: "699000046",
+    payFinance: "699000047",
   },
 } as const;
 export function phones(info: TestInfo) {
@@ -78,7 +84,7 @@ export async function deleteUser(national: string) {
 /** Creates (or reuses) a user; optionally marks onboarding complete and grants the admin role. */
 export async function ensureUser(
   national: string,
-  opts: { onboarded?: boolean; role?: "admin" } = {},
+  opts: { onboarded?: boolean; role?: "admin" | "finance" } = {},
 ) {
   let u = await findByPhone(national);
   if (!u) {

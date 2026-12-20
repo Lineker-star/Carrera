@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getFormatter,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import {
   JobForm,
   JobStatusActions,
@@ -10,6 +14,11 @@ import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/server/auth/guards";
 import { getJobForEdit } from "@/server/queries/jobs";
 import { getOrgContext } from "@/server/queries/orgs";
+import {
+  getJobFeaturedUntil,
+  listProducts,
+  paymentsLive,
+} from "@/server/queries/payments";
 
 export default async function EditJobPage({
   params,
@@ -60,6 +69,14 @@ export default async function EditJobPage({
         minLevel: s.min_level,
       })),
   };
+  const [featuredUntil, featuredProducts, live, tf, fmt] = await Promise.all([
+    getJobFeaturedUntil(id),
+    listProducts("featured_job"),
+    paymentsLive(),
+    getTranslations("payments.featured"),
+    getFormatter(),
+  ]);
+  const featuredProduct = featuredProducts[0];
   const locked = job.status === "pending_review" || job.status === "closed";
   return (
     <div className="space-y-6">
@@ -74,6 +91,26 @@ export default async function EditJobPage({
           <Link href={`/j/${id}`} className="underline">
             {t("preview")}
           </Link>
+          {job.status === "published" && featuredProduct && live ? (
+            <Link
+              href={{
+                pathname: `/checkout/${featuredProduct.id}`,
+                query: { org: org.id, job: id },
+              }}
+              className="underline"
+            >
+              {featuredUntil ? tf("extend") : tf("cta")}
+            </Link>
+          ) : null}
+          {featuredUntil ? (
+            <span className="rounded-full bg-highlight/20 px-3 py-1 text-xs font-semibold">
+              {tf("until", {
+                date: fmt.dateTime(new Date(featuredUntil), {
+                  dateStyle: "medium",
+                }),
+              })}
+            </span>
+          ) : null}
         </p>
         {job.review_notes ? (
           <p

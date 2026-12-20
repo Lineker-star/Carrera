@@ -66,6 +66,11 @@ const KNOWN = [
   "endorsement_limit",
   "onboarding_required",
   "not_found",
+  "payment_limit",
+  "already_enrolled",
+  "payout_too_small",
+  "insufficient_balance",
+  "reference_required",
 ] as const;
 
 /** Maps Postgres/PostgREST errors to stable, i18n-able codes. */

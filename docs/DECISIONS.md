@@ -279,3 +279,31 @@ Spec 11.1 asked for an Edge Function + cron. Edge Functions cannot be built or d
 ### D-068 Phone scrubbing must not eat year ranges
 
 The first PII regex matched "2019 - 2023" as a phone number. Cameroon mobile numbers are now matched as nine digits starting with 6; international numbers require a `+` or `00` prefix. Covered by a CV test.
+
+### D-070 Payment providers: Notch Pay verified, CamPay written from memory, mock for tests
+
+`PaymentProvider` (spec 12) has adapters for Notch Pay, CamPay and an offline `mock`. The Notch Pay adapter follows the developer docs read on 2026-12-20 (Authorization = public key, `POST /payments`, charge on `/payments/{ref}` with `cm.mtn` / `cm.orange`, `GET /payments/{ref}`, webhook header `x-notch-signature` = HMAC-SHA256 hex with the hash key). The docs contradict themselves on the response envelope and on PUT vs POST for the charge call, so the parser accepts every documented shape and the charge tries PUT then POST. The card channel name could not be confirmed: cards use the hosted `authorization_url` from the initialise call. The CamPay docs could not be fetched (403, JS-only), so that adapter follows CamPay's published API from memory (token, collect, transaction status, JWT-signed webhook query) and must be checked against the current docs on the demo host before it is enabled. Because no webhook is trusted alone, every real-provider webhook is re-verified with the provider status endpoint before fulfilment. `PAYMENT_PROVIDER` picks the primary, `PAYMENT_FALLBACK_PROVIDER` is tried when the primary refuses to start a payment. `mock` is refused when `NODE_ENV=production` unless `ALLOW_MOCK_PAYMENTS=1`; its outcome follows the last two digits of the phone (00 fails, 11 waits for a webhook, 22 cancels).
+
+### D-071 One idempotent fulfilment function
+
+All money state changes go through SECURITY DEFINER functions that only the service role can call: `fulfil_order` (locks the order row, no-op when `fulfilled_at` is set, applies the product, writes the ledger, notifies) and `fail_order` (only from `pending`). Webhooks, the status poll, the reconciliation cron and the late-success path all call the same function, so a duplicate or late event can never fulfil twice. A success that arrives after the buyer cancelled or after a failure still fulfils the order (the provider is the source of truth). `payment_events` has a unique `(provider, event_id)`; a repeated event is skipped only if the first attempt finished (`processed_at`), so a crash between insert and fulfilment is retried by the provider.
+
+### D-072 Ledger and revenue share
+
+Double entry in `ledger_entries`, balanced per order: debit `provider_clearing` (net received) and `provider_fees`, credit `platform_revenue`, or for a course credit 70% to `instructor:{id}` and 30% to `platform_revenue`. The share is applied to the gross price (the platform bears the provider fee). The provider fee is estimated as `PAYMENT_FEE_BPS` (default 2%) because the adapters do not return the real fee; reconcile it against the provider statement. A paid payout debits `instructor:{id}` and credits `platform_cash`. Refunds are not built: a refund is made in the provider dashboard and recorded manually until a later phase (`refunded` status exists).
+
+### D-073 Payouts are manual with separation of duties
+
+Instructors request a payout (minimum 5,000 XAF, MTN or Orange number); available = ledger credits − debits − open payouts, serialised with an advisory lock. Finance approves, sends the money by mobile money outside Carrera, then marks it paid with the transaction reference (which books the ledger). Nobody can decide their own payout (migration 0023). Every decision is audited.
+
+### D-074 Products, credits and featured jobs
+
+`products` holds Plus (2,000 XAF / 30 days), job packs (5 and 20 credits) and a 7-day featured slot; a trigger keeps one product per priced course. Verified organisations keep 10 open jobs free (unverified 3, unchanged); beyond that each posting uses a job credit (`org_job_credits`), recorded on the job (`credit_spent`) so reopening never charges twice. Featured jobs sort first in the default and relevance sorts and carry a badge. Plus raises `ai_daily_limit` from 30 to 300. Prices are seed data in the migration; changing them is a new migration.
+
+### D-075 Payments stay behind `payments_live`
+
+Orders cannot be created while the flag is off, paid courses cannot be published while it is off, and `/admin/payments` switches it (audited). The Playwright payments spec switches it on for its run and does not switch it off again (the desktop and mobile projects run in parallel); after an e2e run set it off in `/admin/payments` until real provider credentials exist.
+
+### D-076 Receipts
+
+Each paid order gets a number `CAR-YYYY-NNNNNN`, a PDF (`/api/receipts/{id}`, RLS decides access) and, when `RESEND_API_KEY` is set and the buyer has an email address, an email with the PDF attached (plain HTML now; React Email templates arrive with Phase 9).

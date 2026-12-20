@@ -1,5 +1,24 @@
 # Progress
 
+## Phase 8 — Payments & monetisation — 2026-12-20
+
+**Status:** complete in sandbox (real provider credentials and the `payments_live` switch are owner actions).
+
+### Delivered
+
+- Migrations `0021_payments`, `0022_payments_flag`, `0023_payout_separation`: `products` (Plus, job packs, featured slot, one product per priced course), `orders`, `payment_events` (unique per provider event), `subscriptions`, `org_job_credits`, double-entry `ledger_entries`, `payouts`; `create_order`, `fulfil_order`, `fail_order`, `my_earnings`, `request_payout`, `decide_payout`, `finance_summary`, `unbalanced_orders`, `set_payments_live`; `submit_job` now consumes job credits; featured jobs sort first; Plus lifts the AI limit to 300. RLS on every table; clients cannot write money tables or call fulfilment.
+- `src/server/payments/`: provider interface, Notch Pay, CamPay and mock adapters, idempotent settle/sync/webhook/reconcile service, receipt PDF + email. Routes `/api/webhooks/[provider]` (signature verified, re-verified with the provider), `/api/cron/payments` (every 15 min), `/api/receipts/[id]`.
+- UI: checkout (MTN MoMo / Orange Money / card, operator-aware phone validation), live order page (3 s polling for 2 min + Realtime, cancel, retry), `/orders`, `/plus`, `/studio/earnings` (ledger, payout request), `/org/[slug]/billing` (credits, packs, history), featured-job button, paid course "Buy" button, `/admin/payments` (KPIs, ledger balance check, reconcile, live switch), `/admin/payouts`.
+- EN + FR strings (1445 keys). Decisions D-070 to D-076.
+
+### Verification
+
+`pnpm typecheck`, `pnpm lint`, `pnpm i18n:check`, `pnpm test` (66 passed, 12 files), `pnpm db:test` (8 files pass; `payments.test.sql` 37 assertions), `pnpm build` green. Playwright `payments.spec.ts` passes on desktop and mobile: paid course purchase to enrollment and PDF receipt, forged webhook rejected (401), duplicate webhook does not double-fulfil (one event row, three ledger rows, unchanged period end), cancelled and failed payments, reconciliation of a lost payment, job-pack credits, instructor payout request, finance approve and mark paid, ledger balanced.
+
+### Owner actions
+
+Create Notch Pay (and optionally CamPay) accounts, set `PAYMENT_PROVIDER`, keys and webhook secrets, register `/api/webhooks/notchpay` as the webhook URL, test with sandbox keys, check the CamPay adapter against its current docs (D-070), set `RESEND_API_KEY` for receipt emails, switch `payments_live` on in `/admin/payments`, and remove the test OTP numbers before launch.
+
 ## Phase 7 — AI Career Assistant — 2026-12-20
 
 **Status:** complete (provider keys are owner actions; everything is verified with the mock model).

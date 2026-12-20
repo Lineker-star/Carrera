@@ -40,7 +40,8 @@
     "flags": "Fonctionnalités",
     "notifications": "Notifications",
     "notificationsUnread": "Notifications, {count} non lues",
-    "assistant": "Assistant"
+    "assistant": "Assistant",
+    "payouts": "Retraits"
   },
   "brand": {
     "verified": "Vérifié",
@@ -262,10 +263,15 @@
         "instructor": "Formateur",
         "member": "Membre"
       }
+    },
+    "billing": {
+      "title": "Facturation",
+      "plus": "Carrera Plus",
+      "orders": "Mes commandes et reçus"
     }
   },
   "errors": {
-    "invalid_phone": "Saisissez un numéro de téléphone valide.",
+    "invalid_phone": "Saisissez un numéro MTN ou Orange du Cameroun valide.",
     "invalid_email": "Saisissez une adresse e-mail valide.",
     "invalid_code": "Ce code n'est pas correct.",
     "code_expired": "Ce code a expiré. Demandez-en un nouveau.",
@@ -340,7 +346,15 @@
     "ai_budget_reached": "L'assistant IA est en pause pour ce mois.",
     "ai_quota_reached": "Vous avez atteint la limite IA du jour.",
     "ai_failed": "L'IA n'a pas pu répondre. Veuillez réessayer.",
-    "cv_unreadable": "Nous n'avons trouvé aucun texte dans ce fichier. Essayez un PDF texte ou un DOCX."
+    "cv_unreadable": "Nous n'avons trouvé aucun texte dans ce fichier. Essayez un PDF texte ou un DOCX.",
+    "phone_operator_mismatch": "Ce numéro n'appartient pas à l'opérateur choisi.",
+    "payment_channel_unavailable": "Ce moyen de paiement n'est pas disponible pour le moment.",
+    "payment_provider_error": "Le prestataire de paiement n'a pas répondu. Aucun montant n'a été débité. Veuillez réessayer.",
+    "payment_limit": "Trop de paiements en attente. Patientez quelques minutes puis réessayez.",
+    "already_enrolled": "Vous êtes déjà inscrit à ce cours.",
+    "payout_too_small": "Le retrait minimum est de 5 000 XAF.",
+    "insufficient_balance": "Ce montant dépasse votre solde disponible.",
+    "reference_required": "Saisissez la référence de la transaction mobile money."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -444,7 +458,8 @@
       "credentials": "Attestations",
       "cohorts": "Cohortes",
       "jobs": "Offres",
-      "talent": "Talents"
+      "talent": "Talents",
+      "billing": "Facturation"
     },
     "create": {
       "title": "Créer une organisation",
@@ -847,7 +862,8 @@
         "published": "Publié",
         "archived": "Archivé",
         "rejected": "Refusé"
-      }
+      },
+      "buy": "Acheter pour {price}"
     },
     "reviews": {
       "yourRating": "Votre note",
@@ -1046,7 +1062,8 @@
       "grade": "Note (max {max})",
       "feedback": "Commentaire",
       "saveGrade": "Enregistrer la note",
-      "graded": "Note enregistrée."
+      "graded": "Note enregistrée.",
+      "earnings": "Revenus et retraits"
     },
     "admin": {
       "title": "Revue des cours",
@@ -1503,7 +1520,8 @@
     "sections": "Sections des offres",
     "matchExplain": "{matched} compétences sur {total} correspondent",
     "matchPartial": "{count} à améliorer",
-    "matchSemantic": "proche de votre profil"
+    "matchSemantic": "proche de votre profil",
+    "featured": "À la une"
   },
   "notifications": {
     "title": "Notifications",
@@ -1653,6 +1671,157 @@
       "byFeature": "Par fonctionnalité",
       "byModel": "Par modèle",
       "name": "Nom"
+    }
+  },
+  "payments": {
+    "checkout": {
+      "title": "Paiement",
+      "summary": "Récapitulatif de la commande",
+      "method": "Moyen de paiement",
+      "channels": {
+        "mtn_momo": "MTN Mobile Money",
+        "orange_money": "Orange Money",
+        "card": "Carte bancaire"
+      },
+      "phone": "Numéro mobile money",
+      "phoneHelp": "Vous recevrez une demande de confirmation sur ce téléphone.",
+      "phoneInvalid": "Saisissez un numéro mobile camerounais valide.",
+      "phoneMismatch": "Ce numéro n'est pas un numéro {operator}.",
+      "cardHelp": "Vous serez redirigé vers une page sécurisée pour saisir votre carte.",
+      "pay": "Payer {amount}",
+      "starting": "Lancement du paiement…",
+      "secure": "Les paiements sont traités par notre partenaire de paiement. Carrera ne voit jamais votre code PIN ni votre numéro de carte.",
+      "notLive": "Les paiements ne sont pas encore ouverts. Revenez bientôt.",
+      "noChannels": "Aucun moyen de paiement n'est disponible pour le moment. Réessayez plus tard.",
+      "myOrders": "Mes commandes"
+    },
+    "order": {
+      "title": "Commande",
+      "status": {
+        "pending": "En attente",
+        "succeeded": "Payée",
+        "failed": "Échouée",
+        "cancelled": "Annulée",
+        "refunded": "Remboursée"
+      },
+      "pendingTitle": "En attente de votre confirmation",
+      "pendingMomo": "Validez le paiement sur votre téléphone {phone}. Cette page se met à jour toute seule.",
+      "pendingCard": "Terminez le paiement sur la page sécurisée. Cette page se met à jour toute seule.",
+      "slowTitle": "Toujours en attente",
+      "slowBody": "Nous n'avons pas encore reçu de confirmation. Si vous avez validé le paiement, il sera appliqué automatiquement et vous serez notifié. Vous pouvez aussi vérifier à nouveau.",
+      "checkNow": "Vérifier maintenant",
+      "cancel": "Annuler le paiement",
+      "successTitle": "Paiement reçu",
+      "successBody": "Merci. Votre achat est actif et votre reçu est prêt.",
+      "continue": "Continuer",
+      "downloadReceipt": "Télécharger le reçu (PDF)",
+      "failedTitle": "Paiement non abouti",
+      "cancelledTitle": "Paiement annulé",
+      "failedBody": "Aucun montant n'a été débité. Vous pouvez réessayer.",
+      "tryAgain": "Réessayer",
+      "item": "Article",
+      "amount": "Montant",
+      "date": "Date",
+      "receiptNo": "Reçu n°",
+      "allOrders": "Toutes mes commandes"
+    },
+    "orders": {
+      "title": "Mes commandes",
+      "empty": "Vous n'avez pas encore de commande."
+    },
+    "plus": {
+      "title": "Carrera Plus",
+      "intro": "Plus d'aide de l'IA, plus de visibilité et des outils CV professionnels.",
+      "perMonth": "/ mois",
+      "benefits": {
+        "ai": "10 fois plus de messages avec l'assistant IA chaque jour (300 au lieu de 30)",
+        "visibility": "Visibilité prioritaire auprès des employeurs qui recherchent des talents",
+        "cv": "Accès anticipé aux nouveaux modèles et outils de CV"
+      },
+      "subscribe": "S'abonner",
+      "extend": "Ajouter un mois",
+      "active": "Votre abonnement Plus est actif jusqu'au {date}.",
+      "soon": "Les abonnements ouvrent bientôt."
+    },
+    "earnings": {
+      "title": "Revenus et retraits",
+      "intro": "Vous gagnez 70 % de chaque vente de cours. Demandez un retrait vers votre compte mobile money ; la finance le valide et l'envoie manuellement.",
+      "back": "Retour au studio",
+      "stats": {
+        "available": "Disponible",
+        "pending": "Retrait en cours",
+        "paidOut": "Déjà retiré",
+        "lifetime": "Total gagné"
+      },
+      "requestTitle": "Demander un retrait",
+      "amount": "Montant (XAF)",
+      "method": "Méthode",
+      "phone": "Numéro mobile money",
+      "minimum": "Retrait minimum : 5 000 XAF.",
+      "submit": "Demander le retrait",
+      "requested": "Retrait demandé. La finance va l'examiner.",
+      "payouts": "Demandes de retrait",
+      "noPayouts": "Aucune demande de retrait.",
+      "status": {
+        "requested": "Demandé",
+        "approved": "Approuvé",
+        "rejected": "Refusé",
+        "paid": "Payé"
+      },
+      "ledger": "Journal des revenus",
+      "noEntries": "Aucun revenu pour le moment. Votre part apparaît ici après chaque vente."
+    },
+    "billing": {
+      "title": "Facturation",
+      "creditsTitle": "Crédits d'offres",
+      "creditsHint": "Votre organisation peut garder {free} offres ouvertes gratuitement. Chaque offre supplémentaire utilise un crédit.",
+      "packs": "Acheter des crédits d'offres",
+      "buy": "Acheter",
+      "soon": "Les achats ouvrent bientôt.",
+      "history": "Historique des paiements",
+      "empty": "Aucun paiement pour le moment."
+    },
+    "featured": {
+      "cta": "Mettre cette offre à la une",
+      "extend": "Prolonger la mise à la une",
+      "until": "À la une jusqu'au {date}"
+    },
+    "admin": {
+      "title": "Paiements",
+      "intro": "Commandes, grand livre et rapprochement des 30 derniers jours.",
+      "reconcile": "Rapprocher les paiements en attente",
+      "reconciled": "{checked} vérifiés, {settled} réglés.",
+      "liveLabel": "Les paiements sont",
+      "liveOn": "ouverts",
+      "liveOff": "fermés",
+      "switchOn": "Ouvrir les paiements",
+      "switchOff": "Fermer les paiements",
+      "kpi": {
+        "gross": "Ventes brutes",
+        "fees": "Frais du prestataire",
+        "platformRevenue": "Revenu de la plateforme",
+        "instructorLiability": "Dû aux formateurs",
+        "pendingPayouts": "Retraits en cours"
+      },
+      "ledgerBalanced": "Grand livre équilibré : débits {debits} = crédits {credits}.",
+      "ledgerUnbalanced": "Grand livre déséquilibré : {count} commandes à vérifier.",
+      "unprocessed": "{count} événements webhook non traités",
+      "orders": "Commandes récentes",
+      "cols": {
+        "date": "Date",
+        "item": "Article",
+        "amount": "Montant",
+        "provider": "Prestataire",
+        "status": "Statut"
+      },
+      "payoutsTitle": "Demandes de retrait",
+      "payoutsIntro": "Approuvez une demande, envoyez l'argent par mobile money, puis marquez-la payée avec la référence de transaction.",
+      "noPayouts": "Aucune demande de retrait.",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "markPaid": "Marquer payé",
+      "note": "Note",
+      "payoutRef": "Référence de transaction"
     }
   }
 }

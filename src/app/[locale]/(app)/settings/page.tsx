@@ -114,6 +114,33 @@ export default async function SettingsPage({
       </section>
 
       <section
+        aria-labelledby="billing-h"
+        className="space-y-3 rounded-xl border bg-card p-5"
+      >
+        <h2 id="billing-h" className="text-lg font-semibold">
+          {t("billing.title")}
+        </h2>
+        <ul className="space-y-1 text-sm">
+          <li>
+            <Link
+              href="/plus"
+              className="inline-flex min-h-11 items-center underline"
+            >
+              {t("billing.plus")}
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/orders"
+              className="inline-flex min-h-11 items-center underline"
+            >
+              {t("billing.orders")}
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section
         aria-labelledby="orgs-h"
         className="space-y-3 rounded-xl border bg-card p-5"
       >
