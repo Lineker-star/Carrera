@@ -93,7 +93,10 @@ export default async function MentorsPage({
         <h2 id="find-h" className="text-lg font-semibold">
           {t("findTitle")}
         </h2>
-        <form role="search" className="flex gap-2">
+        <form
+          role="search"
+          className="grid grid-cols-[minmax(0,1fr)_auto] gap-2"
+        >
           <label htmlFor="mentor-q" className="sr-only">
             {t("searchLabel")}
           </label>
@@ -102,9 +105,9 @@ export default async function MentorsPage({
             name="q"
             defaultValue={q}
             placeholder={t("searchPlaceholder")}
-            className="min-h-11"
+            className="min-h-11 min-w-0 flex-1"
           />
-          <Button type="submit" className="min-h-11">
+          <Button type="submit" className="min-h-11 shrink-0">
             {t("search")}
           </Button>
         </form>

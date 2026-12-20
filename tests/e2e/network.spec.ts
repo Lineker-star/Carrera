@@ -78,10 +78,15 @@ test("network: connect, post, group, event, Q&A and mentor profile", async ({
   await expect(page.getByText(`Hello network ${tag}`)).toBeVisible({
     timeout: 20_000,
   });
-  await page.getByRole("button", { name: /^Like/ }).first().click();
-  await expect(
-    page.getByRole("button", { name: /^Like/ }).first(),
-  ).toHaveAttribute("aria-pressed", "true", { timeout: 20_000 });
+  const mine = page
+    .getByRole("article")
+    .filter({ hasText: `Hello network ${tag}` });
+  await mine.getByRole("button", { name: /^Like/ }).click();
+  await expect(mine.getByRole("button", { name: /^Like/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+    { timeout: 20_000 },
+  );
   await audit(page, "/en/network");
   await page
     .getByRole("link", { name: /comments/ })
@@ -123,10 +128,12 @@ test("network: connect, post, group, event, Q&A and mentor profile", async ({
   await expect(page.getByText(`E2E Meetup ${tag}`).first()).toBeVisible({
     timeout: 20_000,
   });
-  await expect(page.getByRole("button", { name: "I'm going" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page
+      .getByRole("listitem")
+      .filter({ hasText: `E2E Meetup ${tag}` })
+      .getByRole("button", { name: "I'm going" }),
+  ).toHaveAttribute("aria-pressed", "true");
   await audit(page, "/en/network/events");
 
   // Q&A: ask, answer, accept
@@ -159,6 +166,10 @@ test("network: connect, post, group, event, Q&A and mentor profile", async ({
   await expect(page.getByText("Profile saved")).toBeVisible({
     timeout: 20_000,
   });
+  // keep controls clear of the fixed mobile bottom nav before the audit (axe measures the visible area)
+  await page
+    .locator("#mentor-q")
+    .evaluate((el) => el.scrollIntoView({ block: "center" }));
   await audit(page, "/en/network/mentors");
 
   // French page renders

@@ -67,51 +67,34 @@ export function NotificationPrefsForm({
         });
       }}
     >
-      <div className="overflow-x-auto rounded-xl border bg-card">
-        <table className="w-full text-sm">
-          <caption className="sr-only">{t("title")}</caption>
-          <thead className="bg-muted/50 text-left">
-            <tr>
-              <th scope="col" className="p-3 font-semibold">
-                {t("category")}
-              </th>
+      <div className="space-y-3">
+        {rows.map((r) => (
+          <fieldset key={r.category} className="rounded-xl border bg-card p-4">
+            <legend className="px-1 text-sm font-semibold">
+              {t(`categories.${r.category}.label`)}
+            </legend>
+            <p className="text-xs text-muted-foreground">
+              {t(`categories.${r.category}.hint`)}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
               {channels.map((c) => (
-                <th
+                <label
                   key={c}
-                  scope="col"
-                  className="p-3 text-center font-semibold"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary/5"
                 >
-                  {t(`channels.${c}`)}
-                </th>
+                  <input
+                    type="checkbox"
+                    checked={r[c]}
+                    onChange={() => toggle(r.category, c)}
+                    aria-label={`${t(`categories.${r.category}.label`)} — ${t(`channels.${c}`)}`}
+                    className="size-5 accent-[var(--color-brand)]"
+                  />
+                  <span aria-hidden="true">{t(`channels.${c}`)}</span>
+                </label>
               ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {rows.map((r) => (
-              <tr key={r.category}>
-                <th scope="row" className="p-3 text-left font-medium">
-                  <span className="block">
-                    {t(`categories.${r.category}.label`)}
-                  </span>
-                  <span className="block text-xs font-normal text-muted-foreground">
-                    {t(`categories.${r.category}.hint`)}
-                  </span>
-                </th>
-                {channels.map((c) => (
-                  <td key={c} className="p-3 text-center">
-                    <input
-                      type="checkbox"
-                      checked={r[c]}
-                      onChange={() => toggle(r.category, c)}
-                      aria-label={`${t(`categories.${r.category}.label`)} — ${t(`channels.${c}`)}`}
-                      className="size-5 accent-[var(--color-brand)]"
-                    />
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </div>
+          </fieldset>
+        ))}
       </div>
       <Button type="submit" className="min-h-11" disabled={pending}>
         {pending ? (

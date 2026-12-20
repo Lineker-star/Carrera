@@ -161,14 +161,14 @@ test("hub: curated content, startup, co-founder, investor verification and intro
     // founder requests an introduction, investor accepts, messaging opens
     await fp.goto("/en/hub/investors");
     await fp.waitForLoadState("networkidle");
-    await fp
-      .getByRole("button", { name: "Request an introduction" })
-      .first()
-      .click();
-    await fp
+    const card = fp
+      .getByRole("listitem")
+      .filter({ hasText: `E2E Capital ${tag}` });
+    await card.getByRole("button", { name: "Request an introduction" }).click();
+    await card
       .getByLabel("Message", { exact: true })
       .fill("We would love to share our plan with you.");
-    await fp.getByRole("button", { name: "Send request" }).click();
+    await card.getByRole("button", { name: "Send request" }).click();
     await expect(fp.getByText("Request sent").first()).toBeVisible({
       timeout: 20_000,
     });

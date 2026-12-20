@@ -10,7 +10,8 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
   expect: { timeout: 15_000 },
-  use: { baseURL, trace: "on-first-retry" },
+  // prefers-reduced-motion disables smooth scrolling, which otherwise races click scrolling on long mobile pages
+  use: { baseURL, trace: "on-first-retry", reducedMotion: "reduce" },
   projects: [
     { name: "mobile", use: { ...devices["Pixel 7"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

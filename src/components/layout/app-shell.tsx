@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
-import { Hammer, Rocket, Users } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
+import { MobileMenu } from "./mobile-menu";
 import { OrgSwitcher, type SwitcherOrg } from "./org-switcher";
 import { LanguageSwitcher } from "./language-switcher";
 import { BottomNav, SidebarNav } from "./nav-links";
@@ -30,7 +29,6 @@ export function AppShell({
   userId: string;
   locale: "fr" | "en";
 }) {
-  const t = useTranslations("shell");
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
@@ -45,35 +43,17 @@ export function AppShell({
           <Link href="/dashboard" aria-label="Carrera" className="md:hidden">
             <Logo size={28} />
           </Link>
-          <div className="ms-2 w-40 md:hidden">
+          <div className="ms-1 w-28 min-w-0 md:hidden">
             <OrgSwitcher orgs={orgs} />
           </div>
           <div className="ms-auto flex items-center gap-2">
-            <Link
-              href="/network"
-              aria-label={t("network")}
-              className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted md:hidden"
-            >
-              <Users className="size-5" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/gigs"
-              aria-label={t("gigs")}
-              className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted md:hidden"
-            >
-              <Hammer className="size-5" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/hub"
-              aria-label={t("hub")}
-              className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted md:hidden"
-            >
-              <Rocket className="size-5" aria-hidden="true" />
-            </Link>
+            <MobileMenu />
             <MessagesLink unread={messageUnread} userId={userId} />
             <NotificationBell unread={unread} userId={userId} locale={locale} />
-            <LanguageSwitcher />
-            <ThemeToggle />
+            <LanguageSwitcher className="hidden md:flex" />
+            <span className="hidden md:inline-flex">
+              <ThemeToggle />
+            </span>
           </div>
         </header>
         <main

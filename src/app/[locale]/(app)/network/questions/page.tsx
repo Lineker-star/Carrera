@@ -48,9 +48,9 @@ export default async function QuestionsPage({
           name="q"
           defaultValue={q}
           placeholder={t("searchPlaceholder")}
-          className="min-h-11"
+          className="min-h-11 min-w-0 flex-1"
         />
-        <Button type="submit" className="min-h-11">
+        <Button type="submit" className="min-h-11 shrink-0">
           {t("search")}
         </Button>
       </form>

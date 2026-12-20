@@ -8,6 +8,7 @@
 - Worker delivers SMS (Send-SMS adapters) and WhatsApp (Cloud API, template or text); settings show the columns only when configured.
 - WhatsApp bot (`/api/bot/whatsapp`, signature-verified; EMPLOIS/JOBS, STOP, AIDE/HELP) and USSD menu (`/api/bot/ussd`).
 - Locales: `pt` and `ar` (RTL) beta with English fallback; i18n check adapted (D-091). Native app evaluation: docs/NATIVE_APP_EVALUATION.md (D-092).
+- Mobile e2e re-run: academy, notifications, organizations, network, hub and gigs all pass on the mobile project. Root causes were real: the Phase 11-13 header icons overflowed 360px (page zoomed out, clicks missed), now a More menu; notification prefs became per-category cards; e2e selectors scoped to own rows.
 - Tests: pgTAP notifications (17), Vitest bot/signature/merge (90 unit tests total).
 
 ## Phase 13 — Entrepreneur Hub — 2026-12-21
