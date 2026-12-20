@@ -13,7 +13,7 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 ## 2. Auth
 
-- [ ] `pnpm seed:admin` with your own `ADMIN_EMAIL` (kept blank in the repo on purpose).
+- [x] Admin seeded in the production project (2026-12-21) via `node --env-file=.env.production.local scripts/seed-admin.mjs`. The address lives only in the gitignored env file.
 - [x] Test OTP numbers removed from `supabase/config.toml` and pushed (2026-12-21). Consequence: e2e sign-in no longer works against this project; run e2e against a separate staging project.
 - [ ] Real SMS provider, Turnstile keys, Google OAuth credentials.
 
