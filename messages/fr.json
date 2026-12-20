@@ -294,7 +294,29 @@
           "label": "Compte",
           "hint": "Tout le reste"
         }
-      }
+      },
+      "pushOnBody": "Les notifications push sont activées sur cet appareil.",
+      "pushOffBody": "Recevez des notifications sur cet appareil même quand Carrera est fermé.",
+      "pushEnable": "Activer le push",
+      "pushDisable": "Désactiver le push",
+      "pushEnabled": "Les notifications push sont activées",
+      "pushFailed": "Impossible d'activer les notifications push.",
+      "pushDenied": "Les notifications sont bloquées dans les réglages de votre navigateur pour ce site.",
+      "pushUnsupported": "Ce navigateur ne prend pas en charge les notifications push."
+    },
+    "data": {
+      "title": "Données et confidentialité",
+      "liteTitle": "Mode léger",
+      "liteBody": "Des pages plus légères pour les connexions lentes ou coûteuses : pas de décors ni d'animations. Activé aussi automatiquement quand votre navigateur demande d'économiser les données.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "failed": "Une erreur est survenue. Veuillez réessayer.",
+      "exportTitle": "Télécharger mes données",
+      "exportBody": "Obtenez un fichier JSON avec tout ce que vous avez sur Carrera : profil, candidatures, cours, commandes et messages envoyés.",
+      "exportButton": "Télécharger",
+      "exportLimit": "Vous pouvez télécharger vos données 3 fois par jour. Réessayez demain.",
+      "analyticsTitle": "Statistiques d'usage anonymes",
+      "analyticsBody": "Nous aide à voir quelles fonctionnalités sont utilisées. N'inclut jamais votre nom, vos coordonnées ni le contenu de vos messages, et vous pouvez la désactiver à tout moment."
     }
   },
   "errors": {
@@ -2002,5 +2024,19 @@
   "suspended": {
     "title": "Compte suspendu",
     "body": "Votre compte a été suspendu. Si vous pensez qu'il s'agit d'une erreur, contactez le support et nous réexaminerons la situation."
+  },
+  "offline": {
+    "title": "Vous êtes hors ligne",
+    "body": "Vérifiez votre connexion et réessayez. Les pages ouvertes récemment, comme votre liste d'offres, peuvent rester disponibles."
+  },
+  "errorPage": {
+    "title": "Une erreur est survenue",
+    "body": "Impossible de charger cette page. Veuillez réessayer.",
+    "reference": "Référence : {id}",
+    "retry": "Réessayer",
+    "home": "Aller à l'accueil",
+    "notFoundTitle": "Page introuvable",
+    "notFoundBody": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "loading": "Chargement"
   }
 }

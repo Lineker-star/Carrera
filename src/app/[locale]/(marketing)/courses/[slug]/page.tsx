@@ -20,6 +20,7 @@ import { EnrollButton, ReviewForm } from "@/features/academy/learner-actions";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
+import { trackView } from "@/server/analytics/track";
 import { getCurrentUser } from "@/server/auth/guards";
 import {
   getCourseBySlug,
@@ -73,6 +74,7 @@ export default async function CoursePage({
     getOutline(course.id),
     getReviews(course.id),
   ]);
+  if (user) await trackView("course_viewed", course.id);
   const enrollment = user ? await getMyEnrollment(course.id, user.id) : null;
   const isPublished = course.status === "published";
   const paidProductId =

@@ -1,5 +1,31 @@
 # Progress
 
+## Phase 9 — Notifications, messaging, admin, hardening & PWA — 2026-12-20
+
+**Status:** complete in staging. Items that need owner accounts or dashboard access are listed under "Owner actions".
+
+### Delivered
+
+- **9a Notifications:** per-category channel preferences (in-app, email, push), React Email templates (EN/FR), delivery worker (`/api/cron/notifications`, 5 min), live bell with Realtime toast, web push (VAPID) with an enable/disable control, dashboard home page. Migrations 0024 to 0026.
+- **9b Messaging:** application threads and relationship-gated direct conversations, `send_message` RPC (access, block check, 60/min limit, one unread notification per thread), read receipts through Realtime, block and report (message text copied into the report), inbox and thread UI with header unread link, "Message" buttons in the ATS drawer and applications. Migrations 0027 to 0030.
+- **9c Admin console:** KPI overview, user search with suspend/reinstate (audited, Auth ban) and platform-role grants, feature flags, audit log viewer with filter and pagination, CMS-lite (bilingual banners shown on marketing and app shells, FAQs powering the landing page). Migrations 0031 to 0033.
+- **9d Hardening, PWA, SEO, privacy:** nonce-based CSP in `proxy.ts` plus HSTS and other headers; Sentry (server/edge, lazy browser); server-side PostHog event pipeline with opt-out (all §16 events: triggers for 15, page-view RPC for `course_viewed`, `job_viewed`); hand-written service worker (offline page, asset cache, last-seen pages, push, cache wipe on sign-out); Lite mode (cookie or Save-Data) ; sitemap, robots, Open Graph images (home, course, job); axe-core Playwright audit (WCAG 2.2 AA) on public and signed-in pages; route error, not-found, global-error and loading states; data export (`/api/account/export`, 3/day) next to existing account deletion; Dependabot, weekly `pnpm audit`, gitleaks CI; SECURITY and RUNBOOK rewritten. Migrations 0034 to 0036. Decisions D-077 to D-085.
+- Contrast fixes found by axe: destructive and brand text tokens darkened, inactive tab text, org switcher accessible name.
+
+### Verification
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm i18n:check` (1622 keys), `pnpm test` (80 tests, 15 files), `pnpm build` green; `pnpm audit --prod` clean.
+- `pnpm db:test`: 12 files pass (adds `notifications` 12, `messaging` 15, `admin` 17, `privacy` 6 assertions).
+- Playwright (desktop and mobile) for notifications, messaging (two browsers, live delivery, read receipt, report, block), admin (suspend, reinstate, flag, banner, FAQ, audit) and a11y; earlier specs re-run.
+- Lighthouse (production build, mobile preset, local): performance 80 to 81, accessibility 98 to 100, best practices 100, SEO 92 to 100 (canonical check is host-dependent). **Performance is below the 90 target** (see D-085): measured against local hardware with 4x CPU throttling; first-load JS 178 KB gzip vs 170 KB budget.
+
+### Owner actions
+
+1. Run the backup/restore drill on a scratch Supabase project (RUNBOOK table), enable PITR if on Pro.
+2. Real credentials: Resend, VAPID keys, PostHog key and `ANALYTICS_SALT`, Sentry DSNs (and auth token for source maps), `CRON_SECRET`, payment provider keys.
+3. Remove test OTP numbers and set Turnstile, SMS provider and `site_url` before launch.
+4. Re-run Lighthouse against the deployed Vercel URL (CDN, brotli) and decide whether per-route message scoping is still needed.
+
 ## Phase 8 — Payments & monetisation — 2026-12-20
 
 **Status:** complete in sandbox (real provider credentials and the `payments_live` switch are owner actions).

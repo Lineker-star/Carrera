@@ -334,3 +334,23 @@ The "Home" navigation item pointed at `/dashboard` since Phase 1 and nothing ser
 - Suspension = `profiles.suspended_at` (source of truth, audited) plus a Supabase Auth ban (`ban_duration`) set from `src/server/admin/ban.ts` after the SQL check passes. `getCurrentUser()` returns null for suspended accounts so every action and query refuses them; `requireUser()` sends them to `/suspended` (sign-out page) to avoid a sign-in redirect loop. Admins cannot suspend themselves or other admins, nor revoke their own admin role.
 - `payments_live` stays under `set_payments_live`; the generic flag RPC refuses that key.
 - The landing FAQ moved from static i18n strings to the `faqs` table (seeded in 0033 with the same five entries); banners render in the marketing and app shells. Both are bilingual and editable by admins only.
+
+## D-082 — PWA: hand-written service worker instead of Serwist (Phase 9d)
+
+Serwist's Next integration is a webpack/build plugin; this project builds with Turbopack. A 100-line `public/sw.js` covers the required behaviour (offline page, stale-while-revalidate for static assets, network-first cache of a short list of pages, push and notification click, cache wipe on sign-out) with no build coupling. Registered in production only. If precaching of build assets becomes necessary, revisit with `@serwist/turbopack`.
+
+## D-083 — Analytics: server-side PostHog only (Phase 9d)
+
+No browser SDK: no cookies, no consent banner, no JS cost. Postgres triggers write allow-listed events to `analytics_events` (ids and categories only); `/api/cron/analytics` forwards them to PostHog `/batch` with an HMAC pseudonym as distinct id. Users can opt out (events are dropped, pending ones deleted). Feature flags stay in the database (`feature_flags`, admin console), not PostHog, so they work without a third-party dependency.
+
+## D-084 — Sentry: lazy browser SDK (Phase 9d)
+
+`@sentry/nextjs` is used for server and edge (`src/instrumentation.ts`, only when `SENTRY_DSN` is set) and loaded in the browser lazily on the first error (`src/lib/sentry-browser.ts`) so it never counts against the first-load budget. Events are scrubbed of cookies, headers, bodies and user data. No `withSentryConfig` wrapper (source-map upload is an owner action once a Sentry project and auth token exist).
+
+## D-085 — Nonce CSP makes every page dynamic (Phase 9d)
+
+A per-request nonce requires dynamic rendering, so static prerendering of marketing pages ended; they are served on demand (cheap, no auth work for anonymous visitors). Dev mode relaxes `style-src` and allows `unsafe-eval` for hot reload; production does not. Measured locally on a production build: Lighthouse mobile (4x CPU) performance 80 to 81, accessibility 98 to 100, best practices 100, SEO 92 to 100; first-load module JS is 178 KB gzip against the 170 KB budget (carried over from D-017). Known remaining debt: every page ships the full client message set (about 21 KB of HTML-embedded strings plus academy, jobs, payments and passport namespaces) and the home page hydrates many client components. Scoping messages per route group is the next lever.
+
+## D-086 — Loading skeleton only for the signed-in app group (Phase 9d)
+
+A `loading.tsx` makes Next stream the shell before the page resolves, which commits an HTTP 200 even when the page then calls `notFound()`. Admin and organization routes rely on a real 404 (not discoverable to non-staff, members cannot open owner settings; covered by e2e), so only the `(app)` group, which is private and `noindex`, has a loading skeleton. Admin and org pages render on the server without streaming.

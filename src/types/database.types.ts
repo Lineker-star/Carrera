@@ -200,6 +200,34 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_events: {
+        Row: {
+          created_at: string
+          event: string
+          id: number
+          props: NonNullable<Json>
+          sent_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event: string
+          id?: never
+          props?: NonNullable<Json>
+          sent_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          id?: never
+          props?: NonNullable<Json>
+          sent_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       application_events: {
         Row: {
           actor_id: string | null
@@ -929,6 +957,25 @@ export type Database = {
           language?: string
           parsed?: NonNullable<Json>
           scores?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
+      }
+      data_exports: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
           user_id?: string
         }
         Relationships: []
@@ -2266,6 +2313,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          analytics_opt_out: boolean
           avatar_path: string | null
           bio: string | null
           city: string | null
@@ -2293,6 +2341,7 @@ export type Database = {
         }
         ComputedFields: "profile_completeness"
         Insert: {
+          analytics_opt_out?: boolean
           avatar_path?: string | null
           bio?: string | null
           city?: string | null
@@ -2318,6 +2367,7 @@ export type Database = {
           visibility?: NonNullable<Json>
         }
         Update: {
+          analytics_opt_out?: boolean
           avatar_path?: string | null
           bio?: string | null
           city?: string | null
@@ -3090,6 +3140,16 @@ export type Database = {
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
+      claim_analytics_events: {
+        Args: { p_limit?: number }
+        Returns: {
+          created_at: string
+          event: string
+          id: number
+          props: Json
+          user_id: string
+        }[]
+      }
       claim_embedding_batch: {
         Args: { p_limit?: number }
         Returns: {
@@ -3252,6 +3312,7 @@ export type Database = {
       }
       enroll_in_course: { Args: { p_course: string }; Returns: string }
       expire_jobs: { Args: Record<PropertyKey, never>; Returns: number }
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
       fail_order: {
         Args: {
           p_order: string
@@ -3352,6 +3413,7 @@ export type Database = {
       }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
+      mark_analytics_sent: { Args: { p_ids: number[] }; Returns: undefined }
       mark_conversation_read: { Args: { p_conv: string }; Returns: undefined }
       mark_lesson_done: {
         Args: { p_lesson: string; p_user: string }
@@ -3400,6 +3462,10 @@ export type Database = {
         Returns: undefined
       }
       my_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_analytics_opt_out: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       my_applications: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3725,6 +3791,7 @@ export type Database = {
         Args: { p_body: string; p_conv: string }
         Returns: string
       }
+      set_analytics_opt_out: { Args: { p_out: boolean }; Returns: undefined }
       set_embedding: {
         Args: { p_id: string; p_type: string; p_vec: string }
         Returns: undefined
@@ -3767,6 +3834,14 @@ export type Database = {
         Returns: string
       }
       to_e164: { Args: { p: string }; Returns: string }
+      track_event: {
+        Args: { p_event: string; p_props?: Json; p_user: string }
+        Returns: undefined
+      }
+      track_view: {
+        Args: { p_event: string; p_props?: Json }
+        Returns: undefined
+      }
       unbalanced_orders: {
         Args: Record<PropertyKey, never>
         Returns: {

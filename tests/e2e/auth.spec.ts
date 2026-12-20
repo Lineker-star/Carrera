@@ -34,7 +34,9 @@ test.describe("route guards", () => {
     const send = page.getByRole("button", { name: "Send me a code" });
     await expect(send).toBeEnabled({ timeout: 30_000 });
     await send.click();
-    await expect(page.getByText("Enter a valid phone number.")).toBeVisible();
+    await expect(
+      page.getByText("Enter a valid MTN or Orange Cameroon number."),
+    ).toBeVisible();
   });
 });
 

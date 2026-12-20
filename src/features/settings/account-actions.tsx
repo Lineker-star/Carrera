@@ -15,6 +15,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useRouter } from "@/i18n/navigation";
+import { clearUserCaches } from "@/components/layout/sw-register";
 import { signOut } from "@/server/actions/auth";
 import {
   requestAccountDeletion,
@@ -29,7 +30,12 @@ export function SignOutButton() {
       type="button"
       variant="outline"
       disabled={pending}
-      onClick={() => start(() => signOut())}
+      onClick={() =>
+        start(async () => {
+          await clearUserCaches();
+          await signOut();
+        })
+      }
     >
       {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
       {t("signOut")}

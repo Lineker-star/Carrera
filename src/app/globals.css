@@ -116,10 +116,10 @@
   /* Brand teal: fills use navy text; teal as text uses the darker -700. */
   --brand: #00a38d;
   --brand-foreground: #071327;
-  --brand-text: #008774;
+  --brand-text: #00695c;
   --highlight: #f4c430;
   --highlight-foreground: #071327;
-  --destructive: #dc2626;
+  --destructive: #b91c1c;
   --border: #e2e8f0;
   --input: #94a3b8;
   --ring: #00bfa6;
@@ -230,4 +230,15 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Lite mode (settings or the browser's Save-Data hint): no decorative layers, no motion. */
+html[data-lite="true"] .bg-pattern {
+  background-image: none;
+}
+html[data-lite="true"] *,
+html[data-lite="true"] *::before,
+html[data-lite="true"] *::after {
+  animation: none !important;
+  transition: none !important;
 }

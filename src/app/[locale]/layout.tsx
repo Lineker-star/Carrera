@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
@@ -7,8 +8,10 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
+import { ServiceWorkerRegister } from "@/components/layout/sw-register";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { routing } from "@/i18n/routing";
+import { isLite, LITE_COOKIE } from "@/lib/lite";
 import { publicSiteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -45,9 +48,6 @@ export async function generateMetadata({
     title: { default: t("title"), template: "%s · Carrera" },
     description: t("description"),
     applicationName: "Carrera",
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
   };
 }
 
@@ -59,6 +59,13 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("common");
+  // set by proxy.ts; next-themes needs it for its inline script under the strict CSP
+  const hdrs = await headers();
+  const nonce = hdrs.get("x-nonce") ?? undefined;
+  const lite = isLite(
+    (await cookies()).get(LITE_COOKIE)?.value,
+    hdrs.get("save-data"),
+  );
   // Only ship the namespaces used by client components (JS budget).
   const all = await getMessages();
   const messages = {
@@ -84,6 +91,7 @@ export default async function LocaleLayout({
     ),
     notifications: all.notifications,
     messages: all.messages,
+    errorPage: all.errorPage,
     // admin dashboard strings are server-rendered
     assistant: Object.fromEntries(
       Object.entries(all.assistant as Record<string, unknown>).filter(
@@ -115,6 +123,7 @@ export default async function LocaleLayout({
       lang={locale}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
+      data-lite={lite ? "true" : undefined}
       className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full">
@@ -123,6 +132,7 @@ export default async function LocaleLayout({
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
+          nonce={nonce}
         >
           <NextIntlClientProvider messages={messages}>
             <a
@@ -132,6 +142,7 @@ export default async function LocaleLayout({
               {t("skipToContent")}
             </a>
             {children}
+            <ServiceWorkerRegister />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

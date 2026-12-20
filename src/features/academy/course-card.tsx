@@ -19,14 +19,14 @@ export async function CourseCardView({ course }: { course: CourseCard }) {
         {t(`level.${course.level}` as "level.beginner")} ·{" "}
         {course.language.toUpperCase()}
       </p>
-      <h3 className="mt-1 text-lg font-semibold">
+      <h2 className="mt-1 text-lg font-semibold">
         <Link
           href={`/courses/${course.slug}`}
           className="hover:underline focus-visible:underline"
         >
           {course.title}
         </Link>
-      </h3>
+      </h2>
       {course.subtitle ? (
         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
           {course.subtitle}

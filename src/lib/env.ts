@@ -66,6 +66,12 @@ const serverSchema = z.object({
   VAPID_SUBJECT: z.string().min(8).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   EMAIL_FROM: z.string().min(3).default("Carrera <noreply@carrera.africa>"),
+  /** PostHog project API key (server-side capture; no browser SDK, no cookies). */
+  POSTHOG_KEY: z.string().min(8).optional(),
+  POSTHOG_HOST: z.url().default("https://eu.i.posthog.com"),
+  /** Pseudonymises user ids before they leave the platform. Falls back to CRON_SECRET. */
+  ANALYTICS_SALT: z.string().min(16).optional(),
+  SENTRY_DSN: z.url().optional(),
 });
 
 export type PublicEnv = z.infer<typeof publicSchema>;

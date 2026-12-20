@@ -24,6 +24,7 @@ import { publicEnv } from "@/lib/env";
 import { aiConfigured } from "@/server/ai/provider";
 import { MarkdownLite } from "@/lib/markdown-lite";
 import { cn } from "@/lib/utils";
+import { trackView } from "@/server/analytics/track";
 import { getCurrentUser } from "@/server/auth/guards";
 import {
   bumpJobView,
@@ -76,6 +77,7 @@ export default async function PublicJobPage({
   if (!data) notFound();
   const { job, org } = data;
   const user = await getCurrentUser();
+  if (user) await trackView("job_viewed", job.id);
   const [t, tj, format, docs] = await Promise.all([
     getTranslations("jobs.detail"),
     getTranslations("jobs"),

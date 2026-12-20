@@ -46,7 +46,7 @@ export function OrgSwitcher({
         <Button
           variant="outline"
           className="h-10 w-full justify-between gap-2 px-3"
-          aria-label={t("label")}
+          aria-label={`${t("label")}: ${current ? current.name : t("personal")}`}
         >
           <span className="flex min-w-0 items-center gap-2">
             {current ? (

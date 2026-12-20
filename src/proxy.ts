@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import createIntlMiddleware from "next-intl/middleware";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { routing } from "@/i18n/routing";
+import { buildCsp } from "@/lib/security-headers";
 import { classifyPath, splitLocale } from "@/lib/route-guards";
 
 const handleI18n = createIntlMiddleware(routing);
@@ -13,6 +14,22 @@ const handleI18n = createIntlMiddleware(routing);
  * Authorization proper stays in RLS and server guards; this is a UX redirect.
  */
 export default async function proxy(request: NextRequest) {
+  // fresh nonce per request: scripts render with it and the CSP header allows only those
+  const nonce = btoa(crypto.randomUUID());
+  const csp = buildCsp({
+    nonce,
+    isDev: process.env.NODE_ENV === "development",
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  });
+  const headers = new Headers(request.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("Content-Security-Policy", csp);
+  const response = await handle(new NextRequest(request, { headers }));
+  response.headers.set("Content-Security-Policy", csp);
+  return response;
+}
+
+async function handle(request: NextRequest) {
   const response = handleI18n(request);
   // Locale redirect (e.g. "/" -> "/fr"): nothing else to do yet.
   if (response.headers.get("location")) return response;

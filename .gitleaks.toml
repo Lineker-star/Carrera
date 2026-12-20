@@ -1,0 +1,15 @@
+title = "Carrera gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders and local-only test values (no real secrets are ever committed)"
+paths = [
+  '''playwright\.config\.ts''',
+  '''tests/''',
+  '''\.env\.example''',
+  '''supabase/config\.toml''',
+  '''pnpm-lock\.yaml''',
+  '''docs/''',
+]

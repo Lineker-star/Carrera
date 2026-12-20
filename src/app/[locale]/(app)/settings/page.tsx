@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import {
   getFormatter,
   getTranslations,
@@ -13,8 +14,15 @@ import { ProfileForm } from "@/features/settings/profile-form";
 import { Plus } from "lucide-react";
 import { ProgressRing } from "@/components/brand/progress-ring";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  AnalyticsToggle,
+  ExportButton,
+  LiteToggle,
+} from "@/features/settings/privacy-tools";
 import { Link } from "@/i18n/navigation";
+import { isLite, LITE_COOKIE } from "@/lib/lite";
 import { cn } from "@/lib/utils";
+import { createClient } from "@/server/supabase/server";
 import { getPlatformRoles, requireOnboardedUser } from "@/server/auth/guards";
 import { getMyCompleteness } from "@/server/queries/onboarding";
 import { listMyOrgs } from "@/server/queries/orgs";
@@ -51,6 +59,13 @@ export default async function SettingsPage({
     listMyOrgs(user.id),
     getPlatformRoles(user.id),
   ]);
+  const supabase = await createClient();
+  const lite = isLite(
+    (await cookies()).get(LITE_COOKIE)?.value,
+    (await headers()).get("save-data"),
+  );
+  const analyticsOptOut =
+    (await supabase.rpc("my_analytics_opt_out")).data === true;
   const isStaff = roles.some((r) => r === "admin" || r === "moderator");
 
   const purgeDate = profile.deleted_at
@@ -138,6 +153,26 @@ export default async function SettingsPage({
             </Link>
           </li>
         </ul>
+      </section>
+
+      <section
+        aria-labelledby="data-h"
+        className="space-y-4 rounded-xl border bg-card p-5"
+      >
+        <h2 id="data-h" className="text-lg font-semibold">
+          {t("data.title")}
+        </h2>
+        <LiteToggle enabled={lite} />
+        <AnalyticsToggle optedOut={analyticsOptOut} />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="max-w-md">
+            <p className="font-medium">{t("data.exportTitle")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("data.exportBody")}
+            </p>
+          </div>
+          <ExportButton />
+        </div>
       </section>
 
       <section

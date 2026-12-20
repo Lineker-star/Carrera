@@ -294,7 +294,29 @@
           "label": "Account",
           "hint": "Everything else"
         }
-      }
+      },
+      "pushOnBody": "Push notifications are on for this device.",
+      "pushOffBody": "Get notifications on this device even when Carrera is closed.",
+      "pushEnable": "Turn on push",
+      "pushDisable": "Turn off push",
+      "pushEnabled": "Push notifications are on",
+      "pushFailed": "We could not turn on push notifications.",
+      "pushDenied": "Notifications are blocked in your browser settings for this site.",
+      "pushUnsupported": "This browser does not support push notifications."
+    },
+    "data": {
+      "title": "Data and privacy",
+      "liteTitle": "Lite mode",
+      "liteBody": "Lighter pages for slow or expensive connections: no decorative graphics and no animations. Also on automatically when your browser asks to save data.",
+      "on": "On",
+      "off": "Off",
+      "failed": "Something went wrong. Please try again.",
+      "exportTitle": "Download my data",
+      "exportBody": "Get a JSON file with everything you have on Carrera: profile, applications, courses, orders and messages you sent.",
+      "exportButton": "Download",
+      "exportLimit": "You can download your data 3 times a day. Try again tomorrow.",
+      "analyticsTitle": "Anonymous usage statistics",
+      "analyticsBody": "Helps us see which features people use. Never includes your name, contact details or message content, and you can switch it off at any time."
     }
   },
   "errors": {
@@ -2002,5 +2024,19 @@
   "suspended": {
     "title": "Account suspended",
     "body": "Your account has been suspended. If you think this is a mistake, contact support and we will review it."
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "Check your connection and try again. Pages you opened recently, like your jobs list, may still be available."
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "We could not load this page. Please try again.",
+    "reference": "Reference: {id}",
+    "retry": "Try again",
+    "home": "Go to the home page",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "loading": "Loading"
   }
 }

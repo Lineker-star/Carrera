@@ -5,6 +5,7 @@ import {
   NotificationPrefsForm,
   type PrefRow,
 } from "@/features/settings/notification-prefs-form";
+import { PushToggle } from "@/features/settings/push-toggle";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { requireOnboardedUser } from "@/server/auth/guards";
@@ -40,7 +41,8 @@ export default async function NotificationSettingsPage({
     email: saved.get(category)?.email ?? true,
     push: saved.get(category)?.push ?? true,
   }));
-  const pushAvailable = Boolean(publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY);
+  const vapid = publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  const pushAvailable = Boolean(vapid);
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <header>
@@ -52,6 +54,7 @@ export default async function NotificationSettingsPage({
         <h1 className="mt-2 text-2xl font-bold">{t("title")}</h1>
         <p className="mt-1 text-muted-foreground">{t("intro")}</p>
       </header>
+      {vapid ? <PushToggle publicKey={vapid} /> : null}
       <NotificationPrefsForm initial={initial} pushAvailable={pushAvailable} />
     </div>
   );
