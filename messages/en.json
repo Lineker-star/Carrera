@@ -43,7 +43,8 @@
     "assistant": "Assistant",
     "payouts": "Payouts",
     "messages": "Messages",
-    "messagesUnread": "Messages, {count} unread"
+    "messagesUnread": "Messages, {count} unread",
+    "content": "Content"
   },
   "brand": {
     "verified": "Verified",
@@ -138,27 +139,7 @@
       "cta": "See how it works"
     },
     "faq": {
-      "title": "Questions, answered",
-      "q1": {
-        "q": "Is Carrera free?",
-        "a": "Creating a profile and building your Skill Passport is free. Some courses are free and others are paid. Paid options will be announced before they open."
-      },
-      "q2": {
-        "q": "Will it use a lot of mobile data?",
-        "a": "No. Carrera is designed to be light: pages are small, and a lite mode and downloadable lessons are planned for slow connections."
-      },
-      "q3": {
-        "q": "How do I know a job is real?",
-        "a": "Employers are verified, listings are screened for scam signals, and any job can be reported. A job may never ask you to pay to apply."
-      },
-      "q4": {
-        "q": "Can employers trust my certificates?",
-        "a": "Yes. Credentials are digitally signed and anyone can check them through a public verification link or QR code."
-      },
-      "q5": {
-        "q": "Which languages are supported?",
-        "a": "French and English, with more languages planned for other countries."
-      }
+      "title": "Questions, answered"
     },
     "cta": {
       "title": "Your next step starts with proof",
@@ -672,6 +653,91 @@
       "cancel": "Cancel",
       "approved": "Organization approved.",
       "rejected": "Request rejected."
+    },
+    "dashboard": {
+      "title": "Overview",
+      "users_total": "Users",
+      "users_7d": "New users (7 days)",
+      "users_suspended": "Suspended users",
+      "orgs_verified": "Verified organizations",
+      "orgs_pending": "Organizations awaiting verification",
+      "jobs_published": "Published jobs",
+      "jobs_review": "Jobs awaiting review",
+      "applications_7d": "Applications (7 days)",
+      "courses_published": "Published courses",
+      "courses_review": "Courses awaiting review",
+      "enrollments_7d": "Enrollments (7 days)",
+      "messages_7d": "Messages (7 days)",
+      "reports_open": "Open reports",
+      "signups": "Sign-ups, last 14 days",
+      "signupBar": "{date}: {count} sign-ups"
+    },
+    "users": {
+      "title": "Users",
+      "search": "Search by name, handle, email or phone",
+      "searchButton": "Search",
+      "empty": "No users match.",
+      "suspendedBadge": "Suspended",
+      "joined": "Joined {date}",
+      "roles": "Platform roles",
+      "role": {
+        "admin": "Admin",
+        "moderator": "Moderator",
+        "support": "Support",
+        "finance": "Finance"
+      },
+      "reason": "Reason for suspension",
+      "suspend": "Suspend",
+      "reinstate": "Reinstate",
+      "saved": "Saved"
+    },
+    "flags": {
+      "title": "Feature flags",
+      "subtitle": "Turn features on or off without a deploy. Every change is written to the audit log.",
+      "newKey": "New flag key",
+      "keyHint": "Lowercase letters, digits and underscores, starting with a letter",
+      "create": "Create (off)",
+      "on": "On",
+      "off": "Off",
+      "saved": "Saved",
+      "updated": "Updated {date}",
+      "paymentsManaged": "Payments are {state}. This switch has its own audited control in the payments settings."
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "Every sensitive action by staff, newest first. Entries cannot be edited or deleted.",
+      "filter": "Filter by action prefix",
+      "apply": "Apply",
+      "empty": "No entries.",
+      "by": "By {actor}",
+      "system": "system",
+      "pagination": "Pagination",
+      "newer": "Newer",
+      "older": "Older"
+    },
+    "content": {
+      "title": "Site content",
+      "subtitle": "Announcement banners and the FAQ shown on the public site. Both languages are required.",
+      "banners": "Announcement banners",
+      "faqs": "Frequently asked questions",
+      "bannerEn": "Message (English)",
+      "bannerFr": "Message (French)",
+      "level": "Style",
+      "levelInfo": "Information",
+      "levelWarning": "Warning",
+      "link": "Link (optional)",
+      "active": "Show now",
+      "addBanner": "Add banner",
+      "questionEn": "Question (English)",
+      "questionFr": "Question (French)",
+      "answerEn": "Answer (English)",
+      "answerFr": "Answer (French)",
+      "position": "Order",
+      "published": "Published",
+      "addFaq": "Add question",
+      "save": "Save",
+      "delete": "Delete",
+      "saved": "Saved"
     }
   },
   "passport": {
@@ -1932,5 +1998,9 @@
       "inappropriate": "Inappropriate",
       "other": "Other"
     }
+  },
+  "suspended": {
+    "title": "Account suspended",
+    "body": "Your account has been suspended. If you think this is a mistake, contact support and we will review it."
   }
 }

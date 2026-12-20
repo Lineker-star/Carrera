@@ -70,7 +70,12 @@ export default async function LocaleLayout({
     errors: all.errors,
     onboarding: all.onboarding,
     org: all.org,
-    admin: all.admin,
+    // the KPI dashboard and audit viewer are server-rendered
+    admin: Object.fromEntries(
+      Object.entries(all.admin as Record<string, unknown>).filter(
+        ([k]) => !["dashboard", "audit"].includes(k),
+      ),
+    ),
     // catalog/card/learn strings are only used by server components
     academy: Object.fromEntries(
       Object.entries(all.academy as Record<string, unknown>).filter(

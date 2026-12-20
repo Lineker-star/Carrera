@@ -43,7 +43,8 @@
     "assistant": "Assistant",
     "payouts": "Retraits",
     "messages": "Messages",
-    "messagesUnread": "Messages, {count} non lus"
+    "messagesUnread": "Messages, {count} non lus",
+    "content": "Contenu"
   },
   "brand": {
     "verified": "Vérifié",
@@ -138,27 +139,7 @@
       "cta": "Voir comment ça marche"
     },
     "faq": {
-      "title": "Vos questions, nos réponses",
-      "q1": {
-        "q": "Carrera est-il gratuit ?",
-        "a": "Créer un profil et construire votre Passeport de compétences est gratuit. Certains cours sont gratuits, d'autres payants. Les options payantes seront annoncées avant leur ouverture."
-      },
-      "q2": {
-        "q": "Cela consomme-t-il beaucoup de données mobiles ?",
-        "a": "Non. Carrera est conçu pour être léger : les pages sont petites, et un mode léger ainsi que des leçons téléchargeables sont prévus pour les connexions lentes."
-      },
-      "q3": {
-        "q": "Comment savoir qu'une offre est réelle ?",
-        "a": "Les employeurs sont vérifiés, les offres sont analysées pour détecter les arnaques, et chaque offre peut être signalée. Une offre ne peut jamais exiger de paiement pour postuler."
-      },
-      "q4": {
-        "q": "Les employeurs peuvent-ils se fier à mes certificats ?",
-        "a": "Oui. Les certificats sont signés numériquement et chacun peut les vérifier via un lien public ou un code QR."
-      },
-      "q5": {
-        "q": "Quelles langues sont disponibles ?",
-        "a": "Le français et l'anglais, avec d'autres langues prévues pour d'autres pays."
-      }
+      "title": "Vos questions, nos réponses"
     },
     "cta": {
       "title": "Votre prochaine étape commence par une preuve",
@@ -672,6 +653,91 @@
       "cancel": "Annuler",
       "approved": "Organisation approuvée.",
       "rejected": "Demande refusée."
+    },
+    "dashboard": {
+      "title": "Vue d'ensemble",
+      "users_total": "Utilisateurs",
+      "users_7d": "Nouveaux utilisateurs (7 jours)",
+      "users_suspended": "Utilisateurs suspendus",
+      "orgs_verified": "Organisations vérifiées",
+      "orgs_pending": "Organisations en attente de vérification",
+      "jobs_published": "Offres publiées",
+      "jobs_review": "Offres en attente de revue",
+      "applications_7d": "Candidatures (7 jours)",
+      "courses_published": "Cours publiés",
+      "courses_review": "Cours en attente de revue",
+      "enrollments_7d": "Inscriptions (7 jours)",
+      "messages_7d": "Messages (7 jours)",
+      "reports_open": "Signalements ouverts",
+      "signups": "Inscriptions, 14 derniers jours",
+      "signupBar": "{date} : {count} inscriptions"
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "search": "Rechercher par nom, identifiant, e-mail ou téléphone",
+      "searchButton": "Rechercher",
+      "empty": "Aucun utilisateur ne correspond.",
+      "suspendedBadge": "Suspendu",
+      "joined": "Inscrit le {date}",
+      "roles": "Rôles de la plateforme",
+      "role": {
+        "admin": "Admin",
+        "moderator": "Modérateur",
+        "support": "Support",
+        "finance": "Finance"
+      },
+      "reason": "Motif de la suspension",
+      "suspend": "Suspendre",
+      "reinstate": "Rétablir",
+      "saved": "Enregistré"
+    },
+    "flags": {
+      "title": "Drapeaux de fonctionnalités",
+      "subtitle": "Activez ou désactivez des fonctionnalités sans déploiement. Chaque changement est inscrit au journal d'audit.",
+      "newKey": "Clé du nouveau drapeau",
+      "keyHint": "Lettres minuscules, chiffres et tirets bas, en commençant par une lettre",
+      "create": "Créer (désactivé)",
+      "on": "Activé",
+      "off": "Désactivé",
+      "saved": "Enregistré",
+      "updated": "Mis à jour le {date}",
+      "paymentsManaged": "Les paiements sont {state}. Ce commutateur a son propre contrôle audité dans les réglages des paiements."
+    },
+    "audit": {
+      "title": "Journal d'audit",
+      "subtitle": "Chaque action sensible du personnel, la plus récente d'abord. Les entrées ne peuvent être ni modifiées ni supprimées.",
+      "filter": "Filtrer par préfixe d'action",
+      "apply": "Appliquer",
+      "empty": "Aucune entrée.",
+      "by": "Par {actor}",
+      "system": "système",
+      "pagination": "Pagination",
+      "newer": "Plus récent",
+      "older": "Plus ancien"
+    },
+    "content": {
+      "title": "Contenu du site",
+      "subtitle": "Bannières d'annonce et FAQ affichées sur le site public. Les deux langues sont obligatoires.",
+      "banners": "Bannières d'annonce",
+      "faqs": "Questions fréquentes",
+      "bannerEn": "Message (anglais)",
+      "bannerFr": "Message (français)",
+      "level": "Style",
+      "levelInfo": "Information",
+      "levelWarning": "Avertissement",
+      "link": "Lien (facultatif)",
+      "active": "Afficher maintenant",
+      "addBanner": "Ajouter la bannière",
+      "questionEn": "Question (anglais)",
+      "questionFr": "Question (français)",
+      "answerEn": "Réponse (anglais)",
+      "answerFr": "Réponse (français)",
+      "position": "Ordre",
+      "published": "Publiée",
+      "addFaq": "Ajouter la question",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "saved": "Enregistré"
     }
   },
   "passport": {
@@ -1932,5 +1998,9 @@
       "inappropriate": "Inapproprié",
       "other": "Autre"
     }
+  },
+  "suspended": {
+    "title": "Compte suspendu",
+    "body": "Votre compte a été suspendu. Si vous pensez qu'il s'agit d'une erreur, contactez le support et nous réexaminerons la situation."
   }
 }

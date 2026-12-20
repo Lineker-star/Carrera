@@ -8,15 +8,27 @@ import { createClient } from "../supabase/server";
 
 type PlatformRole = Database["public"]["Enums"]["platform_role"];
 
-/** Verified user (`getUser()` validates the JWT with Supabase Auth). */
-export const getCurrentUser = cache(async () => {
+/** Verified user (`getUser()` validates the JWT with Supabase Auth) and whether the account is suspended. */
+const getAuthState = cache(async () => {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
-  return data.user;
+  if (!data.user) return { user: null, suspended: false };
+  const { data: suspended } = await supabase.rpc("my_suspended");
+  return { user: data.user, suspended: suspended === true };
+});
+
+/** The signed-in user; suspended accounts count as signed out (actions and queries refuse them). */
+export const getCurrentUser = cache(async () => {
+  const { user, suspended } = await getAuthState();
+  return suspended ? null : user;
 });
 
 export async function requireUser(next?: string) {
-  const user = await getCurrentUser();
+  const { user, suspended } = await getAuthState();
+  if (suspended) {
+    const locale = await getLocale();
+    redirect({ href: "/suspended", locale });
+  }
   if (!user) {
     const locale = await getLocale();
     redirect({

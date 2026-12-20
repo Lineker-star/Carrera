@@ -93,9 +93,22 @@ export function BottomNav() {
 }
 
 export type AdminNavKey =
-  "orgs" | "courses" | "jobsQueue" | "reports" | "ai" | "payments" | "payouts";
+  | "overview"
+  | "users"
+  | "flags"
+  | "audit"
+  | "content"
+  | "orgs"
+  | "courses"
+  | "jobsQueue"
+  | "reports"
+  | "ai"
+  | "payments"
+  | "payouts";
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
+  { key: "overview", href: "/admin" },
+  { key: "users", href: "/admin/users" },
   { key: "orgs", href: "/admin/orgs" },
   { key: "courses", href: "/admin/courses" },
   { key: "jobsQueue", href: "/admin/jobs" },
@@ -103,6 +116,9 @@ export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "ai", href: "/admin/ai" },
   { key: "payments", href: "/admin/payments" },
   { key: "payouts", href: "/admin/payouts" },
+  { key: "content", href: "/admin/content" },
+  { key: "flags", href: "/admin/flags" },
+  { key: "audit", href: "/admin/audit" },
 ];
 
 export function AdminNav() {
@@ -112,7 +128,8 @@ export function AdminNav() {
     <nav aria-label={t("adminNav")}>
       <ul className="flex gap-1 overflow-x-auto md:block md:space-y-1 md:overflow-visible">
         {adminNav.map(({ key, href }) => {
-          const active = isActive(pathname, href);
+          const active =
+            href === "/admin" ? pathname === href : isActive(pathname, href);
           return (
             <li key={key}>
               <Link

@@ -40,6 +40,8 @@ const SETS = {
     notifUser: "699000038",
     msgA: "699000039",
     msgB: "699000051",
+    admAdmin: "699000053",
+    admTarget: "699000055",
   },
   desktop: {
     owner: "699000021",
@@ -61,6 +63,8 @@ const SETS = {
     notifUser: "699000048",
     msgA: "699000049",
     msgB: "699000052",
+    admAdmin: "699000054",
+    admTarget: "699000056",
   },
 } as const;
 export function phones(info: TestInfo) {

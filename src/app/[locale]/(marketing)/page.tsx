@@ -14,6 +14,7 @@ import { Pattern } from "@/components/brand/pattern";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { listPublicFaqs } from "@/server/queries/admin";
 
 export async function generateMetadata({
   params,
@@ -40,12 +41,15 @@ const pillars: {
 ];
 
 const steps = ["s1", "s2", "s3", "s4"] as const;
-const faqs = ["q1", "q2", "q3", "q4", "q5"] as const;
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("home");
+  const [t, faqs] = await Promise.all([
+    getTranslations("home"),
+    listPublicFaqs(),
+  ]);
+  const l = locale === "en" ? "en" : "fr";
 
   return (
     <>
@@ -183,28 +187,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Testimonials: intentionally absent until real, consented content exists. */}
 
-      {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-2xl font-bold sm:text-4xl">{t("faq.title")}</h2>
-        <div className="mt-8 divide-y rounded-xl border bg-card">
-          {faqs.map((q) => (
-            <details key={q} className="group p-4">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {t(`faq.${q}.q`)}
-                <span
-                  aria-hidden="true"
-                  className="text-xl text-muted-foreground transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="pt-1 pb-2 text-muted-foreground">
-                {t(`faq.${q}.a`)}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
+      {/* FAQ: managed in the admin console */}
+      {faqs.length > 0 ? (
+        <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
+          <h2 className="text-2xl font-bold sm:text-4xl">{t("faq.title")}</h2>
+          <div className="mt-8 divide-y rounded-xl border bg-card">
+            {faqs.map((q) => (
+              <details key={q.id} className="group p-4">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {q.question[l]}
+                  <span
+                    aria-hidden="true"
+                    className="text-xl text-muted-foreground transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pt-1 pb-2 text-muted-foreground">{q.answer[l]}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Final CTA */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">

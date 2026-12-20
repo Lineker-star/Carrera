@@ -1223,6 +1223,34 @@ export type Database = {
           },
         ]
       }
+      faqs: {
+        Row: {
+          answer: NonNullable<Json>
+          created_at: string
+          id: string
+          position: number
+          published: boolean
+          question: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          answer: NonNullable<Json>
+          created_at?: string
+          id?: string
+          position?: number
+          published?: boolean
+          question: NonNullable<Json>
+        }
+        Update: {
+          answer?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          position?: number
+          published?: boolean
+          question?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       feature_flags: {
         Row: {
           enabled: boolean
@@ -2258,6 +2286,7 @@ export type Database = {
           open_to_work: boolean
           phone: string | null
           region: string | null
+          suspended_at: string | null
           updated_at: string
           visibility: NonNullable<Json>
           profile_completeness: Json | null
@@ -2284,6 +2313,7 @@ export type Database = {
           open_to_work?: boolean
           phone?: string | null
           region?: string | null
+          suspended_at?: string | null
           updated_at?: string
           visibility?: NonNullable<Json>
         }
@@ -2308,6 +2338,7 @@ export type Database = {
           open_to_work?: boolean
           phone?: string | null
           region?: string | null
+          suspended_at?: string | null
           updated_at?: string
           visibility?: NonNullable<Json>
         }
@@ -2551,6 +2582,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      site_banners: {
+        Row: {
+          active: boolean
+          created_at: string
+          ends_at: string | null
+          id: string
+          level: string
+          link: string | null
+          message: NonNullable<Json>
+          starts_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          level?: string
+          link?: string | null
+          message: NonNullable<Json>
+          starts_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          level?: string
+          link?: string | null
+          message?: NonNullable<Json>
+          starts_at?: string
+        }
+        Relationships: []
       }
       skill_categories: {
         Row: {
@@ -2913,6 +2978,61 @@ export type Database = {
       accept_org_invite: { Args: { p_token: string }; Returns: string }
       add_application_note: {
         Args: { p_app: string; p_body: string }
+        Returns: undefined
+      }
+      admin_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_delete_banner: { Args: { p_id: string }; Returns: undefined }
+      admin_delete_faq: { Args: { p_id: string }; Returns: undefined }
+      admin_find_users: {
+        Args: { p_limit?: number; p_q: string }
+        Returns: {
+          city: string
+          created_at: string
+          email: string
+          full_name: string
+          handle: string
+          id: string
+          phone: string
+          roles: string[]
+          suspended_at: string
+        }[]
+      }
+      admin_save_banner: {
+        Args: {
+          p_active: boolean
+          p_ends: string
+          p_id: string
+          p_level: string
+          p_link: string
+          p_message: Json
+          p_starts: string
+        }
+        Returns: string
+      }
+      admin_save_faq: {
+        Args: {
+          p_answer: Json
+          p_id: string
+          p_position: number
+          p_published: boolean
+          p_question: Json
+        }
+        Returns: string
+      }
+      admin_set_flag: {
+        Args: { p_enabled: boolean; p_key: string }
+        Returns: undefined
+      }
+      admin_set_role: {
+        Args: {
+          p_grant: boolean
+          p_role: Database["public"]["Enums"]["platform_role"]
+          p_user: string
+        }
+        Returns: undefined
+      }
+      admin_set_suspended: {
+        Args: { p_reason?: string; p_suspended: boolean; p_user: string }
         Returns: undefined
       }
       ai_consume_quota: { Args: { p_user: string }; Returns: Json }
@@ -3342,6 +3462,7 @@ export type Database = {
           workplace: Database["public"]["Enums"]["workplace_type"]
         }[]
       }
+      my_suspended: { Args: Record<PropertyKey, never>; Returns: boolean }
       notification_category: { Args: { p_kind: string }; Returns: string }
       notify_user: {
         Args: {

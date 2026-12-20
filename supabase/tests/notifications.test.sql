@@ -31,6 +31,6 @@ select throws_ok($$insert into public.notification_preferences (user_id, categor
 select is((select count(*)::int from public.notification_preferences), 1, 'users read only their own preferences');
 reset role;
 select set_config('request.jwt.claims', '', true);
-select is((select count(*)::int from public.claim_notification_deliveries(10) where user_id = '90000000-0000-0000-0000-00000000000a'), 3, 'the worker claims pending deliveries');
+select is((select count(*)::int from public.claim_notification_deliveries(1000) where user_id = '90000000-0000-0000-0000-00000000000a'), 3, 'the worker claims pending deliveries');
 select * from finish();
 rollback;

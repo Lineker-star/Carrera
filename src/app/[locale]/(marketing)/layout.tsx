@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { MarketingFooter } from "@/components/layout/marketing-footer";
+import { SiteBanners } from "@/components/layout/site-banners";
 import { MarketingHeader } from "@/components/layout/marketing-header";
 
 export default async function MarketingLayout({
@@ -10,6 +11,7 @@ export default async function MarketingLayout({
   setRequestLocale(locale);
   return (
     <div className="flex min-h-dvh flex-col">
+      <SiteBanners />
       <MarketingHeader />
       <main id="main" className="flex-1">
         {children}

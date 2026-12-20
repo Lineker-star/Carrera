@@ -327,3 +327,10 @@ The "Home" navigation item pointed at `/dashboard` since Phase 1 and nothing ser
 - Staff are not members of an application thread until they open or write in it; `can_access_conversation` lets anyone passing `can_manage_application` read it. Opening marks them as a member so read receipts and unread counts work.
 - Read receipts use `conversation_members.last_read_at`, streamed through Realtime (`messages` and `conversation_members` are in the publication); the thread also refreshes every 20 s as a safety net for dropped sockets.
 - Block is per user and symmetric for messaging (either side blocked means no sending). Reports copy the message text into `reports.details` so moderators see it after the fact.
+
+## D-081 — Admin console, suspension and CMS-lite (Phase 9c)
+
+- All admin writes are security-definer RPCs that check the platform role in SQL and write `audit_logs` (user suspension, role grants, flags, banners, FAQs). The audit viewer is read-only (admin) and the table stays insert-only.
+- Suspension = `profiles.suspended_at` (source of truth, audited) plus a Supabase Auth ban (`ban_duration`) set from `src/server/admin/ban.ts` after the SQL check passes. `getCurrentUser()` returns null for suspended accounts so every action and query refuses them; `requireUser()` sends them to `/suspended` (sign-out page) to avoid a sign-in redirect loop. Admins cannot suspend themselves or other admins, nor revoke their own admin role.
+- `payments_live` stays under `set_payments_live`; the generic flag RPC refuses that key.
+- The landing FAQ moved from static i18n strings to the `faqs` table (seeded in 0033 with the same five entries); banners render in the marketing and app shells. Both are bilingual and editable by admins only.

@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/app-shell";
+import { SiteBanners } from "@/components/layout/site-banners";
 import { requireOnboardedUser } from "@/server/auth/guards";
 import { countUnreadNotifications } from "@/server/queries/jobs";
 import { unreadMessageCount } from "@/server/queries/messages";
@@ -30,6 +31,7 @@ export default async function OrgGroupLayout({
         verified: o.verification === "verified",
       }))}
     >
+      <SiteBanners />
       {children}
     </AppShell>
   );
