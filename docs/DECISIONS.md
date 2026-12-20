@@ -354,3 +354,7 @@ A per-request nonce requires dynamic rendering, so static prerendering of market
 ## D-086 — Loading skeleton only for the signed-in app group (Phase 9d)
 
 A `loading.tsx` makes Next stream the shell before the page resolves, which commits an HTTP 200 even when the page then calls `notFound()`. Admin and organization routes rely on a real 404 (not discoverable to non-staff, members cannot open owner settings; covered by e2e), so only the `(app)` group, which is private and `noindex`, has a loading skeleton. Admin and org pages render on the server without streaming.
+
+## D-087 — Legal drafts, consent log and support email (Phase 10)
+
+Legal texts are bundled as i18n content and labelled "draft for legal review"; no policy terms were invented beyond what the product does. Acceptance of terms and privacy is required in onboarding and recorded per `LEGAL_VERSION` in the append-only `consents` table; marketing consent is a separate opt-in. Users onboarded before this have no rows (owner can bump the version to force re-consent). Contact address comes from `NEXT_PUBLIC_SUPPORT_EMAIL` so none is hard-coded.

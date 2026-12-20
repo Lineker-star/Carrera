@@ -2,7 +2,11 @@ import { z } from "zod";
 import { CAMEROON_REGIONS } from "@/lib/cameroon";
 import { GOALS, ONBOARDING_PERSONAS } from "./constants";
 
-export const languageSchema = z.object({ locale: z.enum(["fr", "en"]) });
+export const languageSchema = z.object({
+  locale: z.enum(["fr", "en"]),
+  // terms and privacy policy must be accepted to create the account
+  acceptTerms: z.literal(true),
+});
 export const personasSchema = z.object({
   personas: z
     .array(z.enum(ONBOARDING_PERSONAS))

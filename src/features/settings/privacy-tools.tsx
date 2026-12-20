@@ -6,7 +6,11 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
-import { setAnalyticsOptOut, setLiteMode } from "@/server/actions/preferences";
+import {
+  setAnalyticsOptOut,
+  setLiteMode,
+  setMarketingConsent,
+} from "@/server/actions/preferences";
 
 export function LiteToggle({ enabled }: { enabled: boolean }) {
   const t = useTranslations("settings.data");
@@ -100,6 +104,38 @@ export function AnalyticsToggle({ optedOut }: { optedOut: boolean }) {
         }
       >
         {out ? t("off") : t("on")}
+      </Button>
+    </div>
+  );
+}
+
+export function MarketingToggle({ granted }: { granted: boolean }) {
+  const t = useTranslations("consent");
+  const td = useTranslations("settings.data");
+  const [on, setOn] = useState(granted);
+  const [pending, start] = useTransition();
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="max-w-md">
+        <p className="font-medium">{t("marketingTitle")}</p>
+        <p className="text-sm text-muted-foreground">{t("marketingBody")}</p>
+      </div>
+      <Button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        variant={on ? "default" : "outline"}
+        disabled={pending}
+        className="min-h-11 min-w-20"
+        onClick={() =>
+          start(async () => {
+            const res = await setMarketingConsent(!on);
+            if (!res.ok) return void toast.error(td("failed"));
+            setOn(!on);
+          })
+        }
+      >
+        {on ? td("on") : td("off")}
       </Button>
     </div>
   );

@@ -4,14 +4,15 @@ import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 
 export async function MarketingFooter() {
-  const [t, n] = await Promise.all([
+  const [t, n, l] = await Promise.all([
     getTranslations("footer"),
     getTranslations("nav"),
+    getTranslations("legal"),
   ]);
   const year = new Date().getFullYear();
   return (
     <footer className="border-t bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.5fr_1fr_auto]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.5fr_1fr_1fr_auto]">
         <div className="space-y-3">
           <Logo />
           <p className="max-w-xs text-sm text-muted-foreground">
@@ -36,6 +37,23 @@ export async function MarketingFooter() {
                   className="text-muted-foreground hover:text-foreground"
                 >
                   {n(key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label={t("legal")}>
+          <h2 className="mb-3 text-sm font-semibold">{t("legal")}</h2>
+          <ul className="space-y-2 text-sm">
+            {(
+              ["terms", "privacy", "cookies", "employers", "community"] as const
+            ).map((d) => (
+              <li key={d}>
+                <Link
+                  href={`/legal/${d}`}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  {l(`${d}.title`)}
                 </Link>
               </li>
             ))}

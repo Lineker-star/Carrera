@@ -22,7 +22,8 @@ test("a new user completes onboarding in under 3 minutes", async ({
   await expect(page).toHaveURL(/\/en\/onboarding/);
   await page.waitForLoadState("networkidle");
 
-  // 1 language
+  // 1 language and terms
+  await page.getByLabel(/I accept the/).check();
   await expect(page.getByText("Step 1 of 6")).toBeVisible();
   await page.getByText("English", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();

@@ -1,5 +1,14 @@
 # Progress
 
+## Phase 10 — Launch prep — 2026-12-20
+
+**Status:** code complete; owner-only items are in `docs/LAUNCH.md`.
+
+- Legal pages (`/legal`, terms, privacy, cookies, employers, community) in EN/FR, marked as drafts for legal review, linked from footer, sign-in and sitemap.
+- Consent log: onboarding requires accepting terms and privacy (stored in append-only `consents`, versioned by `LEGAL_VERSION`); optional marketing opt-in toggle in settings.
+- `docs/LAUNCH.md`: production, auth, payments, legal, content and beta checklist.
+- Tests: unit consent test; e2e legal (pages, axe, 404, sitemap), a11y, organizations onboarding pass on desktop.
+
 ## Phase 9 — Notifications, messaging, admin, hardening & PWA — 2026-12-20
 
 **Status:** complete in staging. Items that need owner accounts or dashboard access are listed under "Owner actions".

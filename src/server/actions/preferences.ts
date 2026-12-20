@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { LEGAL_VERSION } from "@/lib/legal";
 import { LITE_COOKIE } from "@/lib/lite";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
@@ -34,6 +35,24 @@ export async function setAnalyticsOptOut(
   if (!ctx.ok) return ctx.error;
   const { error } = await ctx.supabase.rpc("set_analytics_opt_out", {
     p_out: parsed.data,
+  });
+  if (error) return mapDbError(error);
+  return ok(null);
+}
+
+/** Marketing emails are opt-in; every change is appended to the consent log. */
+export async function setMarketingConsent(
+  input: unknown,
+): Promise<ActionResult<null>> {
+  const parsed = z.boolean().safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "Invalid value");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const { error } = await ctx.supabase.from("consents").insert({
+    user_id: ctx.user.id,
+    kind: "marketing",
+    version: LEGAL_VERSION,
+    granted: parsed.data,
   });
   if (error) return mapDbError(error);
   return ok(null);

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "@/i18n/navigation";
+import { LEGAL_VERSION } from "@/lib/legal";
 import { getLocale } from "next-intl/server";
 import {
   goalsSchema,
@@ -54,6 +55,27 @@ export async function saveLanguage(
     .update({ locale: parsed.data.locale })
     .eq("id", ctx.user.id);
   if (error) return mapDbError(error);
+  // append-only consent log: one acceptance per document version
+  const { data: known } = await ctx.supabase
+    .from("consents")
+    .select("kind")
+    .eq("user_id", ctx.user.id)
+    .eq("version", LEGAL_VERSION)
+    .eq("granted", true)
+    .in("kind", ["terms", "privacy"]);
+  const have = new Set((known ?? []).map((c) => c.kind));
+  const missing = (["terms", "privacy"] as const).filter((k) => !have.has(k));
+  if (missing.length) {
+    const { error: consentErr } = await ctx.supabase.from("consents").insert(
+      missing.map((kind) => ({
+        user_id: ctx.user.id,
+        kind,
+        version: LEGAL_VERSION,
+        granted: true,
+      })),
+    );
+    if (consentErr) return mapDbError(consentErr);
+  }
   const e = await advance(ctx, 1);
   if (e) return mapDbError(e);
   return ok({ locale: parsed.data.locale });

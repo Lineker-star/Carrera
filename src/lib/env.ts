@@ -14,6 +14,8 @@ const publicSchema = z.object({
   /** Show the Google button only once the provider is configured in Supabase. */
   /** VAPID public key for web push (base64url). Leave empty to hide the push switch. */
   NEXT_PUBLIC_VAPID_PUBLIC_KEY: z.string().min(40).optional(),
+  /** Public contact address shown on the legal pages. */
+  NEXT_PUBLIC_SUPPORT_EMAIL: z.email().optional(),
   NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: z
     .enum(["true", "false"])
     .default("false")
@@ -114,6 +116,8 @@ export function publicEnv(): PublicEnv {
       process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined,
     NEXT_PUBLIC_VAPID_PUBLIC_KEY:
       process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || undefined,
+    NEXT_PUBLIC_SUPPORT_EMAIL:
+      process.env.NEXT_PUBLIC_SUPPORT_EMAIL || undefined,
     NEXT_PUBLIC_GOOGLE_AUTH_ENABLED:
       process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED || undefined,
   });

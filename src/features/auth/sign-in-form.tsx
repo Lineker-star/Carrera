@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import {
   requestEmailLink,
@@ -28,6 +28,7 @@ const emailForm = z.object({ email: emailSchema });
 export function SignInForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const e = useTranslations("errors");
+  const tc = useTranslations("consent");
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -194,6 +195,21 @@ export function SignInForm({ next }: { next?: string }) {
           </form>
         </TabsContent>
       </Tabs>
+
+      <p className="text-xs text-muted-foreground">
+        {tc.rich("signIn", {
+          terms: (chunks) => (
+            <Link href="/legal/terms" className="underline">
+              {chunks}
+            </Link>
+          ),
+          privacy: (chunks) => (
+            <Link href="/legal/privacy" className="underline">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       {error ? (
         <p

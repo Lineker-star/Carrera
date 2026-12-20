@@ -92,6 +92,7 @@ export default async function LocaleLayout({
     notifications: all.notifications,
     messages: all.messages,
     errorPage: all.errorPage,
+    consent: all.consent,
     // admin dashboard strings are server-rendered
     assistant: Object.fromEntries(
       Object.entries(all.assistant as Record<string, unknown>).filter(

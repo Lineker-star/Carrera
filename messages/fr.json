@@ -71,7 +71,8 @@
     "company": "Entreprise",
     "owner": "Un produit de Mega J Technologies.",
     "rights": "© {year} Mega J Technologies. Tous droits réservés.",
-    "pilot": "Marché pilote : Cameroun"
+    "pilot": "Marché pilote : Cameroun",
+    "legal": "Mentions légales"
   },
   "home": {
     "hero": {
@@ -2038,5 +2039,269 @@
     "notFoundTitle": "Page introuvable",
     "notFoundBody": "La page que vous cherchez n'existe pas ou a été déplacée.",
     "loading": "Chargement"
+  },
+  "legal": {
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "summary": "Les règles d'utilisation de Carrera.",
+      "sections": [
+        {
+          "h": "Qui sommes-nous",
+          "p": [
+            "Carrera est une plateforme de carrière exploitée par Mega J Technologies. Elle aide chacun à apprendre des compétences, à les prouver par des certificats vérifiables, à trouver un emploi et à progresser."
+          ]
+        },
+        {
+          "h": "Votre compte",
+          "p": [
+            "Vous devez fournir des informations exactes et protéger votre connexion. Vous vous connectez avec un numéro de téléphone ou un e-mail ; vous êtes responsable de l'activité de votre compte. Une personne, un compte. Vous devez avoir l'âge requis pour accepter ces conditions selon la loi de votre pays, ou l'autorisation d'un parent ou tuteur."
+          ]
+        },
+        {
+          "h": "Ce que vous pouvez et ne pouvez pas faire",
+          "p": [
+            "Utilisez Carrera honnêtement. Ne publiez pas de fausses informations, n'usurpez pas d'identité, ne harcelez personne, n'envoyez pas de spam, n'importez pas de logiciel malveillant, ne collectez pas de données personnelles et ne contournez pas les contrôles de sécurité ou de paiement.",
+            "Les employeurs ne peuvent jamais demander de frais aux candidats, exiger de l'argent pour postuler ni proposer des arnaques déguisées en offres d'emploi. Nous retirons ces offres et pouvons suspendre le compte."
+          ]
+        },
+        {
+          "h": "Cours, certificats et Passeport de compétences",
+          "p": [
+            "Les certificats émis via Carrera sont signés numériquement et chacun peut les vérifier avec le lien ou le code public. Un certificat reflète ce que l'émetteur a enregistré ; nous pouvons révoquer un certificat émis par erreur ou obtenu par tricherie. Les informations que vous ajoutez vous-même à votre Passeport sont indiquées comme déclaratives."
+          ]
+        },
+        {
+          "h": "Offres et candidatures",
+          "p": [
+            "Les employeurs sont responsables de l'exactitude de leurs offres et de leurs décisions de recrutement. Carrera ne garantit aucun emploi, entretien ou recrutement et n'est pas partie à un contrat de travail."
+          ]
+        },
+        {
+          "h": "Paiements",
+          "p": [
+            "Les éléments payants (cours, Carrera Plus, packs employeur) sont facturés en francs CFA via nos prestataires de paiement (mobile money ou carte). Vous recevez un reçu pour chaque paiement. Les prix sont affichés avant le paiement. Les remboursements suivent les règles affichées à la commande et la loi ; contactez le support en cas de problème."
+          ]
+        },
+        {
+          "h": "Vos contenus",
+          "p": [
+            "Vous restez propriétaire de ce que vous publiez. Vous autorisez Carrera à le stocker et l'afficher pour faire fonctionner le service et selon vos paramètres de confidentialité. Ne publiez pas de contenu que vous n'avez pas le droit de partager."
+          ]
+        },
+        {
+          "h": "Messages",
+          "p": [
+            "La messagerie sert aux échanges sur l'emploi, les cours et le recrutement. Vous pouvez bloquer des personnes et signaler des messages. Les messages signalés sont visibles de nos modérateurs."
+          ]
+        },
+        {
+          "h": "Suspension et fermeture du compte",
+          "p": [
+            "Nous pouvons suspendre ou supprimer les comptes qui enfreignent ces conditions ou mettent d'autres personnes en danger, et nous consignons la décision dans un journal d'audit. Vous pouvez supprimer votre compte à tout moment dans les Paramètres ; il est effacé après un délai de grâce de 30 jours."
+          ]
+        },
+        {
+          "h": "Responsabilité",
+          "p": [
+            "Carrera est fourni en l'état. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes, des décisions des employeurs ou d'autres utilisateurs, ni des interruptions hors de notre contrôle. Rien ici ne limite les droits que la loi impérative vous accorde."
+          ]
+        },
+        {
+          "h": "Modifications et droit applicable",
+          "p": [
+            "Nous annoncerons les changements importants avant leur entrée en vigueur et demanderons votre acceptation lorsque nécessaire. Ces conditions sont régies par le droit de la République du Cameroun, sans préjudice des protections impératives du consommateur de votre pays."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "summary": "Ce que nous collectons, pourquoi, et le contrôle dont vous disposez.",
+      "sections": [
+        {
+          "h": "Responsable du traitement",
+          "p": [
+            "Mega J Technologies est responsable des données personnelles traitées via Carrera. Nous suivons les principes des règles camerounaises sur les données personnelles et du RGPD/NDPR : base légale, limitation des finalités, minimisation, sécurité et respect de vos droits."
+          ]
+        },
+        {
+          "h": "Ce que nous collectons",
+          "p": [
+            "Les données de compte (numéro de téléphone, e-mail), les données de profil que vous saisissez (nom, localisation, compétences, expérience, formation, documents comme un CV), l'activité (cours, candidatures, messages envoyés, commandes), les données d'appareil et d'usage nécessaires à la sécurité du service, et les références de paiement de nos prestataires. Nous ne conservons ni numéros de carte ni codes PIN de mobile money."
+          ]
+        },
+        {
+          "h": "Pourquoi nous les utilisons",
+          "p": [
+            "Pour fournir le service (connexion, profil, cours, emplois, mise en relation, certificats, paiements, messagerie), le protéger (détection de fraude et d'arnaques, signalements, journaux d'audit), envoyer les notifications que vous avez choisies et améliorer le produit grâce à des statistiques d'usage anonymes. Les fonctions de mise en relation et d'IA n'utilisent que les informations nécessaires à la fonction que vous lancez."
+          ]
+        },
+        {
+          "h": "Qui voit vos données",
+          "p": [
+            "Les sections de votre profil sont visibles selon vos paramètres de confidentialité. Les employeurs voient votre candidature et les informations de profil que vous leur transmettez. Nos prestataires (hébergement, base de données, e-mail, SMS, paiements, supervision des erreurs, statistiques, IA) traitent les données pour notre compte sous contrat. Nous ne vendons pas vos données."
+          ]
+        },
+        {
+          "h": "Statistiques d'usage anonymes",
+          "p": [
+            "Nous enregistrons des événements produit (par exemple « inscription à un cours ») avec un identifiant pseudonyme, jamais votre nom, vos coordonnées ni le contenu de vos messages, et sans cookie d'analyse. Vous pouvez le désactiver dans Paramètres, Données et confidentialité."
+          ]
+        },
+        {
+          "h": "Durée de conservation",
+          "p": [
+            "Tant que votre compte est actif. Quand vous supprimez votre compte, vos données personnelles sont effacées après un délai de grâce de 30 jours, sauf les enregistrements que la loi nous oblige à conserver (par exemple les paiements) et les statistiques anonymisées."
+          ]
+        },
+        {
+          "h": "Vos droits",
+          "p": [
+            "Vous pouvez accéder à vos données et les télécharger (Paramètres, Données et confidentialité), les corriger dans votre profil, supprimer votre compte, retirer votre consentement (par exemple marketing), vous opposer à certains traitements et saisir l'autorité de protection des données. Utilisez les Paramètres ou contactez-nous pour tout ce que l'application ne couvre pas."
+          ]
+        },
+        {
+          "h": "Sécurité",
+          "p": [
+            "Les données sont chiffrées en transit ; l'accès est contrôlé par la sécurité au niveau des lignes de la base ; les actions du personnel sont journalisées. Aucun système n'est parfaitement sûr ; si une violation vous concerne, nous vous en informerons ainsi que les autorités comme la loi l'exige."
+          ]
+        },
+        {
+          "h": "Transferts internationaux",
+          "p": [
+            "Certains prestataires traitent des données hors du Cameroun. Nous choisissons des prestataires offrant des garanties appropriées et limitons ce qu'ils reçoivent."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Politique de cookies",
+      "summary": "Les quelques cookies utilisés par Carrera.",
+      "sections": [
+        {
+          "h": "Cookies essentiels uniquement",
+          "p": [
+            "Carrera utilise uniquement des cookies et stockages strictement nécessaires : votre session, votre choix de langue et de thème, le mode léger et un cache des pages récemment consultées dans l'application installée. Ils ne peuvent pas être désactivés car le service ne fonctionnerait pas."
+          ]
+        },
+        {
+          "h": "Aucun cookie de suivi",
+          "p": [
+            "Nous n'utilisons ni cookies publicitaires ni cookies d'analyse et ne chargeons aucun traceur tiers dans votre navigateur. Les statistiques produit sont collectées sur nos serveurs sans cookie et peuvent être désactivées dans les Paramètres."
+          ]
+        },
+        {
+          "h": "Contrôle de sécurité",
+          "p": [
+            "Sur la page de connexion, Cloudflare Turnstile peut déposer un jeton de courte durée pour distinguer les personnes des robots."
+          ]
+        },
+        {
+          "h": "Gérer le stockage",
+          "p": [
+            "Vous pouvez effacer les cookies et données du site dans votre navigateur à tout moment ; vous serez déconnecté et vos préférences réinitialisées."
+          ]
+        }
+      ]
+    },
+    "employers": {
+      "title": "Politique employeurs",
+      "summary": "Ce que les employeurs doivent respecter pour recruter sur Carrera.",
+      "sections": [
+        {
+          "h": "Vérification",
+          "p": [
+            "Les organisations sont vérifiées avant que leurs offres n'atteignent tous les candidats. Les employeurs vérifiés peuvent garder plus d'offres ouvertes. Nous pouvons demander des documents d'immatriculation et revérifier à tout moment."
+          ]
+        },
+        {
+          "h": "Offres honnêtes",
+          "p": [
+            "Décrivez le poste, le lieu, la fourchette de rémunération et les exigences avec exactitude. Ne discriminez pas selon le sexe, l'origine, la religion, le handicap, l'âge ou tout autre motif protégé. Les offres sont analysées automatiquement pour détecter les signaux d'arnaque et examinées par des modérateurs en cas de signalement."
+          ]
+        },
+        {
+          "h": "Ne jamais faire payer les candidats",
+          "p": [
+            "Vous ne pouvez demander aux candidats aucun paiement, dépôt, frais de formation ou achat, ni déplacer les échanges vers des canaux non traçables pour collecter de l'argent. Enfreindre cette règle entraîne le retrait et la suspension."
+          ]
+        },
+        {
+          "h": "Données des candidats",
+          "p": [
+            "Utilisez les données des candidats uniquement pour évaluer et recruter pour le poste. Ne les partagez pas, ne les exportez pas vers des systèmes sans rapport et ne contactez pas les candidats à des fins de prospection. Respectez toute demande de suppression ou d'arrêt de contact."
+          ]
+        },
+        {
+          "h": "Messages et entretiens",
+          "p": [
+            "Soyez courtois et répondez dans un délai raisonnable. Les candidats peuvent vous bloquer et vous signaler ; des signalements répétés entraînent un examen."
+          ]
+        },
+        {
+          "h": "Packs et offres mises en avant",
+          "p": [
+            "Les packs d'offres et les emplacements mis en avant sont des produits prépayés affichés avant l'achat ; les crédits sont utilisés lors de la soumission d'une offre. La durée de validité des crédits est indiquée avant l'achat."
+          ]
+        }
+      ]
+    },
+    "community": {
+      "title": "Règles de la communauté",
+      "summary": "Comment nous nous traitons les uns les autres.",
+      "sections": [
+        {
+          "h": "Soyez respectueux",
+          "p": [
+            "Traitez chacun avec courtoisie. Pas de harcèlement, de propos haineux, de menaces, de contenu sexuel ni de discrimination."
+          ]
+        },
+        {
+          "h": "Soyez honnête",
+          "p": [
+            "Ne mentez pas sur vos compétences, votre expérience, votre identité ou vos certificats. Ne copiez pas le travail d'autrui et ne trichez pas aux évaluations ; cela peut entraîner la révocation de certificats."
+          ]
+        },
+        {
+          "h": "Protégez les personnes",
+          "p": [
+            "Ne partagez jamais les informations personnelles d'autrui. Ne demandez jamais d'argent, de mot de passe ou de code à usage unique. Le personnel de Carrera ne vous demandera jamais votre code ou votre PIN."
+          ]
+        },
+        {
+          "h": "Restez pertinent",
+          "p": [
+            "Utilisez les messages et les avis pour la carrière, l'apprentissage et le recrutement. Pas de spam, de chaînes de messages ni de promotion sans rapport."
+          ]
+        },
+        {
+          "h": "Signalez les problèmes",
+          "p": [
+            "Utilisez Signaler sur tout message, offre ou profil que vous jugez dangereux. Les modérateurs examinent les signalements, peuvent retirer du contenu ou suspendre des comptes et consignent leurs décisions."
+          ]
+        },
+        {
+          "h": "Conséquences",
+          "p": [
+            "Selon la gravité, nous pouvons avertir, retirer du contenu, révoquer des certificats, suspendre ou supprimer définitivement un compte. Les cas graves peuvent être signalés aux autorités."
+          ]
+        }
+      ]
+    },
+    "meta": {
+      "draftNote": "Projet soumis à relecture juridique. Ce texte explique simplement le fonctionnement de Carrera ; il ne devient contraignant qu'après relecture par un juriste et publication de la version finale par le propriétaire.",
+      "updated": "Version {version}",
+      "contact": "Questions : <email>{address}</email>",
+      "back": "Mentions légales",
+      "index": "Documents juridiques",
+      "indexIntro": "Comment fonctionne Carrera, ce que nous attendons de vous et ce que vous pouvez attendre de nous."
+    }
+  },
+  "consent": {
+    "label": "J'accepte les <terms>conditions d'utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
+    "required": "Veuillez accepter les conditions pour continuer.",
+    "signIn": "En continuant, vous acceptez nos <terms>conditions d'utilisation</terms> et notre <privacy>politique de confidentialité</privacy>.",
+    "marketingTitle": "Actualités et conseils produit par e-mail",
+    "marketingBody": "Facultatif. Vous pouvez changer cela à tout moment."
   }
 }

@@ -18,6 +18,7 @@ import {
   AnalyticsToggle,
   ExportButton,
   LiteToggle,
+  MarketingToggle,
 } from "@/features/settings/privacy-tools";
 import { Link } from "@/i18n/navigation";
 import { isLite, LITE_COOKIE } from "@/lib/lite";
@@ -66,6 +67,15 @@ export default async function SettingsPage({
   );
   const analyticsOptOut =
     (await supabase.rpc("my_analytics_opt_out")).data === true;
+  const { data: lastMarketing } = await supabase
+    .from("consents")
+    .select("granted")
+    .eq("user_id", user.id)
+    .eq("kind", "marketing")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const marketing = lastMarketing?.granted === true;
   const isStaff = roles.some((r) => r === "admin" || r === "moderator");
 
   const purgeDate = profile.deleted_at
@@ -164,6 +174,7 @@ export default async function SettingsPage({
         </h2>
         <LiteToggle enabled={lite} />
         <AnalyticsToggle optedOut={analyticsOptOut} />
+        <MarketingToggle granted={marketing} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="max-w-md">
             <p className="font-medium">{t("data.exportTitle")}</p>

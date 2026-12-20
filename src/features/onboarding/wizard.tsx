@@ -88,6 +88,7 @@ function Choice({
 export function OnboardingWizard({ initial }: { initial: WizardInitial }) {
   const t = useTranslations("onboarding");
   const e = useTranslations("errors");
+  const tc = useTranslations("consent");
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -101,6 +102,7 @@ export function OnboardingWizard({ initial }: { initial: WizardInitial }) {
   const [city, setCity] = useState(initial.city);
   const [skills, setSkills] = useState<SkillHit[]>(initial.skills);
   const [goals, setGoals] = useState<string[]>(initial.goals);
+  const [accepted, setAccepted] = useState(false);
   const [cvName, setCvName] = useState<string | null>(initial.cvName);
 
   const toggle = (list: string[], v: string) =>
@@ -148,7 +150,7 @@ export function OnboardingWizard({ initial }: { initial: WizardInitial }) {
     switch (step) {
       case 1:
         return run(
-          () => saveLanguage({ locale: lang }),
+          () => saveLanguage({ locale: lang, acceptTerms: accepted as true }),
           () => {
             if (lang !== locale) router.replace(pathname, { locale: lang });
             next();
@@ -168,13 +170,15 @@ export function OnboardingWizard({ initial }: { initial: WizardInitial }) {
   };
 
   const canContinue =
-    step === 2
-      ? personas.length > 0
-      : step === 3
-        ? Boolean(region && city)
-        : step === 5
-          ? goals.length > 0
-          : true;
+    step === 1
+      ? accepted
+      : step === 2
+        ? personas.length > 0
+        : step === 3
+          ? Boolean(region && city)
+          : step === 5
+            ? goals.length > 0
+            : true;
   const skippable = step !== 1;
 
   return (
@@ -221,6 +225,39 @@ export function OnboardingWizard({ initial }: { initial: WizardInitial }) {
           >
             English
           </Choice>
+          <label className="mt-2 flex min-h-11 items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={accepted}
+              onChange={(ev) => setAccepted(ev.target.checked)}
+              className="mt-1 size-5"
+              aria-describedby="terms-help"
+            />
+            <span id="terms-help">
+              {tc.rich("label", {
+                terms: (chunks) => (
+                  <a
+                    href={`/${lang}/legal/terms`}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline"
+                  >
+                    {chunks}
+                  </a>
+                ),
+                privacy: (chunks) => (
+                  <a
+                    href={`/${lang}/legal/privacy`}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </span>
+          </label>
         </fieldset>
       ) : null}
 
