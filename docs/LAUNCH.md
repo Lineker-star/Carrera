@@ -36,6 +36,14 @@ Everything below needs an account, dashboard or decision that only the owner has
 - [ ] 200-user beta: invite cohort by cohort, gating features with flags in `/admin/flags`; watch KPIs in `/admin`.
 - [ ] Run Lighthouse on the deployed URL (local mobile preset: perf 80, a11y/best-practices/SEO 92-100; budget debt in D-085).
 
+## 6. Messaging channels and locales (Phase 14, owner actions)
+
+- [ ] WhatsApp: create a Meta Business account and WhatsApp Cloud API number, set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`; point the webhook to `/api/bot/whatsapp`; get a notification template approved and set `WHATSAPP_TEMPLATE_NAME` (body takes 3 variables: title, text, link).
+- [ ] SMS: choose the provider (pilot: Android gateway) and set `SMS_PROVIDER`, `SMS_GATEWAY_URL/USER/TOKEN`. Check operator rules on sender ID and opt-in wording.
+- [ ] USSD: get a shortcode from an aggregator (e.g. Africa's Talking) and set its callback to `/api/bot/ussd?secret=<USSD_SECRET>`.
+- [ ] Have native speakers review `messages/pt.json` and `messages/ar.json` (including RTL layout) before advertising those languages.
+- [ ] None of the three channels has been exercised against a live provider; run an end-to-end test with real accounts before enabling.
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.

@@ -1,5 +1,15 @@
 # Progress
 
+## Phase 14 — Messaging channels, locales, native evaluation — 2026-12-21
+
+**Status:** complete in staging; live providers are owner actions (LAUNCH.md section 6).
+
+- Migrations 0041/0042: opt-in `sms`/`whatsapp` preferences and delivery states, worker claims them, job alerts honour the opt-in, bot lookup RPCs (service role only).
+- Worker delivers SMS (Send-SMS adapters) and WhatsApp (Cloud API, template or text); settings show the columns only when configured.
+- WhatsApp bot (`/api/bot/whatsapp`, signature-verified; EMPLOIS/JOBS, STOP, AIDE/HELP) and USSD menu (`/api/bot/ussd`).
+- Locales: `pt` and `ar` (RTL) beta with English fallback; i18n check adapted (D-091). Native app evaluation: docs/NATIVE_APP_EVALUATION.md (D-092).
+- Tests: pgTAP notifications (17), Vitest bot/signature/merge (90 unit tests total).
+
 ## Phase 13 — Entrepreneur Hub — 2026-12-21
 
 **Status:** complete in staging.

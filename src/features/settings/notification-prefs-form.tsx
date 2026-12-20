@@ -19,22 +19,33 @@ export type PrefRow = {
   in_app: boolean;
   email: boolean;
   push: boolean;
+  sms: boolean;
+  whatsapp: boolean;
 };
 
-const CHANNELS = ["in_app", "email", "push"] as const;
+const CHANNELS = ["in_app", "email", "push", "sms", "whatsapp"] as const;
 
 export function NotificationPrefsForm({
   initial,
   pushAvailable,
+  smsAvailable,
+  whatsappAvailable,
 }: {
   initial: PrefRow[];
   pushAvailable: boolean;
+  smsAvailable: boolean;
+  whatsappAvailable: boolean;
 }) {
   const t = useTranslations("settings.notifications");
   const e = useTranslations("errors");
   const [rows, setRows] = useState(initial);
   const [pending, start] = useTransition();
-  const channels = CHANNELS.filter((c) => c !== "push" || pushAvailable);
+  const channels = CHANNELS.filter(
+    (c) =>
+      (c !== "push" || pushAvailable) &&
+      (c !== "sms" || smsAvailable) &&
+      (c !== "whatsapp" || whatsappAvailable),
+  );
   const toggle = (cat: string, ch: (typeof CHANNELS)[number]) =>
     setRows((rs) =>
       rs.map((r) => (r.category === cat ? { ...r, [ch]: !r[ch] } : r)),

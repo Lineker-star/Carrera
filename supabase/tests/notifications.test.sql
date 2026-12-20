@@ -1,7 +1,7 @@
 -- pgTAP: notification categories, preferences and delivery state
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(17);
 
 insert into auth.users (id, aud, role, email) values
   ('90000000-0000-0000-0000-00000000000a', 'authenticated', 'authenticated', 'n1@t.local'),
@@ -32,5 +32,15 @@ select is((select count(*)::int from public.notification_preferences), 1, 'users
 reset role;
 select set_config('request.jwt.claims', '', true);
 select is((select count(*)::int from public.claim_notification_deliveries(1000) where user_id = '90000000-0000-0000-0000-00000000000a'), 3, 'the worker claims pending deliveries');
+-- Phase 14: SMS / WhatsApp are opt-in
+select is((select sms_state || '/' || whatsapp_state from public.notifications where user_id = '90000000-0000-0000-0000-00000000000a' and kind = 'application.status'), 'skipped/skipped', 'sms and whatsapp are off by default');
+update public.profiles set phone = '237699123456' where id = '90000000-0000-0000-0000-00000000000a';
+insert into public.notification_preferences (user_id, category, sms, whatsapp) values ('90000000-0000-0000-0000-00000000000a', 'alerts', true, true);
+select public.notify_user_channels('90000000-0000-0000-0000-00000000000a', 'job.alert', '{"en":"y","fr":"y"}', '{}', null, '{}', '{in_app}');
+select is((select sms_state || '/' || whatsapp_state from public.notifications where user_id = '90000000-0000-0000-0000-00000000000a' and kind = 'job.alert' and title ->> 'en' = 'y'), 'pending/pending', 'alerts honour the sms/whatsapp opt-in');
+select is(public.bot_user_by_phone('+237 699-123-456'), '90000000-0000-0000-0000-00000000000a'::uuid, 'phone numbers resolve ignoring formatting');
+select is(public.bot_user_by_phone('123'), null::uuid, 'short numbers never match');
+select public.bot_pause_alerts('90000000-0000-0000-0000-00000000000a');
+select is((select sms::text || whatsapp::text from public.notification_preferences where user_id = '90000000-0000-0000-0000-00000000000a' and category = 'alerts'), 'falsefalse', 'STOP switches both channels off');
 select * from finish();
 rollback;

@@ -366,3 +366,15 @@ Milestone payments reuse orders, providers and the ledger. A funded milestone cr
 ## D-089 — Entrepreneur Hub content policy (Phase 13)
 
 Funding opportunities are never seeded: staff add only opportunities they verified on the official page (link required, "checked on" date shown, past deadlines hidden after 30 days). Investors appear only after staff verification, and only owners of a published startup can request an introduction, which limits spam. Startups are self-published and reportable, and staff can hide them. Starter guides are original, generic content; the owner should review them. Accepted introductions and quoted gig requests unlock direct messaging through `can_message`.
+
+## D-090 — SMS, WhatsApp and USSD channels (Phase 14)
+
+SMS and WhatsApp are opt-in notification channels per category (`notification_preferences.sms/whatsapp`, default off), delivered by the existing worker to the phone number on the profile; the toggles are hidden unless the provider is configured by environment. SMS reuses the Send-SMS adapters (pilot: Android gateway). WhatsApp uses the Cloud API: approved template when `WHATSAPP_TEMPLATE_NAME` is set (required outside the 24h window), free text otherwise. The bot (`/api/bot/whatsapp`, HMAC-verified with the app secret) and the USSD callback (`/api/bot/ussd`, secret in the URL because aggregators cannot set headers) only expose public job data and a STOP command; they match a sender to an account by phone digits and never reveal private data. STOP switches SMS/WhatsApp off and pauses alerts. Delivery code is verified against mocks only: no live provider account exists yet (see LAUNCH.md).
+
+## D-091 — Additional locales (Phase 14)
+
+`pt` and `ar` are routable beta locales. They ship only core namespaces (navigation, shell, auth, errors, consent, notifications, hero) and fall back to English for everything else via deep merge in `src/i18n/request.ts`. `ar` sets `dir="rtl"`. `i18n:check` requires fr/en parity, and for beta locales only forbids unknown keys and placeholder mismatches. Database enums (`profiles.locale`, course language) stay fr/en; users on a beta locale get fr/en content and emails. Translations are machine-drafted and need native review before being advertised.
+
+## D-092 — Native app deferred (Phase 14)
+
+See `docs/NATIVE_APP_EVALUATION.md`: stay on the PWA, optionally wrap it as a Trusted Web Activity, and build native only when measured triggers are met.

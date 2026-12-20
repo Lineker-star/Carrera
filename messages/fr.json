@@ -17,6 +17,7 @@
     "menu": "Menu",
     "main": "Navigation principale",
     "language": "Langue",
+    "betaLanguage": "Traduction bêta",
     "theme": "Changer de thème"
   },
   "shell": {
@@ -260,6 +261,7 @@
       "notifications": "Préférences de notification"
     },
     "notifications": {
+      "phoneNote": "Les SMS et messages WhatsApp sont envoyés au numéro de téléphone de votre profil. Répondez STOP à un message pour les désactiver.",
       "title": "Préférences de notification",
       "back": "Retour aux paramètres",
       "intro": "Choisissez comment Carrera vous contacte pour chaque type de mise à jour. Les reçus de paiement restent toujours disponibles dans l'application.",
@@ -269,7 +271,9 @@
       "channels": {
         "in_app": "Dans l'application",
         "email": "E-mail",
-        "push": "Push"
+        "push": "Push",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
       },
       "categories": {
         "applications": {

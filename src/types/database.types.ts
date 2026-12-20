@@ -2497,8 +2497,10 @@ export type Database = {
           email: boolean
           in_app: boolean
           push: boolean
+          sms: boolean
           updated_at: string
           user_id: string
+          whatsapp: boolean
         }
         ComputedFields: never
         Insert: {
@@ -2506,16 +2508,20 @@ export type Database = {
           email?: boolean
           in_app?: boolean
           push?: boolean
+          sms?: boolean
           updated_at?: string
           user_id: string
+          whatsapp?: boolean
         }
         Update: {
           category?: string
           email?: boolean
           in_app?: boolean
           push?: boolean
+          sms?: boolean
           updated_at?: string
           user_id?: string
+          whatsapp?: boolean
         }
         Relationships: []
       }
@@ -2533,8 +2539,10 @@ export type Database = {
           link: string | null
           push_state: string
           read_at: string | null
+          sms_state: string
           title: NonNullable<Json>
           user_id: string
+          whatsapp_state: string
         }
         ComputedFields: never
         Insert: {
@@ -2550,8 +2558,10 @@ export type Database = {
           link?: string | null
           push_state?: string
           read_at?: string | null
+          sms_state?: string
           title: NonNullable<Json>
           user_id: string
+          whatsapp_state?: string
         }
         Update: {
           body?: NonNullable<Json>
@@ -2566,8 +2576,10 @@ export type Database = {
           link?: string | null
           push_state?: string
           read_at?: string | null
+          sms_state?: string
           title?: NonNullable<Json>
           user_id?: string
+          whatsapp_state?: string
         }
         Relationships: []
       }
@@ -4122,6 +4134,17 @@ export type Database = {
         Returns: number
       }
       block_user: { Args: { p_user: string }; Returns: undefined }
+      bot_pause_alerts: { Args: { p_user: string }; Returns: number }
+      bot_search_jobs: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          city: string
+          id: string
+          org: string
+          title: string
+        }[]
+      }
+      bot_user_by_phone: { Args: { p_phone: string }; Returns: string }
       bulk_reject: {
         Args: { p_apps: string[]; p_message: string }
         Returns: number
@@ -4167,8 +4190,10 @@ export type Database = {
           link: string | null
           push_state: string
           read_at: string | null
+          sms_state: string
           title: NonNullable<Json>
           user_id: string
+          whatsapp_state: string
         }[]
         SetofOptions: {
           from: "*"

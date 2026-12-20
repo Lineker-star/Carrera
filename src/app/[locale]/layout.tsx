@@ -10,7 +10,7 @@ import {
 } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/layout/sw-register";
 import { ThemeProvider } from "@/components/layout/theme-provider";
-import { routing } from "@/i18n/routing";
+import { localeDir, routing } from "@/i18n/routing";
 import { isLite, LITE_COOKIE } from "@/lib/lite";
 import { publicSiteUrl } from "@/lib/site";
 import "../globals.css";
@@ -125,6 +125,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      dir={localeDir(locale)}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       data-lite={lite ? "true" : undefined}

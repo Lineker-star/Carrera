@@ -9,6 +9,8 @@ import { PushToggle } from "@/features/settings/push-toggle";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { requireOnboardedUser } from "@/server/auth/guards";
+import { smsConfigured } from "@/server/notifications/sms";
+import { whatsappConfigured } from "@/server/notifications/whatsapp";
 import { createClient } from "@/server/supabase/server";
 
 export async function generateMetadata({
@@ -32,7 +34,7 @@ export default async function NotificationSettingsPage({
   const supabase = await createClient();
   const { data } = await supabase
     .from("notification_preferences")
-    .select("category, in_app, email, push")
+    .select("category, in_app, email, push, sms, whatsapp")
     .eq("user_id", user.id);
   const saved = new Map((data ?? []).map((r) => [r.category, r]));
   const initial = CATEGORIES.map((category): PrefRow => ({
@@ -40,6 +42,8 @@ export default async function NotificationSettingsPage({
     in_app: saved.get(category)?.in_app ?? true,
     email: saved.get(category)?.email ?? true,
     push: saved.get(category)?.push ?? true,
+    sms: saved.get(category)?.sms ?? false,
+    whatsapp: saved.get(category)?.whatsapp ?? false,
   }));
   const vapid = publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const pushAvailable = Boolean(vapid);
@@ -55,7 +59,15 @@ export default async function NotificationSettingsPage({
         <p className="mt-1 text-muted-foreground">{t("intro")}</p>
       </header>
       {vapid ? <PushToggle publicKey={vapid} /> : null}
-      <NotificationPrefsForm initial={initial} pushAvailable={pushAvailable} />
+      <NotificationPrefsForm
+        initial={initial}
+        pushAvailable={pushAvailable}
+        smsAvailable={smsConfigured()}
+        whatsappAvailable={whatsappConfigured()}
+      />
+      {smsConfigured() || whatsappConfigured() ? (
+        <p className="text-sm text-muted-foreground">{t("phoneNote")}</p>
+      ) : null}
     </div>
   );
 }

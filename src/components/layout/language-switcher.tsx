@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { BETA_LOCALES, routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
 export function LanguageSwitcher({ className }: { className?: string }) {
@@ -22,6 +22,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               locale={l}
               lang={l}
               hrefLang={l}
+              title={
+                (BETA_LOCALES as readonly string[]).includes(l)
+                  ? t("betaLanguage")
+                  : undefined
+              }
               aria-current={l === locale ? "true" : undefined}
               className={cn(
                 "inline-flex min-h-8 min-w-9 items-center justify-center rounded-full px-2 uppercase",

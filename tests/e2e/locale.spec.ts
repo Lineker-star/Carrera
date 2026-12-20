@@ -31,3 +31,20 @@ test("explicit /fr path renders French regardless of browser language", async ({
     "Apprenez",
   );
 });
+
+test("beta locales render: Arabic is RTL, Portuguese falls back to English for missing strings", async ({
+  page,
+}) => {
+  await page.goto("/ar");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("تعلّم");
+  await page.goto("/pt");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Aprenda",
+  );
+  // not translated yet → English text instead of a missing-message error
+  await expect(page.getByRole("heading", { name: /One loop/ })).toBeVisible();
+});

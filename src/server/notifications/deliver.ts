@@ -16,6 +16,8 @@ import {
 } from "../email/send";
 import { sendReceiptEmail } from "../payments/receipt-email";
 import { pushConfigured, sendPush } from "./push";
+import { sendSms, smsConfigured } from "./sms";
+import { notifyWhatsapp, whatsappConfigured } from "./whatsapp";
 
 type Notification = Database["public"]["Tables"]["notifications"]["Row"];
 type State = "sent" | "skipped" | "failed" | "pending";
@@ -36,10 +38,15 @@ async function recipient(userId: string) {
   const admin = createAdminClient();
   const [{ data: u }, { data: p }] = await Promise.all([
     admin.auth.admin.getUserById(userId),
-    admin.from("profiles").select("locale").eq("id", userId).maybeSingle(),
+    admin
+      .from("profiles")
+      .select("locale, phone")
+      .eq("id", userId)
+      .maybeSingle(),
   ]);
   return {
     email: u.user?.email ?? null,
+    phone: p?.phone ?? null,
     locale: (p?.locale === "en" ? "en" : "fr") as EmailLocale,
   };
 }
@@ -165,6 +172,34 @@ async function pushOne(n: Notification): Promise<State> {
   return retry > 0 ? "pending" : "skipped";
 }
 
+const clip = (s: string, n: number) =>
+  s.length > n ? `${s.slice(0, n - 1)}…` : s;
+
+async function smsOne(n: Notification): Promise<State> {
+  if (!smsConfigured()) return "skipped";
+  const { phone, locale } = await recipient(n.user_id);
+  if (!phone) return "skipped";
+  const text = clip(
+    `Carrera: ${pick(n.title, locale)} ${site(locale, n.link ?? "/notifications")}`,
+    300,
+  );
+  return (await sendSms(phone, text)) ? "sent" : "pending";
+}
+
+async function whatsappOne(n: Notification): Promise<State> {
+  if (!whatsappConfigured()) return "skipped";
+  const { phone, locale } = await recipient(n.user_id);
+  if (!phone) return "skipped";
+  const out = await notifyWhatsapp(
+    phone,
+    locale,
+    pick(n.title, locale),
+    clip(pick(n.body, locale), 300),
+    site(locale, n.link ?? "/notifications"),
+  );
+  return out === "sent" ? "sent" : out === "retry" ? "pending" : "failed";
+}
+
 /** Delivers pending emails and web pushes for notifications. Safe to run concurrently (rows are claimed). */
 export async function deliverNotifications(limit = 50) {
   const admin = createAdminClient();
@@ -175,8 +210,15 @@ export async function deliverNotifications(limit = 50) {
   if (error) throw new Error(error.message);
   let email = 0;
   let push = 0;
+  let sms = 0;
+  let whatsapp = 0;
   for (const n of rows ?? []) {
-    const patch: { email_state?: State; push_state?: State } = {};
+    const patch: {
+      email_state?: State;
+      push_state?: State;
+      sms_state?: State;
+      whatsapp_state?: State;
+    } = {};
     try {
       if (n.email_state === "pending") patch.email_state = await emailOne(n);
     } catch {
@@ -187,14 +229,29 @@ export async function deliverNotifications(limit = 50) {
     } catch {
       patch.push_state = "pending";
     }
+    try {
+      if (n.sms_state === "pending") patch.sms_state = await smsOne(n);
+    } catch {
+      patch.sms_state = "pending";
+    }
+    try {
+      if (n.whatsapp_state === "pending")
+        patch.whatsapp_state = await whatsappOne(n);
+    } catch {
+      patch.whatsapp_state = "pending";
+    }
     // out of attempts: stop retrying
     if (n.delivery_attempts >= MAX_ATTEMPTS) {
       if (patch.email_state === "pending") patch.email_state = "failed";
       if (patch.push_state === "pending") patch.push_state = "failed";
+      if (patch.sms_state === "pending") patch.sms_state = "failed";
+      if (patch.whatsapp_state === "pending") patch.whatsapp_state = "failed";
     }
     if (patch.email_state === "sent") email++;
     if (patch.push_state === "sent") push++;
+    if (patch.sms_state === "sent") sms++;
+    if (patch.whatsapp_state === "sent") whatsapp++;
     await admin.from("notifications").update(patch).eq("id", n.id);
   }
-  return { claimed: rows?.length ?? 0, email, push };
+  return { claimed: rows?.length ?? 0, email, push, sms, whatsapp };
 }

@@ -63,6 +63,22 @@ const serverSchema = z.object({
   MOCK_WEBHOOK_SECRET: z.string().min(16).optional(),
   /** Estimated provider fee in basis points, recorded on the ledger when the provider does not report one. */
   PAYMENT_FEE_BPS: z.coerce.number().int().min(0).max(1000).default(200),
+  /** SMS notifications and USSD: "android_gateway" in the pilot (see supabase/functions/send-sms). */
+  SMS_PROVIDER: z.string().min(2).optional(),
+  SMS_GATEWAY_URL: z.url().optional(),
+  SMS_GATEWAY_USER: z.string().min(1).optional(),
+  SMS_GATEWAY_TOKEN: z.string().min(1).optional(),
+  /** WhatsApp Cloud API (Meta). Leave empty to hide the WhatsApp channel and disable the bot. */
+  WHATSAPP_TOKEN: z.string().min(10).optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().min(5).optional(),
+  /** App secret: verifies the X-Hub-Signature-256 header of inbound webhooks. */
+  WHATSAPP_APP_SECRET: z.string().min(8).optional(),
+  /** Token you type in Meta's webhook setup; answers the GET verification challenge. */
+  WHATSAPP_VERIFY_TOKEN: z.string().min(8).optional(),
+  /** Approved template used for outbound notifications outside the 24h service window. */
+  WHATSAPP_TEMPLATE_NAME: z.string().min(1).optional(),
+  /** Shared secret in the USSD callback URL (?secret=...). */
+  USSD_SECRET: z.string().min(16).optional(),
   VAPID_PRIVATE_KEY: z.string().min(20).optional(),
   /** mailto: or https: contact for push services, e.g. mailto:ops@your-domain */
   VAPID_SUBJECT: z.string().min(8).optional(),

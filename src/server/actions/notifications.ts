@@ -14,6 +14,8 @@ const prefsSchema = z.object({
         in_app: z.boolean(),
         email: z.boolean(),
         push: z.boolean(),
+        sms: z.boolean().optional(),
+        whatsapp: z.boolean().optional(),
       }),
     )
     .min(1)

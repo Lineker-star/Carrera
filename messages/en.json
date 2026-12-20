@@ -17,6 +17,7 @@
     "menu": "Menu",
     "main": "Main navigation",
     "language": "Language",
+    "betaLanguage": "Beta translation",
     "theme": "Switch theme"
   },
   "shell": {
@@ -260,6 +261,7 @@
       "notifications": "Notification preferences"
     },
     "notifications": {
+      "phoneNote": "SMS and WhatsApp messages go to the phone number on your profile. Reply STOP to any message to switch them off.",
       "title": "Notification preferences",
       "back": "Back to settings",
       "intro": "Choose how Carrera reaches you for each kind of update. Security and payment receipts are always available in the app.",
@@ -269,7 +271,9 @@
       "channels": {
         "in_app": "In the app",
         "email": "Email",
-        "push": "Push"
+        "push": "Push",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
       },
       "categories": {
         "applications": {

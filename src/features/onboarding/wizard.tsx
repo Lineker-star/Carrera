@@ -409,7 +409,7 @@ export function SkillPicker({
   showSelected?: boolean;
 }) {
   const t = useTranslations("onboarding.skills");
-  const locale = useLocale() as "fr" | "en";
+  const locale = useLocale() === "en" ? "en" : "fr";
   const listId = useId();
   const [query, setQuery] = useState("");
   const [rawHits, setHits] = useState<SkillHit[]>([]);

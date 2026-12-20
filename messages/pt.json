@@ -1,0 +1,123 @@
+{
+  "common": {
+    "brand": "Carrera",
+    "slogan": "Aprender. Provar. Trabalhar. Crescer.",
+    "skipToContent": "Ir para o conteúdo"
+  },
+  "meta": {
+    "title": "Carrera — Aprender. Provar. Trabalhar. Crescer.",
+    "description": "O sistema operativo de carreira de África: aprenda competências, prove-as com credenciais verificáveis, encontre emprego ou clientes e faça crescer o seu negócio."
+  },
+  "nav": {
+    "pillars": "Plataforma",
+    "how": "Como funciona",
+    "employers": "Para empregadores",
+    "institutions": "Para instituições",
+    "faq": "Perguntas frequentes",
+    "menu": "Menu",
+    "main": "Navegação principal",
+    "language": "Idioma",
+    "theme": "Mudar o tema"
+  },
+  "shell": {
+    "home": "Início",
+    "learn": "Aprender",
+    "jobs": "Empregos",
+    "passport": "Passaporte",
+    "me": "Eu",
+    "primaryNav": "Navegação principal",
+    "admin": "Administração",
+    "notifications": "Notificações",
+    "notificationsUnread": "Notificações, {count} por ler",
+    "assistant": "Assistente",
+    "messages": "Mensagens",
+    "messagesUnread": "Mensagens, {count} por ler",
+    "network": "Rede",
+    "gigs": "Trabalhos freelance",
+    "hub": "Centro do Empreendedor"
+  },
+  "brand": {
+    "verified": "Verificado",
+    "progress": "Progresso",
+    "emptyTitle": "Ainda não há nada aqui",
+    "emptyBody": "Quando houver algo para mostrar, aparecerá aqui."
+  },
+  "footer": {
+    "tagline": "O sistema operativo de carreira de África.",
+    "product": "Plataforma",
+    "company": "Empresa",
+    "owner": "Um produto da Mega J Technologies.",
+    "rights": "© {year} Mega J Technologies. Todos os direitos reservados.",
+    "pilot": "Mercado piloto: Camarões",
+    "legal": "Legal"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "O sistema operativo de carreira de África",
+      "title": "Aprenda. Prove. Consiga o trabalho. Cresça.",
+      "body": "Desenvolva competências no telemóvel, obtenha credenciais que os empregadores verificam em segundos, encontre empregos e clientes reais e faça crescer o seu negócio — tudo num só lugar.",
+      "ctaPrimary": "Ver como funciona",
+      "ctaSecondary": "Para empregadores",
+      "note": "Pensado primeiro para os Camarões. Francês e inglês. Leve em dados móveis."
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Entre ou crie a sua conta",
+      "subtitle": "Sem palavra-passe. Enviamos-lhe um código ou uma ligação."
+    },
+    "tabs": { "phone": "Telefone", "email": "E-mail" },
+    "phone": {
+      "label": "Número de telefone",
+      "help": "Os números dos Camarões funcionam sem +237. Exemplo: 6 99 00 00 01.",
+      "submit": "Enviar-me um código"
+    },
+    "email": {
+      "label": "Endereço de e-mail",
+      "submit": "Enviar-me uma ligação"
+    },
+    "or": "ou",
+    "google": "Continuar com o Google",
+    "verify": {
+      "title": "Introduza o seu código",
+      "sent": "Enviámos um código de 6 dígitos para {phone}.",
+      "label": "Código de 6 dígitos",
+      "submit": "Verificar e continuar",
+      "resend": "Enviar um novo código",
+      "resent": "Um novo código está a caminho.",
+      "change": "Usar outro número"
+    }
+  },
+  "offline": {
+    "title": "Está sem ligação",
+    "body": "Verifique a sua ligação e tente novamente. As páginas abertas recentemente podem continuar disponíveis."
+  },
+  "suspended": {
+    "title": "Conta suspensa",
+    "body": "A sua conta foi suspensa. Se acha que é um erro, contacte o suporte e analisaremos o caso."
+  },
+  "errorPage": {
+    "title": "Algo correu mal",
+    "body": "Não foi possível carregar esta página. Tente novamente.",
+    "reference": "Referência: {id}",
+    "retry": "Tentar novamente",
+    "home": "Ir para a página inicial",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundBody": "A página que procura não existe ou mudou de lugar.",
+    "loading": "A carregar"
+  },
+  "consent": {
+    "label": "Aceito os <terms>termos de utilização</terms> e a <privacy>política de privacidade</privacy>.",
+    "required": "Aceite os termos para continuar.",
+    "signIn": "Ao continuar, aceita os nossos <terms>termos de utilização</terms> e a <privacy>política de privacidade</privacy>.",
+    "marketingTitle": "Novidades e dicas do produto por e-mail",
+    "marketingBody": "Opcional. Pode alterar a qualquer momento."
+  },
+  "notifications": {
+    "title": "Notificações",
+    "markAll": "Marcar tudo como lido",
+    "emptyTitle": "Está tudo em dia",
+    "emptyBody": "As novidades sobre candidaturas, entrevistas e empregos aparecem aqui.",
+    "unread": "Por ler"
+  }
+}
