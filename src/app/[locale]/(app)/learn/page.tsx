@@ -1,3 +1,4 @@
+import { PartnerBanner } from "@/features/partners/partner-banner";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
@@ -82,6 +83,7 @@ export default async function LearnPage({
           ))}
         </ul>
       )}
+      <PartnerBanner variant="learn" />
     </div>
   );
 }

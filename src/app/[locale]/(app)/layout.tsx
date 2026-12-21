@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/i18n/client-messages-provider";
 import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/app-shell";
 import { SiteBanners } from "@/components/layout/site-banners";
@@ -20,20 +21,22 @@ export default async function AppLayout({
     unreadMessageCount(),
   ]);
   return (
-    <AppShell
-      unread={unread}
-      messageUnread={messages}
-      userId={user.id}
-      locale={locale === "en" ? "en" : "fr"}
-      orgs={orgs.map((o) => ({
-        id: o.id,
-        name: o.name,
-        slug: o.slug,
-        verified: o.verification === "verified",
-      }))}
-    >
-      <SiteBanners />
-      {children}
-    </AppShell>
+    <ClientMessages full>
+      <AppShell
+        unread={unread}
+        messageUnread={messages}
+        userId={user.id}
+        locale={locale === "en" ? "en" : "fr"}
+        orgs={orgs.map((o) => ({
+          id: o.id,
+          name: o.name,
+          slug: o.slug,
+          verified: o.verification === "verified",
+        }))}
+      >
+        <SiteBanners />
+        {children}
+      </AppShell>
+    </ClientMessages>
   );
 }

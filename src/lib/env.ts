@@ -16,6 +16,8 @@ const publicSchema = z.object({
   NEXT_PUBLIC_VAPID_PUBLIC_KEY: z.string().min(40).optional(),
   /** Public contact address shown on the legal pages. */
   NEXT_PUBLIC_SUPPORT_EMAIL: z.email().optional(),
+  NEXT_PUBLIC_ACADEXXA_URL: z.url().optional(),
+  NEXT_PUBLIC_ONEVILLAGE_URL: z.url().optional(),
   /** Store / download links for the native wrappers. Leave empty until each build is published. */
   NEXT_PUBLIC_PLAY_STORE_URL: z.url().optional(),
   NEXT_PUBLIC_ANDROID_APK_URL: z.url().optional(),

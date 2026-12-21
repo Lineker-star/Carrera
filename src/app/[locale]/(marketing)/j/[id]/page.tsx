@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/i18n/client-messages-provider";
 import { ShareButtons } from "@/features/passport/share-buttons";
 import {
   BadgeCheck,
@@ -149,241 +150,259 @@ export default async function PublicJobPage({
 
   const match = data.match;
   return (
-    <article className="mx-auto max-w-3xl space-y-6 px-4 py-8">
-      {jsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      ) : null}
-      {!live ? (
-        <p
-          role="status"
-          className="rounded-lg border border-dashed p-3 text-sm"
-        >
-          {t("notLive", { status: tj(`status.${job.status}`) })}
-          {job.review_notes ? ` — ${job.review_notes}` : ""}
-        </p>
-      ) : null}
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold">{job.title}</h1>
-        <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
-          <span className="font-medium text-foreground">{org.name}</span>
-          {org.verified ? (
-            <span className="inline-flex items-center gap-1 text-sm text-brand-text">
-              <BadgeCheck className="size-4" aria-hidden="true" />
-              {tj("verifiedEmployer")}
-            </span>
-          ) : (
-            <span className="text-xs">{t("unverified")}</span>
-          )}
-        </p>
-        <ul className="flex flex-wrap gap-2 text-sm">
-          <li className="rounded-full bg-muted px-3 py-1">
-            {tj(`types.${job.type}`)}
-          </li>
-          <li className="rounded-full bg-muted px-3 py-1">
-            {tj(`workplaces.${job.workplace}`)}
-          </li>
-          {job.city ? (
-            <li className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1">
-              <MapPin className="size-3.5" aria-hidden="true" />
-              {[job.city, job.region].filter(Boolean).join(", ")}
-            </li>
-          ) : null}
-          {salary ? (
-            <li className="rounded-full bg-muted px-3 py-1">
-              {salary} / {tj(`periods.${job.salary_period}`)}
-            </li>
-          ) : null}
-          {job.experience_level ? (
-            <li className="rounded-full bg-muted px-3 py-1">
-              {tj(`experience.${job.experience_level}`)}
-            </li>
-          ) : null}
-        </ul>
-        {job.expires_at ? (
-          <p className="text-xs text-muted-foreground">
-            {t("closes", {
-              date: format.dateTime(new Date(job.expires_at), {
-                dateStyle: "medium",
-              }),
-            })}
+    <ClientMessages
+      ns={[
+        "jobs.actions",
+        "jobs.alerts",
+        "jobs.applications",
+        "jobs.apply",
+        "jobs.report",
+        "passport.share",
+      ]}
+    >
+      <article className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+        {jsonLd ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+        ) : null}
+        {!live ? (
+          <p
+            role="status"
+            className="rounded-lg border border-dashed p-3 text-sm"
+          >
+            {t("notLive", { status: tj(`status.${job.status}`) })}
+            {job.review_notes ? ` — ${job.review_notes}` : ""}
           </p>
         ) : null}
-        <ShareButtons
-          url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/j/${job.id}`}
-          text={`${job.title} — ${org.name}`}
-        />
-      </header>
-
-      <aside
-        className="flex gap-3 rounded-xl border border-brand/40 bg-brand/5 p-4 text-sm"
-        aria-label={t("safetyTitle")}
-      >
-        <ShieldAlert
-          className="mt-0.5 size-5 shrink-0 text-brand-text"
-          aria-hidden="true"
-        />
-        <p>{t("safety")}</p>
-      </aside>
-
-      {match && live ? (
-        <section
-          aria-labelledby="match"
-          className="space-y-2 rounded-xl border bg-card p-4"
-        >
-          <h2 id="match" className="font-semibold">
-            {t("matchTitle", { score: match.score })}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {t("matchSummary", {
-              have: match.matched.length,
-              total: match.total,
-            })}
+        <header className="space-y-2">
+          <h1 className="text-3xl font-bold">{job.title}</h1>
+          <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
+            <span className="font-medium text-foreground">{org.name}</span>
+            {org.verified ? (
+              <span className="inline-flex items-center gap-1 text-sm text-brand-text">
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                {tj("verifiedEmployer")}
+              </span>
+            ) : (
+              <span className="text-xs">{t("unverified")}</span>
+            )}
           </p>
-          {match.missing.length ? (
-            <p className="text-sm">
-              <span className="font-medium">{t("missing")}</span>{" "}
-              {match.missing.map((m) => m.name[l]).join(", ")}
-            </p>
-          ) : null}
-          {match.partial.length ? (
-            <p className="text-sm">
-              <span className="font-medium">{t("partial")}</span>{" "}
-              {match.partial.map((m) => m.name[l]).join(", ")}
-            </p>
-          ) : null}
-        </section>
-      ) : null}
-
-      <section aria-labelledby="about" className="space-y-1">
-        <h2 id="about" className="text-xl font-semibold">
-          {t("about")}
-        </h2>
-        <MarkdownLite text={job.description} />
-      </section>
-      {job.responsibilities ? (
-        <section aria-labelledby="resp" className="space-y-1">
-          <h2 id="resp" className="text-xl font-semibold">
-            {t("responsibilities")}
-          </h2>
-          <MarkdownLite text={job.responsibilities} />
-        </section>
-      ) : null}
-      {job.requirements ? (
-        <section aria-labelledby="req" className="space-y-1">
-          <h2 id="req" className="text-xl font-semibold">
-            {t("requirements")}
-          </h2>
-          <MarkdownLite text={job.requirements} />
-        </section>
-      ) : null}
-      {data.skills.length ? (
-        <section aria-labelledby="skills" className="space-y-2">
-          <h2 id="skills" className="text-xl font-semibold">
-            {t("skills")}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {data.skills.map((s) => (
-              <li key={s.id} className="rounded-full border px-3 py-1 text-sm">
-                {s.name[l]}{" "}
-                <span className="text-xs text-muted-foreground">
-                  · {s.required ? t("required") : t("niceToHave")} · L
-                  {s.min_level}
-                </span>
+          <ul className="flex flex-wrap gap-2 text-sm">
+            <li className="rounded-full bg-muted px-3 py-1">
+              {tj(`types.${job.type}`)}
+            </li>
+            <li className="rounded-full bg-muted px-3 py-1">
+              {tj(`workplaces.${job.workplace}`)}
+            </li>
+            {job.city ? (
+              <li className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1">
+                <MapPin className="size-3.5" aria-hidden="true" />
+                {[job.city, job.region].filter(Boolean).join(", ")}
               </li>
-            ))}
+            ) : null}
+            {salary ? (
+              <li className="rounded-full bg-muted px-3 py-1">
+                {salary} / {tj(`periods.${job.salary_period}`)}
+              </li>
+            ) : null}
+            {job.experience_level ? (
+              <li className="rounded-full bg-muted px-3 py-1">
+                {tj(`experience.${job.experience_level}`)}
+              </li>
+            ) : null}
           </ul>
-        </section>
-      ) : null}
+          {job.expires_at ? (
+            <p className="text-xs text-muted-foreground">
+              {t("closes", {
+                date: format.dateTime(new Date(job.expires_at), {
+                  dateStyle: "medium",
+                }),
+              })}
+            </p>
+          ) : null}
+          <ShareButtons
+            url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/j/${job.id}`}
+            text={`${job.title} — ${org.name}`}
+          />
+        </header>
 
-      <section aria-labelledby="apply" className="space-y-3">
-        <h2 id="apply" className="text-xl font-semibold">
-          {t("applyTitle")}
-        </h2>
-        {!live ? null : data.application ? (
-          <p role="status" className="text-sm">
-            {t("alreadyApplied")}{" "}
-            <Link
-              href={`/applications/${data.application.id}`}
-              className="underline"
-            >
-              {t("viewApplication")}
-            </Link>
-          </p>
-        ) : data.member ? (
-          <p className="text-sm text-muted-foreground">{t("ownOrg")}</p>
-        ) : job.apply_method === "platform" ? (
-          user ? (
-            <ApplyPanel
-              aiEnabled={aiConfigured()}
-              jobId={id}
-              questions={job.screening_questions}
-              documents={docs.map((d) => ({
-                id: d.id,
-                name: d.original_name ?? "CV",
-              }))}
-            />
+        <aside
+          className="flex gap-3 rounded-xl border border-brand/40 bg-brand/5 p-4 text-sm"
+          aria-label={t("safetyTitle")}
+        >
+          <ShieldAlert
+            className="mt-0.5 size-5 shrink-0 text-brand-text"
+            aria-hidden="true"
+          />
+          <p>{t("safety")}</p>
+        </aside>
+
+        {match && live ? (
+          <section
+            aria-labelledby="match"
+            className="space-y-2 rounded-xl border bg-card p-4"
+          >
+            <h2 id="match" className="font-semibold">
+              {t("matchTitle", { score: match.score })}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {t("matchSummary", {
+                have: match.matched.length,
+                total: match.total,
+              })}
+            </p>
+            {match.missing.length ? (
+              <p className="text-sm">
+                <span className="font-medium">{t("missing")}</span>{" "}
+                {match.missing.map((m) => m.name[l]).join(", ")}
+              </p>
+            ) : null}
+            {match.partial.length ? (
+              <p className="text-sm">
+                <span className="font-medium">{t("partial")}</span>{" "}
+                {match.partial.map((m) => m.name[l]).join(", ")}
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
+        <section aria-labelledby="about" className="space-y-1">
+          <h2 id="about" className="text-xl font-semibold">
+            {t("about")}
+          </h2>
+          <MarkdownLite text={job.description} />
+        </section>
+        {job.responsibilities ? (
+          <section aria-labelledby="resp" className="space-y-1">
+            <h2 id="resp" className="text-xl font-semibold">
+              {t("responsibilities")}
+            </h2>
+            <MarkdownLite text={job.responsibilities} />
+          </section>
+        ) : null}
+        {job.requirements ? (
+          <section aria-labelledby="req" className="space-y-1">
+            <h2 id="req" className="text-xl font-semibold">
+              {t("requirements")}
+            </h2>
+            <MarkdownLite text={job.requirements} />
+          </section>
+        ) : null}
+        {data.skills.length ? (
+          <section aria-labelledby="skills" className="space-y-2">
+            <h2 id="skills" className="text-xl font-semibold">
+              {t("skills")}
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {data.skills.map((s) => (
+                <li
+                  key={s.id}
+                  className="rounded-full border px-3 py-1 text-sm"
+                >
+                  {s.name[l]}{" "}
+                  <span className="text-xs text-muted-foreground">
+                    · {s.required ? t("required") : t("niceToHave")} · L
+                    {s.min_level}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section aria-labelledby="apply" className="space-y-3">
+          <h2 id="apply" className="text-xl font-semibold">
+            {t("applyTitle")}
+          </h2>
+          {!live ? null : data.application ? (
+            <p role="status" className="text-sm">
+              {t("alreadyApplied")}{" "}
+              <Link
+                href={`/applications/${data.application.id}`}
+                className="underline"
+              >
+                {t("viewApplication")}
+              </Link>
+            </p>
+          ) : data.member ? (
+            <p className="text-sm text-muted-foreground">{t("ownOrg")}</p>
+          ) : job.apply_method === "platform" ? (
+            user ? (
+              <ApplyPanel
+                aiEnabled={aiConfigured()}
+                jobId={id}
+                questions={job.screening_questions}
+                documents={docs.map((d) => ({
+                  id: d.id,
+                  name: d.original_name ?? "CV",
+                }))}
+              />
+            ) : (
+              <Link
+                href={{ pathname: "/sign-in", query: { next: `/j/${id}` } }}
+                className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
+              >
+                {t("signInToApply")}
+              </Link>
+            )
+          ) : job.apply_method === "external_url" ? (
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">
+                {t("externalNote")}
+              </p>
+              <a
+                href={job.apply_url ?? "#"}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
+              >
+                <ExternalLink aria-hidden="true" />
+                {t("applyExternal")}
+              </a>
+            </div>
           ) : (
-            <Link
-              href={{ pathname: "/sign-in", query: { next: `/j/${id}` } }}
-              className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
-            >
-              {t("signInToApply")}
-            </Link>
-          )
-        ) : job.apply_method === "external_url" ? (
-          <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">{t("externalNote")}</p>
-            <a
-              href={job.apply_url ?? "#"}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
-            >
-              <ExternalLink aria-hidden="true" />
-              {t("applyExternal")}
-            </a>
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">
+                {t("externalNote")}
+              </p>
+              <a
+                href={`mailto:${job.apply_url}`}
+                className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
+              >
+                <Mail aria-hidden="true" />
+                {job.apply_url}
+              </a>
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {live ? (
+              <SaveJobButton
+                jobId={id}
+                saved={data.saved}
+                signedIn={Boolean(user)}
+              />
+            ) : null}
+            {live ? (
+              <ReportButton type="job" id={id} signedIn={Boolean(user)} />
+            ) : null}
+            {data.can_manage ? (
+              <Link
+                href={`/org/${org.slug}/jobs/${id}`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "min-h-11",
+                )}
+              >
+                {t("manage")}
+              </Link>
+            ) : null}
           </div>
-        ) : (
-          <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">{t("externalNote")}</p>
-            <a
-              href={`mailto:${job.apply_url}`}
-              className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
-            >
-              <Mail aria-hidden="true" />
-              {job.apply_url}
-            </a>
-          </div>
-        )}
-        <div className="flex flex-wrap items-center gap-2">
-          {live ? (
-            <SaveJobButton
-              jobId={id}
-              saved={data.saved}
-              signedIn={Boolean(user)}
-            />
-          ) : null}
-          {live ? (
-            <ReportButton type="job" id={id} signedIn={Boolean(user)} />
-          ) : null}
-          {data.can_manage ? (
-            <Link
-              href={`/org/${org.slug}/jobs/${id}`}
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "min-h-11",
-              )}
-            >
-              {t("manage")}
-            </Link>
-          ) : null}
-        </div>
-      </section>
-    </article>
+        </section>
+      </article>
+    </ClientMessages>
   );
 }

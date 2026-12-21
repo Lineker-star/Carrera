@@ -383,3 +383,17 @@ See `docs/NATIVE_APP_EVALUATION.md`: stay on the PWA, optionally wrap it as a Tr
 
 Fixed: push endpoints restricted to real push services (Zod + CHECK), `can_message()` answers only for the caller's own relationships, lesson `media_path` must sit inside its course folder (trigger) and signed-URL helpers reject `..`, CV parsing gets a per-user limit and 10 s timeout, AI chat bounds the whole context window (24 kB), auth redirects use `NEXT_PUBLIC_SITE_URL` instead of the request `Origin`, `safeNext` rejects control characters.
 Accepted / owner follow-up: paid amount and currency are not compared with the order on provider verification (amount is server-set at checkout; adding the check needs the exact provider response fields verified against each live sandbox). IP-level rate limiting for `/api/*`, OTP and magic-link resend belongs in the Vercel WAF. Org attestations grant `org_verified` skills without user consent (intended design; revisit if abused).
+
+## D-094 — Sister platforms: ACADEXXA and One Village (migration 0044)
+
+Findings: ACADEXXA (app.acadexxa.online, run by ZTF University Institute) has no public API, but a public `sitemap.xml` with every course and a certificate verification page that takes a code with no URL parameter. One Village (www.onevillage.site) currently serves only a title page: no feed, no API, no SSO. So the integration is link-based and honest about what each side exposes:
+
+- ACADEXXA catalogue is mirrored into `partner_courses` by `/api/cron/partners` (daily, CRON_SECRET) from the sitemap; titles are enriched from course pages (12 per run). Courses open on ACADEXXA with `utm_*` attribution; they are never presented as Carrera courses. Fixed origin and `redirect: "error"` keep the fetch SSRF-safe.
+- Users declare ACADEXXA certificates (`external_certificates`, owner-only RLS). They are labelled "declared" with a link to ACADEXXA's verify page; Carrera never signs or counts them as verified evidence.
+- One Village is surfaced through banners on Jobs, Gigs and the landing page and footer. When it publishes a feed or API, add an adapter beside `src/server/partners/acadexxa.ts`.
+- Outbound hosts are allow-listed in `src/lib/partners.ts`; `NEXT_PUBLIC_ACADEXXA_URL` / `NEXT_PUBLIC_ONEVILLAGE_URL` may override only to those hosts.
+  Single sign-on and credential syncing need partner-side OAuth/API support: owner action, see LAUNCH.md section 10.
+
+## D-095 — Client messages are scoped per route group (performance)
+
+The root layout ships only header/footer/error strings; `(app)`, `(org)`, `(admin)` use the full set via `ClientMessages full`, `(auth)` and the public pages list the namespaces their client widgets use. Landing HTML fell from about 223 KB to 167 KB (dev, uncompressed). New client components must be covered by their group's namespaces.

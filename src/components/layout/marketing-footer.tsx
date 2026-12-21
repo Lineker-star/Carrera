@@ -1,18 +1,20 @@
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/logo";
 import { Link } from "@/i18n/navigation";
+import { partnerUrl } from "@/lib/partners";
 import { LanguageSwitcher } from "./language-switcher";
 
 export async function MarketingFooter() {
-  const [t, n, l] = await Promise.all([
+  const [t, n, l, tp] = await Promise.all([
     getTranslations("footer"),
     getTranslations("nav"),
     getTranslations("legal"),
+    getTranslations("partners.ecosystem"),
   ]);
   const year = new Date().getFullYear();
   return (
     <footer className="border-t bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_auto] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:px-8">
         <div className="space-y-3">
           <Logo />
           <p className="max-w-xs text-sm text-muted-foreground">
@@ -57,6 +59,31 @@ export async function MarketingFooter() {
                 </Link>
               </li>
             ))}
+          </ul>
+        </nav>
+        <nav aria-label={tp("title")}>
+          <h2 className="mb-3 text-sm font-semibold">{tp("title")}</h2>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <a
+                href={partnerUrl("acadexxa", "/", "footer")}
+                target="_blank"
+                rel="noopener"
+                className="text-muted-foreground hover:text-foreground"
+              >
+                {tp("acadexxa")}
+              </a>
+            </li>
+            <li>
+              <a
+                href={partnerUrl("onevillage", "/", "footer")}
+                target="_blank"
+                rel="noopener"
+                className="text-muted-foreground hover:text-foreground"
+              >
+                {tp("onevillage")}
+              </a>
+            </li>
           </ul>
         </nav>
         <LanguageSwitcher className="md:justify-end" />

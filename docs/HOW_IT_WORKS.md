@@ -9,6 +9,10 @@ Carrera is a career operating system for Africa (pilot: Cameroon, French and Eng
 3. **Work** – JobLink lists jobs from verified organisations (new organisations pass moderation first, scam signals are scored). Each job shows a match score against your Passport. You apply in one tap, track the application and talk to the recruiter. Employers run an ATS pipeline (Applied → Screening → Interview → Offer → Hired/Rejected), schedule interviews and search opted-in talent. Gigs lets skilled workers publish services and receive quotes with milestones.
 4. **Grow** – The Network (connections, follows, feed, groups, events, Q&A, mentors), the Entrepreneur Hub (guides, startups, co-founder finder) and the AI Career Assistant (chat with tools, CV analysis, skill-gap path, interview practice) help you move up or start a business.
 
+## Sister platforms
+
+**ACADEXXA** (courses and certificates): its public catalogue is mirrored in Learn, each course opens on ACADEXXA, and learners can add ACADEXXA certificates to their Passport (shown as declared, verifiable on ACADEXXA). **One Village** (jobs, short missions, freelance services): linked from Jobs, Gigs, the landing page and footer. Both are products of the same group; deeper sync needs partner APIs (see LAUNCH.md section 10).
+
 ## Who uses it
 
 Learners/job seekers, employers, institutions and instructors, mentors, entrepreneurs, and platform staff (admin console). A user can hold several personas and act for organisations through the org switcher.

@@ -19,6 +19,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { InstallApp } from "@/features/app/install-app";
 import { StandaloneRedirect } from "@/features/app/standalone-redirect";
 import { Link } from "@/i18n/navigation";
+import { partnerUrl } from "@/lib/partners";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { listPublicFaqs } from "@/server/queries/admin";
@@ -60,10 +61,11 @@ const cta =
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, ta, tb, faqs] = await Promise.all([
+  const [t, ta, tb, te, faqs] = await Promise.all([
     getTranslations("home"),
     getTranslations("app"),
     getTranslations("brand"),
+    getTranslations("partners.ecosystem"),
     listPublicFaqs(),
   ]);
   const env = publicEnv();
@@ -295,6 +297,49 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
       ))}
+
+      {/* Partner ecosystem */}
+      <section
+        aria-labelledby="eco-h"
+        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8"
+      >
+        <div className="grid gap-6 rounded-3xl border bg-surface bg-wash p-6 shadow-soft md:grid-cols-[1.2fr_1fr] md:p-10">
+          <div className="space-y-2">
+            <h2 id="eco-h" className="text-2xl font-bold">
+              {te("title")}
+            </h2>
+            <p className="text-muted-foreground">{te("body")}</p>
+          </div>
+          <ul className="grid content-center gap-3">
+            <li>
+              <a
+                href={partnerUrl("acadexxa", "/", "landing")}
+                target="_blank"
+                rel="noopener"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "min-h-11 w-full justify-start",
+                )}
+              >
+                {te("acadexxa")}
+              </a>
+            </li>
+            <li>
+              <a
+                href={partnerUrl("onevillage", "/", "landing")}
+                target="_blank"
+                rel="noopener"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "min-h-11 w-full justify-start",
+                )}
+              >
+                {te("onevillage")}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       {/* Get the app */}
       <section

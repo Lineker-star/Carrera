@@ -2900,5 +2900,62 @@
     "people": "People",
     "mentors": "Mentors",
     "questions": "Questions"
+  },
+  "partners": {
+    "acadexxa": {
+      "title": "More training from ACADEXXA",
+      "intro": "ACADEXXA, our sister platform, offers free multi-level courses with a certificate after each final exam. Open a course there and come back to add your certificate to your Passport.",
+      "browseAll": "Browse all on ACADEXXA",
+      "open": "Open on ACADEXXA",
+      "empty": "The ACADEXXA catalogue is being synchronised. Browse it directly on ACADEXXA.",
+      "more": "{count} more courses on ACADEXXA."
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "expert": "Expert",
+      "master": "Master"
+    },
+    "banner": {
+      "jobs": {
+        "title": "Looking for more opportunities?",
+        "body": "One Village, our sister platform, connects people to trusted long-term jobs, short missions and freelance services in Cameroon.",
+        "cta": "Explore One Village"
+      },
+      "gigs": {
+        "title": "Find more missions and trusted services",
+        "body": "One Village lists short-term missions and freelance services (prestations) from trusted providers in Cameroon.",
+        "cta": "Explore One Village"
+      },
+      "learn": {
+        "title": "Free courses with certificates on ACADEXXA",
+        "body": "Follow multi-level courses on ACADEXXA and add your certificates to your Carrera Skill Passport.",
+        "cta": "Open ACADEXXA"
+      }
+    },
+    "certs": {
+      "title": "Certificates from ACADEXXA",
+      "intro": "Earned a certificate on ACADEXXA? Add it here. It is shown as declared, with a link so anyone can verify it on ACADEXXA.",
+      "empty": "No external certificate yet.",
+      "add": "Add an ACADEXXA certificate",
+      "titleLabel": "Course or certificate title",
+      "codeLabel": "Certificate code",
+      "dateLabel": "Date issued (optional)",
+      "hint": "Find the code on your certificate. Carrera does not sign these: employers verify them on ACADEXXA.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "declared": "Declared by the holder — verify on ACADEXXA",
+      "verify": "Verify",
+      "remove": "Remove {title}",
+      "added": "Certificate added",
+      "error": "Could not save. Check the code and try again."
+    },
+    "ecosystem": {
+      "title": "One ecosystem for your career",
+      "body": "Carrera works with its sister platforms: ACADEXXA for courses and certificates, One Village for jobs, missions and trusted services.",
+      "acadexxa": "ACADEXXA — courses and certificates",
+      "onevillage": "One Village — jobs and services"
+    }
   }
 }

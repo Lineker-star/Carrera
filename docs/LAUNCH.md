@@ -64,6 +64,13 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 - pgTAP `academy`, `jobs` and `organizations` count whole tables and assume an empty database: run `pnpm db:test` on an empty staging project, or after `unseed-demo.mjs --yes`. Remove the demo data before real launch.
 
+## 10. Sister platforms (owner actions)
+
+- Run `/api/cron/partners` once after deploy (or wait for the daily Vercel cron) to fill the ACADEXXA catalogue.
+- Ask the ACADEXXA team for a JSON API or partner OAuth so Carrera can verify certificates and offer single sign-on; until then certificates stay "declared".
+- Ask the One Village team for a jobs/services feed or API (and a public site). Today it only serves a title page, so Carrera links out.
+- Optional env: `NEXT_PUBLIC_ACADEXXA_URL`, `NEXT_PUBLIC_ONEVILLAGE_URL` (must stay on the partners' hosts).
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.

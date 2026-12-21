@@ -1,8 +1,24 @@
 {
   "crons": [
-    { "path": "/api/cron/embeddings", "schedule": "*/15 * * * *" },
-    { "path": "/api/cron/payments", "schedule": "*/15 * * * *" },
-    { "path": "/api/cron/notifications", "schedule": "*/5 * * * *" },
-    { "path": "/api/cron/analytics", "schedule": "*/5 * * * *" }
+    {
+      "path": "/api/cron/embeddings",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/payments",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/notifications",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/analytics",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/partners",
+      "schedule": "0 3 * * *"
+    }
   ]
 }

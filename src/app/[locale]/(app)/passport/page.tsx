@@ -1,3 +1,6 @@
+import { ExternalCertificates } from "@/features/partners/external-certificates";
+import { partnerUrl, ACADEXXA_VERIFY_PATH } from "@/lib/partners";
+import { listMyExternalCertificates } from "@/server/queries/partners";
 import { Download, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -64,9 +67,11 @@ export default async function PassportPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { user } = await requireOnboardedUser("/passport");
-  const [t, p] = await Promise.all([
+  const [t, tp, p, externalCerts] = await Promise.all([
     getTranslations("passport"),
+    getTranslations("partners"),
     getPassport(user.id),
+    listMyExternalCertificates(user.id),
   ]);
   const siteUrl = publicEnv().NEXT_PUBLIC_SITE_URL;
   const vis = (p.profile.visibility ?? {}) as Record<string, string>;
@@ -164,6 +169,13 @@ export default async function PassportPage({
         intro={t("wallet.intro")}
       >
         <CredentialsWallet rows={p.credentials} siteUrl={siteUrl} />
+      </Section>
+
+      <Section id="ext-h" title={tp("certs.title")} intro={tp("certs.intro")}>
+        <ExternalCertificates
+          rows={externalCerts}
+          verifyUrl={partnerUrl("acadexxa", ACADEXXA_VERIFY_PATH, "verify")}
+        />
       </Section>
     </div>
   );

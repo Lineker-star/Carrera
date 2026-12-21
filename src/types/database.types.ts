@@ -1455,6 +1455,37 @@ export type Database = {
           },
         ]
       }
+      external_certificates: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          issued_on: string | null
+          provider: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          issued_on?: string | null
+          provider: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          issued_on?: string | null
+          provider?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       faqs: {
         Row: {
           answer: NonNullable<Json>
@@ -2858,6 +2889,49 @@ export type Database = {
           verified_at?: string | null
           verified_by?: string | null
           website?: string | null
+        }
+        Relationships: []
+      }
+      partner_courses: {
+        Row: {
+          active: boolean
+          created_at: string
+          domain: string | null
+          id: string
+          level: string | null
+          provider: string
+          slug: string
+          synced_at: string
+          title: string
+          title_enriched: boolean
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          domain?: string | null
+          id?: string
+          level?: string | null
+          provider: string
+          slug: string
+          synced_at?: string
+          title: string
+          title_enriched?: boolean
+          url: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          domain?: string | null
+          id?: string
+          level?: string | null
+          provider?: string
+          slug?: string
+          synced_at?: string
+          title?: string
+          title_enriched?: boolean
+          url?: string
         }
         Relationships: []
       }

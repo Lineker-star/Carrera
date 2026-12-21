@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/i18n/client-messages-provider";
 import { ShareButtons } from "@/features/passport/share-buttons";
 import {
   Clock,
@@ -127,197 +128,204 @@ export default async function CoursePage({
   };
 
   return (
-    <article className="mx-auto max-w-4xl space-y-8 px-4 py-8 md:py-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <header className="space-y-3">
-        {!isPublished ? (
-          <p role="status" className="rounded-md bg-warning/15 p-3 text-sm">
-            {t("notPublished", {
-              status: t(`status.${course.status}` as "status.draft"),
-            })}
+    <ClientMessages
+      ns={["academy.course", "academy.reviews", "passport.share"]}
+    >
+      <article className="mx-auto max-w-4xl space-y-8 px-4 py-8 md:py-12">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <header className="space-y-3">
+          {!isPublished ? (
+            <p role="status" className="rounded-md bg-warning/15 p-3 text-sm">
+              {t("notPublished", {
+                status: t(`status.${course.status}` as "status.draft"),
+              })}
+            </p>
+          ) : null}
+          <h1 className="text-3xl font-bold md:text-4xl">{course.title}</h1>
+          {course.subtitle ? (
+            <p className="text-lg text-muted-foreground">{course.subtitle}</p>
+          ) : null}
+          <p className="text-sm text-muted-foreground">
+            {t("by", { name: course.instructor_name ?? "Carrera" })} ·{" "}
+            {tc(`level.${course.level}` as "level.beginner")} ·{" "}
+            {course.language.toUpperCase()}
+            {course.rating_count > 0
+              ? ` · ★ ${course.rating_avg} (${course.rating_count})`
+              : ""}
           </p>
-        ) : null}
-        <h1 className="text-3xl font-bold md:text-4xl">{course.title}</h1>
-        {course.subtitle ? (
-          <p className="text-lg text-muted-foreground">{course.subtitle}</p>
-        ) : null}
-        <p className="text-sm text-muted-foreground">
-          {t("by", { name: course.instructor_name ?? "Carrera" })} ·{" "}
-          {tc(`level.${course.level}` as "level.beginner")} ·{" "}
-          {course.language.toUpperCase()}
-          {course.rating_count > 0
-            ? ` · ★ ${course.rating_avg} (${course.rating_count})`
-            : ""}
-        </p>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
-          {course.est_minutes > 0 ? (
-            <li className="inline-flex items-center gap-1">
-              <Clock className="size-4" aria-hidden="true" />
-              {tc("minutes", { count: course.est_minutes })}
-            </li>
-          ) : null}
-          {course.est_data_mb > 0 ? (
-            <li className="inline-flex items-center gap-1">
-              <Download className="size-4" aria-hidden="true" />
-              {t("dataSize", { mb: course.est_data_mb })}
-            </li>
-          ) : null}
-          <li>{t("lessons", { count: lessonsCount })}</li>
-          {course.certificate_enabled ? <li>{t("certificate")}</li> : null}
-        </ul>
-        <div className="flex flex-wrap items-center gap-4 pt-2">
-          <span className="text-2xl font-bold">{price}</span>
-          {isPublished ? (
-            enrollment ? (
-              <Link
-                href={`/learn/${course.slug}`}
-                className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
-              >
-                {enrollment.completed_at ? t("review") : t("continue")}
-              </Link>
-            ) : course.price_minor > 0 ? (
-              paidProductId ? (
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+            {course.est_minutes > 0 ? (
+              <li className="inline-flex items-center gap-1">
+                <Clock className="size-4" aria-hidden="true" />
+                {tc("minutes", { count: course.est_minutes })}
+              </li>
+            ) : null}
+            {course.est_data_mb > 0 ? (
+              <li className="inline-flex items-center gap-1">
+                <Download className="size-4" aria-hidden="true" />
+                {t("dataSize", { mb: course.est_data_mb })}
+              </li>
+            ) : null}
+            <li>{t("lessons", { count: lessonsCount })}</li>
+            {course.certificate_enabled ? <li>{t("certificate")}</li> : null}
+          </ul>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <span className="text-2xl font-bold">{price}</span>
+            {isPublished ? (
+              enrollment ? (
                 <Link
-                  href={
-                    user
-                      ? `/checkout/${paidProductId}`
-                      : `/sign-in?next=${encodeURIComponent(`/courses/${course.slug}`)}`
-                  }
+                  href={`/learn/${course.slug}`}
                   className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
                 >
-                  {user ? t("buy", { price }) : t("signInToEnroll")}
+                  {enrollment.completed_at ? t("review") : t("continue")}
                 </Link>
+              ) : course.price_minor > 0 ? (
+                paidProductId ? (
+                  <Link
+                    href={
+                      user
+                        ? `/checkout/${paidProductId}`
+                        : `/sign-in?next=${encodeURIComponent(`/courses/${course.slug}`)}`
+                    }
+                    className={cn(buttonVariants({ size: "lg" }), "min-h-12")}
+                  >
+                    {user ? t("buy", { price }) : t("signInToEnroll")}
+                  </Link>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    {t("paidSoon")}
+                  </p>
+                )
               ) : (
-                <p className="text-sm text-muted-foreground">{t("paidSoon")}</p>
+                <EnrollButton
+                  courseId={course.id}
+                  slug={course.slug}
+                  signedIn={Boolean(user)}
+                />
               )
-            ) : (
-              <EnrollButton
-                courseId={course.id}
-                slug={course.slug}
-                signedIn={Boolean(user)}
-              />
-            )
-          ) : null}
-        </div>
-        <ShareButtons
-          url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/courses/${course.slug}`}
-          text={course.title}
-        />
-      </header>
-
-      <section aria-labelledby="about-h" className="space-y-2">
-        <h2 id="about-h" className="text-xl font-semibold">
-          {t("about")}
-        </h2>
-        <p className="whitespace-pre-line">{course.description}</p>
-      </section>
-
-      {skills.length > 0 ? (
-        <section aria-labelledby="skills-h" className="space-y-2">
-          <h2 id="skills-h" className="text-xl font-semibold">
-            {t("skillsGained")}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {skills.map((s) => (
-              <li
-                key={s.skills!.id}
-                className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground"
-              >
-                {(s.skills!.name as { en: string; fr: string })[l]}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section aria-labelledby="outline-h" className="space-y-3">
-        <h2 id="outline-h" className="text-xl font-semibold">
-          {t("outline")}
-        </h2>
-        {outline.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("noOutline")}</p>
-        ) : (
-          <ol className="space-y-3">
-            {outline.map((m) => (
-              <li key={m.id} className="rounded-xl border bg-card">
-                <h3 className="border-b p-3 font-medium">{m.title}</h3>
-                <ul className="divide-y">
-                  {m.lessons.map((ls) => {
-                    const Icon =
-                      ICONS[ls.type as keyof typeof ICONS] ?? FileText;
-                    return (
-                      <li
-                        key={ls.id}
-                        className="flex items-center gap-3 p-3 text-sm"
-                      >
-                        <Icon
-                          className="size-4 shrink-0 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0 flex-1">{ls.title}</span>
-                        {ls.is_preview ? (
-                          <span className="text-xs text-brand-text">
-                            {t("preview")}
-                          </span>
-                        ) : null}
-                        {ls.duration_sec > 0 ? (
-                          <span className="text-xs text-muted-foreground">
-                            {Math.max(1, Math.round(ls.duration_sec / 60))} min
-                          </span>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-
-      <section aria-labelledby="reviews-h" className="space-y-3">
-        <h2 id="reviews-h" className="text-xl font-semibold">
-          {t("reviews")}
-        </h2>
-        {reviews.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("noReviews")}</p>
-        ) : (
-          <ul className="space-y-2">
-            {reviews.map((r, i) => (
-              <li key={i} className="rounded-xl border bg-card p-3 text-sm">
-                <p
-                  aria-label={t("ratingAria", { rating: r.rating })}
-                  className="font-medium"
-                >
-                  {"★".repeat(r.rating)}
-                  {"☆".repeat(5 - r.rating)}
-                </p>
-                {r.comment ? <p className="mt-1">{r.comment}</p> : null}
-              </li>
-            ))}
-          </ul>
-        )}
-        {enrollment ? (
-          <ReviewForm
-            courseId={course.id}
-            initial={
-              user
-                ? (() => {
-                    const mine = reviews.find((r) => r.user_id === user.id);
-                    return mine
-                      ? { rating: mine.rating, comment: mine.comment }
-                      : undefined;
-                  })()
-                : undefined
-            }
+            ) : null}
+          </div>
+          <ShareButtons
+            url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/courses/${course.slug}`}
+            text={course.title}
           />
+        </header>
+
+        <section aria-labelledby="about-h" className="space-y-2">
+          <h2 id="about-h" className="text-xl font-semibold">
+            {t("about")}
+          </h2>
+          <p className="whitespace-pre-line">{course.description}</p>
+        </section>
+
+        {skills.length > 0 ? (
+          <section aria-labelledby="skills-h" className="space-y-2">
+            <h2 id="skills-h" className="text-xl font-semibold">
+              {t("skillsGained")}
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {skills.map((s) => (
+                <li
+                  key={s.skills!.id}
+                  className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground"
+                >
+                  {(s.skills!.name as { en: string; fr: string })[l]}
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
-      </section>
-    </article>
+
+        <section aria-labelledby="outline-h" className="space-y-3">
+          <h2 id="outline-h" className="text-xl font-semibold">
+            {t("outline")}
+          </h2>
+          {outline.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("noOutline")}</p>
+          ) : (
+            <ol className="space-y-3">
+              {outline.map((m) => (
+                <li key={m.id} className="rounded-xl border bg-card">
+                  <h3 className="border-b p-3 font-medium">{m.title}</h3>
+                  <ul className="divide-y">
+                    {m.lessons.map((ls) => {
+                      const Icon =
+                        ICONS[ls.type as keyof typeof ICONS] ?? FileText;
+                      return (
+                        <li
+                          key={ls.id}
+                          className="flex items-center gap-3 p-3 text-sm"
+                        >
+                          <Icon
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0 flex-1">{ls.title}</span>
+                          {ls.is_preview ? (
+                            <span className="text-xs text-brand-text">
+                              {t("preview")}
+                            </span>
+                          ) : null}
+                          {ls.duration_sec > 0 ? (
+                            <span className="text-xs text-muted-foreground">
+                              {Math.max(1, Math.round(ls.duration_sec / 60))}{" "}
+                              min
+                            </span>
+                          ) : null}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section aria-labelledby="reviews-h" className="space-y-3">
+          <h2 id="reviews-h" className="text-xl font-semibold">
+            {t("reviews")}
+          </h2>
+          {reviews.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("noReviews")}</p>
+          ) : (
+            <ul className="space-y-2">
+              {reviews.map((r, i) => (
+                <li key={i} className="rounded-xl border bg-card p-3 text-sm">
+                  <p
+                    aria-label={t("ratingAria", { rating: r.rating })}
+                    className="font-medium"
+                  >
+                    {"★".repeat(r.rating)}
+                    {"☆".repeat(5 - r.rating)}
+                  </p>
+                  {r.comment ? <p className="mt-1">{r.comment}</p> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+          {enrollment ? (
+            <ReviewForm
+              courseId={course.id}
+              initial={
+                user
+                  ? (() => {
+                      const mine = reviews.find((r) => r.user_id === user.id);
+                      return mine
+                        ? { rating: mine.rating, comment: mine.comment }
+                        : undefined;
+                    })()
+                  : undefined
+              }
+            />
+          ) : null}
+        </section>
+      </article>
+    </ClientMessages>
   );
 }

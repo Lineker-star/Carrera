@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { baseClientMessages } from "@/i18n/client-messages";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
@@ -76,62 +77,10 @@ export default async function LocaleLayout({
     (await cookies()).get(LITE_COOKIE)?.value,
     hdrs.get("save-data"),
   );
-  // Only ship the namespaces used by client components (JS budget).
-  const all = await getMessages();
-  const messages = {
-    nav: all.nav,
-    shell: all.shell,
-    brand: all.brand,
-    app: all.app,
-    auth: all.auth,
-    settings: all.settings,
-    errors: all.errors,
-    onboarding: all.onboarding,
-    org: all.org,
-    // the KPI dashboard and audit viewer are server-rendered
-    admin: Object.fromEntries(
-      Object.entries(all.admin as Record<string, unknown>).filter(
-        ([k]) => !["dashboard", "audit"].includes(k),
-      ),
-    ),
-    // catalog/card/learn strings are only used by server components
-    academy: Object.fromEntries(
-      Object.entries(all.academy as Record<string, unknown>).filter(
-        ([k]) => !["card", "catalog", "learn"].includes(k),
-      ),
-    ),
-    notifications: all.notifications,
-    network: all.network,
-    gigs: all.gigs,
-    hub: all.hub,
-    messages: all.messages,
-    errorPage: all.errorPage,
-    consent: all.consent,
-    // admin dashboard strings are server-rendered
-    assistant: Object.fromEntries(
-      Object.entries(all.assistant as Record<string, unknown>).filter(
-        ([k]) => k !== "admin",
-      ),
-    ),
-    // only the checkout, order status, payout and finance forms run on the client
-    payments: Object.fromEntries(
-      Object.entries(all.payments as Record<string, unknown>).filter(
-        ([k]) => !["orders", "plus", "billing", "featured"].includes(k),
-      ),
-    ),
-    // job search/detail/org pages are server-rendered
-    jobs: Object.fromEntries(
-      Object.entries(all.jobs as Record<string, unknown>).filter(
-        ([k]) => !["search", "detail", "org"].includes(k),
-      ),
-    ),
-    // public/verify pages are server-rendered, so their strings stay out of the client bundle
-    passport: Object.fromEntries(
-      Object.entries(all.passport as Record<string, unknown>).filter(
-        ([k]) => k !== "public" && k !== "verify",
-      ),
-    ),
-  };
+  // Only the always-present client strings ship from the root; route groups add the rest (JS budget).
+  const messages = baseClientMessages(
+    (await getMessages()) as Record<string, unknown>,
+  );
 
   return (
     <html

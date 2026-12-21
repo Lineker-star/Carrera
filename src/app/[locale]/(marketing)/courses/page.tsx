@@ -1,3 +1,4 @@
+import { PartnerCourses } from "@/features/partners/partner-courses";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookOpen } from "lucide-react";
@@ -184,6 +185,8 @@ export default async function CatalogPage({
           ))}
         </ul>
       )}
+
+      <PartnerCourses q={f.q} level={f.level} />
 
       {page > 1 || hasMore ? (
         <nav

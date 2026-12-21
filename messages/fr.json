@@ -2900,5 +2900,62 @@
     "people": "Personnes",
     "mentors": "Mentors",
     "questions": "Questions"
+  },
+  "partners": {
+    "acadexxa": {
+      "title": "Plus de formations avec ACADEXXA",
+      "intro": "ACADEXXA, notre plateforme sœur, propose des cours gratuits en plusieurs niveaux, avec un certificat après chaque examen final. Suivez un cours là-bas, puis ajoutez votre certificat à votre Passeport.",
+      "browseAll": "Tout parcourir sur ACADEXXA",
+      "open": "Ouvrir sur ACADEXXA",
+      "empty": "Le catalogue ACADEXXA est en cours de synchronisation. Parcourez-le directement sur ACADEXXA.",
+      "more": "{count} autres cours sur ACADEXXA."
+    },
+    "levels": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé",
+      "expert": "Expert",
+      "master": "Maîtrise"
+    },
+    "banner": {
+      "jobs": {
+        "title": "Envie de plus d’opportunités ?",
+        "body": "One Village, notre plateforme sœur, met en relation avec des emplois durables, des missions courtes et des prestations freelance de confiance au Cameroun.",
+        "cta": "Découvrir One Village"
+      },
+      "gigs": {
+        "title": "Trouvez plus de missions et de services de confiance",
+        "body": "One Village référence des missions de courte durée et des prestations freelance de prestataires de confiance au Cameroun.",
+        "cta": "Découvrir One Village"
+      },
+      "learn": {
+        "title": "Cours gratuits avec certificats sur ACADEXXA",
+        "body": "Suivez des cours en plusieurs niveaux sur ACADEXXA et ajoutez vos certificats à votre Passeport de compétences Carrera.",
+        "cta": "Ouvrir ACADEXXA"
+      }
+    },
+    "certs": {
+      "title": "Certificats ACADEXXA",
+      "intro": "Vous avez obtenu un certificat sur ACADEXXA ? Ajoutez-le ici. Il est présenté comme déclaré, avec un lien permettant à chacun de le vérifier sur ACADEXXA.",
+      "empty": "Aucun certificat externe pour le moment.",
+      "add": "Ajouter un certificat ACADEXXA",
+      "titleLabel": "Titre du cours ou du certificat",
+      "codeLabel": "Code du certificat",
+      "dateLabel": "Date de délivrance (facultatif)",
+      "hint": "Le code figure sur votre certificat. Carrera ne signe pas ces certificats : les employeurs les vérifient sur ACADEXXA.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "declared": "Déclaré par le titulaire — à vérifier sur ACADEXXA",
+      "verify": "Vérifier",
+      "remove": "Supprimer {title}",
+      "added": "Certificat ajouté",
+      "error": "Enregistrement impossible. Vérifiez le code et réessayez."
+    },
+    "ecosystem": {
+      "title": "Un écosystème pour votre carrière",
+      "body": "Carrera travaille avec ses plateformes sœurs : ACADEXXA pour les cours et certificats, One Village pour les emplois, missions et services de confiance.",
+      "acadexxa": "ACADEXXA — cours et certificats",
+      "onevillage": "One Village — emplois et services"
+    }
   }
 }

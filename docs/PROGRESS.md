@@ -1,5 +1,11 @@
 # Progress
 
+## Partners and performance — 2026-12-21
+
+- ACADEXXA: catalogue sync cron, partner course cards in the course catalogue, declared certificates in the Passport (migration 0044, pgTAP `partners.test.sql`, unit tests). One Village: banners on Jobs, Gigs, landing and footer.
+- Performance: client messages scoped per route group (landing HTML 223 KB to 167 KB in dev).
+- Verified: typecheck, lint, i18n, 96 unit tests, build, public e2e (32).
+
 ## Soft redesign — 2026-12-21
 
 - Softer tokens (radius, background, borders), new utilities: aurora gradient blobs, glass, text-gradient, soft shadow, section wash.

@@ -1,3 +1,4 @@
+import { PartnerBanner } from "@/features/partners/partner-banner";
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -318,6 +319,7 @@ export default async function JobsPage({
         </h2>
         <CreateAlertForm query={sp.q ?? ""} filters={toRpcFilters(sp)} />
       </section>
+      <PartnerBanner variant="jobs" />
     </div>
   );
 }
