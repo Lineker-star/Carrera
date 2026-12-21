@@ -170,7 +170,7 @@ export async function getLesson(lessonId: string) {
 
 /** Signed URL for private lesson media — only called after RLS allowed the caller to read the lesson row. */
 export async function signedMediaUrl(path: string | null, seconds = 3600) {
-  if (!path) return null;
+  if (!path || path.includes("..")) return null;
   const { data } = await createAdminClient()
     .storage.from("course-media")
     .createSignedUrl(path, seconds);
@@ -334,13 +334,14 @@ export async function listSubmissions(courseId: string) {
     rows.map(async (r) => ({
       ...r,
       learner: names.get(r.user_id) ?? "—",
-      fileUrl: r.file_path
-        ? ((
-            await admin.storage
-              .from("submissions")
-              .createSignedUrl(r.file_path, 600)
-          ).data?.signedUrl ?? null)
-        : null,
+      fileUrl:
+        r.file_path && !r.file_path.includes("..")
+          ? ((
+              await admin.storage
+                .from("submissions")
+                .createSignedUrl(r.file_path, 600)
+            ).data?.signedUrl ?? null)
+          : null,
     })),
   );
 }

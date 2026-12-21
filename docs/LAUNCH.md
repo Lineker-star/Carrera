@@ -56,6 +56,12 @@ Everything below needs an account, dashboard or decision that only the owner has
 - [ ] **Confirm the test-OTP backdoor is gone.** After removing `[auth.sms.test_otp]` from `config.toml`, a signed-in e2e run still accepted code `123456` for an e2e number. It may have used a code stored before the change, but I could not prove that. In the Supabase dashboard open Authentication > Providers > Phone > "Test Phone Numbers and OTPs" and delete every entry (the CLI cannot clear the list). The repo keeps one all-zero placeholder only so the CLI has something to push.
 - [x] E2E specs that create data now refuse to run unless `E2E_ALLOW_REMOTE_DB=1` is set, so they cannot touch production by accident. Use a separate staging project for e2e.
 
+## 9. Audit follow-ups (owner actions)
+
+- Confirm `ALLOW_MOCK_PAYMENTS` is **unset** in Vercel production (otherwise the mock provider can mark orders paid).
+- Add Vercel WAF / rate limits on `/api/*` and the auth server actions; keep the Supabase redirect allowlist strict.
+- Before enabling a live payment provider, verify the amount/currency fields in its sandbox and add the comparison in `src/server/payments/service.ts`.
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.

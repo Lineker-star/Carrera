@@ -33,6 +33,10 @@ describe("route guards", () => {
 });
 
 describe("safeNext", () => {
+  it("rejects control characters", () => {
+    expect(safeNext("/\t/evil.com")).toBe("/settings");
+    expect(safeNext("/a b")).toBe("/settings");
+  });
   it("accepts relative paths and rejects open redirects", () => {
     expect(safeNext("/jobs?x=1")).toBe("/jobs?x=1");
     expect(safeNext("//evil.com")).toBe("/settings");

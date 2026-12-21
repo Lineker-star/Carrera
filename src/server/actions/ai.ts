@@ -42,6 +42,27 @@ async function currentLang(): Promise<"en" | "fr"> {
   return (await getLocale()) === "en" ? "en" : "fr";
 }
 
+const cvHits = new Map<string, number[]>();
+/** Best-effort per-instance limiter: 5 CV parses per user per minute. */
+function allowCvParse(userId: string): boolean {
+  const now = Date.now();
+  const hits = (cvHits.get(userId) ?? []).filter((t) => now - t < 60_000);
+  if (hits.length >= 5) return false;
+  hits.push(now);
+  cvHits.set(userId, hits);
+  if (cvHits.size > 5000) cvHits.clear();
+  return true;
+}
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    p,
+    new Promise<never>((_, rej) =>
+      setTimeout(() => rej(new Error("timeout")), ms),
+    ),
+  ]);
+}
+
 // ------------------------------------------------------------------ CV analyzer
 export async function analyzeCv(
   formData: FormData,
@@ -52,12 +73,15 @@ export async function analyzeCv(
   if (file.size > CV_MAX_BYTES) return fail("file_too_large", "File too large");
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
+  // cheap guard before any CPU-heavy parsing (the AI quota is only charged afterwards)
+  if (!allowCvParse(ctx.user.id))
+    return fail("rate_limited", "Too many uploads, wait a minute");
   const buf = Buffer.from(await file.arrayBuffer());
   const kind = detectCvKind(buf, file.type, file.name);
   if (!kind) return fail("file_type", "PDF or DOCX only");
   let text: string;
   try {
-    text = await extractCvText(buf, kind);
+    text = await withTimeout(extractCvText(buf, kind), 10_000);
   } catch {
     return fail("cv_unreadable", "No text found");
   }

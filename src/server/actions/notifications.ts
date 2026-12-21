@@ -37,8 +37,29 @@ export async function saveNotificationPreferences(
   return ok(null);
 }
 
+/** Only real browser push services; blocks server-side requests to arbitrary hosts. */
+const PUSH_HOSTS =
+  /(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com|push\.apple\.com)$/;
+function isPushServiceUrl(v: string): boolean {
+  try {
+    const u = new URL(v);
+    return (
+      u.protocol === "https:" &&
+      !u.username &&
+      !u.password &&
+      !u.port &&
+      PUSH_HOSTS.test(u.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
 const subSchema = z.object({
-  endpoint: z.url().startsWith("https://").max(1000),
+  endpoint: z
+    .url()
+    .max(1000)
+    .refine(isPushServiceUrl, "Unsupported push service"),
   p256dh: z.string().min(10).max(200),
   auth: z.string().min(5).max(100),
   userAgent: z.string().max(300).optional(),

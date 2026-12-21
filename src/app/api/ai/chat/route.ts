@@ -57,6 +57,9 @@ export async function POST(req: Request) {
     "";
   if (!lastText.trim() || lastText.length > 2000)
     return json(400, "invalid_input");
+  // bound the whole context window, not only the last message (cost control)
+  if (JSON.stringify(messages.slice(-16)).length > 24_000)
+    return json(413, "too_large");
 
   const gate = await beginAiCall(user.id);
   if (!gate.ok)

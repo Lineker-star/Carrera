@@ -1,7 +1,7 @@
 -- pgTAP: notification categories, preferences and delivery state
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(19);
 
 insert into auth.users (id, aud, role, email) values
   ('90000000-0000-0000-0000-00000000000a', 'authenticated', 'authenticated', 'n1@t.local'),
@@ -42,5 +42,7 @@ select is(public.bot_user_by_phone('+237 699-123-456'), '90000000-0000-0000-0000
 select is(public.bot_user_by_phone('123'), null::uuid, 'short numbers never match');
 select public.bot_pause_alerts('90000000-0000-0000-0000-00000000000a');
 select is((select sms::text || whatsapp::text from public.notification_preferences where user_id = '90000000-0000-0000-0000-00000000000a' and category = 'alerts'), 'falsefalse', 'STOP switches both channels off');
+select throws_ok($insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ('90000000-0000-0000-0000-00000000000a', 'https://internal.example.com/x', 'aaaaaaaaaaaa', 'bbbbbb')$, '23514', null, 'push endpoints must be real push services');
+select lives_ok($insert into public.push_subscriptions (user_id, endpoint, p256dh, auth) values ('90000000-0000-0000-0000-00000000000a', 'https://fcm.googleapis.com/fcm/send/abc', 'aaaaaaaaaaaa', 'bbbbbb')$, 'FCM endpoints are accepted');
 select * from finish();
 rollback;

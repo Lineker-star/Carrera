@@ -1,7 +1,6 @@
 "use server";
 
 import type { AuthError } from "@supabase/supabase-js";
-import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import {
   requestEmailLinkSchema,
@@ -92,8 +91,7 @@ export async function requestEmailLink(
   if (!parsed.success) return fail("invalid_email", "Invalid email");
   const { email, captchaToken, next } = parsed.data;
   const locale = await getLocale();
-  const origin =
-    (await headers()).get("origin") ?? publicEnv().NEXT_PUBLIC_SITE_URL;
+  const origin = publicEnv().NEXT_PUBLIC_SITE_URL;
   const redirectTo = `${origin}/auth/callback?next=${encodeURIComponent(
     `/${locale}${safeNext(next)}`,
   )}`;
@@ -117,8 +115,7 @@ export async function startGoogleSignIn(input: {
     return fail("provider_disabled", "Google sign-in is not enabled");
   }
   const locale = await getLocale();
-  const origin =
-    (await headers()).get("origin") ?? publicEnv().NEXT_PUBLIC_SITE_URL;
+  const origin = publicEnv().NEXT_PUBLIC_SITE_URL;
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",

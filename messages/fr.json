@@ -54,7 +54,8 @@
     "hub": "Hub entrepreneur",
     "more": "Plus",
     "hubAdmin": "Contenu du hub",
-    "refreshing": "Actualisation"
+    "refreshing": "Actualisation",
+    "search": "Recherche"
   },
   "brand": {
     "verified": "Vérifié",
@@ -2884,5 +2885,20 @@
     "close": "Fermer",
     "store": "Aussi sur",
     "openStore": "Disponible sur {store}"
+  },
+  "search": {
+    "title": "Recherche",
+    "label": "Rechercher sur Carrera",
+    "placeholder": "Emplois, cours, personnes, mentors, questions…",
+    "submit": "Rechercher",
+    "hintTitle": "Tout rechercher au même endroit",
+    "hintBody": "Saisissez au moins deux lettres pour trouver emplois, cours, personnes, mentors et questions.",
+    "noneTitle": "Aucun résultat",
+    "noneBody": "Aucun résultat pour « {q} ». Essayez un autre mot ou vérifiez l’orthographe.",
+    "jobs": "Emplois",
+    "courses": "Cours",
+    "people": "Personnes",
+    "mentors": "Mentors",
+    "questions": "Questions"
   }
 }

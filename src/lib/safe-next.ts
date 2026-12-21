@@ -4,7 +4,12 @@ export function safeNext(
   fallback = "/settings",
 ): string {
   if (!next) return fallback;
-  if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) {
+  if (
+    !next.startsWith("/") ||
+    next.startsWith("//") ||
+    next.includes("\\") ||
+    /[\u0000-\u0020\u007f]/.test(next)
+  ) {
     return fallback;
   }
   return next;

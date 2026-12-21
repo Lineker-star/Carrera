@@ -1,3 +1,5 @@
+import { Search } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
@@ -15,7 +17,7 @@ import { ThemeToggle } from "./theme-toggle";
  * Signed-in app shell: top bar + desktop sidebar + mobile bottom nav.
  * The org switcher swaps between the personal and organisation contexts.
  */
-export function AppShell({
+export async function AppShell({
   children,
   orgs,
   unread = 0,
@@ -30,6 +32,7 @@ export function AppShell({
   userId: string;
   locale: "fr" | "en";
 }) {
+  const t = await getTranslations("shell");
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
@@ -49,6 +52,13 @@ export function AppShell({
           </div>
           <div className="ms-auto flex items-center gap-2">
             <MobileMenu />
+            <Link
+              href="/search"
+              aria-label={t("search")}
+              className="hidden size-11 items-center justify-center rounded-lg hover:bg-muted md:inline-flex"
+            >
+              <Search className="size-5" aria-hidden="true" />
+            </Link>
             <MessagesLink unread={messageUnread} userId={userId} />
             <NotificationBell unread={unread} userId={userId} locale={locale} />
             <LanguageSwitcher className="hidden md:flex" />

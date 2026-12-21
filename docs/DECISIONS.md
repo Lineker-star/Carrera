@@ -378,3 +378,8 @@ SMS and WhatsApp are opt-in notification channels per category (`notification_pr
 ## D-092 — Native app deferred (Phase 14)
 
 See `docs/NATIVE_APP_EVALUATION.md`: stay on the PWA, optionally wrap it as a Trusted Web Activity, and build native only when measured triggers are met.
+
+## D-093 — Pre-launch security audit (migration 0043)
+
+Fixed: push endpoints restricted to real push services (Zod + CHECK), `can_message()` answers only for the caller's own relationships, lesson `media_path` must sit inside its course folder (trigger) and signed-URL helpers reject `..`, CV parsing gets a per-user limit and 10 s timeout, AI chat bounds the whole context window (24 kB), auth redirects use `NEXT_PUBLIC_SITE_URL` instead of the request `Origin`, `safeNext` rejects control characters.
+Accepted / owner follow-up: paid amount and currency are not compared with the order on provider verification (amount is server-set at checkout; adding the check needs the exact provider response fields verified against each live sandbox). IP-level rate limiting for `/api/*`, OTP and magic-link resend belongs in the Vercel WAF. Org attestations grant `org_verified` skills without user consent (intended design; revisit if abused).

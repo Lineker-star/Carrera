@@ -54,7 +54,8 @@
     "hub": "Entrepreneur Hub",
     "more": "More",
     "hubAdmin": "Hub content",
-    "refreshing": "Refreshing"
+    "refreshing": "Refreshing",
+    "search": "Search"
   },
   "brand": {
     "verified": "Verified",
@@ -2884,5 +2885,20 @@
     "close": "Close",
     "store": "Also on",
     "openStore": "Get it on {store}"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search Carrera",
+    "placeholder": "Jobs, courses, people, mentors, questions…",
+    "submit": "Search",
+    "hintTitle": "Search everything in one place",
+    "hintBody": "Type at least two letters to find jobs, courses, people, mentors and questions.",
+    "noneTitle": "Nothing found",
+    "noneBody": "No results for “{q}”. Try a different word or check the spelling.",
+    "jobs": "Jobs",
+    "courses": "Courses",
+    "people": "People",
+    "mentors": "Mentors",
+    "questions": "Questions"
   }
 }
