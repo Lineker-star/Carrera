@@ -14,6 +14,7 @@ import {
   listDemoUsers,
 } from "./lib/demo-common.mjs";
 import { COURSES } from "./lib/demo-courses.mjs";
+import { TWINS } from "./lib/demo-courses-twins.mjs";
 
 const admin = requireEnvAndConsent("unseed-demo");
 const removed = {};
@@ -24,7 +25,7 @@ const must = (label, { error, count }) => {
 
 const users = await listDemoUsers(admin);
 const userIds = users.map((u) => u.id);
-const courseIds = COURSES.map((c) => uid(`course:${c.key}`));
+const courseIds = [...COURSES, ...TWINS].map((c) => uid(`course:${c.key}`));
 const jobIdsRes = await admin
   .from("organizations")
   .select("id")

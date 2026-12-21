@@ -1,3 +1,4 @@
+import { ShareButtons } from "@/features/passport/share-buttons";
 import {
   Clock,
   Download,
@@ -203,6 +204,10 @@ export default async function CoursePage({
             )
           ) : null}
         </div>
+        <ShareButtons
+          url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/courses/${course.slug}`}
+          text={course.title}
+        />
       </header>
 
       <section aria-labelledby="about-h" className="space-y-2">

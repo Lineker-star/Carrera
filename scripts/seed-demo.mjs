@@ -21,6 +21,7 @@ import {
   listDemoUsers,
 } from "./lib/demo-common.mjs";
 import { COURSES } from "./lib/demo-courses.mjs";
+import { TWINS } from "./lib/demo-courses-twins.mjs";
 
 const admin = requireEnvAndConsent("seed-demo");
 const counts = {};
@@ -563,7 +564,8 @@ const courseRows = [],
   quizRows = [],
   qRows = [],
   keyRows = [];
-for (const c of COURSES) {
+// originals + their translation twins (FR<->EN); same key scheme -> deterministic ids
+for (const c of [...COURSES, ...TWINS]) {
   const cid = (courseId[c.key] = uid(`course:${c.key}`));
   let minutes = 5;
   c.modules.forEach((m) => m.lessons.forEach((l) => (minutes += l.min)));
@@ -692,6 +694,12 @@ const enr = [
   ["patricia", "marketing", "free", 20],
   ["samuel", "business", "free", 33],
   ["christelle", "career", "free", 80],
+  // activity on the translation twins, so both languages show learners
+  ["samuel", "marketing-en", "free", 50],
+  ["christelle", "excel-en", "free", 30],
+  ["patricia", "business-en", "free", 66],
+  ["aminatou", "web-fr", "free", 25],
+  ["brice", "career-fr", "free", 60],
 ];
 const enrId = (u, c) => uid(`enroll:${u}:${c}`);
 const progressRows = [];
@@ -752,6 +760,27 @@ await up(
         "Le calcul du seuil de rentabilité m'a beaucoup aidé pour mon projet.",
     },
     {
+      course_id: courseId["marketing-en"],
+      user_id: id.samuel,
+      rating: 5,
+      comment:
+        "Very practical: I set up my WhatsApp Business catalogue the same week.",
+    },
+    {
+      course_id: courseId["business-en"],
+      user_id: id.patricia,
+      rating: 4,
+      comment:
+        "Clear explanation of fixed and variable costs, with realistic examples.",
+    },
+    {
+      course_id: courseId["career-fr"],
+      user_id: id.brice,
+      rating: 5,
+      comment:
+        "Très utile pour reconnaître les fausses offres d'emploi et préparer mes entretiens.",
+    },
+    {
       course_id: courseId.career,
       user_id: id.aminatou,
       rating: 4,
@@ -763,10 +792,12 @@ await up(
 );
 
 // -------------------------------------------------------------------- jobs
+// Every text field is bilingual: French first, then English (labelled "FR" / "EN").
+const bi = (fr, en) => `FR\n${fr}\n\n—\n\nEN\n${en}`;
 const JOBS = [
   {
     k: "community-manager",
-    title: "Community Manager",
+    title: "Community Manager (gestionnaire de communauté) / Community Manager",
     city: "Douala",
     workplace: "onsite",
     type: "full_time",
@@ -775,13 +806,22 @@ const JOBS = [
     exp: "junior",
     edu: "bachelor",
     skills: ["social-media-management", "content-marketing", "communication"],
-    desc: "Kamer Digital Solutions recherche un(e) Community Manager pour gérer la présence en ligne de ses clients (Facebook, Instagram, LinkedIn, WhatsApp Business) et de sa propre marque.",
-    resp: "Planifier et publier les contenus ; répondre aux messages ; produire un rapport mensuel de performance ; collaborer avec l'équipe design.",
-    req: "Licence en communication ou équivalent ; 1 an d'expérience ; excellente rédaction en français ; maîtrise de Canva ; l'anglais est un atout.",
+    desc: bi(
+      "Kamer Digital Solutions recherche un(e) Community Manager pour gérer la présence en ligne de ses clients (Facebook, Instagram, LinkedIn, WhatsApp Business) et de sa propre marque.",
+      "Kamer Digital Solutions is looking for a Community Manager to manage the online presence of its clients (Facebook, Instagram, LinkedIn, WhatsApp Business) and of its own brand.",
+    ),
+    resp: bi(
+      "Planifier et publier les contenus ; répondre aux messages ; produire un rapport mensuel de performance ; collaborer avec l'équipe design.",
+      "Plan and publish content; reply to messages; produce a monthly performance report; work with the design team.",
+    ),
+    req: bi(
+      "Licence en communication ou équivalent ; 1 an d'expérience ; excellente rédaction en français ; maîtrise de Canva ; l'anglais est un atout.",
+      "Bachelor's degree in communication or equivalent; 1 year of experience; excellent writing skills in French; Canva proficiency; English is an asset.",
+    ),
   },
   {
     k: "web-dev-junior",
-    title: "Développeur web junior (React)",
+    title: "Développeur(se) web junior (React) / Junior Web Developer (React)",
     city: "Yaoundé",
     workplace: "hybrid",
     type: "full_time",
@@ -790,13 +830,22 @@ const JOBS = [
     exp: "junior",
     edu: "bachelor",
     skills: ["react", "javascript", "html-and-css", "git-and-version-control"],
-    desc: "Rejoignez l'équipe produit de Kamer Digital Solutions pour développer des applications web pour des clients de la banque, du commerce et de l'éducation. Vous serez encadré(e) par un développeur senior.",
-    resp: "Développer des interfaces React ; corriger des bogues ; écrire des tests ; participer aux revues de code.",
-    req: "Bonnes bases en JavaScript et HTML/CSS ; connaissance de React et Git ; portfolio ou projets personnels ; curiosité et goût du travail en équipe.",
+    desc: bi(
+      "Rejoignez l'équipe produit de Kamer Digital Solutions pour développer des applications web pour des clients de la banque, du commerce et de l'éducation. Vous serez encadré(e) par un développeur senior.",
+      "Join the product team at Kamer Digital Solutions to build web applications for clients in banking, retail and education. You will be mentored by a senior developer.",
+    ),
+    resp: bi(
+      "Développer des interfaces React ; corriger des bogues ; écrire des tests ; participer aux revues de code.",
+      "Build React interfaces; fix bugs; write tests; take part in code reviews.",
+    ),
+    req: bi(
+      "Bonnes bases en JavaScript et HTML/CSS ; connaissance de React et Git ; portfolio ou projets personnels ; curiosité et goût du travail en équipe.",
+      "Solid foundations in JavaScript and HTML/CSS; knowledge of React and Git; a portfolio or personal projects; curiosity and a taste for teamwork.",
+    ),
   },
   {
     k: "stage-marketing",
-    title: "Stagiaire marketing digital",
+    title: "Stagiaire marketing digital / Digital Marketing Intern",
     city: "Douala",
     workplace: "onsite",
     type: "internship",
@@ -805,13 +854,22 @@ const JOBS = [
     exp: "entry",
     edu: "secondary",
     skills: ["digital-marketing", "canva", "social-media-management"],
-    desc: "Stage de six mois au sein de l'équipe marketing : création de contenus, suivi des statistiques des réseaux sociaux, aide à l'organisation d'événements clients.",
-    resp: "Créer des visuels simples ; programmer des publications ; assister l'équipe lors des événements.",
-    req: "Étudiant(e) ou jeune diplômé(e) en communication, marketing ou gestion ; créativité ; bonne présentation.",
+    desc: bi(
+      "Stage de six mois au sein de l'équipe marketing : création de contenus, suivi des statistiques des réseaux sociaux, aide à l'organisation d'événements clients.",
+      "Six-month internship in the marketing team: content creation, tracking social media statistics, and helping to organise client events.",
+    ),
+    resp: bi(
+      "Créer des visuels simples ; programmer des publications ; assister l'équipe lors des événements.",
+      "Create simple visuals; schedule posts; assist the team during events.",
+    ),
+    req: bi(
+      "Étudiant(e) ou jeune diplômé(e) en communication, marketing ou gestion ; créativité ; bonne présentation.",
+      "Student or recent graduate in communication, marketing or management; creativity; a professional appearance.",
+    ),
   },
   {
     k: "assistant-rh",
-    title: "Assistant(e) ressources humaines",
+    title: "Assistant(e) ressources humaines / Human Resources Assistant",
     city: "Douala",
     workplace: "onsite",
     type: "full_time",
@@ -820,13 +878,22 @@ const JOBS = [
     exp: "entry",
     edu: "bachelor",
     skills: ["recruitment", "microsoft-excel", "communication"],
-    desc: "Vous soutenez la responsable RH dans le recrutement, l'intégration des nouveaux salariés et la tenue des dossiers du personnel dans un environnement dynamique.",
-    resp: "Publier les offres ; planifier les entretiens ; préparer les contrats ; mettre à jour le tableau de suivi du personnel.",
-    req: "Licence en RH, gestion ou droit ; bonne maîtrise d'Excel et Word ; sens de la confidentialité.",
+    desc: bi(
+      "Vous soutenez la responsable RH dans le recrutement, l'intégration des nouveaux salariés et la tenue des dossiers du personnel dans un environnement dynamique.",
+      "You support the HR manager with recruitment, onboarding of new employees and keeping staff records in a dynamic environment.",
+    ),
+    resp: bi(
+      "Publier les offres ; planifier les entretiens ; préparer les contrats ; mettre à jour le tableau de suivi du personnel.",
+      "Publish job offers; schedule interviews; prepare contracts; update the staff tracking sheet.",
+    ),
+    req: bi(
+      "Licence en RH, gestion ou droit ; bonne maîtrise d'Excel et Word ; sens de la confidentialité.",
+      "Bachelor's degree in HR, management or law; good command of Excel and Word; a sense of confidentiality.",
+    ),
   },
   {
     k: "support-it",
-    title: "Technicien support informatique",
+    title: "Technicien(ne) support informatique / IT Support Technician",
     city: "Yaoundé",
     workplace: "onsite",
     type: "full_time",
@@ -839,13 +906,22 @@ const JOBS = [
       "network-administration",
       "computer-hardware-repair",
     ],
-    desc: "Assurez l'assistance de premier niveau pour les clients de l'entreprise : diagnostic, maintenance des postes, installation de réseaux locaux et suivi des tickets.",
-    resp: "Répondre aux demandes ; maintenir les postes et imprimantes ; installer et surveiller les réseaux Wi-Fi ; documenter les interventions.",
-    req: "BTS ou DUT en informatique ; 1 an d'expérience ; permis de conduire apprécié.",
+    desc: bi(
+      "Assurez l'assistance de premier niveau pour les clients de l'entreprise : diagnostic, maintenance des postes, installation de réseaux locaux et suivi des tickets.",
+      "Provide first-line support for the company's clients: diagnosis, workstation maintenance, local network installation and ticket follow-up.",
+    ),
+    resp: bi(
+      "Répondre aux demandes ; maintenir les postes et imprimantes ; installer et surveiller les réseaux Wi-Fi ; documenter les interventions.",
+      "Answer support requests; maintain computers and printers; install and monitor Wi-Fi networks; document interventions.",
+    ),
+    req: bi(
+      "BTS ou DUT en informatique ; 1 an d'expérience ; permis de conduire apprécié.",
+      "BTS or DUT in IT; 1 year of experience; a driving licence is appreciated.",
+    ),
   },
   {
     k: "comptable-junior",
-    title: "Comptable junior",
+    title: "Comptable junior / Junior Accountant",
     city: "Douala",
     workplace: "onsite",
     type: "full_time",
@@ -854,13 +930,23 @@ const JOBS = [
     exp: "junior",
     edu: "vocational",
     skills: ["bookkeeping", "ohada-accounting", "microsoft-excel"],
-    desc: "Participez à la tenue de la comptabilité de l'entreprise selon le référentiel OHADA : saisie, rapprochements bancaires, préparation des déclarations avec l'appui de l'expert-comptable.",
-    resp: "Saisir les écritures ; effectuer les rapprochements ; classer les pièces ; préparer les états mensuels.",
-    req: "BTS ou licence en comptabilité ; connaissance d'un logiciel comptable (Sage) ; rigueur et discrétion.",
+    desc: bi(
+      "Participez à la tenue de la comptabilité de l'entreprise selon le référentiel OHADA : saisie, rapprochements bancaires, préparation des déclarations avec l'appui de l'expert-comptable.",
+      "Help keep the company's books according to the OHADA framework: data entry, bank reconciliations and preparation of tax filings with the support of the chartered accountant.",
+    ),
+    resp: bi(
+      "Saisir les écritures ; effectuer les rapprochements ; classer les pièces ; préparer les états mensuels.",
+      "Record journal entries; carry out reconciliations; file supporting documents; prepare monthly statements.",
+    ),
+    req: bi(
+      "BTS ou licence en comptabilité ; connaissance d'un logiciel comptable (Sage) ; rigueur et discrétion.",
+      "BTS or bachelor's degree in accounting; knowledge of accounting software (Sage); rigour and discretion.",
+    ),
   },
   {
     k: "designer-freelance",
-    title: "Designer graphique (mission freelance)",
+    title:
+      "Designer graphique (mission freelance) / Graphic Designer (freelance assignment)",
     city: "Douala",
     workplace: "remote",
     type: "freelance",
@@ -870,13 +956,22 @@ const JOBS = [
     exp: "junior",
     edu: "none",
     skills: ["graphic-design", "logo-design", "canva"],
-    desc: "Mission freelance de trois semaines : création de l'identité visuelle d'un nouveau produit (logo, charte, modèles de publications). Travail 100 % à distance avec deux points de suivi par semaine.",
-    resp: "Proposer trois pistes de logo ; livrer la charte graphique ; produire dix modèles de publications.",
-    req: "Portfolio de projets réels ; maîtrise d'Illustrator, Photoshop ou Canva ; respect des délais.",
+    desc: bi(
+      "Mission freelance de trois semaines : création de l'identité visuelle d'un nouveau produit (logo, charte, modèles de publications). Travail 100 % à distance avec deux points de suivi par semaine.",
+      "Three-week freelance assignment: creating the visual identity of a new product (logo, brand guidelines, post templates). 100% remote work with two check-ins per week.",
+    ),
+    resp: bi(
+      "Proposer trois pistes de logo ; livrer la charte graphique ; produire dix modèles de publications.",
+      "Propose three logo concepts; deliver the brand guidelines; produce ten post templates.",
+    ),
+    req: bi(
+      "Portfolio de projets réels ; maîtrise d'Illustrator, Photoshop ou Canva ; respect des délais.",
+      "Portfolio of real projects; proficiency in Illustrator, Photoshop or Canva; ability to meet deadlines.",
+    ),
   },
   {
     k: "agent-commercial",
-    title: "Agent commercial terrain",
+    title: "Agent commercial terrain / Field Sales Agent",
     city: "Yaoundé",
     workplace: "onsite",
     type: "contract",
@@ -889,13 +984,23 @@ const JOBS = [
       "negotiation",
       "customer-relationship-management",
     ],
-    desc: "Prospectez et fidélisez de petites entreprises dans les quartiers de Yaoundé pour promouvoir nos offres de services numériques. Contrat de 12 mois renouvelable avec commissions sur les ventes.",
-    resp: "Visiter les clients ; présenter les offres ; remonter les besoins ; suivre les relances dans le CRM.",
-    req: "Bac ou équivalent ; aisance relationnelle ; bonne connaissance de la ville ; esprit d'équipe.",
+    desc: bi(
+      "Prospectez et fidélisez de petites entreprises dans les quartiers de Yaoundé pour promouvoir nos offres de services numériques. Contrat de 12 mois renouvelable avec commissions sur les ventes.",
+      "Prospect and retain small businesses in the neighbourhoods of Yaoundé to promote our digital services. Renewable 12-month contract with sales commissions.",
+    ),
+    resp: bi(
+      "Visiter les clients ; présenter les offres ; remonter les besoins ; suivre les relances dans le CRM.",
+      "Visit customers; present our offers; report customer needs; track follow-ups in the CRM.",
+    ),
+    req: bi(
+      "Bac ou équivalent ; aisance relationnelle ; bonne connaissance de la ville ; esprit d'équipe.",
+      "High-school diploma (Baccalauréat) or equivalent; good interpersonal skills; good knowledge of the city; team spirit.",
+    ),
   },
   {
     k: "data-entry-remote",
-    title: "Agent de saisie de données (télétravail)",
+    title:
+      "Agent de saisie de données (télétravail) / Data Entry Clerk (remote)",
     city: null,
     workplace: "remote",
     type: "part_time",
@@ -904,13 +1009,23 @@ const JOBS = [
     exp: "entry",
     edu: "secondary",
     skills: ["data-entry", "microsoft-excel", "typing"],
-    desc: "Poste à temps partiel en télétravail : saisie, vérification et nettoyage de bases de données clients dans Excel, avec contrôle qualité hebdomadaire par un responsable.",
-    resp: "Saisir 150 fiches par jour ; corriger les doublons ; respecter la confidentialité des données.",
-    req: "Frappe rapide et précise ; maîtrise d'Excel ; ordinateur et connexion internet stable.",
+    desc: bi(
+      "Poste à temps partiel en télétravail : saisie, vérification et nettoyage de bases de données clients dans Excel, avec contrôle qualité hebdomadaire par un responsable.",
+      "Part-time remote position: entering, checking and cleaning customer databases in Excel, with a weekly quality check by a supervisor.",
+    ),
+    resp: bi(
+      "Saisir 150 fiches par jour ; corriger les doublons ; respecter la confidentialité des données.",
+      "Enter 150 records per day; fix duplicates; respect data confidentiality.",
+    ),
+    req: bi(
+      "Frappe rapide et précise ; maîtrise d'Excel ; ordinateur et connexion internet stable.",
+      "Fast and accurate typing; Excel proficiency; own computer and a stable internet connection.",
+    ),
   },
   {
     k: "apprenti-solaire",
-    title: "Apprenti(e) technicien en solaire",
+    title:
+      "Apprenti(e) technicien(ne) en solaire / Solar Technician Apprentice",
     city: "Buea",
     workplace: "onsite",
     type: "apprenticeship",
@@ -919,13 +1034,23 @@ const JOBS = [
     exp: "entry",
     edu: "secondary",
     skills: ["solar-panel-installation", "residential-electrical-wiring"],
-    desc: "Programme d'apprentissage de douze mois pour apprendre l'installation de systèmes solaires domestiques aux côtés de techniciens certifiés, avec formation sécurité incluse.",
-    resp: "Assister aux installations ; préparer le matériel ; apprendre les contrôles de sécurité.",
-    req: "Niveau Probatoire ou équivalent ; intérêt pour l'électricité ; bonne condition physique.",
+    desc: bi(
+      "Programme d'apprentissage de douze mois pour apprendre l'installation de systèmes solaires domestiques aux côtés de techniciens certifiés, avec formation sécurité incluse.",
+      "Twelve-month apprenticeship programme to learn how to install home solar systems alongside certified technicians, with safety training included.",
+    ),
+    resp: bi(
+      "Assister aux installations ; préparer le matériel ; apprendre les contrôles de sécurité.",
+      "Assist with installations; prepare equipment; learn safety checks.",
+    ),
+    req: bi(
+      "Niveau Probatoire ou équivalent ; intérêt pour l'électricité ; bonne condition physique.",
+      "Probatoire level or equivalent; interest in electrical work; good physical fitness.",
+    ),
   },
   {
     k: "customer-service-en",
-    title: "Customer Support Agent (English/French)",
+    title:
+      "Agent(e) support client (anglais/français) / Customer Support Agent (English/French)",
     city: "Douala",
     workplace: "hybrid",
     type: "full_time",
@@ -938,9 +1063,18 @@ const JOBS = [
       "customer-relationship-management",
       "call-centre-operations",
     ],
-    desc: "Support clients anglophones et francophones par téléphone, e-mail et chat pour nos produits numériques. Formation initiale payée de deux semaines et horaires par équipes.",
-    resp: "Répondre aux demandes ; documenter les incidents ; transmettre les cas complexes ; maintenir un haut niveau de satisfaction.",
-    req: "Bilingue anglais/français ; bonne élocution ; ordinateur ; patience et empathie.",
+    desc: bi(
+      "Support clients anglophones et francophones par téléphone, e-mail et chat pour nos produits numériques. Formation initiale rémunérée de deux semaines et horaires par équipes.",
+      "Support for English- and French-speaking customers by phone, e-mail and chat for our digital products. Two-week salaried initial training and shift-based schedules.",
+    ),
+    resp: bi(
+      "Répondre aux demandes ; documenter les incidents ; transmettre les cas complexes ; maintenir un haut niveau de satisfaction.",
+      "Answer customer requests; document incidents; escalate complex cases; maintain a high level of satisfaction.",
+    ),
+    req: bi(
+      "Bilingue anglais/français ; bonne élocution ; ordinateur ; patience et empathie.",
+      "Bilingual English/French; clear speaking voice; own computer; patience and empathy.",
+    ),
   },
 ];
 const REGION = { Douala: "Littoral", Yaoundé: "Centre", Buea: "Southwest" };
@@ -967,7 +1101,7 @@ await up(
     salary_visible: true,
     experience_level: j.exp,
     education_level: j.edu,
-    languages: j.k === "customer-service-en" ? ["en", "fr"] : ["fr"],
+    languages: ["fr", "en"],
     openings: 1 + (i % 3),
     apply_method: "platform",
     status: "published",
@@ -1189,17 +1323,21 @@ await up("groups", [
   {
     id: G.ent,
     slug: "demo-entrepreneurs-douala",
-    name: "Entrepreneurs de Douala",
-    description:
+    name: "Entrepreneurs de Douala / Douala Entrepreneurs",
+    description: bi(
       "Échangez conseils, adresses de fournisseurs et retours d'expérience entre créateurs d'entreprise de Douala.",
+      "Share advice, supplier contacts and lessons learned among business founders in Douala.",
+    ),
     created_by: id.didier,
   },
   {
     id: G.tech,
     slug: "demo-tech-jobs-cameroon",
-    name: "Tech & jobs Cameroun",
-    description:
+    name: "Tech & jobs Cameroun / Tech & Jobs Cameroon",
+    description: bi(
       "Offres, conseils de carrière et entraide pour les métiers du numérique au Cameroun.",
+      "Job offers, career advice and mutual support for digital professions in Cameroon.",
+    ),
     created_by: id.fabrice,
   },
 ]);
@@ -1228,49 +1366,70 @@ await up(
       a: "didier",
       g: G.ent,
       d: 9,
-      body: "Bienvenue dans le groupe ! Présentez-vous en deux phrases : votre activité, votre ville et le principal défi que vous rencontrez en ce moment.",
+      body: bi(
+        "Bienvenue dans le groupe ! Présentez-vous en deux phrases : votre activité, votre ville et le principal défi que vous rencontrez en ce moment.",
+        "Welcome to the group! Introduce yourself in two sentences: your business, your city and the main challenge you face right now.",
+      ),
     },
     {
       k: "tip-pricing",
       a: "didier",
       g: G.ent,
       d: 6,
-      body: "Astuce de la semaine : calculez votre prix de revient avant de fixer votre prix de vente. Beaucoup de commerçants oublient d'inclure le transport et l'emballage.",
+      body: bi(
+        "Astuce de la semaine : calculez votre prix de revient avant de fixer votre prix de vente. Beaucoup de commerçants oublient d'inclure le transport et l'emballage.",
+        "Tip of the week: work out your cost price before setting your selling price. Many traders forget to include transport and packaging.",
+      ),
     },
     {
       k: "freshbox",
       a: "estelle",
       g: G.ent,
       d: 3,
-      body: "FreshBox Douala atteint 40 abonnés cette semaine ! Merci pour vos conseils. Prochaine étape : une deuxième tournée de livraison à Bonamoussadi.",
+      body: bi(
+        "FreshBox Douala atteint 40 abonnés cette semaine ! Merci pour vos conseils. Prochaine étape : une deuxième tournée de livraison à Bonamoussadi.",
+        "FreshBox Douala reached 40 subscribers this week! Thank you for your advice. Next step: a second delivery round in Bonamoussadi.",
+      ),
     },
     {
       k: "tech-offer",
       a: "christelle",
       g: G.tech,
       d: 4,
-      body: "Kamer Digital Solutions recrute plusieurs profils à Douala et Yaoundé. Consultez les offres dans l'onglet Emplois et postulez directement depuis votre passeport de compétences.",
+      body: bi(
+        "Kamer Digital Solutions recrute plusieurs profils à Douala et Yaoundé. Consultez les offres dans l'onglet Emplois et postulez directement depuis votre passeport de compétences.",
+        "Kamer Digital Solutions is hiring several profiles in Douala and Yaoundé. Check the offers in the Jobs tab and apply directly from your skills passport.",
+      ),
     },
     {
       k: "tech-tip",
       a: "fabrice",
       g: G.tech,
       d: 2,
-      body: "Conseil pour les juniors : un petit projet publié vaut mieux que dix cours suivis. Publiez votre travail dans votre portfolio Carrera et partagez le lien dans vos candidatures.",
+      body: bi(
+        "Conseil pour les juniors : un petit projet publié vaut mieux que dix cours suivis. Publiez votre travail dans votre portfolio Carrera et partagez le lien dans vos candidatures.",
+        "Advice for juniors: one small published project is worth more than ten courses taken. Publish your work in your Carrera portfolio and share the link in your applications.",
+      ),
     },
     {
       k: "global-cert",
       a: "aminatou",
       g: null,
       d: 1,
-      body: "J'ai terminé la moitié du cours « Marketing digital : les bases » ! La leçon sur le catalogue WhatsApp Business m'a déjà apporté mes premières commandes.",
+      body: bi(
+        "J'ai terminé la moitié du cours « Marketing digital : les bases » ! La leçon sur le catalogue WhatsApp Business m'a déjà apporté mes premières commandes.",
+        'I have finished half of the "Digital Marketing: The Basics" course! The lesson on the WhatsApp Business catalogue has already brought me my first orders.',
+      ),
     },
     {
       k: "global-en",
       a: "samuel",
       g: null,
       d: 1,
-      body: "Looking for apprentices interested in solar installation in Buea. Message me if you want to learn the trade on real projects.",
+      body: bi(
+        "Je cherche des apprentis intéressés par l'installation solaire à Buea. Écrivez-moi si vous voulez apprendre le métier sur des projets réels.",
+        "Looking for apprentices interested in solar installation in Buea. Message me if you want to learn the trade on real projects.",
+      ),
     },
   ].map((p) => ({
     id: P(p.k),
@@ -1339,9 +1498,12 @@ await up("events", [
     id: E("webinar-cv"),
     host_id: id.fabrice,
     group_id: G.tech,
-    title: "Atelier en ligne : réussir son CV et ses entretiens",
-    description:
+    title:
+      "Atelier en ligne : réussir son CV et ses entretiens / Online Workshop: Nailing Your CV and Interviews",
+    description: bi(
       "Une heure pour revoir la structure d'un CV, répéter les réponses clés et repérer les offres frauduleuses. Questions ouvertes à la fin.",
+      "One hour to review the structure of a CV, practise key answers and spot fraudulent offers. Open questions at the end.",
+    ),
     mode: "online",
     url: "https://meet.example.com/atelier-cv",
     starts_at: ahead(5, 14),
@@ -1352,9 +1514,12 @@ await up("events", [
     id: E("meetup-douala"),
     host_id: id.didier,
     group_id: G.ent,
-    title: "Rencontre des entrepreneurs de Douala",
-    description:
+    title:
+      "Rencontre des entrepreneurs de Douala / Douala Entrepreneurs Meetup",
+    description: bi(
       "Réseautage, retours d'expérience de deux fondateurs et séance de questions-réponses avec un mentor. Entrée gratuite, places limitées.",
+      "Networking, lessons learned from two founders and a Q&A session with a mentor. Free entry, limited seats.",
+    ),
     mode: "offline",
     location: "Espace de coworking, Bonanjo, Douala",
     starts_at: ahead(12, 16),
@@ -1365,9 +1530,12 @@ await up("events", [
     id: E("open-day"),
     host_id: id.christelle,
     group_id: null,
-    title: "Journée portes ouvertes Kamer Digital Solutions",
-    description:
+    title:
+      "Journée portes ouvertes Kamer Digital Solutions / Kamer Digital Solutions Open Day",
+    description: bi(
       "Découvrez nos métiers, rencontrez l'équipe et déposez votre candidature sur place. Pensez à apporter votre CV à jour.",
+      "Discover our jobs, meet the team and submit your application on site. Remember to bring an up-to-date CV.",
+    ),
     mode: "offline",
     location: "Rue Joss, Bonanjo, Douala",
     starts_at: ahead(20, 9),
@@ -1398,23 +1566,34 @@ await up(
     {
       k: "price",
       a: "estelle",
-      title: "Comment fixer le prix de mon abonnement de paniers ?",
-      body: "Je livre des paniers de fruits et légumes à Douala. Je ne sais pas comment inclure le transport et les pertes dans mon prix. Comment faites-vous ?",
+      title:
+        "Comment fixer le prix de mon abonnement de paniers ? / How do I set the price of my basket subscription?",
+      body: bi(
+        "Je livre des paniers de fruits et légumes à Douala. Je ne sais pas comment inclure le transport et les pertes dans mon prix. Comment faites-vous ?",
+        "I deliver fruit and vegetable baskets in Douala. I don't know how to include transport and losses in my price. How do you do it?",
+      ),
       d: 6,
     },
     {
       k: "cv",
       a: "patricia",
-      title: "Faut-il mettre une photo sur son CV au Cameroun ?",
-      body: "Je prépare mon CV pour postuler dans des entreprises de Douala. La photo est-elle obligatoire ou recommandée ?",
+      title:
+        "Faut-il mettre une photo sur son CV au Cameroun ? / Should you put a photo on your CV in Cameroon?",
+      body: bi(
+        "Je prépare mon CV pour postuler dans des entreprises de Douala. La photo est-elle obligatoire ou recommandée ?",
+        "I am preparing my CV to apply to companies in Douala. Is a photo mandatory or recommended?",
+      ),
       d: 4,
     },
     {
       k: "first-job",
       a: "brice",
       title:
-        "Comment décrocher un premier emploi de développeur sans expérience ?",
-      body: "Je termine ma licence en informatique. Quels types de projets dois-je montrer pour convaincre un recruteur ?",
+        "Comment décrocher un premier emploi de développeur sans expérience ? / How do I land a first developer job without experience?",
+      body: bi(
+        "Je termine ma licence en informatique. Quels types de projets dois-je montrer pour convaincre un recruteur ?",
+        "I am finishing my bachelor's degree in computer science. What kinds of projects should I show to convince a recruiter?",
+      ),
       d: 2,
     },
   ].map((q) => ({
@@ -1432,28 +1611,40 @@ await up(
       k: "price-1",
       q: "price",
       a: "didier",
-      body: "Calculez le coût de revient d'un panier : produits, perte moyenne (10 à 15 %), emballage et transport par livraison. Ajoutez votre marge, puis comparez au prix des concurrents.",
+      body: bi(
+        "Calculez le coût de revient d'un panier : produits, perte moyenne (10 à 15 %), emballage et transport par livraison. Ajoutez votre marge, puis comparez au prix des concurrents.",
+        "Work out the cost price of a basket: products, average loss (10 to 15%), packaging and transport per delivery. Add your margin, then compare with competitors' prices.",
+      ),
       d: 5,
     },
     {
       k: "price-2",
       q: "price",
       a: "aminatou",
-      body: "Proposez aussi un tarif réduit pour les abonnements de trois mois : cela sécurise votre trésorerie.",
+      body: bi(
+        "Proposez aussi un tarif réduit pour les abonnements de trois mois : cela sécurise votre trésorerie.",
+        "Also offer a discounted rate for three-month subscriptions: it secures your cash flow.",
+      ),
       d: 5,
     },
     {
       k: "cv-1",
       q: "cv",
       a: "christelle",
-      body: "En général la photo n'est pas obligatoire. Si vous en mettez une, choisissez une photo sobre et récente. Le plus important reste le contenu et la clarté.",
+      body: bi(
+        "En général la photo n'est pas obligatoire. Si vous en mettez une, choisissez une photo sobre et récente. Le plus important reste le contenu et la clarté.",
+        "In general a photo is not mandatory. If you include one, choose a simple, recent photo. What matters most is the content and clarity.",
+      ),
       d: 3,
     },
     {
       k: "first-1",
       q: "first-job",
       a: "fabrice",
-      body: "Publiez deux ou trois petits projets utiles (site pour un commerce local, application de gestion simple), avec le code sur GitHub et une courte description des résultats.",
+      body: bi(
+        "Publiez deux ou trois petits projets utiles (site pour un commerce local, application de gestion simple), avec le code sur GitHub et une courte description des résultats.",
+        "Publish two or three small useful projects (a website for a local shop, a simple management app), with the code on GitHub and a short description of the results.",
+      ),
       d: 1,
     },
   ].map((x) => ({
@@ -1476,8 +1667,12 @@ await up(
   [
     {
       user_id: id.didier,
-      headline: "Mentor en création d'entreprise et gestion",
-      bio: "Je vous aide à valider votre idée, construire un budget réaliste et préparer vos premières ventes. Séances de 30 à 60 minutes, en français ou en anglais.",
+      headline:
+        "Mentor en création d'entreprise et gestion / Business Creation and Management Mentor",
+      bio: bi(
+        "Je vous aide à valider votre idée, construire un budget réaliste et préparer vos premières ventes. Séances de 30 à 60 minutes, en français ou en anglais.",
+        "I help you validate your idea, build a realistic budget and prepare your first sales. 30 to 60-minute sessions, in French or English.",
+      ),
       expertise: [
         "Création d'entreprise",
         "Plan d'affaires",
@@ -1489,8 +1684,11 @@ await up(
     },
     {
       user_id: id.fabrice,
-      headline: "Mentor carrière numérique",
-      bio: "Je guide les débutants vers leur premier emploi dans le numérique : CV, portfolio, préparation aux entretiens.",
+      headline: "Mentor carrière numérique / Digital Career Mentor",
+      bio: bi(
+        "Je guide les débutants vers leur premier emploi dans le numérique : CV, portfolio, préparation aux entretiens.",
+        "I guide beginners towards their first job in tech: CV, portfolio, interview preparation.",
+      ),
       expertise: [
         "Développement web",
         "Marketing digital",
@@ -1510,7 +1708,8 @@ await up("mentorship_sessions", [
     mentee_id: id.aminatou,
     starts_at: ahead(4, 10),
     minutes: 45,
-    topic: "Préparer mon entretien et négocier mon salaire",
+    topic:
+      "Préparer mon entretien et négocier mon salaire / Preparing my interview and negotiating my salary",
     status: "confirmed",
     responded_at: ago(1),
   },
@@ -1520,7 +1719,8 @@ await up("mentorship_sessions", [
     mentee_id: id.estelle,
     starts_at: ahead(7, 15),
     minutes: 60,
-    topic: "Revoir la tarification de FreshBox Douala",
+    topic:
+      "Revoir la tarification de FreshBox Douala / Reviewing FreshBox Douala's pricing",
     status: "requested",
   },
   {
@@ -1529,7 +1729,8 @@ await up("mentorship_sessions", [
     mentee_id: id.brice,
     starts_at: ago(10),
     minutes: 30,
-    topic: "Construire un portfolio de développeur junior",
+    topic:
+      "Construire un portfolio de développeur junior / Building a junior developer portfolio",
     status: "completed",
     responded_at: ago(12),
   },
@@ -1543,9 +1744,12 @@ await up(
     {
       k: "elec",
       w: "samuel",
-      title: "Installation électrique et dépannage à domicile",
-      description:
+      title:
+        "Installation électrique et dépannage à domicile / Home Electrical Installation and Repairs",
+      description: bi(
         "Câblage de maisons, remplacement de tableaux, dépannage et petites installations solaires à Buea et Limbe. Devis gratuit, matériel de qualité, intervention sous 48 h.",
+        "House wiring, panel replacement, repairs and small solar installations in Buea and Limbe. Free quote, quality equipment, response within 48 hours.",
+      ),
       category: "electrical",
       city: "Buea",
       price: 25000,
@@ -1553,9 +1757,12 @@ await up(
     {
       k: "logo",
       w: "patricia",
-      title: "Création de logo et identité visuelle pour petite entreprise",
-      description:
+      title:
+        "Création de logo et identité visuelle pour petite entreprise / Logo and Visual Identity Design for Small Businesses",
+      description: bi(
         "Logo, carte de visite et modèles de publications pour réseaux sociaux. Trois propositions et deux séries de retouches incluses. Livraison en 5 à 7 jours.",
+        "Logo, business card and social media post templates. Three concepts and two rounds of revisions included. Delivery in 5 to 7 days.",
+      ),
       category: "design",
       city: "Bafoussam",
       price: 30000,
@@ -1563,9 +1770,12 @@ await up(
     {
       k: "web",
       w: "brice",
-      title: "Site vitrine responsive pour votre commerce",
-      description:
+      title:
+        "Site vitrine responsive pour votre commerce / Responsive Showcase Website for Your Shop",
+      description: bi(
         "Site de présentation en une page avec photos, horaires, carte et bouton WhatsApp. Optimisé pour mobile et léger pour les connexions lentes.",
+        "One-page presentation site with photos, opening hours, map and WhatsApp button. Mobile-optimised and lightweight for slow connections.",
+      ),
       category: "software",
       city: "Yaoundé",
       price: 90000,
@@ -1573,9 +1783,12 @@ await up(
     {
       k: "tutor",
       w: "fabrice",
-      title: "Cours particuliers d'Excel et de bureautique",
-      description:
+      title:
+        "Cours particuliers d'Excel et de bureautique / Private Excel and Office Software Lessons",
+      description: bi(
         "Séances individuelles ou en petit groupe, en présentiel à Douala ou en ligne. Programme adapté à votre métier : comptabilité, stocks, rapports.",
+        "One-to-one or small-group sessions, in person in Douala or online. Programme tailored to your job: accounting, stock, reports.",
+      ),
       category: "tutoring",
       city: "Douala",
       price: 10000,
@@ -1583,9 +1796,12 @@ await up(
     {
       k: "write",
       w: "aminatou",
-      title: "Rédaction de publications et calendrier éditorial",
-      description:
+      title:
+        "Rédaction de publications et calendrier éditorial / Post Writing and Editorial Calendar",
+      description: bi(
         "Un mois de publications pour vos réseaux sociaux : idées, textes en français et visuels Canva prêts à publier.",
+        "One month of posts for your social media: ideas, copy in French and English, and ready-to-publish Canva visuals.",
+      ),
       category: "writing",
       city: "Douala",
       price: 45000,
@@ -1695,9 +1911,12 @@ await up("startups", [
     owner_id: id.estelle,
     slug: "demo-freshbox-douala",
     name: "FreshBox Douala",
-    tagline: "Paniers de fruits et légumes frais livrés chez vous",
-    description:
+    tagline:
+      "Paniers de fruits et légumes frais livrés chez vous / Fresh fruit and vegetable baskets delivered to your door",
+    description: bi(
       "FreshBox Douala achète directement auprès de producteurs de l'Ouest et livre des paniers hebdomadaires aux familles de Douala. Objectif : réduire les intermédiaires et garantir des produits frais à prix juste.",
+      "FreshBox Douala buys directly from producers in the West region and delivers weekly baskets to families in Douala. Goal: cut out middlemen and guarantee fresh produce at a fair price.",
+    ),
     stage: "launched",
     sector: "Agroalimentaire",
     city: "Douala",
@@ -1709,9 +1928,12 @@ await up("startups", [
     owner_id: id.brice,
     slug: "demo-tutomboa",
     name: "TutoMboa",
-    tagline: "Cours particuliers en ligne pour les élèves du secondaire",
-    description:
+    tagline:
+      "Cours particuliers en ligne pour les élèves du secondaire / Online tutoring for secondary school students",
+    description: bi(
       "TutoMboa met en relation des élèves et des étudiants tuteurs pour des séances de révision à distance, avec paiement par Mobile Money prévu dans une prochaine version.",
+      "TutoMboa connects pupils with student tutors for remote revision sessions, with Mobile Money payment planned for a future release.",
+    ),
     stage: "mvp",
     sector: "Éducation",
     city: "Yaoundé",
@@ -1724,8 +1946,12 @@ await up(
   [
     {
       user_id: id.patricia,
-      headline: "Comptable et designer, je cherche un projet à rejoindre",
-      bio: "Je peux gérer la comptabilité, la facturation et l'identité visuelle d'une jeune entreprise. Disponible le soir et le week-end.",
+      headline:
+        "Comptable et designer, je cherche un projet à rejoindre / Accountant and designer looking for a project to join",
+      bio: bi(
+        "Je peux gérer la comptabilité, la facturation et l'identité visuelle d'une jeune entreprise. Disponible le soir et le week-end.",
+        "I can handle the accounting, invoicing and visual identity of a young company. Available evenings and weekends.",
+      ),
       skills: ["Comptabilité", "Design graphique", "Excel"],
       sector: "Services aux entreprises",
       commitment: "part_time",

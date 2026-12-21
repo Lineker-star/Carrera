@@ -1,3 +1,4 @@
+import { ShareButtons } from "@/features/passport/share-buttons";
 import {
   BadgeCheck,
   ExternalLink,
@@ -212,6 +213,10 @@ export default async function PublicJobPage({
             })}
           </p>
         ) : null}
+        <ShareButtons
+          url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/j/${job.id}`}
+          text={`${job.title} — ${org.name}`}
+        />
       </header>
 
       <aside
