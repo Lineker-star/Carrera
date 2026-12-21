@@ -1,6 +1,6 @@
 "use client";
 
-import { Hammer, Menu, Rocket, Users } from "lucide-react";
+import { Hammer, Menu, Rocket, Sparkles, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "@/components/layout/theme-provider";
 import {
@@ -22,6 +22,7 @@ export function MobileMenu() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const areas = [
+    { href: "/assistant", label: t("assistant"), Icon: Sparkles },
     { href: "/network", label: t("network"), Icon: Users },
     { href: "/gigs", label: t("gigs"), Icon: Hammer },
     { href: "/hub", label: t("hub"), Icon: Rocket },

@@ -4,6 +4,7 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
+import { Photo } from "@/components/brand/photo";
 import { ProgressRing } from "@/components/brand/progress-ring";
 import { buttonVariants } from "@/components/ui/button";
 import { JobCard } from "@/features/jobs/job-card";
@@ -56,11 +57,15 @@ export default async function DashboardPage({
   const name = profile.full_name?.split(" ")[0];
   return (
     <div className="space-y-8">
-      <header>
-        <h1 className="text-2xl font-bold md:text-3xl">
+      <header className="relative isolate overflow-hidden rounded-3xl bg-primary p-6 text-white sm:p-8 lg:p-10">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <Photo name="friends" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/75 to-navy-900/30" />
+        </div>
+        <h1 className="max-w-2xl text-2xl font-extrabold text-balance md:text-4xl">
           {name ? t("hello", { name }) : t("helloAnon")}
         </h1>
-        <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>
+        <p className="mt-2 max-w-xl text-white/85">{t("subtitle")}</p>
       </header>
 
       <section

@@ -80,11 +80,13 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("primaryNav")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgba(0,0,0,0.35)] backdrop-blur-xl md:hidden"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-5 px-1">
         {appNav
-          .filter((n) => n.key !== "network")
+          .filter(
+            (n) => !["network", "gigs", "hub", "assistant"].includes(n.key),
+          )
           .map(({ key, href, icon: Icon }) => {
             const active = isActive(pathname, href);
             return (
@@ -92,12 +94,23 @@ export function BottomNav() {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
+                  onClick={() => navigator.vibrate?.(6)}
                   className={cn(
-                    "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium",
+                    "group flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold transition-colors active:scale-95",
                     active ? "text-brand-text" : "text-muted-foreground",
                   )}
                 >
-                  <Icon className="size-5" aria-hidden="true" />
+                  <span
+                    className={cn(
+                      "grid h-8 w-14 place-items-center rounded-full transition-colors",
+                      active ? "bg-brand/15" : "group-active:bg-muted",
+                    )}
+                  >
+                    <Icon
+                      className={cn("size-[1.35rem]", active && "stroke-[2.4]")}
+                      aria-hidden="true"
+                    />
+                  </span>
                   {t(key)}
                 </Link>
               </li>

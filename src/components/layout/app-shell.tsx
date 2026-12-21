@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
 import { MobileMenu } from "./mobile-menu";
+import { PullToRefresh } from "./pull-to-refresh";
 import { OrgSwitcher, type SwitcherOrg } from "./org-switcher";
 import { LanguageSwitcher } from "./language-switcher";
 import { BottomNav, SidebarNav } from "./nav-links";
@@ -39,7 +40,7 @@ export function AppShell({
         <SidebarNav />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/90 px-4 backdrop-blur">
+        <header className="sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <Link href="/dashboard" aria-label="Carrera" className="md:hidden">
             <Logo size={28} />
           </Link>
@@ -63,6 +64,7 @@ export function AppShell({
           {children}
         </main>
       </div>
+      <PullToRefresh />
       <BottomNav />
       <Toaster />
     </div>

@@ -265,6 +265,11 @@ template = "Your code is {{ `{{ .Code }}` }}"
 max_frequency = "5s"
 
 
+# The API cannot clear this map with an empty table, so it holds one unusable placeholder
+# (an all-zero number can never belong to a user). Do not add real numbers here.
+[auth.sms.test_otp]
+000000000000 = "000000"
+
 [auth.hook.send_sms]
 enabled = true
 uri = "https://xupdmbhfxkrtlerwzsqb.supabase.co/functions/v1/send-sms"
