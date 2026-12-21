@@ -1611,6 +1611,7 @@ await up("gig_quotes", [
     brief:
       "Je dois installer l'électricité d'un petit local de stockage de 20 m² à Douala. Pouvez-vous intervenir et me donner un devis ?",
     status: "requested",
+    currency: "XAF",
   },
   {
     id: uid("quote:2"),

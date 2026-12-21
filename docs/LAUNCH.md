@@ -62,6 +62,8 @@ Everything below needs an account, dashboard or decision that only the owner has
 - Add Vercel WAF / rate limits on `/api/*` and the auth server actions; keep the Supabase redirect allowlist strict.
 - Before enabling a live payment provider, verify the amount/currency fields in its sandbox and add the comparison in `src/server/payments/service.ts`.
 
+- pgTAP `academy`, `jobs` and `organizations` count whole tables and assume an empty database: run `pnpm db:test` on an empty staging project, or after `unseed-demo.mjs --yes`. Remove the demo data before real launch.
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.
