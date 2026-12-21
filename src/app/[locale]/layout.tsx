@@ -9,7 +9,11 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/layout/sw-register";
-import { ThemeProvider } from "@/components/layout/theme-provider";
+import Script from "next/script";
+import {
+  THEME_INIT_SCRIPT,
+  ThemeProvider,
+} from "@/components/layout/theme-provider";
 import { localeDir, routing } from "@/i18n/routing";
 import { isLite, LITE_COOKIE } from "@/lib/lite";
 import { publicSiteUrl } from "@/lib/site";
@@ -65,7 +69,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("common");
-  // set by proxy.ts; next-themes needs it for its inline script under the strict CSP
+  // set by proxy.ts; the theme init script needs it under the strict CSP
   const hdrs = await headers();
   const nonce = hdrs.get("x-nonce") ?? undefined;
   const lite = isLite(
@@ -139,13 +143,10 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-          nonce={nonce}
-        >
+        <Script id="theme-init" strategy="beforeInteractive" nonce={nonce}>
+          {THEME_INIT_SCRIPT}
+        </Script>
+        <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
             <a
               href="#main"

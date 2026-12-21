@@ -2,7 +2,7 @@
 
 import { Hammer, Menu, Rocket, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/layout/theme-provider";
 import {
   DropdownMenu,
   DropdownMenuContent,
