@@ -1,0 +1,31 @@
+# Deploying Carrera to Vercel
+
+Team: `megajtechnologies-3208s-projects`. Database: the Supabase project `xupdmbhfxkrtlerwzsqb` (all 44 migrations applied).
+
+## Option A — automated (about 10 minutes)
+
+1. Pick the production URL. Either a custom domain you own, or the free `https://carrera-<hash>.vercel.app` (you can add the domain later and re-run step 3).
+2. Create a token at https://vercel.com/account/tokens (scope: the team above) and set it in PowerShell. Never paste it into chat or commit it:
+   `$env:VERCEL_TOKEN = "..."`
+3. From the repo root: `node scripts/deploy-vercel.mjs --site-url https://YOUR-DOMAIN` (add `--no-deploy` to only upload env vars). It links/creates the project `carrera`, uploads every value from `.env.production.local` (secrets as sensitive; `ALLOW_MOCK_PAYMENTS` is never set), then runs `vercel deploy --prod`.
+4. Do the post-deploy steps below.
+
+## Option B — manual in the dashboard
+
+1. Vercel → Add New → Project → import `Lineker-star/Carrera` (framework Next.js, package manager pnpm, defaults for build).
+2. Settings → Environment Variables (Production): copy everything from `.env.production.local`, set `NEXT_PUBLIC_SITE_URL` to the public https URL. Tick "Sensitive" on all non-`NEXT_PUBLIC_` values. Do NOT set `ALLOW_MOCK_PAYMENTS`.
+3. Deploy. Add the custom domain under Settings → Domains.
+
+## Post-deploy (required)
+
+1. **Supabase auth URLs** (otherwise sign-in links fail): Dashboard → Authentication → URL Configuration → Site URL = your https URL; Redirect URLs add `https://YOUR-DOMAIN/**`. (Or edit `site_url` and `additional_redirect_urls` in `supabase/config.toml` and run `supabase config push`.)
+2. **Cron jobs**: `vercel.json` defines 5 crons (every 5 and 15 minutes plus daily). Sub-daily crons need the Vercel **Pro** plan; on Hobby only daily schedules are allowed and the deploy is rejected. Vercel sends `Authorization: Bearer $CRON_SECRET` automatically because `CRON_SECRET` is set.
+3. Open `/api/cron/partners` once (with the bearer secret) or wait for 03:00 UTC to fill the ACADEXXA catalogue (already filled in production).
+4. Sign in with the admin email (magic link) and check `/admin`.
+5. Add optional integrations as you obtain keys (each is an env var, then redeploy): Turnstile (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` plus the secret in Supabase), Resend (`RESEND_API_KEY`, `EMAIL_FROM` and DNS records), an AI provider key, Notch Pay / CamPay keys and webhook URLs `https://YOUR-DOMAIN/api/webhooks/<provider>`, VAPID keys for push, Sentry/PostHog.
+6. Remove the demo data before real users: `node --env-file=.env.production.local scripts/unseed-demo.mjs --yes`.
+7. Re-run the checklist in `docs/LAUNCH.md` (Supabase test phone numbers, WAF rate limits, backups on Pro, legal review).
+
+## Smoke test after the first deploy
+
+`/` and `/fr` load, `/en/courses` lists courses, sign-in email arrives, `/api/cron/partners` returns 401 without the secret, `/.well-known/assetlinks.json` and `/manifest.webmanifest` respond.
