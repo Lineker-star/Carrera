@@ -48,7 +48,7 @@ export default async function NotificationSettingsPage({
   const vapid = publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const pushAvailable = Boolean(vapid);
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <header>
         <p className="text-sm">
           <Link href="/settings" className="underline">

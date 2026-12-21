@@ -110,7 +110,7 @@ export default async function StudioCoursePage({
     }));
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 p-4 md:p-8">
+    <div className="max-w-6xl space-y-8 p-4 md:p-8">
       <header className="space-y-2">
         <Link
           href="/studio"

@@ -42,7 +42,7 @@ export default async function EarningsPage({
     ["lifetime", e.lifetime],
   ] as const;
   return (
-    <div className="mx-auto max-w-3xl space-y-8 p-4 md:p-8">
+    <div className="max-w-6xl space-y-8 p-4 md:p-8">
       <header>
         <p className="text-sm">
           <Link href="/studio" className="underline">

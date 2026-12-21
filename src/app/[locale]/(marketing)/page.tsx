@@ -11,6 +11,10 @@ import {
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Pattern } from "@/components/brand/pattern";
+import { PhoneMockup } from "@/components/brand/phone-mockup";
+import { InstallApp } from "@/features/app/install-app";
+import { StandaloneRedirect } from "@/features/app/standalone-redirect";
+import { publicEnv } from "@/lib/env";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -45,52 +49,68 @@ const steps = ["s1", "s2", "s3", "s4"] as const;
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, faqs] = await Promise.all([
+  const [t, ta, faqs] = await Promise.all([
     getTranslations("home"),
+    getTranslations("app"),
     listPublicFaqs(),
   ]);
+  const env = publicEnv();
+  const appLinks = {
+    playStore: env.NEXT_PUBLIC_PLAY_STORE_URL,
+    apk: env.NEXT_PUBLIC_ANDROID_APK_URL,
+    appStore: env.NEXT_PUBLIC_APP_STORE_URL,
+  };
   const l = locale === "en" ? "en" : "fr";
 
   return (
     <>
+      <StandaloneRedirect />
       {/* Hero */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">
         <Pattern className="opacity-[0.06]" />
         <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <p className="mb-4 inline-block rounded-full bg-highlight px-3 py-1 text-xs font-semibold text-highlight-foreground">
-            {t("hero.eyebrow")}
-          </p>
-          <h1 className="max-w-3xl text-[2rem] leading-tight font-extrabold text-balance sm:text-5xl lg:text-6xl">
-            {t("hero.title")}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg opacity-90">{t("hero.body")}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/#how"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-12 bg-highlight px-6 text-base text-highlight-foreground hover:bg-highlight/90",
-              )}
-            >
-              {t("hero.ctaPrimary")}
-            </Link>
-            <Link
-              href="/#employers"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 border-current bg-transparent px-6 text-base text-current hover:bg-white/10 hover:text-current",
-              )}
-            >
-              {t("hero.ctaSecondary")}
-            </Link>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:py-28">
+          <div>
+            <p className="mb-4 inline-block rounded-full bg-highlight px-3 py-1 text-xs font-semibold text-highlight-foreground">
+              {t("hero.eyebrow")}
+            </p>
+            <h1 className="max-w-3xl text-[2rem] leading-tight font-extrabold text-balance sm:text-5xl lg:text-6xl">
+              {t("hero.title")}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg opacity-90">
+              {t("hero.body")}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/sign-in"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-12 bg-highlight px-6 text-base text-highlight-foreground hover:bg-highlight/90",
+                )}
+              >
+                {t("hero.ctaStart")}
+              </Link>
+              <Link
+                href="/#app"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-12 border-current bg-transparent px-6 text-base text-current hover:bg-white/10 hover:text-current",
+                )}
+              >
+                {t("hero.ctaApp")}
+              </Link>
+            </div>
+            <p className="mt-6 text-sm opacity-80">{t("hero.note")}</p>
           </div>
-          <p className="mt-6 text-sm opacity-80">{t("hero.note")}</p>
+          <PhoneMockup className="hidden lg:block" />
         </div>
       </section>
 
       {/* Four pillars */}
-      <section id="pillars" className="mx-auto max-w-6xl px-4 py-16">
+      <section
+        id="pillars"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+      >
         <h2 className="max-w-2xl text-2xl font-bold sm:text-4xl">
           {t("pillars.title")}
         </h2>
@@ -116,7 +136,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* How it works */}
       <section id="how" className="border-y bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <h2 className="text-2xl font-bold sm:text-4xl">{t("how.title")}</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             {t("how.subtitle")}
@@ -151,7 +171,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           id={key}
           className={cn(index === 1 && "border-t bg-surface")}
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
             <div className={cn(index === 1 && "lg:order-2")}>
               <h2 className="text-2xl font-bold sm:text-4xl">
                 {t(`${key}.title`)}
@@ -186,13 +206,46 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
       ))}
 
+      {/* Get the app */}
+      <section
+        id="app"
+        className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground"
+      >
+        <Pattern className="opacity-[0.06]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
+          <PhoneMockup className="order-2 lg:order-1" />
+          <div className="order-1 lg:order-2">
+            <h2 className="text-3xl font-bold sm:text-4xl">{ta("title")}</h2>
+            <p className="mt-4 max-w-xl opacity-90">{ta("subtitle")}</p>
+            <ul className="mt-6 space-y-3">
+              {(["f1", "f2", "f3", "f4"] as const).map((k) => (
+                <li key={k} className="flex gap-3">
+                  <Check
+                    className="mt-0.5 size-5 shrink-0 text-highlight"
+                    aria-hidden="true"
+                  />
+                  <span>{ta(k)}</span>
+                </li>
+              ))}
+            </ul>
+            <InstallApp className="mt-8" links={appLinks} />
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials: intentionally absent until real, consented content exists. */}
 
       {/* FAQ: managed in the admin console */}
       {faqs.length > 0 ? (
-        <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
-          <h2 className="text-2xl font-bold sm:text-4xl">{t("faq.title")}</h2>
-          <div className="mt-8 divide-y rounded-xl border bg-card">
+        <section
+          id="faq"
+          className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8 lg:py-20"
+        >
+          <h2 className="text-2xl font-bold sm:text-4xl lg:sticky lg:top-24 lg:self-start">
+            {t("faq.title")}
+          </h2>
+          <div className="divide-y rounded-xl border bg-card">
             {faqs.map((q) => (
               <details key={q.id} className="group p-4">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
@@ -214,14 +267,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Final CTA */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">
         <Pattern className="opacity-[0.06]" />
-        <div className="relative mx-auto max-w-3xl px-4 py-16 text-center">
-          <h2 className="text-2xl font-bold sm:text-4xl">{t("cta.title")}</h2>
-          <p className="mt-4 opacity-90">{t("cta.body")}</p>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_auto] lg:gap-16 lg:px-8">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-4xl">{t("cta.title")}</h2>
+            <p className="mt-4 max-w-2xl opacity-90">{t("cta.body")}</p>
+          </div>
           <Link
-            href="/#how"
+            href="/sign-in"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-8 h-12 bg-highlight px-6 text-base text-highlight-foreground hover:bg-highlight/90",
+              "h-12 bg-highlight px-6 text-base text-highlight-foreground hover:bg-highlight/90",
             )}
           >
             {t("cta.button")}

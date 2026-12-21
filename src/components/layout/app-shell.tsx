@@ -58,7 +58,7 @@ export function AppShell({
         </header>
         <main
           id="main"
-          className="mx-auto w-full max-w-5xl flex-1 p-4 pb-24 md:p-8 md:pb-8"
+          className="w-full max-w-[96rem] flex-1 p-4 pb-24 md:p-8 md:pb-8 xl:px-10"
         >
           {children}
         </main>

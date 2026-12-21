@@ -1,0 +1,19 @@
+{
+  "appId": "africa.carrera.app",
+  "appName": "Carrera",
+  "webDir": "www",
+  "server": {
+    "url": "https://REPLACE_WITH_PRODUCTION_DOMAIN",
+    "cleartext": false,
+    "allowNavigation": ["REPLACE_WITH_PRODUCTION_DOMAIN", "*.supabase.co"]
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#071327",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "backgroundColor": "#071327" },
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

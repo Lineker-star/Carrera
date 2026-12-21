@@ -30,7 +30,7 @@ export default async function ApplicationPage({
   const { application: a, job } = data;
   const active = !["hired", "rejected", "withdrawn"].includes(a.status);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="max-w-6xl space-y-6">
       <header className="space-y-1">
         <Link
           href="/applications"

@@ -63,7 +63,7 @@ export default async function QuestionPage({
         <h2 id="answers-h" className="text-lg font-semibold">
           {t("answersCount", { count: q.answer_list.length })}
         </h2>
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {q.answer_list.map((a) => (
             <li key={a.id} className="space-y-2 rounded-xl border bg-card p-4">
               {a.accepted ? <Badge>{t("acceptedAnswer")}</Badge> : null}

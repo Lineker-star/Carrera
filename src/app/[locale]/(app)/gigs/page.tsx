@@ -85,7 +85,7 @@ export default async function GigsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {gigs.map((g) => (
             <li key={g.id}>
               <Link

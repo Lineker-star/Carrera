@@ -1,5 +1,11 @@
 # Progress
 
+## Responsive redesign and installable apps — 2026-12-21
+
+- Layout: app and marketing containers widened and left-aligned (no more narrow centered column); card lists become two columns on large screens; landing page redesigned (split hero with app preview, two-column FAQ, split CTA).
+- Apps: "Carrera in your pocket" section with Android and iPhone download buttons (browser install prompt / Add to Home Screen steps, store links via NEXT_PUBLIC_PLAY_STORE_URL, NEXT_PUBLIC_ANDROID_APK_URL, NEXT_PUBLIC_APP_STORE_URL). Manifest with shortcuts, standalone launch goes straight to the dashboard, safe-area and native-feel CSS, assetlinks endpoint. Android TWA and iOS Capacitor wrapper configs plus build guide in docs/MOBILE_APPS.md.
+- Not verifiable here: store builds need owner keys and accounts (LAUNCH.md section 7). Signed-in screens were not screenshot-reviewed; data-creating e2e specs were not re-run because the only database is now production.
+
 ## Phase 14 — Messaging channels, locales, native evaluation — 2026-12-21
 
 **Status:** complete in staging; live providers are owner actions (LAUNCH.md section 6).

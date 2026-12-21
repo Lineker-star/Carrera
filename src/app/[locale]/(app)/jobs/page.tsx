@@ -276,7 +276,7 @@ export default async function JobsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {result.rows.map((j) => (
             <JobCard key={j.id} job={j} />
           ))}

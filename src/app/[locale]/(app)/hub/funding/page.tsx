@@ -49,7 +49,7 @@ export default async function FundingPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {rows.map((f) => (
             <li key={f.id} className="space-y-2 rounded-xl border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">

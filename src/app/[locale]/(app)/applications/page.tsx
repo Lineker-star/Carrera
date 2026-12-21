@@ -40,7 +40,7 @@ export default async function ApplicationsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {rows.map((a) => (
             <li key={a.id} className="rounded-xl border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">

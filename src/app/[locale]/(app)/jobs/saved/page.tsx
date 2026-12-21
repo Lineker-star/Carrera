@@ -35,7 +35,7 @@ export default async function SavedJobsPage({
           description={t("savedEmptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {rows.map((j) => (
             <JobCard
               key={j.id}

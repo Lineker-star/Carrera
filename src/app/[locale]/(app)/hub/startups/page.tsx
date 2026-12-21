@@ -109,7 +109,7 @@ export default async function StartupsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {rows.map((s) => (
             <li key={s.id}>
               <Link

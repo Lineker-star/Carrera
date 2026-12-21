@@ -44,6 +44,13 @@ Everything below needs an account, dashboard or decision that only the owner has
 - [ ] Have native speakers review `messages/pt.json` and `messages/ar.json` (including RTL layout) before advertising those languages.
 - [ ] None of the three channels has been exercised against a live provider; run an end-to-end test with real accounts before enabling.
 
+## 7. Mobile apps (owner actions, see docs/MOBILE_APPS.md)
+
+- [ ] Google Play developer account, build the TWA with Bubblewrap, set `ANDROID_SHA256_FINGERPRINTS` and `NEXT_PUBLIC_PLAY_STORE_URL` (or host the APK and set `NEXT_PUBLIC_ANDROID_APK_URL`).
+- [ ] Apple Developer account and a Mac: build the Capacitor shell, add native push, submit, then set `NEXT_PUBLIC_APP_STORE_URL`.
+- [ ] Until then the landing buttons install the PWA from the browser. Test it on a real Android phone (Chrome) and iPhone (Safari).
+- [ ] Review the signed-in screens at 360, 768 and 1280px after the layout widening.
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.

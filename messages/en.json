@@ -18,7 +18,9 @@
     "main": "Main navigation",
     "language": "Language",
     "betaLanguage": "Beta translation",
-    "theme": "Switch theme"
+    "theme": "Switch theme",
+    "signIn": "Sign in",
+    "getApp": "Get the app"
   },
   "shell": {
     "home": "Home",
@@ -88,7 +90,9 @@
       "body": "Build skills on your phone, earn credentials employers can verify in seconds, find real jobs and clients, and grow your business — all in one place.",
       "ctaPrimary": "See how it works",
       "ctaSecondary": "For employers",
-      "note": "Built for Cameroon first. French and English. Light on mobile data."
+      "note": "Built for Cameroon first. French and English. Light on mobile data.",
+      "ctaStart": "Get started",
+      "ctaApp": "Get the app"
     },
     "pillars": {
       "title": "One loop. Four steps. Your career.",
@@ -2849,5 +2853,35 @@
         "accelerator": "Accelerator"
       }
     }
+  },
+  "app": {
+    "title": "Carrera in your pocket",
+    "subtitle": "The full platform as an app: learn, prove your skills, find work and grow your business, with notifications, offline pages and one-tap access from your home screen.",
+    "android": "Download for Android",
+    "ios": "Download for iPhone",
+    "installed": "Carrera is installed on this device.",
+    "installNow": "Install now",
+    "f1": "Opens full screen, no browser bars",
+    "f2": "Push notifications for jobs, messages and payments",
+    "f3": "Works on weak networks with offline pages and lite mode",
+    "f4": "Updates itself, no store download needed",
+    "howAndroid": "Install on Android",
+    "howIos": "Install on iPhone or iPad",
+    "androidSteps": [
+      "Open this page in Chrome.",
+      "Tap the menu (three dots) at the top right.",
+      "Tap “Install app” or “Add to Home screen”.",
+      "Open Carrera from your home screen."
+    ],
+    "iosSteps": [
+      "Open this page in Safari.",
+      "Tap the Share button at the bottom.",
+      "Scroll and tap “Add to Home Screen”.",
+      "Tap “Add”, then open Carrera from your home screen."
+    ],
+    "iosNote": "On iPhone and iPad, installing works from Safari only.",
+    "close": "Close",
+    "store": "Also on",
+    "openStore": "Get it on {store}"
   }
 }

@@ -32,7 +32,7 @@ export default async function OrdersPage({
   ]);
   const loc = (await getLocale()) === "en" ? "en" : "fr";
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 md:p-8">
+    <div className="max-w-6xl space-y-6 p-4 md:p-8">
       <h1 className="text-2xl font-bold">{t("title")}</h1>
       {orders.length === 0 ? (
         <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">

@@ -54,7 +54,7 @@ export default async function PostPage({
         {post.comment_list.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noComments")}</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="grid gap-3 lg:grid-cols-2">
             {post.comment_list.map((c) => (
               <li key={c.id} className="rounded-lg border bg-card p-3 text-sm">
                 <div className="flex items-baseline justify-between gap-2">

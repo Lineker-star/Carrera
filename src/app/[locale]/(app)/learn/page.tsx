@@ -25,7 +25,7 @@ export default async function LearnPage({
     listMyEnrollments(user.id),
   ]);
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 md:p-8">
+    <div className="max-w-6xl space-y-6 p-4 md:p-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <Link
@@ -46,7 +46,7 @@ export default async function LearnPage({
           </Link>
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {items.map((e) => (
             <li key={e.id} className="rounded-xl border bg-card p-4">
               <Link

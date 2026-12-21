@@ -41,7 +41,7 @@ export default async function AlertsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {alerts.map((a) => (
             <li key={a.id} className="space-y-2 rounded-xl border bg-card p-4">
               <div>

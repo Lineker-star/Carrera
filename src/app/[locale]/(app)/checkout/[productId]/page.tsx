@@ -70,7 +70,7 @@ export default async function CheckoutPage({
       return redirect({ href: `/learn/${enrolled.courses.slug}`, locale });
   }
   return (
-    <div className="mx-auto max-w-xl space-y-6 p-4 md:p-8">
+    <div className="max-w-4xl space-y-6 p-4 md:p-8">
       <header>
         <h1 className="text-2xl font-bold">{t("title")}</h1>
       </header>

@@ -58,7 +58,7 @@ export default async function InvestorsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {investors.map((i) => (
             <li key={i.id} className="space-y-2 rounded-xl border bg-card p-4">
               <h2 className="font-semibold">{i.firm}</h2>

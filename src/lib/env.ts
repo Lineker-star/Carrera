@@ -16,6 +16,10 @@ const publicSchema = z.object({
   NEXT_PUBLIC_VAPID_PUBLIC_KEY: z.string().min(40).optional(),
   /** Public contact address shown on the legal pages. */
   NEXT_PUBLIC_SUPPORT_EMAIL: z.email().optional(),
+  /** Store / download links for the native wrappers. Leave empty until each build is published. */
+  NEXT_PUBLIC_PLAY_STORE_URL: z.url().optional(),
+  NEXT_PUBLIC_ANDROID_APK_URL: z.url().optional(),
+  NEXT_PUBLIC_APP_STORE_URL: z.url().optional(),
   NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: z
     .enum(["true", "false"])
     .default("false")
@@ -79,6 +83,9 @@ const serverSchema = z.object({
   WHATSAPP_TEMPLATE_NAME: z.string().min(1).optional(),
   /** Shared secret in the USSD callback URL (?secret=...). */
   USSD_SECRET: z.string().min(16).optional(),
+  ANDROID_PACKAGE_NAME: z.string().min(3).default("africa.carrera.app"),
+  /** Comma separated SHA-256 certificate fingerprints of the Android signing key(s). */
+  ANDROID_SHA256_FINGERPRINTS: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().min(20).optional(),
   /** mailto: or https: contact for push services, e.g. mailto:ops@your-domain */
   VAPID_SUBJECT: z.string().min(8).optional(),
@@ -134,6 +141,12 @@ export function publicEnv(): PublicEnv {
       process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || undefined,
     NEXT_PUBLIC_SUPPORT_EMAIL:
       process.env.NEXT_PUBLIC_SUPPORT_EMAIL || undefined,
+    NEXT_PUBLIC_PLAY_STORE_URL:
+      process.env.NEXT_PUBLIC_PLAY_STORE_URL || undefined,
+    NEXT_PUBLIC_ANDROID_APK_URL:
+      process.env.NEXT_PUBLIC_ANDROID_APK_URL || undefined,
+    NEXT_PUBLIC_APP_STORE_URL:
+      process.env.NEXT_PUBLIC_APP_STORE_URL || undefined,
     NEXT_PUBLIC_GOOGLE_AUTH_ENABLED:
       process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED || undefined,
   });

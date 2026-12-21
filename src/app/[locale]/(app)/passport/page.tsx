@@ -86,7 +86,7 @@ export default async function PassportPage({
     : null;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="max-w-6xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold">{t("title")}</h1>

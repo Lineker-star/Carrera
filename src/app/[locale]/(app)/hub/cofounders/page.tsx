@@ -63,7 +63,7 @@ export default async function CofoundersPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {people.map((p) => (
             <li key={p.id} className="space-y-2 rounded-xl border bg-card p-4">
               <h2 className="font-semibold">{p.name ?? t("unknownMember")}</h2>

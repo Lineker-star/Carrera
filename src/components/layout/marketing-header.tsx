@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/logo";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
@@ -17,7 +19,7 @@ export async function MarketingHeader() {
   const t = await getTranslations("nav");
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Carrera" className="rounded-md">
           <Logo />
         </Link>
@@ -40,6 +42,15 @@ export async function MarketingHeader() {
         <div className="ms-auto flex items-center gap-2">
           <LanguageSwitcher collapse />
           <ThemeToggle />
+          <Link
+            href="/sign-in"
+            className={cn(
+              buttonVariants({ size: "sm" }),
+              "hidden min-h-9 sm:inline-flex",
+            )}
+          >
+            {t("signIn")}
+          </Link>
           {/* Mobile menu: native <details>, zero JavaScript. */}
           <details className="group relative lg:hidden">
             <summary
@@ -64,6 +75,12 @@ export async function MarketingHeader() {
                   </li>
                 ))}
               </ul>
+              <Link
+                href="/sign-in"
+                className={cn(buttonVariants(), "mt-2 min-h-11 w-full")}
+              >
+                {t("signIn")}
+              </Link>
             </nav>
           </details>
         </div>

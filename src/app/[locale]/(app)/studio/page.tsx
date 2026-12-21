@@ -32,7 +32,7 @@ export default async function StudioPage({
     )
     .map((o) => ({ id: o.id, name: o.name }));
   return (
-    <div className="mx-auto max-w-3xl space-y-8 p-4 md:p-8">
+    <div className="max-w-6xl space-y-8 p-4 md:p-8">
       <header>
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="mt-1 text-muted-foreground">{t("intro")}</p>

@@ -28,6 +28,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#112D4E" },
     { media: "(prefers-color-scheme: dark)", color: "#071327" },
@@ -48,6 +51,9 @@ export async function generateMetadata({
     title: { default: t("title"), template: "%s · Carrera" },
     description: t("description"),
     applicationName: "Carrera",
+    appleWebApp: { capable: true, title: "Carrera", statusBarStyle: "default" },
+    formatDetection: { telephone: false },
+    icons: { apple: "/icons/icon-192.png" },
   };
 }
 
@@ -72,6 +78,7 @@ export default async function LocaleLayout({
     nav: all.nav,
     shell: all.shell,
     brand: all.brand,
+    app: all.app,
     auth: all.auth,
     settings: all.settings,
     errors: all.errors,

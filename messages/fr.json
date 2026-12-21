@@ -18,7 +18,9 @@
     "main": "Navigation principale",
     "language": "Langue",
     "betaLanguage": "Traduction bêta",
-    "theme": "Changer de thème"
+    "theme": "Changer de thème",
+    "signIn": "Se connecter",
+    "getApp": "Obtenir l'app"
   },
   "shell": {
     "home": "Accueil",
@@ -88,7 +90,9 @@
       "body": "Développez vos compétences sur votre téléphone, obtenez des certificats que les employeurs vérifient en quelques secondes, trouvez de vrais emplois et clients, et faites grandir votre activité — au même endroit.",
       "ctaPrimary": "Voir comment ça marche",
       "ctaSecondary": "Pour les employeurs",
-      "note": "Conçu d'abord pour le Cameroun. En français et en anglais. Léger en données mobiles."
+      "note": "Conçu d'abord pour le Cameroun. En français et en anglais. Léger en données mobiles.",
+      "ctaStart": "Commencer",
+      "ctaApp": "Obtenir l'app"
     },
     "pillars": {
       "title": "Une boucle. Quatre étapes. Votre carrière.",
@@ -2849,5 +2853,35 @@
         "accelerator": "Accélérateur"
       }
     }
+  },
+  "app": {
+    "title": "Carrera dans votre poche",
+    "subtitle": "Toute la plateforme en application : apprenez, prouvez vos compétences, trouvez du travail et développez votre activité, avec notifications, pages hors ligne et accès en un geste depuis votre écran d'accueil.",
+    "android": "Télécharger pour Android",
+    "ios": "Télécharger pour iPhone",
+    "installed": "Carrera est installée sur cet appareil.",
+    "installNow": "Installer maintenant",
+    "f1": "S'ouvre en plein écran, sans barre de navigateur",
+    "f2": "Notifications push pour les offres, messages et paiements",
+    "f3": "Fonctionne sur réseau faible avec pages hors ligne et mode léger",
+    "f4": "Se met à jour toute seule, sans passer par un store",
+    "howAndroid": "Installer sur Android",
+    "howIos": "Installer sur iPhone ou iPad",
+    "androidSteps": [
+      "Ouvrez cette page dans Chrome.",
+      "Touchez le menu (trois points) en haut à droite.",
+      "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+      "Ouvrez Carrera depuis votre écran d'accueil."
+    ],
+    "iosSteps": [
+      "Ouvrez cette page dans Safari.",
+      "Touchez le bouton Partager en bas de l'écran.",
+      "Faites défiler et touchez « Sur l'écran d'accueil ».",
+      "Touchez « Ajouter », puis ouvrez Carrera depuis votre écran d'accueil."
+    ],
+    "iosNote": "Sur iPhone et iPad, l'installation fonctionne uniquement depuis Safari.",
+    "close": "Fermer",
+    "store": "Aussi sur",
+    "openStore": "Disponible sur {store}"
   }
 }

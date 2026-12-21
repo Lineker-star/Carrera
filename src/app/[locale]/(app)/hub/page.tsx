@@ -35,7 +35,7 @@ export default async function HubPage({ params }: PageProps<"/[locale]/hub">) {
           description={t("resources.emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {rows.map((r) => (
             <li key={r.id}>
               <Link

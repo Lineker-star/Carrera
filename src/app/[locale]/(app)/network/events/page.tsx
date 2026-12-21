@@ -48,7 +48,7 @@ export default async function EventsPage({
           description={t("emptyBody")}
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {events.map((e) => (
             <li key={e.id} className="space-y-2 rounded-xl border bg-card p-4">
               <h2 className="text-base font-semibold">{e.title}</h2>

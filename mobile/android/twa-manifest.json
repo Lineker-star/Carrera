@@ -1,0 +1,38 @@
+{
+  "packageId": "africa.carrera.app",
+  "host": "REPLACE_WITH_PRODUCTION_DOMAIN",
+  "name": "Carrera",
+  "launcherName": "Carrera",
+  "display": "standalone",
+  "orientation": "default",
+  "themeColor": "#112D4E",
+  "themeColorDark": "#071327",
+  "navigationColor": "#071327",
+  "backgroundColor": "#071327",
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://REPLACE_WITH_PRODUCTION_DOMAIN/icons/icon-512.png",
+  "maskableIconUrl": "https://REPLACE_WITH_PRODUCTION_DOMAIN/icons/maskable-512.png",
+  "webManifestUrl": "https://REPLACE_WITH_PRODUCTION_DOMAIN/manifest.webmanifest",
+  "fullScopeUrl": "https://REPLACE_WITH_PRODUCTION_DOMAIN/",
+  "enableNotifications": true,
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "signingKey": { "path": "./carrera-release.keystore", "alias": "carrera" },
+  "appVersionName": "1.0.0",
+  "appVersion": "1",
+  "shortcuts": [
+    { "name": "Jobs", "shortName": "Jobs", "url": "/jobs?source=shortcut" },
+    { "name": "Learn", "shortName": "Learn", "url": "/learn?source=shortcut" },
+    {
+      "name": "Messages",
+      "shortName": "Messages",
+      "url": "/messages?source=shortcut"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": { "enabled": false },
+  "minSdkVersion": 23
+}

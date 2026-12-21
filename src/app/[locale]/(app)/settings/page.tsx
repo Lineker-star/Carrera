@@ -83,7 +83,7 @@ export default async function SettingsPage({
     : null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
+    <div className="max-w-4xl space-y-8">
       <div>
         <h1 className="text-3xl font-bold">{t("title")}</h1>
         <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>

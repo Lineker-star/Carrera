@@ -32,7 +32,7 @@ export default async function LearnersPage({
   );
   const base = Math.max(1, stats?.enrollments ?? 0);
   return (
-    <div className="mx-auto max-w-4xl space-y-8 p-4 md:p-8">
+    <div className="max-w-6xl space-y-8 p-4 md:p-8">
       <header>
         <Link
           href={`/studio/${id}`}

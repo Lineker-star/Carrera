@@ -35,7 +35,7 @@ export default async function NotificationsPage({
   ]);
   const unread = rows.filter((r) => !r.read_at).length;
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <MarkAllRead disabled={unread === 0} />

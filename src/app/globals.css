@@ -311,3 +311,31 @@ html[data-lite="true"] .bg-hero-glow {
       color-mix(in oklab, var(--foreground) 35%, transparent);
   }
 }
+
+/* ---- Installed-app feel (PWA / store wrappers) ---- */
+html {
+  /* no rubber-band bounce reload and no accidental text-size jumps */
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+@media (display-mode: standalone) {
+  /* chrome behaves like native: no text selection on controls, no long-press callouts */
+  header,
+  nav,
+  button,
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+button,
+[role="button"],
+summary,
+a {
+  touch-action: manipulation;
+}

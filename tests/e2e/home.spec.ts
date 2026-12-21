@@ -79,3 +79,25 @@ test("manifest is served with icons", async ({ request }) => {
   expect(json.name).toBe("Carrera");
   expect(json.icons.length).toBeGreaterThanOrEqual(3);
 });
+
+test("landing page offers Android and iPhone install with steps", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  const app = page.locator("#app");
+  await expect(
+    app.getByRole("heading", { name: "Carrera in your pocket" }),
+  ).toBeVisible();
+  await app.getByRole("button", { name: "Download for iPhone" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Add to Home Screen")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await app.getByRole("button", { name: "Download for Android" }).click();
+  await expect(page.getByRole("dialog").getByText(/Install app/)).toBeVisible();
+});
+
+test("assetlinks endpoint is valid JSON", async ({ request }) => {
+  const res = await request.get("/.well-known/assetlinks.json");
+  expect(res.status()).toBe(200);
+  expect(Array.isArray(await res.json())).toBe(true);
+});
