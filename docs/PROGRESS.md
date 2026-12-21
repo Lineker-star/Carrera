@@ -1,5 +1,11 @@
 # Progress
 
+## Soft redesign — 2026-12-21
+
+- Softer tokens (radius, background, borders), new utilities: aurora gradient blobs, glass, text-gradient, soft shadow, section wash.
+- Landing hero now shows three youths working together; photos permuted across pillars, employers, institutions, app and CTA sections; auth and dashboard use gradient photo panels.
+- Verified: typecheck, lint, i18n:check, 90 unit tests, public e2e (28) and build green.
+
 ## Responsive redesign and installable apps — 2026-12-21
 
 - Layout: app and marketing containers widened and left-aligned (no more narrow centered column); card lists become two columns on large screens; landing page redesigned (split hero with app preview, two-column FAQ, split CTA).

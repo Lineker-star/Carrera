@@ -57,10 +57,11 @@ export default async function DashboardPage({
   const name = profile.full_name?.split(" ")[0];
   return (
     <div className="space-y-8">
-      <header className="relative isolate overflow-hidden rounded-3xl bg-primary p-6 text-white sm:p-8 lg:p-10">
+      <header className="relative isolate overflow-hidden rounded-[2rem] bg-primary p-6 text-white shadow-soft sm:p-8 lg:p-10">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <Photo name="friends" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/75 to-navy-900/30" />
+          <Photo name="learners" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-800/75 to-teal-700/30" />
+          <div className="bg-aurora" />
         </div>
         <h1 className="max-w-2xl text-2xl font-extrabold text-balance md:text-4xl">
           {name ? t("hello", { name }) : t("helloAnon")}

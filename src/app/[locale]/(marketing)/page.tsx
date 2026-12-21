@@ -36,7 +36,7 @@ export async function generateMetadata({
     openGraph: {
       title: t("title"),
       description: t("description"),
-      images: ["/images/learner-smile.jpg"],
+      images: ["/images/friends-laptop.webp"],
     },
   };
 }
@@ -46,10 +46,10 @@ const pillars: {
   icon: LucideIcon;
   photo: PhotoKey;
 }[] = [
-  { key: "learn", icon: BookOpen, photo: "studyPair" },
-  { key: "prove", icon: ShieldCheck, photo: "handsOn" },
-  { key: "work", icon: BriefcaseBusiness, photo: "mentoring" },
-  { key: "grow", icon: TrendingUp, photo: "tablets" },
+  { key: "learn", icon: BookOpen, photo: "learner" },
+  { key: "prove", icon: ShieldCheck, photo: "videoStudy" },
+  { key: "work", icon: BriefcaseBusiness, photo: "handsOn" },
+  { key: "grow", icon: TrendingUp, photo: "studyPair" },
 ];
 
 const steps = ["s1", "s2", "s3", "s4"] as const;
@@ -80,8 +80,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Hero: photo-led, text left, collage right */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">
-        <Pattern className="opacity-[0.05]" />
-        <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-navy-800 via-navy-700 to-teal-800 dark:from-navy-900 dark:via-navy-800 dark:to-navy-900"
+        />
+        <div aria-hidden="true" className="bg-aurora" />
+        <Pattern className="opacity-[0.04]" />
         <div
           className={cn(
             wrap,
@@ -121,34 +125,34 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
 
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl ring-1 shadow-black/40 ring-white/20 lg:aspect-[5/5]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] shadow-2xl ring-1 shadow-black/30 ring-white/25 lg:aspect-[5/5]">
               <Photo
-                name="learner"
+                name="friends"
                 priority
                 sizes="(min-width: 1024px) 45vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-900/55 via-transparent to-teal-500/10" />
             </div>
             <div
               aria-hidden="true"
-              className="absolute -start-3 bottom-8 hidden w-44 overflow-hidden rounded-2xl shadow-xl ring-4 ring-primary sm:block lg:-start-10 dark:ring-surface"
+              className="absolute -start-3 bottom-8 hidden w-48 overflow-hidden rounded-3xl shadow-xl ring-4 ring-white/30 sm:block lg:-start-10"
             >
               <div className="relative aspect-[4/3]">
-                <Photo name="studyPair" sizes="180px" />
+                <Photo name="mentoring" sizes="200px" />
               </div>
             </div>
             <div
               aria-hidden="true"
-              className="absolute end-3 top-4 flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-sm font-semibold text-navy-800 shadow-lg backdrop-blur sm:end-6 sm:top-6"
+              className="absolute end-3 top-4 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold text-white shadow-lg glass sm:end-6 sm:top-6"
             >
-              <BadgeCheck className="size-5 text-teal-700" />
+              <BadgeCheck className="size-5 text-teal-300" />
               {tb("verified")}
             </div>
             <div
               aria-hidden="true"
-              className="absolute end-3 bottom-4 flex items-center gap-2 rounded-2xl bg-highlight px-3 py-2 text-sm font-bold text-highlight-foreground shadow-lg sm:end-6 sm:bottom-6"
+              className="absolute end-3 bottom-4 flex items-center gap-2 rounded-2xl px-3.5 py-2 text-sm font-bold text-white shadow-lg glass sm:end-6 sm:bottom-6"
             >
-              <GraduationCap className="size-5" />
+              <GraduationCap className="size-5 text-highlight" />
               {t("pillars.learn.title")} · {t("pillars.prove.title")} ·{" "}
               {t("pillars.work.title")}
             </div>
@@ -157,45 +161,47 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Four pillars with photos */}
-      <section id="pillars" className={cn(wrap, "py-16 lg:py-24")}>
-        <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">
-          {t("pillars.title")}
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          {t("pillars.subtitle")}
-        </p>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map(({ key, icon: Icon, photo }) => (
-            <li
-              key={key}
-              className="group card-hover overflow-hidden rounded-2xl border bg-card"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Photo
-                  name={photo}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent" />
-                <span className="absolute start-4 bottom-4 grid size-11 place-items-center rounded-xl bg-highlight text-highlight-foreground shadow-lg">
-                  <Icon className="size-6" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="p-5">
-                <h3 className="text-xl font-bold">
-                  {t(`pillars.${key}.title`)}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t(`pillars.${key}.body`)}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <section id="pillars" className="bg-wash">
+        <div className={cn(wrap, "py-16 lg:py-24")}>
+          <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">
+            {t("pillars.title")}
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            {t("pillars.subtitle")}
+          </p>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {pillars.map(({ key, icon: Icon, photo }) => (
+              <li
+                key={key}
+                className="group card-hover overflow-hidden rounded-3xl border border-border/60 bg-card shadow-soft"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Photo
+                    name={photo}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent" />
+                  <span className="absolute start-4 bottom-4 grid size-11 place-items-center rounded-xl bg-highlight text-highlight-foreground shadow-lg">
+                    <Icon className="size-6" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="p-5">
+                  <h3 className="text-xl font-bold">
+                    {t(`pillars.${key}.title`)}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {t(`pillars.${key}.body`)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* How it works */}
-      <section id="how" className="border-y bg-surface">
+      <section id="how" className="bg-surface bg-wash">
         <div className={cn(wrap, "py-16 lg:py-24")}>
           <h2 className="text-3xl font-bold sm:text-4xl">{t("how.title")}</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -227,14 +233,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Employers & institutions */}
       {(
         [
-          ["employers", Building2, "campus"],
-          ["institutions", GraduationCap, "classroom"],
+          ["employers", Building2, "tablets"],
+          ["institutions", GraduationCap, "campus"],
         ] as const
       ).map(([key, Icon, photo], index) => (
         <section
           key={key}
           id={key}
-          className={cn(index === 1 && "border-t bg-surface")}
+          className={cn(index === 1 && "bg-surface bg-wash")}
         >
           <div
             className={cn(
@@ -279,12 +285,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <div
               className={cn(
-                "relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl ring-1 ring-foreground/10",
+                "relative aspect-[4/3] overflow-hidden rounded-[2rem] ring-1 shadow-soft ring-foreground/5",
                 index === 1 && "lg:order-1",
               )}
             >
               <Photo name={photo} />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-900/35 via-transparent to-teal-500/10" />
             </div>
           </div>
         </section>
@@ -296,10 +302,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground"
       >
         <div aria-hidden="true" className="absolute inset-0">
-          <Photo name="friends" sizes="100vw" className="opacity-[0.12]" />
+          <Photo name="classroom" sizes="100vw" className="opacity-[0.10]" />
         </div>
-        <Pattern className="opacity-[0.05]" />
-        <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-navy-800/90 via-navy-700/80 to-teal-800/80 dark:from-navy-900 dark:via-navy-800 dark:to-navy-900"
+        />
+        <div aria-hidden="true" className="bg-aurora" />
         <div
           className={cn(
             wrap,
@@ -338,7 +347,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <h2 className="text-3xl font-bold sm:text-4xl lg:sticky lg:top-24 lg:self-start">
             {t("faq.title")}
           </h2>
-          <div className="divide-y rounded-2xl border bg-card">
+          <div className="divide-y rounded-3xl border border-border/60 bg-card shadow-soft">
             {faqs.map((q) => (
               <details key={q.id} className="group p-4 sm:px-6">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
@@ -360,8 +369,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Final CTA over a photo */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">
         <div aria-hidden="true" className="absolute inset-0">
-          <Photo name="mentoring" sizes="100vw" />
-          <div className="absolute inset-0 bg-navy-900/80" />
+          <Photo name="handsOn" sizes="100vw" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-900/90 via-navy-800/80 to-teal-800/70" />
+          <div className="bg-aurora" />
         </div>
         <div
           className={cn(

@@ -94,11 +94,11 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
-  --background: #ffffff;
-  --foreground: #0b1d3a;
-  --surface: #f8fafc;
+  --background: #fbfcfe;
+  --foreground: #0f2240;
+  --surface: #f2f6fb;
   --surface-raised: #ffffff;
   --card: var(--surface-raised);
   --card-foreground: var(--foreground);
@@ -108,8 +108,8 @@
   --primary-foreground: #ffffff;
   --secondary: #eef3f9;
   --secondary-foreground: #112d4e;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
+  --muted: #eef3f8;
+  --muted-foreground: #4b5b72;
   /* `accent` keeps shadcn semantics (subtle hover/selected surface). */
   --accent: #eef3f9;
   --accent-foreground: #112d4e;
@@ -120,8 +120,8 @@
   --highlight: #f4c430;
   --highlight-foreground: #071327;
   --destructive: #b91c1c;
-  --border: #e2e8f0;
-  --input: #94a3b8;
+  --border: #e4eaf2;
+  --input: #9aa9bd;
   --ring: #00bfa6;
   --chart-1: #112d4e;
   --chart-2: #008774;
@@ -161,7 +161,7 @@
   --highlight: #f4c430;
   --highlight-foreground: #071327;
   --destructive: #f87171;
-  --border: #1a3c5e;
+  --border: #1d3a5f;
   --input: #3f6fa3;
   --ring: #00bfa6;
   --chart-1: #4dd9c2;
@@ -338,4 +338,115 @@ button,
 summary,
 a {
   touch-action: manipulation;
+}
+
+/* ---- Soft visual language: aurora gradients, glass, gentle depth ---- */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+
+/* Blurred colour blobs behind hero sections: put inside a relative overflow-hidden parent. */
+@utility bg-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: aurora-drift 18s ease-in-out infinite;
+  }
+  &::before {
+    width: 38rem;
+    height: 38rem;
+    inset-inline-end: -8rem;
+    top: -12rem;
+    background: radial-gradient(circle, var(--color-teal-500), transparent 65%);
+  }
+  &::after {
+    width: 32rem;
+    height: 32rem;
+    inset-inline-start: -10rem;
+    bottom: -14rem;
+    background: radial-gradient(circle, var(--color-gold-500), transparent 65%);
+    animation-delay: -9s;
+    opacity: 0.35;
+  }
+}
+html[data-lite="true"] .bg-aurora::before,
+html[data-lite="true"] .bg-aurora::after {
+  display: none;
+}
+
+/* Frosted panel for chips and floating cards over photos. */
+@utility glass {
+  background: color-mix(in oklab, white 16%, transparent);
+  border: 1px solid color-mix(in oklab, white 30%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+@utility glass-light {
+  background: color-mix(in oklab, var(--background) 78%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Warm gradient for emphasised headline words (large text only). */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-teal-300),
+    var(--color-gold-300) 70%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 12px 32px -14px color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+/* Pastel section washes. */
+@utility bg-wash {
+  background-image:
+    radial-gradient(
+      40rem 18rem at 10% 0%,
+      color-mix(in oklab, var(--color-teal-500) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 18rem at 100% 100%,
+      color-mix(in oklab, var(--color-gold-500) 10%, transparent),
+      transparent 70%
+    );
+}
+.dark .bg-wash {
+  background-image:
+    radial-gradient(
+      40rem 18rem at 10% 0%,
+      color-mix(in oklab, var(--color-teal-500) 12%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 18rem at 100% 100%,
+      color-mix(in oklab, var(--color-gold-500) 6%, transparent),
+      transparent 70%
+    );
+}
+html[data-lite="true"] .bg-wash {
+  background-image: none;
 }
