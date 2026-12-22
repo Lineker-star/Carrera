@@ -19,7 +19,7 @@ Team: `megajtechnologies-3208s-projects`. Database: the Supabase project `xupdmb
 ## Post-deploy (required)
 
 1. **Supabase auth URLs** (otherwise sign-in links fail): Dashboard → Authentication → URL Configuration → Site URL = your https URL; Redirect URLs add `https://YOUR-DOMAIN/**`. (Or edit `site_url` and `additional_redirect_urls` in `supabase/config.toml` and run `supabase config push`.)
-2. **Cron jobs**: `vercel.json` defines 5 crons (every 5 and 15 minutes plus daily). Sub-daily crons need the Vercel **Pro** plan; on Hobby only daily schedules are allowed and the deploy is rejected. Vercel sends `Authorization: Bearer $CRON_SECRET` automatically because `CRON_SECRET` is set.
+2. **Cron jobs**: run from GitHub Actions (see D-096). In GitHub: Settings → Secrets and variables → Actions → add `SITE_URL` (your https address) and `CRON_SECRET` (same value as in Vercel). Run the "Scheduled jobs" workflow once by hand to test.
 3. Open `/api/cron/partners` once (with the bearer secret) or wait for 03:00 UTC to fill the ACADEXXA catalogue (already filled in production).
 4. Sign in with the admin email (magic link) and check `/admin`.
 5. Add optional integrations as you obtain keys (each is an env var, then redeploy): Turnstile (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` plus the secret in Supabase), Resend (`RESEND_API_KEY`, `EMAIL_FROM` and DNS records), an AI provider key, Notch Pay / CamPay keys and webhook URLs `https://YOUR-DOMAIN/api/webhooks/<provider>`, VAPID keys for push, Sentry/PostHog.

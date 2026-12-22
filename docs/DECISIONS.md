@@ -397,3 +397,7 @@ Findings: ACADEXXA (app.acadexxa.online, run by ZTF University Institute) has no
 ## D-095 — Client messages are scoped per route group (performance)
 
 The root layout ships only header/footer/error strings; `(app)`, `(org)`, `(admin)` use the full set via `ClientMessages full`, `(auth)` and the public pages list the namespaces their client widgets use. Landing HTML fell from about 223 KB to 167 KB (dev, uncompressed). New client components must be covered by their group's namespaces.
+
+## D-096 — Scheduled jobs run from GitHub Actions (Vercel Hobby)
+
+Vercel Hobby rejects crons more frequent than daily, so `vercel.json` has no crons and `.github/workflows/cron.yml` calls `/api/cron/{notifications,analytics}` every 5 minutes, `payments` and `embeddings` every 15 and `partners` daily, using the `SITE_URL` and `CRON_SECRET` repository secrets. GitHub schedules are best-effort (they can be delayed several minutes). On Vercel Pro, restore the crons in `vercel.json` and delete the workflow.
