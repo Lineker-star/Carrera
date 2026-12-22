@@ -71,6 +71,9 @@ export async function staffSignIn(
     .safeParse(input);
   if (!parsed.success || !validStaffToken(parsed.data.token)) return generic();
   const email = parsed.data.email.toLowerCase();
+  // the staff link is for the owner account only
+  const owner = serverEnv().ADMIN_EMAIL?.toLowerCase();
+  if (!owner || email !== owner) return generic();
   if (!allowed(`pw|${await clientIp()}|${email}`, 5, 15 * 60_000))
     return fail("rate_limited", "Too many attempts");
 
