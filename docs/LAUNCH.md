@@ -71,6 +71,10 @@ Everything below needs an account, dashboard or decision that only the owner has
 - Ask the One Village team for a jobs/services feed or API (and a public site). Today it only serves a title page, so Carrera links out.
 - Optional env: `NEXT_PUBLIC_ACADEXXA_URL`, `NEXT_PUBLIC_ONEVILLAGE_URL` (must stay on the partners' hosts).
 
+## 11. Captcha is temporarily OFF (re-enable before real users)
+
+On 2026-12-22 `[auth.captcha] enabled = false` was pushed to production so the staff link could sign in before Turnstile existed. While off, SMS/email sign-in has no bot protection. Set up Turnstile (see DEPLOY_VERCEL.md), then set `enabled = true`, paste the secret in the Supabase dashboard (or `TURNSTILE_SECRET`) and run `supabase config push`.
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.
