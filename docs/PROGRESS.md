@@ -1,5 +1,11 @@
 # Progress
 
+## Rebrand, staff 2FA and native feel — 2026-12-22
+
+- Rebrand to Carreraa (carreraa.site), migration 0045, Supabase site URL and redirects updated.
+- Staff sign-in: password + emailed code (needs SMTP), `ADMIN_2FA` switch.
+- Mobile: hero Android/iPhone install buttons, in-app install banner, offline banner, press feedback, page entrance.
+
 ## Partners and performance — 2026-12-21
 
 - ACADEXXA: catalogue sync cron, partner course cards in the course catalogue, declared certificates in the Passport (migration 0044, pgTAP `partners.test.sql`, unit tests). One Village: banners on Jobs, Gigs, landing and footer.

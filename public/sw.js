@@ -1,4 +1,4 @@
-/* Carrera service worker: offline fallback, static asset caching, last-seen jobs, web push.
+/* Carreraa service worker: offline fallback, static asset caching, last-seen jobs, web push.
  * Hand-written (no build plugin) so it works with Turbopack; see docs/DECISIONS.md D-082. */
 const VERSION = "v1";
 const STATIC = `carrera-static-${VERSION}`;
@@ -94,7 +94,7 @@ self.addEventListener("push", (event) => {
   } catch {
     data = {};
   }
-  const title = data.title || "Carrera";
+  const title = data.title || "Carreraa";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",

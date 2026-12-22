@@ -33,7 +33,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/u/[handle]">): Promise<Metadata> {
   const { locale, handle } = await params;
   const p = await getPublicProfile(handle);
-  if (!p) return { title: "Carrera", robots: { index: false } };
+  if (!p) return { title: "Carreraa", robots: { index: false } };
   const t = await getTranslations({ locale, namespace: "passport.public" });
   const title = `${p.full_name ?? p.handle} — ${t("metaSuffix")}`;
   const description = p.headline ?? t("metaDescription");

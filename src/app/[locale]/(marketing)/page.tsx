@@ -113,16 +113,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   aria-hidden="true"
                 />
               </Link>
-              <Link
-                href="/#app"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-12 border-current bg-transparent px-6 text-base text-current hover:bg-white/10 hover:text-current",
-                )}
-              >
-                {t("hero.ctaApp")}
-              </Link>
             </div>
+            <InstallApp links={appLinks} className="mt-4" />
             <p className="mt-6 text-sm opacity-80">{t("hero.note")}</p>
           </div>
 

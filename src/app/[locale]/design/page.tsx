@@ -25,7 +25,7 @@ export default async function DesignPage({
   return (
     <main id="main" className="mx-auto max-w-6xl space-y-6 p-4">
       <header className="flex items-center justify-between">
-        <h1 className="text-3xl font-extrabold">Carrera design system</h1>
+        <h1 className="text-3xl font-extrabold">Carreraa design system</h1>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />

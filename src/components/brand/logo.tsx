@@ -7,7 +7,7 @@ type LogoProps = {
   size?: number;
 };
 
-/** Carrera mark: an open "C" ring (gold → teal) with an upward step. */
+/** Carreraa mark: an open "C" ring (gold → teal) with an upward step. */
 export function LogoMark({
   size = 32,
   className,
@@ -53,10 +53,10 @@ export function Logo({ className, withWordmark = true, size = 32 }: LogoProps) {
       <LogoMark size={size} />
       {withWordmark ? (
         <span className="font-heading text-xl font-extrabold tracking-tight text-foreground">
-          Carrera
+          Carreraa
         </span>
       ) : (
-        <span className="sr-only">Carrera</span>
+        <span className="sr-only">Carreraa</span>
       )}
     </span>
   );

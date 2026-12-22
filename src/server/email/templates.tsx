@@ -17,8 +17,8 @@ export type EmailLocale = "fr" | "en";
 
 const COPY = {
   fr: {
-    open: "Ouvrir dans Carrera",
-    footer: "Vous recevez cet e-mail car vous avez un compte Carrera.",
+    open: "Ouvrir dans Carreraa",
+    footer: "Vous recevez cet e-mail car vous avez un compte Carreraa.",
     prefs: "Gérer mes notifications",
     tagline: "Apprendre. Prouver. Travailler. Évoluer.",
     digestIntro: (n: number) =>
@@ -33,8 +33,8 @@ const COPY = {
     receiptThanks: "Merci pour votre paiement.",
   },
   en: {
-    open: "Open in Carrera",
-    footer: "You are receiving this email because you have a Carrera account.",
+    open: "Open in Carreraa",
+    footer: "You are receiving this email because you have a Carreraa account.",
     prefs: "Manage my notifications",
     tagline: "Learn. Prove. Work. Grow.",
     digestIntro: (n: number) =>
@@ -97,7 +97,7 @@ function Shell({
               color: "#0b3a5b",
             }}
           >
-            Carrera
+            Carreraa
           </Text>
           <Text
             style={{ margin: "2px 0 18px", fontSize: 12, color: "#64748b" }}

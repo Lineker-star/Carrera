@@ -20,7 +20,7 @@ export default async function AuthLayout({
       <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="relative flex min-h-dvh flex-col bg-surface bg-wash">
           <header className="relative flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
-            <Link href="/" aria-label="Carrera">
+            <Link href="/" aria-label="Carreraa">
               <Logo />
             </Link>
             <div className="flex items-center gap-2">

@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
       to: event.user.phone.startsWith("+")
         ? event.user.phone
         : `+${event.user.phone}`,
-      body: `Carrera: ${event.sms.otp} is your verification code.`,
+      body: `Carreraa: ${event.sms.otp} is your verification code.`,
     });
     return new Response(JSON.stringify({}), {
       status: 200,

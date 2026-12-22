@@ -22,7 +22,7 @@ const L = {
     total: "Total payé",
     method: "Moyen de paiement",
     ref: "Référence",
-    note: "Mega J Technologies — Carrera. Ce reçu atteste d'un paiement reçu.",
+    note: "Mega J Technologies — Carreraa. Ce reçu atteste d'un paiement reçu.",
   },
   en: {
     title: "Payment receipt",
@@ -33,7 +33,7 @@ const L = {
     total: "Total paid",
     method: "Payment method",
     ref: "Reference",
-    note: "Mega J Technologies — Carrera. This receipt confirms a payment received.",
+    note: "Mega J Technologies — Carreraa. This receipt confirms a payment received.",
   },
 };
 
@@ -76,9 +76,9 @@ export function ReceiptDocument({ data }: { data: ReceiptData }) {
     [t.ref, data.reference],
   ];
   return (
-    <Document title={`${t.title} ${data.receiptNo}`} author="Carrera">
+    <Document title={`${t.title} ${data.receiptNo}`} author="Carreraa">
       <Page size="A4" style={s.page}>
-        <Text style={s.brand}>Carrera</Text>
+        <Text style={s.brand}>Carreraa</Text>
         <Text style={s.title}>{t.title}</Text>
         {rows.map(([k, v]) => (
           <View key={k} style={s.row}>

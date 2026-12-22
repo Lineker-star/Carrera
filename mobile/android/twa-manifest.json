@@ -1,8 +1,8 @@
 {
-  "packageId": "africa.carrera.app",
+  "packageId": "site.carreraa.app",
   "host": "REPLACE_WITH_PRODUCTION_DOMAIN",
-  "name": "Carrera",
-  "launcherName": "Carrera",
+  "name": "Carreraa",
+  "launcherName": "Carreraa",
   "display": "standalone",
   "orientation": "default",
   "themeColor": "#112D4E",

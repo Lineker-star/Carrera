@@ -60,7 +60,7 @@ export async function finalizeCourseCompletion(
   const issuer =
     (course.organizations as { name: string } | null)?.name ??
     course.instructor_name ??
-    "Carrera";
+    "Carreraa";
   const res = await issueCredential({
     userId,
     type: "course_certificate",

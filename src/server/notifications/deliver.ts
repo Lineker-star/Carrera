@@ -180,7 +180,7 @@ async function smsOne(n: Notification): Promise<State> {
   const { phone, locale } = await recipient(n.user_id);
   if (!phone) return "skipped";
   const text = clip(
-    `Carrera: ${pick(n.title, locale)} ${site(locale, n.link ?? "/notifications")}`,
+    `Carreraa: ${pick(n.title, locale)} ${site(locale, n.link ?? "/notifications")}`,
     300,
   );
   return (await sendSms(phone, text)) ? "sent" : "pending";

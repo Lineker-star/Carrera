@@ -7,18 +7,45 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "@/i18n/navigation";
-import { staffSignIn } from "@/server/actions/staff";
+import {
+  staffSendCode,
+  staffSignIn,
+  staffVerifyCode,
+} from "@/server/actions/staff";
 import { captchaRequired, Turnstile } from "./turnstile";
 
+type Step = "password" | "send" | "code";
+
+/** Staff sign-in with two factors: password, then a one-time code sent to the staff email. */
 export function StaffSignInForm({ token }: { token: string }) {
   const t = useTranslations("staff");
   const router = useRouter();
   const [pending, start] = useTransition();
+  const [step, setStep] = useState<Step>("password");
   const [error, setError] = useState<string | null>(null);
   const [captcha, setCaptcha] = useState<string | undefined>();
   const [widgetKey, setWidgetKey] = useState(0);
   const needsCaptcha = captchaRequired();
   const onToken = useCallback((v: string | undefined) => setCaptcha(v), []);
+
+  const refreshCaptcha = () => {
+    setCaptcha(undefined);
+    setWidgetKey((k) => k + 1);
+  };
+  const message = (code: string) =>
+    code === "rate_limited"
+      ? t("tooMany")
+      : code === "session_expired"
+        ? t("expired")
+        : code === "send_failed"
+          ? t("sendFailed")
+          : code === "captcha_failed"
+            ? t(needsCaptcha ? "captchaRetry" : "captchaMissing")
+            : t("error");
+
+  const blocked = pending || (needsCaptcha && step !== "code" && !captcha);
+  const widget =
+    step === "code" ? null : <Turnstile key={widgetKey} onToken={onToken} />;
 
   return (
     <form
@@ -28,67 +55,116 @@ export function StaffSignInForm({ token }: { token: string }) {
         const f = new FormData(e.currentTarget);
         setError(null);
         start(async () => {
-          const res = await staffSignIn({
+          if (step === "password") {
+            const res = await staffSignIn({
+              token,
+              email: String(f.get("email") ?? ""),
+              password: String(f.get("password") ?? ""),
+              captchaToken: captcha,
+            });
+            refreshCaptcha();
+            if (res.ok && res.data.step === "done") {
+              router.replace(res.data.next);
+              router.refresh();
+              return;
+            }
+            if (res.ok) return void setStep("send");
+            return void setError(message(res.error.code));
+          }
+          if (step === "send") {
+            const res = await staffSendCode({ token, captchaToken: captcha });
+            refreshCaptcha();
+            if (res.ok) return void setStep("code");
+            return void setError(message(res.error.code));
+          }
+          const res = await staffVerifyCode({
             token,
-            email: String(f.get("email") ?? ""),
-            password: String(f.get("password") ?? ""),
-            captchaToken: captcha,
+            code: String(f.get("code") ?? ""),
           });
           if (res.ok) {
             router.replace(res.data.next);
             router.refresh();
             return;
           }
-          setCaptcha(undefined);
-          setWidgetKey((k) => k + 1);
-          setError(
-            res.error.code === "rate_limited"
-              ? t("tooMany")
-              : res.error.code === "captcha_failed"
-                ? t(needsCaptcha ? "captchaRetry" : "captchaMissing")
-                : t("error"),
-          );
+          setError(message(res.error.code));
         });
       }}
     >
-      <div className="space-y-1">
-        <Label htmlFor="staff-email">{t("email")}</Label>
-        <Input
-          id="staff-email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          required
-          className="min-h-11"
-        />
-      </div>
-      <div className="space-y-1">
-        <Label htmlFor="staff-password">{t("password")}</Label>
-        <Input
-          id="staff-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          className="min-h-11"
-        />
-      </div>
-      <Turnstile key={widgetKey} onToken={onToken} />
+      {step === "password" ? (
+        <>
+          <div className="space-y-1">
+            <Label htmlFor="staff-email">{t("email")}</Label>
+            <Input
+              id="staff-email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              required
+              className="min-h-11"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="staff-password">{t("password")}</Label>
+            <Input
+              id="staff-password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              className="min-h-11"
+            />
+          </div>
+        </>
+      ) : null}
+      {step === "send" ? (
+        <p className="text-sm text-muted-foreground">{t("sendIntro")}</p>
+      ) : null}
+      {step === "code" ? (
+        <div className="space-y-1">
+          <p className="text-sm text-muted-foreground">{t("codeIntro")}</p>
+          <Label htmlFor="staff-code">{t("code")}</Label>
+          <Input
+            id="staff-code"
+            name="code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxLength={6}
+            required
+            className="min-h-11 text-center text-lg tracking-[0.4em]"
+          />
+        </div>
+      ) : null}
+      {widget}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       ) : null}
-      <Button
-        type="submit"
-        disabled={pending || (needsCaptcha && !captcha)}
-        className="min-h-11 w-full"
-      >
+      <Button type="submit" disabled={blocked} className="min-h-11 w-full">
         {pending ? (
           <Loader2 className="animate-spin" aria-hidden="true" />
         ) : null}
-        {t("submit")}
+        {step === "password"
+          ? t("continue")
+          : step === "send"
+            ? t("sendCode")
+            : t("verify")}
       </Button>
+      {step === "code" ? (
+        <Button
+          type="button"
+          variant="ghost"
+          className="min-h-11 w-full"
+          disabled={pending}
+          onClick={() => {
+            setError(null);
+            setStep("send");
+          }}
+        >
+          {t("resend")}
+        </Button>
+      ) : null}
     </form>
   );
 }

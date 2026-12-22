@@ -29,7 +29,7 @@ describe("email templates", () => {
       expect(html).toContain("https://carrera.test/fr/applications/1");
       expect(html).toContain("https://carrera.test/fr/settings/notifications");
       expect(html).toContain(
-        locale === "fr" ? "Ouvrir dans Carrera" : "Open in Carrera",
+        locale === "fr" ? "Ouvrir dans Carreraa" : "Open in Carreraa",
       );
     }
   });

@@ -361,7 +361,7 @@ export const COURSES = [
           {
             t: "Version control with Git and publishing your site",
             min: 12,
-            body: 'Git records the history of your project. Core commands: git init, git add ., git commit -m "message", git push. Commit small, meaningful changes with clear messages.\n\nCreate a free GitHub account, push your repository, then enable GitHub Pages (or a similar free static host) to publish your site at a public link you can add to your CV and Carrera portfolio.\n\nBefore sharing, check that images are compressed, text is readable on a phone and links work.',
+            body: 'Git records the history of your project. Core commands: git init, git add ., git commit -m "message", git push. Commit small, meaningful changes with clear messages.\n\nCreate a free GitHub account, push your repository, then enable GitHub Pages (or a similar free static host) to publish your site at a public link you can add to your CV and Carreraa portfolio.\n\nBefore sharing, check that images are compressed, text is readable on a phone and links work.',
           },
         ],
       },
@@ -429,7 +429,7 @@ export const COURSES = [
           {
             t: "Writing your experience and achievements",
             min: 12,
-            body: 'Describe what you achieved, not just what you were responsible for. Start bullets with action verbs and add numbers when possible.\n\nWeak: "Responsible for sales." Strong: "Sold 40 phones per month in a shop in Akwa, increasing monthly revenue by 20%."\n\nNo formal experience? Include internships, volunteering, school projects, freelance work and training. Add a skills section that matches the job and link to your Carrera passport so employers can verify your credentials.',
+            body: 'Describe what you achieved, not just what you were responsible for. Start bullets with action verbs and add numbers when possible.\n\nWeak: "Responsible for sales." Strong: "Sold 40 phones per month in a shop in Akwa, increasing monthly revenue by 20%."\n\nNo formal experience? Include internships, volunteering, school projects, freelance work and training. Add a skills section that matches the job and link to your Carreraa passport so employers can verify your credentials.',
           },
         ],
       },

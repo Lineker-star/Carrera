@@ -33,6 +33,8 @@ const serverSchema = z.object({
   ADMIN_EMAIL: z.email().optional(),
   /** Secret path segment of the staff password sign-in link (min 32 chars). */
   ADMIN_ACCESS_TOKEN: z.string().min(32).optional(),
+  /** Staff sign-in second factor (emailed code). Set to off only until custom SMTP can deliver codes. */
+  ADMIN_2FA: z.enum(["on", "off"]).default("on"),
   /** Ed25519 private key, base64 PKCS#8 DER. Signs credentials; never leaves the server. */
   CREDENTIAL_SIGNING_KEY: z.string().min(40).optional(),
   CREDENTIAL_KEY_ID: z.string().min(1).default("k1"),
@@ -87,14 +89,14 @@ const serverSchema = z.object({
   WHATSAPP_TEMPLATE_NAME: z.string().min(1).optional(),
   /** Shared secret in the USSD callback URL (?secret=...). */
   USSD_SECRET: z.string().min(16).optional(),
-  ANDROID_PACKAGE_NAME: z.string().min(3).default("africa.carrera.app"),
+  ANDROID_PACKAGE_NAME: z.string().min(3).default("site.carreraa.app"),
   /** Comma separated SHA-256 certificate fingerprints of the Android signing key(s). */
   ANDROID_SHA256_FINGERPRINTS: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().min(20).optional(),
   /** mailto: or https: contact for push services, e.g. mailto:ops@your-domain */
   VAPID_SUBJECT: z.string().min(8).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
-  EMAIL_FROM: z.string().min(3).default("Carrera <noreply@carrera.africa>"),
+  EMAIL_FROM: z.string().min(3).default("Carreraa <noreply@carreraa.site>"),
   /** PostHog project API key (server-side capture; no browser SDK, no cookies). */
   POSTHOG_KEY: z.string().min(8).optional(),
   POSTHOG_HOST: z.url().default("https://eu.i.posthog.com"),

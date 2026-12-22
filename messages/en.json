@@ -1,11 +1,11 @@
 {
   "common": {
-    "brand": "Carrera",
+    "brand": "Carreraa",
     "slogan": "Learn. Prove. Work. Grow.",
     "skipToContent": "Skip to content"
   },
   "meta": {
-    "title": "Carrera — Learn. Prove. Work. Grow.",
+    "title": "Carreraa — Learn. Prove. Work. Grow.",
     "description": "Africa's career operating system: learn skills, prove them with verifiable credentials, get hired or get clients, and grow a business."
   },
   "nav": {
@@ -55,7 +55,9 @@
     "more": "More",
     "hubAdmin": "Hub content",
     "refreshing": "Refreshing",
-    "search": "Search"
+    "search": "Search",
+    "offline": "You are offline. Saved pages still work.",
+    "backOnline": "Back online"
   },
   "brand": {
     "verified": "Verified",
@@ -98,7 +100,7 @@
     },
     "pillars": {
       "title": "One loop. Four steps. Your career.",
-      "subtitle": "Everything you do on Carrera feeds your Skill Passport, and your Passport opens doors.",
+      "subtitle": "Everything you do on Carreraa feeds your Skill Passport, and your Passport opens doors.",
       "learn": {
         "title": "Learn",
         "body": "Affordable courses in French and English, designed for phones, with lite mode and downloads for low-data days."
@@ -157,7 +159,7 @@
     },
     "cta": {
       "title": "Your next step starts with proof",
-      "body": "Carrera is opening step by step in Cameroon. Explore how it works while we get ready for you.",
+      "body": "Carreraa is opening step by step in Cameroon. Explore how it works while we get ready for you.",
       "button": "Explore how it works"
     }
   },
@@ -263,7 +265,7 @@
     },
     "billing": {
       "title": "Billing and notifications",
-      "plus": "Carrera Plus",
+      "plus": "Carreraa Plus",
       "orders": "My orders and receipts",
       "notifications": "Notification preferences"
     },
@@ -271,7 +273,7 @@
       "phoneNote": "SMS and WhatsApp messages go to the phone number on your profile. Reply STOP to any message to switch them off.",
       "title": "Notification preferences",
       "back": "Back to settings",
-      "intro": "Choose how Carrera reaches you for each kind of update. Security and payment receipts are always available in the app.",
+      "intro": "Choose how Carreraa reaches you for each kind of update. Security and payment receipts are always available in the app.",
       "category": "Category",
       "save": "Save preferences",
       "saved": "Preferences saved",
@@ -313,7 +315,7 @@
         }
       },
       "pushOnBody": "Push notifications are on for this device.",
-      "pushOffBody": "Get notifications on this device even when Carrera is closed.",
+      "pushOffBody": "Get notifications on this device even when Carreraa is closed.",
       "pushEnable": "Turn on push",
       "pushDisable": "Turn off push",
       "pushEnabled": "Push notifications are on",
@@ -329,7 +331,7 @@
       "off": "Off",
       "failed": "Something went wrong. Please try again.",
       "exportTitle": "Download my data",
-      "exportBody": "Get a JSON file with everything you have on Carrera: profile, applications, courses, orders and messages you sent.",
+      "exportBody": "Get a JSON file with everything you have on Carreraa: profile, applications, courses, orders and messages you sent.",
       "exportButton": "Download",
       "exportLimit": "You can download your data 3 times a day. Try again tomorrow.",
       "analyticsTitle": "Anonymous usage statistics",
@@ -436,7 +438,7 @@
       "subtitle": "You can change this any time in settings."
     },
     "personas": {
-      "title": "What brings you to Carrera?",
+      "title": "What brings you to Carreraa?",
       "subtitle": "Pick everything that fits. This tailors what we show you.",
       "options": {
         "learner": {
@@ -903,8 +905,8 @@
       "endorsed": "Endorsed"
     },
     "public": {
-      "metaSuffix": "Carrera Skill Passport",
-      "metaDescription": "Verified skills, experience and credentials on Carrera.",
+      "metaSuffix": "Carreraa Skill Passport",
+      "metaDescription": "Verified skills, experience and credentials on Carreraa.",
       "openToWork": "Open to work",
       "about": "About",
       "skills": "Skills",
@@ -1027,7 +1029,7 @@
     },
     "learn": {
       "title": "My learning",
-      "teach": "Teach on Carrera",
+      "teach": "Teach on Carreraa",
       "empty": "You have not enrolled in any course yet.",
       "browse": "Browse courses",
       "progress": "Course progress",
@@ -1322,7 +1324,7 @@
     "apply": {
       "start": "Apply now",
       "sent": "Application sent. Good luck!",
-      "passportNote": "Your Carrera passport (skills, credentials, portfolio) is shared with the employer.",
+      "passportNote": "Your Carreraa passport (skills, credentials, portfolio) is shared with the employer.",
       "cover": "Cover letter (optional)",
       "cv": "CV (optional, PDF or Word)",
       "noCv": "No CV attached",
@@ -1457,7 +1459,7 @@
       "closes": "Closes {date}",
       "applyTitle": "Apply",
       "applyExternal": "Apply on employer site",
-      "externalNote": "You will leave Carrera to apply. Never pay to apply for a job.",
+      "externalNote": "You will leave Carreraa to apply. Never pay to apply for a job.",
       "signInToApply": "Sign in to apply",
       "alreadyApplied": "You have already applied.",
       "viewApplication": "View my application",
@@ -1491,7 +1493,7 @@
       "applyUrl": "Application link",
       "applyEmail": "Application email",
       "methods": {
-        "platform": "On Carrera",
+        "platform": "On Carreraa",
         "external_url": "External website",
         "email": "Email"
       },
@@ -1696,8 +1698,8 @@
     },
     "chat": {
       "title": "Chat with the assistant",
-      "welcome": "Hello! I am your Carrera career assistant.",
-      "scope": "I only use real jobs and courses from Carrera. I cannot help with topics outside careers.",
+      "welcome": "Hello! I am your Carreraa career assistant.",
+      "scope": "I only use real jobs and courses from Carreraa. I cannot help with topics outside careers.",
       "s1": "Find me welding jobs in Douala",
       "s2": "Which courses can help me become an accountant?",
       "s3": "What skills am I missing for a data analyst job?",
@@ -1748,7 +1750,7 @@
       "deleted": "Analysis deleted"
     },
     "path": {
-      "intro": "Pick a target role. We compare it with your skills and build an ordered path from real Carrera courses.",
+      "intro": "Pick a target role. We compare it with your skills and build an ordered path from real Carreraa courses.",
       "role": "Target role",
       "rolePlaceholder": "e.g. welder, accountant, web developer",
       "analyze": "Build my path",
@@ -1769,7 +1771,7 @@
       "totalWeeks": "about {weeks} weeks",
       "weeks": "about {weeks} weeks at 4 h per week",
       "noGap": "You already meet this role's skills.",
-      "noCourses": "No Carrera course covers these skills yet.",
+      "noCourses": "No Carreraa course covers these skills yet.",
       "uncovered": "No course yet for: {skills}",
       "coaching": "Get a coaching plan"
     },
@@ -1842,7 +1844,7 @@
       "cardHelp": "You will be redirected to a secure page to enter your card details.",
       "pay": "Pay {amount}",
       "starting": "Starting payment…",
-      "secure": "Payments are processed by our payment partner. Carrera never sees your PIN or card number.",
+      "secure": "Payments are processed by our payment partner. Carreraa never sees your PIN or card number.",
       "notLive": "Payments are not open yet. Please check back soon.",
       "noChannels": "No payment method is available right now. Please try again later.",
       "myOrders": "My orders"
@@ -1882,7 +1884,7 @@
       "empty": "You have no orders yet."
     },
     "plus": {
-      "title": "Carrera Plus",
+      "title": "Carreraa Plus",
       "intro": "More AI help, more visibility, and professional CV tools.",
       "perMonth": "/ month",
       "benefits": {
@@ -2003,14 +2005,14 @@
       "assistant": "AI assistant",
       "passport": "My passport",
       "jobs": "Find jobs",
-      "plus": "Carrera Plus"
+      "plus": "Carreraa Plus"
     }
   },
   "messages": {
     "title": "Messages",
     "emptyTitle": "No conversations yet",
     "emptyBody": "Open a message from one of your applications or candidates to start talking.",
-    "unknownPerson": "Carrera member",
+    "unknownPerson": "Carreraa member",
     "unread": "{count, plural, one {# unread message} other {# unread messages}}",
     "back": "All messages",
     "log": "Conversation",
@@ -2059,12 +2061,12 @@
   "legal": {
     "terms": {
       "title": "Terms of use",
-      "summary": "The rules for using Carrera.",
+      "summary": "The rules for using Carreraa.",
       "sections": [
         {
           "h": "Who we are",
           "p": [
-            "Carrera is a career platform operated by Mega J Technologies. It helps people learn skills, prove them with verifiable credentials, find jobs and grow."
+            "Carreraa is a career platform operated by Mega J Technologies. It helps people learn skills, prove them with verifiable credentials, find jobs and grow."
           ]
         },
         {
@@ -2076,32 +2078,32 @@
         {
           "h": "What you may and may not do",
           "p": [
-            "Use Carrera honestly. Do not post false information, impersonate others, harass anyone, send spam, upload malware, scrape personal data, or try to bypass security or payment controls.",
+            "Use Carreraa honestly. Do not post false information, impersonate others, harass anyone, send spam, upload malware, scrape personal data, or try to bypass security or payment controls.",
             "Employers may never charge applicants any fee, ask for money to apply, or run schemes disguised as jobs. We remove such listings and may suspend the account."
           ]
         },
         {
           "h": "Courses, credentials and the Skill Passport",
           "p": [
-            "Credentials issued through Carrera are digitally signed and can be verified by anyone with the public link or code. A credential reflects what the issuer recorded; we may revoke a credential that was issued in error or obtained by cheating. Information you add to your Passport yourself is labelled as self-declared."
+            "Credentials issued through Carreraa are digitally signed and can be verified by anyone with the public link or code. A credential reflects what the issuer recorded; we may revoke a credential that was issued in error or obtained by cheating. Information you add to your Passport yourself is labelled as self-declared."
           ]
         },
         {
           "h": "Jobs and applications",
           "p": [
-            "Employers are responsible for the accuracy of their listings and for their hiring decisions. Carrera does not guarantee any job, interview or hire, and is not a party to an employment contract."
+            "Employers are responsible for the accuracy of their listings and for their hiring decisions. Carreraa does not guarantee any job, interview or hire, and is not a party to an employment contract."
           ]
         },
         {
           "h": "Payments",
           "p": [
-            "Paid items (courses, Carrera Plus, employer packs) are charged in CFA francs through our payment providers (mobile money or card). You receive a receipt for each payment. Prices are shown before you pay. Refunds follow the rules shown at checkout and the law; contact support if something went wrong."
+            "Paid items (courses, Carreraa Plus, employer packs) are charged in CFA francs through our payment providers (mobile money or card). You receive a receipt for each payment. Prices are shown before you pay. Refunds follow the rules shown at checkout and the law; contact support if something went wrong."
           ]
         },
         {
           "h": "Your content",
           "p": [
-            "You keep ownership of what you post. You allow Carrera to store and display it as needed to run the service and according to your privacy settings. Do not post content you do not have the right to share."
+            "You keep ownership of what you post. You allow Carreraa to store and display it as needed to run the service and according to your privacy settings. Do not post content you do not have the right to share."
           ]
         },
         {
@@ -2119,7 +2121,7 @@
         {
           "h": "Liability",
           "p": [
-            "Carrera is provided as is. To the extent allowed by law we are not liable for indirect losses, for decisions made by employers or other users, or for outages outside our control. Nothing here limits rights you have under mandatory law."
+            "Carreraa is provided as is. To the extent allowed by law we are not liable for indirect losses, for decisions made by employers or other users, or for outages outside our control. Nothing here limits rights you have under mandatory law."
           ]
         },
         {
@@ -2137,7 +2139,7 @@
         {
           "h": "Who is responsible",
           "p": [
-            "Mega J Technologies is the controller of the personal data processed through Carrera. We follow the principles of Cameroon's personal-data rules and of GDPR/NDPR: lawful basis, purpose limitation, minimisation, security and your rights."
+            "Mega J Technologies is the controller of the personal data processed through Carreraa. We follow the principles of Cameroon's personal-data rules and of GDPR/NDPR: lawful basis, purpose limitation, minimisation, security and your rights."
           ]
         },
         {
@@ -2192,12 +2194,12 @@
     },
     "cookies": {
       "title": "Cookie policy",
-      "summary": "The few cookies Carrera uses.",
+      "summary": "The few cookies Carreraa uses.",
       "sections": [
         {
           "h": "Essential cookies only",
           "p": [
-            "Carrera uses cookies and similar storage that are strictly necessary: your signed-in session, your language and theme choice, the Lite mode choice, and a cache of recently viewed pages in the installed app. They cannot be switched off because the service would not work."
+            "Carreraa uses cookies and similar storage that are strictly necessary: your signed-in session, your language and theme choice, the Lite mode choice, and a cache of recently viewed pages in the installed app. They cannot be switched off because the service would not work."
           ]
         },
         {
@@ -2222,7 +2224,7 @@
     },
     "employers": {
       "title": "Employer policy",
-      "summary": "What employers must do to hire on Carrera.",
+      "summary": "What employers must do to hire on Carreraa.",
       "sections": [
         {
           "h": "Verification",
@@ -2281,7 +2283,7 @@
         {
           "h": "Protect people",
           "p": [
-            "Never share someone else's personal information. Never ask anyone for money, passwords or one-time codes. Carrera staff will never ask for your code or PIN."
+            "Never share someone else's personal information. Never ask anyone for money, passwords or one-time codes. Carreraa staff will never ask for your code or PIN."
           ]
         },
         {
@@ -2305,12 +2307,12 @@
       ]
     },
     "meta": {
-      "draftNote": "Draft for legal review. This text explains how Carrera works in plain language; it becomes binding once the owner has had it reviewed by a lawyer and published the final version.",
+      "draftNote": "Draft for legal review. This text explains how Carreraa works in plain language; it becomes binding once the owner has had it reviewed by a lawyer and published the final version.",
       "updated": "Version {version}",
       "contact": "Questions: <email>{address}</email>",
       "back": "Legal",
       "index": "Legal documents",
-      "indexIntro": "How Carrera works, what we ask of you, and what you can expect from us."
+      "indexIntro": "How Carreraa works, what we ask of you, and what you can expect from us."
     }
   },
   "consent": {
@@ -2322,7 +2324,7 @@
   },
   "network": {
     "title": "Network",
-    "unknownMember": "Carrera member",
+    "unknownMember": "Carreraa member",
     "nav": {
       "label": "Network sections",
       "feed": "Feed",
@@ -2447,7 +2449,7 @@
       "emptyBody": "Ask the community anything about work, skills or careers.",
       "solved": "Solved",
       "answersCount": "{count, plural, one {# answer} other {# answers}}",
-      "unknownMember": "Carrera member",
+      "unknownMember": "Carreraa member",
       "back": "All questions",
       "acceptedAnswer": "Accepted answer",
       "accept": "Accept answer",
@@ -2461,7 +2463,7 @@
     },
     "mentors": {
       "title": "Mentors",
-      "unknownMember": "Carrera member",
+      "unknownMember": "Carreraa member",
       "findTitle": "Find a mentor",
       "searchLabel": "Search mentors",
       "searchPlaceholder": "Skill or topic",
@@ -2509,7 +2511,7 @@
   "gigs": {
     "title": "Gigs",
     "intro": "Hire skilled people for a job. Payments are held in escrow until you approve the work.",
-    "unknownMember": "Carrera member",
+    "unknownMember": "Carreraa member",
     "searchLabel": "Search gigs",
     "searchPlaceholder": "Service, skill or city",
     "search": "Search",
@@ -2522,7 +2524,7 @@
     "openYourQuote": "Open your quote",
     "reviews": "Reviews",
     "noReviews": "No reviews yet.",
-    "escrowNote": "Escrow: you pay each milestone into a protected account. The worker is paid only after you approve the work, or automatically 7 days after delivery. Carrera keeps a 10% commission from the worker's share.",
+    "escrowNote": "Escrow: you pay each milestone into a protected account. The worker is paid only after you approve the work, or automatically 7 days after delivery. Carreraa keeps a 10% commission from the worker's share.",
     "nav": {
       "label": "Gigs sections",
       "browse": "Browse",
@@ -2566,7 +2568,7 @@
       "emptyBody": "Request a quote from a listing, or wait for clients to contact you.",
       "client": "Client",
       "worker": "Worker",
-      "unknownMember": "Carrera member",
+      "unknownMember": "Carreraa member",
       "total": "Total",
       "inDays": "{count, plural, one {# day} other {# days}}",
       "status": {
@@ -2620,7 +2622,7 @@
       "sendDispute": "Send to review",
       "disputed": "Our team will review the dispute",
       "close": "Close",
-      "underReview": "Under review by the Carrera team."
+      "underReview": "Under review by the Carreraa team."
     },
     "review": {
       "title": "Leave a review",
@@ -2734,7 +2736,7 @@
       "search": "Search",
       "emptyTitle": "No co-founders listed",
       "emptyBody": "Create your profile below to be found.",
-      "unknownMember": "Carrera member",
+      "unknownMember": "Carreraa member",
       "createTitle": "Create your co-founder profile",
       "editTitle": "Your co-founder profile",
       "headline": "Headline",
@@ -2857,11 +2859,11 @@
     }
   },
   "app": {
-    "title": "Carrera in your pocket",
+    "title": "Carreraa in your pocket",
     "subtitle": "The full platform as an app: learn, prove your skills, find work and grow your business, with notifications, offline pages and one-tap access from your home screen.",
     "android": "Download for Android",
     "ios": "Download for iPhone",
-    "installed": "Carrera is installed on this device.",
+    "installed": "Carreraa is installed on this device.",
     "installNow": "Install now",
     "f1": "Opens full screen, no browser bars",
     "f2": "Push notifications for jobs, messages and payments",
@@ -2873,22 +2875,26 @@
       "Open this page in Chrome.",
       "Tap the menu (three dots) at the top right.",
       "Tap “Install app” or “Add to Home screen”.",
-      "Open Carrera from your home screen."
+      "Open Carreraa from your home screen."
     ],
     "iosSteps": [
       "Open this page in Safari.",
       "Tap the Share button at the bottom.",
       "Scroll and tap “Add to Home Screen”.",
-      "Tap “Add”, then open Carrera from your home screen."
+      "Tap “Add”, then open Carreraa from your home screen."
     ],
     "iosNote": "On iPhone and iPad, installing works from Safari only.",
     "close": "Close",
     "store": "Also on",
-    "openStore": "Get it on {store}"
+    "openStore": "Get it on {store}",
+    "bannerTitle": "Install the Carreraa app",
+    "bannerBody": "Full screen, faster, works offline.",
+    "bannerIos": "Tap Share, then Add to Home Screen.",
+    "bannerCta": "Install"
   },
   "search": {
     "title": "Search",
-    "label": "Search Carrera",
+    "label": "Search Carreraa",
     "placeholder": "Jobs, courses, people, mentors, questions…",
     "submit": "Search",
     "hintTitle": "Search everything in one place",
@@ -2930,7 +2936,7 @@
       },
       "learn": {
         "title": "Free courses with certificates on ACADEXXA",
-        "body": "Follow multi-level courses on ACADEXXA and add your certificates to your Carrera Skill Passport.",
+        "body": "Follow multi-level courses on ACADEXXA and add your certificates to your Carreraa Skill Passport.",
         "cta": "Open ACADEXXA"
       }
     },
@@ -2942,7 +2948,7 @@
       "titleLabel": "Course or certificate title",
       "codeLabel": "Certificate code",
       "dateLabel": "Date issued (optional)",
-      "hint": "Find the code on your certificate. Carrera does not sign these: employers verify them on ACADEXXA.",
+      "hint": "Find the code on your certificate. Carreraa does not sign these: employers verify them on ACADEXXA.",
       "save": "Save",
       "cancel": "Cancel",
       "declared": "Declared by the holder — verify on ACADEXXA",
@@ -2953,20 +2959,28 @@
     },
     "ecosystem": {
       "title": "One ecosystem for your career",
-      "body": "Carrera works with its sister platforms: ACADEXXA for courses and certificates, One Village for jobs, missions and trusted services.",
+      "body": "Carreraa works with its sister platforms: ACADEXXA for courses and certificates, One Village for jobs, missions and trusted services.",
       "acadexxa": "ACADEXXA — courses and certificates",
       "onevillage": "One Village — jobs and services"
     }
   },
   "staff": {
     "title": "Staff access",
-    "intro": "Restricted area for Carrera staff.",
+    "intro": "Restricted area for Carreraa staff.",
     "email": "Email",
     "password": "Password",
-    "submit": "Sign in",
     "error": "Sign-in failed. Check your details and try again.",
     "tooMany": "Too many attempts. Wait a few minutes.",
     "captchaRetry": "The bot check failed. Wait for the check to complete and try again.",
-    "captchaMissing": "Bot protection is not configured on this site yet (Turnstile site key missing)."
+    "captchaMissing": "Bot protection is not configured on this site yet (Turnstile site key missing).",
+    "continue": "Continue",
+    "sendIntro": "Password accepted. We will email a 6-digit code to your staff address.",
+    "sendCode": "Email me a code",
+    "codeIntro": "Enter the 6-digit code we emailed to the staff address.",
+    "code": "Code",
+    "verify": "Verify and sign in",
+    "resend": "Send a new code",
+    "expired": "Your session expired. Reload the page and start again.",
+    "sendFailed": "We could not send the code. Try again in a moment."
   }
 }

@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Toaster } from "@/components/ui/sonner";
 import { Link } from "@/i18n/navigation";
+import { InstallBanner } from "./install-banner";
+import { OnlineStatus } from "./online-status";
 import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
 import { MobileMenu } from "./mobile-menu";
@@ -36,7 +38,7 @@ export async function AppShell({
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
-        <Link href="/dashboard" aria-label="Carrera">
+        <Link href="/dashboard" aria-label="Carreraa">
           <Logo />
         </Link>
         <OrgSwitcher orgs={orgs} />
@@ -44,7 +46,7 @@ export async function AppShell({
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-          <Link href="/dashboard" aria-label="Carrera" className="md:hidden">
+          <Link href="/dashboard" aria-label="Carreraa" className="md:hidden">
             <Logo size={28} />
           </Link>
           <div className="ms-1 w-28 min-w-0 md:hidden">
@@ -67,14 +69,16 @@ export async function AppShell({
             </span>
           </div>
         </header>
+        <OnlineStatus />
         <main
           id="main"
-          className="w-full max-w-[96rem] flex-1 p-4 pb-24 md:p-8 md:pb-8 xl:px-10"
+          className="page-enter w-full max-w-[96rem] flex-1 p-4 pb-24 md:p-8 md:pb-8 xl:px-10"
         >
           {children}
         </main>
       </div>
       <PullToRefresh />
+      <InstallBanner />
       <BottomNav />
       <Toaster />
     </div>

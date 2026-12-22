@@ -1,6 +1,6 @@
-# How Carrera works
+# How Carreraa works
 
-Carrera is a career operating system for Africa (pilot: Cameroon, French and English). One loop drives everything: **Learn → Prove → Work → Grow**.
+Carreraa is a career operating system for Africa (pilot: Cameroon, French and English). One loop drives everything: **Learn → Prove → Work → Grow**.
 
 ## The loop
 

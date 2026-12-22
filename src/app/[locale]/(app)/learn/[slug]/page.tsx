@@ -32,7 +32,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/learn/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = await getCourseBySlug(slug);
-  return { title: c?.title ?? "Carrera", robots: { index: false } };
+  return { title: c?.title ?? "Carreraa", robots: { index: false } };
 }
 
 export default async function PlayerPage({

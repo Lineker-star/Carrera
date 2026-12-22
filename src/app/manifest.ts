@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
   const store = process.env.NEXT_PUBLIC_APP_STORE_URL;
   return {
     id: "/",
-    name: "Carrera",
-    short_name: "Carrera",
+    name: "Carreraa",
+    short_name: "Carreraa",
     description: "Africa's career operating system — Learn. Prove. Work. Grow.",
     start_url: "/?source=pwa",
     scope: "/",
@@ -44,7 +44,7 @@ export default function manifest(): MetadataRoute.Manifest {
     prefer_related_applications: false,
     related_applications: [
       ...(play
-        ? [{ platform: "play", url: play, id: "africa.carrera.app" }]
+        ? [{ platform: "play", url: play, id: "site.carreraa.app" }]
         : []),
       ...(store ? [{ platform: "itunes", url: store }] : []),
     ],

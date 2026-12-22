@@ -1,6 +1,6 @@
 {
-  "appId": "africa.carrera.app",
-  "appName": "Carrera",
+  "appId": "site.carreraa.app",
+  "appName": "Carreraa",
   "webDir": "www",
   "server": {
     "url": "https://REPLACE_WITH_PRODUCTION_DOMAIN",

@@ -1168,7 +1168,7 @@ const APPS = [
     "web-dev-junior",
     "screening",
     78,
-    "Mon stage chez Kamer Pixel m'a permis de pratiquer React et Git ; mon portfolio est disponible sur ma fiche Carrera.",
+    "Mon stage chez Kamer Pixel m'a permis de pratiquer React et Git ; mon portfolio est disponible sur ma fiche Carreraa.",
   ],
   [
     "patricia",
@@ -1407,8 +1407,8 @@ await up(
       g: G.tech,
       d: 2,
       body: bi(
-        "Conseil pour les juniors : un petit projet publié vaut mieux que dix cours suivis. Publiez votre travail dans votre portfolio Carrera et partagez le lien dans vos candidatures.",
-        "Advice for juniors: one small published project is worth more than ten courses taken. Publish your work in your Carrera portfolio and share the link in your applications.",
+        "Conseil pour les juniors : un petit projet publié vaut mieux que dix cours suivis. Publiez votre travail dans votre portfolio Carreraa et partagez le lien dans vos candidatures.",
+        "Advice for juniors: one small published project is worth more than ten courses taken. Publish your work in your Carreraa portfolio and share the link in your applications.",
       ),
     },
     {

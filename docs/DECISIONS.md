@@ -405,3 +405,7 @@ Vercel Hobby rejects crons more frequent than daily, so `vercel.json` has no cro
 ## D-097 — Secret staff sign-in link (password, platform roles only)
 
 The app signs users in with phone OTP, email link or Google. For the platform owner a hidden password sign-in lives at `/[locale]/staff/<ADMIN_ACCESS_TOKEN>`: wrong token is a 404 (constant-time compare), the form needs a Turnstile token, attempts are throttled (5 per 15 min per IP+email), every failure shows the same message, and an account without a platform role is signed out immediately. The URL token is obscurity, not the control: the password, captcha and role check are. Prefer the email link for everyday use and rotate the password after sharing it anywhere.
+
+## D-098 — Rebrand to Carreraa (carreraa.site) and staff two-factor
+
+User-facing name is now Carreraa (UI, emails, PDFs, manifest, bot texts, Android/iOS identifiers `site.carreraa.app`); code identifiers, repo and database names are unchanged. Migration 0045 rewrites stored FAQ copy. Staff sign-in is two-step: password (no session created) then an emailed 6-digit code, tied together by an HMAC-signed 10-minute httpOnly cookie keyed with `ADMIN_ACCESS_TOKEN`. `ADMIN_2FA=off` falls back to password only for the period before custom SMTP exists.

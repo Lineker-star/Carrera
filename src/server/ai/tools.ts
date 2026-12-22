@@ -48,7 +48,7 @@ export function createTools(supabase: Db, userId: string) {
   return {
     searchJobs: tool({
       description:
-        "Search open jobs on Carrera. Returns real listings only (id, title, employer, city, salary when public). Always use this before mentioning any job.",
+        "Search open jobs on Carreraa. Returns real listings only (id, title, employer, city, salary when public). Always use this before mentioning any job.",
       inputSchema: z.object({
         query: z.string().trim().max(80).default(""),
         city: z.string().trim().max(60).optional(),
@@ -181,7 +181,7 @@ export function createTools(supabase: Db, userId: string) {
 
     searchCourses: tool({
       description:
-        "Search published Carrera courses. Returns real courses only. Always use this before mentioning any course.",
+        "Search published Carreraa courses. Returns real courses only. Always use this before mentioning any course.",
       inputSchema: z.object({
         query: z.string().trim().min(1).max(80),
         limit: z.number().int().min(1).max(6).default(4),
@@ -318,7 +318,7 @@ export function createTools(supabase: Db, userId: string) {
 
     buildLearningPath: tool({
       description:
-        "Ordered Carrera courses that close the user's skill gap for a job or role, with estimated weeks. Only real published courses.",
+        "Ordered Carreraa courses that close the user's skill gap for a job or role, with estimated weeks. Only real published courses.",
       inputSchema: targetSchema,
       execute: async (t) => {
         const gap = await computeSkillGap(
@@ -424,7 +424,7 @@ export function createTools(supabase: Db, userId: string) {
 
     estimateSalaryRange: tool({
       description:
-        "Salary range for a role from Carrera job postings that publish salaries (XAF per month). Reports not enough data below the minimum sample size.",
+        "Salary range for a role from Carreraa job postings that publish salaries (XAF per month). Reports not enough data below the minimum sample size.",
       inputSchema: z.object({
         role: z.string().trim().min(2).max(80),
         city: z.string().trim().max(60).optional(),

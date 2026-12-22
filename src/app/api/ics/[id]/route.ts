@@ -37,7 +37,7 @@ export async function GET(
     job?: { title?: string };
     org?: { name?: string };
   } | null;
-  const summary = `Interview — ${title?.job?.title ?? "Carrera"}${title?.org?.name ? ` (${title.org.name})` : ""}`;
+  const summary = `Interview — ${title?.job?.title ?? "Carreraa"}${title?.org?.name ? ` (${title.org.name})` : ""}`;
   const ics = buildIcs({
     uid: iv.id,
     start: new Date(iv.scheduled_at),

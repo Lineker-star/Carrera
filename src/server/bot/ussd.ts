@@ -4,8 +4,8 @@ import type { BotLocale } from "./commands";
 import { pauseAlerts, searchJobs, userByPhone } from "./handler";
 
 const MENU: Record<BotLocale, string> = {
-  fr: "CON Carrera\n1. Dernières offres\n2. Couper mes alertes",
-  en: "CON Carrera\n1. Latest jobs\n2. Stop my alerts",
+  fr: "CON Carreraa\n1. Dernières offres\n2. Couper mes alertes",
+  en: "CON Carreraa\n1. Latest jobs\n2. Stop my alerts",
 };
 
 /** Africa's Talking-style session: `text` is the "*"-joined list of the user's inputs so far. */

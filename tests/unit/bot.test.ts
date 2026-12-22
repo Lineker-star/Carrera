@@ -27,7 +27,7 @@ describe("parseBotCommand", () => {
       "https://x.test/",
     );
     expect(t).toContain("https://x.test/fr/j/1");
-    expect(stopText("en", false)).toMatch(/No Carrera account/);
+    expect(stopText("en", false)).toMatch(/No Carreraa account/);
   });
 });
 

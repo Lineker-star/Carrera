@@ -72,7 +72,7 @@ export async function startCheckout(
   const name = (product?.name ?? {}) as { en?: string };
   const started = await startPayment({
     order,
-    productName: name.en ?? "Carrera",
+    productName: name.en ?? "Carreraa",
     channel: v.channel,
     phone,
     email: ctx.user.email ?? undefined,

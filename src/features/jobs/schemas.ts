@@ -281,7 +281,7 @@ export function buildIcs(e: {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Carrera//Interviews//EN",
+    "PRODID:-//Carreraa//Interviews//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

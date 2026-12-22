@@ -4,7 +4,7 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 ## 1. Infrastructure
 
-- [~] Production Supabase project: the existing `Carrera` project (`xupdmbhfxkrtlerwzsqb`, eu-west-2) is the production target; all 42 migrations are applied. Still to do: upgrade the organization to Pro for backups + PITR, delete leftover e2e users/rows (numbers 699000xxx, 'E2E' content), and generated secrets are in the gitignored `.env.production.local` (copy to Vercel).
+- [~] Production Supabase project: the existing `Carreraa` project (`xupdmbhfxkrtlerwzsqb`, eu-west-2) is the production target; all 42 migrations are applied. Still to do: upgrade the organization to Pro for backups + PITR, delete leftover e2e users/rows (numbers 699000xxx, 'E2E' content), and generated secrets are in the gitignored `.env.production.local` (copy to Vercel).
 - [ ] Run a **backup restore drill** into a scratch project and record the result in RUNBOOK.
 - [ ] Vercel Pro project, production env vars (table below), custom domain, HTTPS + HSTS check.
 - [ ] Email: Resend domain with SPF, DKIM, DMARC; set Supabase SMTP and `site_url`.
@@ -67,8 +67,8 @@ Everything below needs an account, dashboard or decision that only the owner has
 ## 10. Sister platforms (owner actions)
 
 - Run `/api/cron/partners` once after deploy (or wait for the daily Vercel cron) to fill the ACADEXXA catalogue.
-- Ask the ACADEXXA team for a JSON API or partner OAuth so Carrera can verify certificates and offer single sign-on; until then certificates stay "declared".
-- Ask the One Village team for a jobs/services feed or API (and a public site). Today it only serves a title page, so Carrera links out.
+- Ask the ACADEXXA team for a JSON API or partner OAuth so Carreraa can verify certificates and offer single sign-on; until then certificates stay "declared".
+- Ask the One Village team for a jobs/services feed or API (and a public site). Today it only serves a title page, so Carreraa links out.
 - Optional env: `NEXT_PUBLIC_ACADEXXA_URL`, `NEXT_PUBLIC_ONEVILLAGE_URL` (must stay on the partners' hosts).
 
 ## 11. Captcha is temporarily OFF (re-enable before real users)

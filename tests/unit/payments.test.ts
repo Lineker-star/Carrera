@@ -40,7 +40,7 @@ const INPUT = {
   currency: "XAF",
   channel: "mtn_momo" as const,
   phone: "+237670000000",
-  description: "Carrera Plus",
+  description: "Carreraa Plus",
   callbackUrl: "https://carrera.test/orders/1",
 };
 

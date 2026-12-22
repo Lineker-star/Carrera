@@ -6,7 +6,7 @@ import { idSchema } from "@/features/passport/schemas";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
 
-/** Declares a certificate earned on a partner platform. It is never presented as verified by Carrera. */
+/** Declares a certificate earned on a partner platform. It is never presented as verified by Carreraa. */
 export async function addExternalCertificate(
   input: unknown,
 ): Promise<ActionResult<null>> {

@@ -36,8 +36,8 @@ export async function sendReceiptEmail(orderId: string): Promise<boolean> {
     to: email,
     subject:
       locale === "fr"
-        ? `Votre reçu Carrera ${receipt.receiptNo}`
-        : `Your Carrera receipt ${receipt.receiptNo}`,
+        ? `Votre reçu Carreraa ${receipt.receiptNo}`
+        : `Your Carreraa receipt ${receipt.receiptNo}`,
     react: createElement(ReceiptEmail, {
       locale,
       receiptNo: receipt.receiptNo,

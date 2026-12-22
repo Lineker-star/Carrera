@@ -1,6 +1,6 @@
 # Mobile apps (Android and iOS)
 
-Carrera is one codebase. The installed app is the same web app, shipped three ways. All three open full screen, use the same login, notifications, offline pages and bottom navigation.
+Carreraa is one codebase. The installed app is the same web app, shipped three ways. All three open full screen, use the same login, notifications, offline pages and bottom navigation.
 
 | Channel                            | Needs                                                       | What the landing page does                                                                                                                           |
 | ---------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ Apple requires apps to be more than a bare website view. The shell in `mobile/io
 
 1. On a Mac: `cd mobile/ios && npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/ios @capacitor/push-notifications @capacitor/splash-screen`.
 2. Replace the domain in `capacitor.config.json`, then `npx cap add ios` and `npx cap open ios`.
-3. In Xcode: set the Team and bundle id `africa.carrera.app`, enable the Push Notifications and Associated Domains capabilities, add the app icon (use `public/icons/icon-512.png`).
+3. In Xcode: set the Team and bundle id `site.carreraa.app`, enable the Push Notifications and Associated Domains capabilities, add the app icon (use `public/icons/icon-512.png`).
 4. Archive and upload to App Store Connect, test with TestFlight, then submit. Set `NEXT_PUBLIC_APP_STORE_URL` after approval.
 5. Apple Pay is not involved; payments are mobile money in a web view. Courses are digital goods, so check Apple's rules on external purchases for the regions you launch in (see D-092).
 

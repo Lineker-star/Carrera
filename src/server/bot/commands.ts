@@ -31,8 +31,8 @@ export type BotLocale = "en" | "fr";
 
 export function helpText(locale: BotLocale): string {
   return locale === "fr"
-    ? "Carrera : envoyez EMPLOIS [mot-clé ou ville] pour voir les dernières offres, STOP pour couper les alertes, AIDE pour ce menu."
-    : "Carrera: send JOBS [keyword or city] to see the latest jobs, STOP to switch off alerts, HELP for this menu.";
+    ? "Carreraa : envoyez EMPLOIS [mot-clé ou ville] pour voir les dernières offres, STOP pour couper les alertes, AIDE pour ce menu."
+    : "Carreraa: send JOBS [keyword or city] to see the latest jobs, STOP to switch off alerts, HELP for this menu.";
 }
 
 export type BotJob = {
@@ -61,8 +61,8 @@ export function jobsText(
 export function stopText(locale: BotLocale, paused: boolean): string {
   if (!paused)
     return locale === "fr"
-      ? "Vous n'avez aucun compte Carrera lié à ce numéro."
-      : "No Carrera account is linked to this number.";
+      ? "Vous n'avez aucun compte Carreraa lié à ce numéro."
+      : "No Carreraa account is linked to this number.";
   return locale === "fr"
     ? "Alertes SMS/WhatsApp désactivées. Vous pouvez les réactiver dans Paramètres > Notifications."
     : "SMS/WhatsApp alerts switched off. You can turn them back on in Settings > Notifications.";

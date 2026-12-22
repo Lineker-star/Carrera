@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const loc = locale === "en" ? "en" : "fr";
   const r = await getResource(slug);
-  return { title: r?.title[loc] ?? "Carrera", robots: { index: false } };
+  return { title: r?.title[loc] ?? "Carreraa", robots: { index: false } };
 }
 
 export default async function ResourcePage({

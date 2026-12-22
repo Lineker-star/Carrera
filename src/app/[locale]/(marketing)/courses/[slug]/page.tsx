@@ -47,7 +47,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const c = await getCourseBySlug(slug);
   if (!c || c.status !== "published")
-    return { title: "Carrera", robots: { index: false } };
+    return { title: "Carreraa", robots: { index: false } };
   return {
     title: c.title,
     description: c.subtitle ?? c.description.slice(0, 155),
@@ -104,7 +104,7 @@ export default async function CoursePage({
     inLanguage: course.language,
     provider: {
       "@type": "Organization",
-      name: course.instructor_name ?? "Carrera",
+      name: course.instructor_name ?? "Carreraa",
     },
     educationalLevel: course.level,
     teaches: skills.map(
@@ -151,7 +151,7 @@ export default async function CoursePage({
             <p className="text-lg text-muted-foreground">{course.subtitle}</p>
           ) : null}
           <p className="text-sm text-muted-foreground">
-            {t("by", { name: course.instructor_name ?? "Carrera" })} ·{" "}
+            {t("by", { name: course.instructor_name ?? "Carreraa" })} ·{" "}
             {tc(`level.${course.level}` as "level.beginner")} ·{" "}
             {course.language.toUpperCase()}
             {course.rating_count > 0

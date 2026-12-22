@@ -26,7 +26,7 @@ export function ogCard({
       }}
     >
       <div style={{ fontSize: 40, fontWeight: 700, color: "#F9B233" }}>
-        Carrera
+        Carreraa
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div

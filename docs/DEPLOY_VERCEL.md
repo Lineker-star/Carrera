@@ -1,4 +1,4 @@
-# Deploying Carrera to Vercel
+# Deploying Carreraa to Vercel
 
 Team: `megajtechnologies-3208s-projects`. Database: the Supabase project `xupdmbhfxkrtlerwzsqb` (all 44 migrations applied).
 
@@ -12,7 +12,7 @@ Team: `megajtechnologies-3208s-projects`. Database: the Supabase project `xupdmb
 
 ## Option B — manual in the dashboard
 
-1. Vercel → Add New → Project → import `Lineker-star/Carrera` (framework Next.js, package manager pnpm, defaults for build).
+1. Vercel → Add New → Project → import `Lineker-star/Carreraa` (framework Next.js, package manager pnpm, defaults for build).
 2. Settings → Environment Variables (Production): copy everything from `.env.production.local`, set `NEXT_PUBLIC_SITE_URL` to the public https URL. Tick "Sensitive" on all non-`NEXT_PUBLIC_` values. Do NOT set `ALLOW_MOCK_PAYMENTS`.
 3. Deploy. Add the custom domain under Settings → Domains.
 
@@ -22,6 +22,11 @@ Supabase Auth has captcha enabled (`[auth.captcha]` in `supabase/config.toml`), 
 
 - Vercel env: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = the site key, redeploy.
 - Supabase dashboard → Authentication → Attack Protection → Enable CAPTCHA → Turnstile → paste the secret key.
+
+## Staff sign-in with two factors
+
+Link: `https://carreraa.site/en/staff/<ADMIN_ACCESS_TOKEN>` (`/fr/staff/...` for French). Step 1 password, step 2 a 6-digit code emailed to the staff address. Vercel env: `ADMIN_ACCESS_TOKEN` and `ADMIN_2FA` (`on` default, `off` = password only).
+**The emailed code needs custom SMTP**: Supabase cannot change email templates or send reliably with its built-in sender on the free plan. Until SMTP works set `ADMIN_2FA=off` in Vercel, then: verify `carreraa.site` in Resend, create an API key, uncomment `[auth.email.smtp]` and `[auth.email.template.magic_link]` in `supabase/config.toml`, run `supabase config push` with `RESEND_API_KEY` exported, and set `ADMIN_2FA=on`.
 
 ## Secret staff sign-in link
 

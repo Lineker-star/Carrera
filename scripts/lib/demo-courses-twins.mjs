@@ -366,7 +366,7 @@ export const TWINS = [
           {
             t: "Gestion de versions avec Git et publication de votre site",
             min: 12,
-            body: 'Git enregistre l\'historique de votre projet. Commandes essentielles : git init, git add ., git commit -m "message", git push. Faites des commits petits et pertinents, avec des messages clairs.\n\nCréez un compte GitHub gratuit, envoyez votre dépôt, puis activez GitHub Pages (ou un hébergeur statique gratuit similaire) pour publier votre site à une adresse publique que vous pourrez ajouter à votre CV et à votre portfolio Carrera.\n\nAvant de partager, vérifiez que les images sont compressées, que le texte est lisible sur un téléphone et que les liens fonctionnent.',
+            body: 'Git enregistre l\'historique de votre projet. Commandes essentielles : git init, git add ., git commit -m "message", git push. Faites des commits petits et pertinents, avec des messages clairs.\n\nCréez un compte GitHub gratuit, envoyez votre dépôt, puis activez GitHub Pages (ou un hébergeur statique gratuit similaire) pour publier votre site à une adresse publique que vous pourrez ajouter à votre CV et à votre portfolio Carreraa.\n\nAvant de partager, vérifiez que les images sont compressées, que le texte est lisible sur un téléphone et que les liens fonctionnent.',
           },
         ],
       },
@@ -436,7 +436,7 @@ export const TWINS = [
           {
             t: "Rédiger votre expérience et vos réalisations",
             min: 12,
-            body: "Décrivez ce que vous avez accompli, pas seulement vos responsabilités. Commencez chaque ligne par un verbe d'action et ajoutez des chiffres quand c'est possible.\n\nFaible : « Responsable des ventes. » Efficace : « Vente de 40 téléphones par mois dans une boutique d'Akwa, avec une hausse de 20 % du chiffre d'affaires mensuel. »\n\nPas d'expérience formelle ? Mentionnez stages, bénévolat, projets scolaires, missions freelance et formations. Ajoutez une section de compétences adaptée au poste et un lien vers votre passeport Carrera pour que les employeurs puissent vérifier vos qualifications.",
+            body: "Décrivez ce que vous avez accompli, pas seulement vos responsabilités. Commencez chaque ligne par un verbe d'action et ajoutez des chiffres quand c'est possible.\n\nFaible : « Responsable des ventes. » Efficace : « Vente de 40 téléphones par mois dans une boutique d'Akwa, avec une hausse de 20 % du chiffre d'affaires mensuel. »\n\nPas d'expérience formelle ? Mentionnez stages, bénévolat, projets scolaires, missions freelance et formations. Ajoutez une section de compétences adaptée au poste et un lien vers votre passeport Carreraa pour que les employeurs puissent vérifier vos qualifications.",
           },
         ],
       },

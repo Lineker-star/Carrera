@@ -5,13 +5,13 @@ const cases = [
     locale: "fr",
     h1: /Apprenez\. Prouvez\. Travaillez\. Grandissez\./,
     pillar: "Prouver",
-    faq: "Carrera est-il gratuit ?",
+    faq: "Carreraa est-il gratuit ?",
   },
   {
     locale: "en",
     h1: /Learn it\. Prove it\. Get the work\. Grow\./,
     pillar: "Prove",
-    faq: "Is Carrera free?",
+    faq: "Is Carreraa free?",
   },
 ] as const;
 
@@ -76,7 +76,7 @@ test("manifest is served with icons", async ({ request }) => {
   const res = await request.get("/manifest.webmanifest");
   expect(res.ok()).toBe(true);
   const json = await res.json();
-  expect(json.name).toBe("Carrera");
+  expect(json.name).toBe("Carreraa");
   expect(json.icons.length).toBeGreaterThanOrEqual(3);
 });
 
@@ -86,7 +86,7 @@ test("landing page offers Android and iPhone install with steps", async ({
   await page.goto("/en");
   const app = page.locator("#app");
   await expect(
-    app.getByRole("heading", { name: "Carrera in your pocket" }),
+    app.getByRole("heading", { name: "Carreraa in your pocket" }),
   ).toBeVisible();
   await app.getByRole("button", { name: "Download for iPhone" }).click();
   const dialog = page.getByRole("dialog");

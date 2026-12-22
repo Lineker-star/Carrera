@@ -203,7 +203,7 @@ function chatScript(prompt: Msg[]) {
         text: `I found: ${titles.map((t, i) => `[${t}](/j/${ids[i] ?? ""})`).join(", ")}.${fake}`,
       };
     return {
-      text: `I could not find any matching listings on Carrera right now. Try a broader search.${fake}`,
+      text: `I could not find any matching listings on Carreraa right now. Try a broader search.${fake}`,
     };
   }
   if (/\b(course|cours|formation|learn)\b/i.test(user))
@@ -231,8 +231,8 @@ function chatScript(prompt: Msg[]) {
   }
   return {
     text: /\b(bonjour|salut)\b/i.test(user)
-      ? "Bonjour ! Je suis l'assistant carrière de Carrera. Comment puis-je vous aider ?"
-      : "Hello! I am the Carrera career assistant. Ask me about jobs, courses, your CV or interviews.",
+      ? "Bonjour ! Je suis l'assistant carrière de Carreraa. Comment puis-je vous aider ?"
+      : "Hello! I am the Carreraa career assistant. Ask me about jobs, courses, your CV or interviews.",
   };
 }
 

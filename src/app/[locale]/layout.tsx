@@ -53,10 +53,14 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(publicSiteUrl()),
-    title: { default: t("title"), template: "%s · Carrera" },
+    title: { default: t("title"), template: "%s · Carreraa" },
     description: t("description"),
-    applicationName: "Carrera",
-    appleWebApp: { capable: true, title: "Carrera", statusBarStyle: "default" },
+    applicationName: "Carreraa",
+    appleWebApp: {
+      capable: true,
+      title: "Carreraa",
+      statusBarStyle: "default",
+    },
     formatDetection: { telephone: false },
     icons: { apple: "/icons/icon-192.png" },
   };

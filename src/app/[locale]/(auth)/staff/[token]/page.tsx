@@ -5,7 +5,7 @@ import { StaffSignInForm } from "@/features/auth/staff-sign-in-form";
 import { validStaffToken } from "@/server/auth/staff-token";
 
 export const metadata: Metadata = {
-  title: "Carrera",
+  title: "Carreraa",
   robots: { index: false, follow: false },
 };
 

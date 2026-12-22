@@ -3,7 +3,7 @@ import { createPublicClient } from "@/server/supabase/public";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Carrera job";
+export const alt = "Carreraa job";
 
 export default async function Image({
   params,
@@ -21,8 +21,8 @@ export default async function Image({
         .maybeSingle()
     : { data: null };
   return ogCard({
-    title: data?.title ?? "Carrera",
+    title: data?.title ?? "Carreraa",
     subtitle: data?.city,
-    tagline: "Carrera · Learn. Prove. Work. Grow.",
+    tagline: "Carreraa · Learn. Prove. Work. Grow.",
   });
 }

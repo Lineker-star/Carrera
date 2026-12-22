@@ -55,7 +55,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/j/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
   const data = await getPublicJob(id);
-  if (!data) return { title: "Carrera", robots: { index: false } };
+  if (!data) return { title: "Carreraa", robots: { index: false } };
   const live = data.job.status === "published";
   return {
     title: `${data.job.title} — ${data.org.name}`,
