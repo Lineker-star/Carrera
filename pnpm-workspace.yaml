@@ -3,3 +3,5 @@ allowBuilds:
   unrs-resolver: false
   "@parcel/watcher": false
   "@swc/core": false
+overrides:
+  "domutils@<4.0.3": ">=4.0.3"
