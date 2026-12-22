@@ -2957,5 +2957,14 @@
       "acadexxa": "ACADEXXA — courses and certificates",
       "onevillage": "One Village — jobs and services"
     }
+  },
+  "staff": {
+    "title": "Staff access",
+    "intro": "Restricted area for Carrera staff.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "error": "Sign-in failed. Check your details and try again.",
+    "tooMany": "Too many attempts. Wait a few minutes."
   }
 }

@@ -401,3 +401,7 @@ The root layout ships only header/footer/error strings; `(app)`, `(org)`, `(admi
 ## D-096 — Scheduled jobs run from GitHub Actions (Vercel Hobby)
 
 Vercel Hobby rejects crons more frequent than daily, so `vercel.json` has no crons and `.github/workflows/cron.yml` calls `/api/cron/{notifications,analytics}` every 5 minutes, `payments` and `embeddings` every 15 and `partners` daily, using the `SITE_URL` and `CRON_SECRET` repository secrets. GitHub schedules are best-effort (they can be delayed several minutes). On Vercel Pro, restore the crons in `vercel.json` and delete the workflow.
+
+## D-097 — Secret staff sign-in link (password, platform roles only)
+
+The app signs users in with phone OTP, email link or Google. For the platform owner a hidden password sign-in lives at `/[locale]/staff/<ADMIN_ACCESS_TOKEN>`: wrong token is a 404 (constant-time compare), the form needs a Turnstile token, attempts are throttled (5 per 15 min per IP+email), every failure shows the same message, and an account without a platform role is signed out immediately. The URL token is obscurity, not the control: the password, captcha and role check are. Prefer the email link for everyday use and rotate the password after sharing it anywhere.

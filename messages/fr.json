@@ -2957,5 +2957,14 @@
       "acadexxa": "ACADEXXA — cours et certificats",
       "onevillage": "One Village — emplois et services"
     }
+  },
+  "staff": {
+    "title": "Accès équipe",
+    "intro": "Espace réservé à l’équipe Carrera.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "error": "Connexion impossible. Vérifiez vos informations et réessayez.",
+    "tooMany": "Trop de tentatives. Patientez quelques minutes."
   }
 }

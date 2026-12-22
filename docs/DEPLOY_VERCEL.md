@@ -16,6 +16,17 @@ Team: `megajtechnologies-3208s-projects`. Database: the Supabase project `xupdmb
 2. Settings → Environment Variables (Production): copy everything from `.env.production.local`, set `NEXT_PUBLIC_SITE_URL` to the public https URL. Tick "Sensitive" on all non-`NEXT_PUBLIC_` values. Do NOT set `ALLOW_MOCK_PAYMENTS`.
 3. Deploy. Add the custom domain under Settings → Domains.
 
+## Turnstile bot protection (required before anyone can sign in)
+
+Supabase Auth has captcha enabled (`[auth.captcha]` in `supabase/config.toml`), so every sign-in request must carry a Cloudflare Turnstile token. Create a free Turnstile widget at https://dash.cloudflare.com (Turnstile → Add widget, add your site hostname), then:
+
+- Vercel env: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = the site key, redeploy.
+- Supabase dashboard → Authentication → Attack Protection → Enable CAPTCHA → Turnstile → paste the secret key.
+
+## Secret staff sign-in link
+
+Set the Vercel env var `ADMIN_ACCESS_TOKEN` (value in `.env.production.local`, 64 hex chars). The staff password sign-in page is `https://YOUR-ADDRESS/en/staff/<ADMIN_ACCESS_TOKEN>` (any other token gives a 404). Only accounts with a platform role can pass. Set or reset the admin password with `scripts/set-admin-password.mjs`. Change the password after the first login and never commit it.
+
 ## Post-deploy (required)
 
 1. **Supabase auth URLs** (otherwise sign-in links fail): Dashboard → Authentication → URL Configuration → Site URL = your https URL; Redirect URLs add `https://YOUR-DOMAIN/**`. (Or edit `site_url` and `additional_redirect_urls` in `supabase/config.toml` and run `supabase config push`.)

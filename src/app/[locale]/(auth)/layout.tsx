@@ -14,7 +14,9 @@ export default async function AuthLayout({
   setRequestLocale(locale);
   const t = await getTranslations("common");
   return (
-    <ClientMessages ns={["auth", "onboarding", "org", "academy.cohorts"]}>
+    <ClientMessages
+      ns={["auth", "onboarding", "org", "academy.cohorts", "staff"]}
+    >
       <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="relative flex min-h-dvh flex-col bg-surface bg-wash">
           <header className="relative flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">

@@ -31,6 +31,8 @@ const publicSchema = z.object({
 const serverSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
   ADMIN_EMAIL: z.email().optional(),
+  /** Secret path segment of the staff password sign-in link (min 32 chars). */
+  ADMIN_ACCESS_TOKEN: z.string().min(32).optional(),
   /** Ed25519 private key, base64 PKCS#8 DER. Signs credentials; never leaves the server. */
   CREDENTIAL_SIGNING_KEY: z.string().min(40).optional(),
   CREDENTIAL_KEY_ID: z.string().min(1).default("k1"),
