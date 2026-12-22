@@ -24,6 +24,8 @@ export async function sendEmail(input: {
   attachments?: EmailAttachment[];
   unsubscribeUrl?: string;
   idempotencyKey: string;
+  /** Overrides the default sender (EMAIL_FROM). */
+  from?: string;
 }): Promise<SendResult> {
   const env = serverEnv();
   if (!env.RESEND_API_KEY)
@@ -42,7 +44,7 @@ export async function sendEmail(input: {
         "Idempotency-Key": input.idempotencyKey,
       },
       body: JSON.stringify({
-        from: env.EMAIL_FROM,
+        from: input.from ?? env.EMAIL_FROM,
         to: [input.to],
         subject: input.subject,
         html,

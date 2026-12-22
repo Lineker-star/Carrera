@@ -2974,13 +2974,13 @@
     "captchaRetry": "The bot check failed. Wait for the check to complete and try again.",
     "captchaMissing": "Bot protection is not configured on this site yet (Turnstile site key missing).",
     "continue": "Continue",
-    "sendIntro": "Password accepted. We will email a 6-digit code to your staff address.",
-    "sendCode": "Email me a code",
     "codeIntro": "Enter the 6-digit code we emailed to the staff address.",
     "code": "Code",
     "verify": "Verify and sign in",
     "resend": "Send a new code",
     "expired": "Your session expired. Reload the page and start again.",
-    "sendFailed": "We could not send the code. Try again in a moment."
+    "sendFailed": "We could not send the code. Try again in a moment.",
+    "codeSent": "Code sent. Check the inbox of the staff email address (and spam).",
+    "emailNotConfigured": "Email delivery is not configured yet: add RESEND_API_KEY in Vercel."
   }
 }

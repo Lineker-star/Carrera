@@ -2974,13 +2974,13 @@
     "captchaRetry": "La vérification anti-robot a échoué. Attendez qu’elle se termine puis réessayez.",
     "captchaMissing": "La protection anti-robot n’est pas encore configurée sur ce site (clé Turnstile manquante).",
     "continue": "Continuer",
-    "sendIntro": "Mot de passe accepté. Nous allons envoyer un code à 6 chiffres à l’adresse de l’équipe.",
-    "sendCode": "M’envoyer un code",
     "codeIntro": "Saisissez le code à 6 chiffres envoyé à l’adresse de l’équipe.",
     "code": "Code",
     "verify": "Vérifier et se connecter",
     "resend": "Envoyer un nouveau code",
     "expired": "Votre session a expiré. Rechargez la page et recommencez.",
-    "sendFailed": "Impossible d’envoyer le code. Réessayez dans un instant."
+    "sendFailed": "Impossible d’envoyer le code. Réessayez dans un instant.",
+    "codeSent": "Code envoyé. Consultez la boîte de l’adresse e-mail de l’équipe (et les spams).",
+    "emailNotConfigured": "L’envoi d’e-mails n’est pas encore configuré : ajoutez RESEND_API_KEY dans Vercel."
   }
 }

@@ -97,6 +97,8 @@ const serverSchema = z.object({
   VAPID_SUBJECT: z.string().min(8).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   EMAIL_FROM: z.string().min(3).default("Carreraa <noreply@carreraa.site>"),
+  /** Sender for staff codes. Resend lets onboarding@resend.dev email only the Resend account owner (no domain needed). */
+  STAFF_EMAIL_FROM: z.string().min(3).optional(),
   /** PostHog project API key (server-side capture; no browser SDK, no cookies). */
   POSTHOG_KEY: z.string().min(8).optional(),
   POSTHOG_HOST: z.url().default("https://eu.i.posthog.com"),

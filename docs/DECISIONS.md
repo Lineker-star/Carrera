@@ -409,3 +409,7 @@ The app signs users in with phone OTP, email link or Google. For the platform ow
 ## D-098 — Rebrand to Carreraa (carreraa.site) and staff two-factor
 
 User-facing name is now Carreraa (UI, emails, PDFs, manifest, bot texts, Android/iOS identifiers `site.carreraa.app`); code identifiers, repo and database names are unchanged. Migration 0045 rewrites stored FAQ copy. Staff sign-in is two-step: password (no session created) then an emailed 6-digit code, tied together by an HMAC-signed 10-minute httpOnly cookie keyed with `ADMIN_ACCESS_TOKEN`. `ADMIN_2FA=off` falls back to password only for the period before custom SMTP exists.
+
+## D-099 — Staff second factor uses app-sent codes, not Supabase email
+
+Supabase cannot carry a code on the free plan (no template edits, built-in sender limited). The staff code is generated server-side, stored as a salted SHA-256 in `staff_login_codes` (service role only), emailed through Resend and consumed once. After both factors a one-time admin-generated magic-link token is exchanged by the server for the session. Limit: a password-only session can still be obtained by calling Supabase Auth directly; the app-level gate protects the staff UI path, so keep the password long and unique and consider Supabase TOTP MFA for DB-level enforcement.

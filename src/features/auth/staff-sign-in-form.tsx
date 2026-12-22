@@ -14,15 +14,16 @@ import {
 } from "@/server/actions/staff";
 import { captchaRequired, Turnstile } from "./turnstile";
 
-type Step = "password" | "send" | "code";
+type Step = "password" | "code";
 
-/** Staff sign-in with two factors: password, then a one-time code sent to the staff email. */
+/** Staff sign-in with two factors: password, then a one-time code emailed to the staff address. */
 export function StaffSignInForm({ token }: { token: string }) {
   const t = useTranslations("staff");
   const router = useRouter();
   const [pending, start] = useTransition();
   const [step, setStep] = useState<Step>("password");
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const [captcha, setCaptcha] = useState<string | undefined>();
   const [widgetKey, setWidgetKey] = useState(0);
   const needsCaptcha = captchaRequired();
@@ -39,13 +40,23 @@ export function StaffSignInForm({ token }: { token: string }) {
         ? t("expired")
         : code === "send_failed"
           ? t("sendFailed")
-          : code === "captcha_failed"
-            ? t(needsCaptcha ? "captchaRetry" : "captchaMissing")
-            : t("error");
+          : code === "email_not_configured"
+            ? t("emailNotConfigured")
+            : code === "captcha_failed"
+              ? t(needsCaptcha ? "captchaRetry" : "captchaMissing")
+              : t("error");
 
-  const blocked = pending || (needsCaptcha && step !== "code" && !captcha);
-  const widget =
-    step === "code" ? null : <Turnstile key={widgetKey} onToken={onToken} />;
+  async function sendCode() {
+    const res = await staffSendCode({ token });
+    if (res.ok) {
+      setInfo(t("codeSent"));
+      return true;
+    }
+    setError(message(res.error.code));
+    return false;
+  }
+
+  const blocked = pending || (needsCaptcha && step === "password" && !captcha);
 
   return (
     <form
@@ -54,6 +65,7 @@ export function StaffSignInForm({ token }: { token: string }) {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
         setError(null);
+        setInfo(null);
         start(async () => {
           if (step === "password") {
             const res = await staffSignIn({
@@ -63,19 +75,15 @@ export function StaffSignInForm({ token }: { token: string }) {
               captchaToken: captcha,
             });
             refreshCaptcha();
-            if (res.ok && res.data.step === "done") {
+            if (!res.ok) return void setError(message(res.error.code));
+            if (res.data.step === "done") {
               router.replace(res.data.next);
               router.refresh();
               return;
             }
-            if (res.ok) return void setStep("send");
-            return void setError(message(res.error.code));
-          }
-          if (step === "send") {
-            const res = await staffSendCode({ token, captchaToken: captcha });
-            refreshCaptcha();
-            if (res.ok) return void setStep("code");
-            return void setError(message(res.error.code));
+            setStep("code");
+            await sendCode();
+            return;
           }
           const res = await staffVerifyCode({
             token,
@@ -114,12 +122,9 @@ export function StaffSignInForm({ token }: { token: string }) {
               className="min-h-11"
             />
           </div>
+          <Turnstile key={widgetKey} onToken={onToken} />
         </>
-      ) : null}
-      {step === "send" ? (
-        <p className="text-sm text-muted-foreground">{t("sendIntro")}</p>
-      ) : null}
-      {step === "code" ? (
+      ) : (
         <div className="space-y-1">
           <p className="text-sm text-muted-foreground">{t("codeIntro")}</p>
           <Label htmlFor="staff-code">{t("code")}</Label>
@@ -131,11 +136,16 @@ export function StaffSignInForm({ token }: { token: string }) {
             pattern="[0-9]{6}"
             maxLength={6}
             required
+            autoFocus
             className="min-h-11 text-center text-lg tracking-[0.4em]"
           />
         </div>
+      )}
+      {info ? (
+        <p role="status" className="text-sm text-brand-text">
+          {info}
+        </p>
       ) : null}
-      {widget}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}
@@ -145,11 +155,7 @@ export function StaffSignInForm({ token }: { token: string }) {
         {pending ? (
           <Loader2 className="animate-spin" aria-hidden="true" />
         ) : null}
-        {step === "password"
-          ? t("continue")
-          : step === "send"
-            ? t("sendCode")
-            : t("verify")}
+        {step === "password" ? t("continue") : t("verify")}
       </Button>
       {step === "code" ? (
         <Button
@@ -159,7 +165,8 @@ export function StaffSignInForm({ token }: { token: string }) {
           disabled={pending}
           onClick={() => {
             setError(null);
-            setStep("send");
+            setInfo(null);
+            start(async () => void (await sendCode()));
           }}
         >
           {t("resend")}

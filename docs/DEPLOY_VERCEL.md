@@ -25,8 +25,9 @@ Supabase Auth has captcha enabled (`[auth.captcha]` in `supabase/config.toml`), 
 
 ## Staff sign-in with two factors
 
-Link: `https://carreraa.site/en/staff/<ADMIN_ACCESS_TOKEN>` (`/fr/staff/...` for French). Step 1 password, step 2 a 6-digit code emailed to the staff address. Vercel env: `ADMIN_ACCESS_TOKEN` and `ADMIN_2FA` (`on` default, `off` = password only).
-**The emailed code needs custom SMTP**: Supabase cannot change email templates or send reliably with its built-in sender on the free plan. Until SMTP works set `ADMIN_2FA=off` in Vercel, then: verify `carreraa.site` in Resend, create an API key, uncomment `[auth.email.smtp]` and `[auth.email.template.magic_link]` in `supabase/config.toml`, run `supabase config push` with `RESEND_API_KEY` exported, and set `ADMIN_2FA=on`.
+Link: `https://carreraa.site/en/staff/<ADMIN_ACCESS_TOKEN>` (`/fr/staff/...` for French). Step 1 password, step 2 a 6-digit code emailed to the staff address by the app itself (stored hashed in `staff_login_codes`, valid 10 minutes, 5 tries). It does not depend on Supabase email templates.
+Vercel env: `ADMIN_ACCESS_TOKEN`, `ADMIN_2FA` (`on` default, `off` = password only), `RESEND_API_KEY`, `STAFF_EMAIL_FROM`.
+Quick Resend setup without a domain: sign up at https://resend.com **with the staff email**, create an API key, set `RESEND_API_KEY` and `STAFF_EMAIL_FROM=Carreraa <onboarding@resend.dev>` (Resend only delivers `onboarding@resend.dev` mail to the account owner, which is exactly this use). For emails to other users, verify `carreraa.site` in Resend and set `EMAIL_FROM`.
 
 ## Secret staff sign-in link
 

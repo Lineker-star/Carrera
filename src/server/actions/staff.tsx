@@ -11,6 +11,13 @@ import {
   passwordVerifiedEmail,
 } from "../auth/staff-session";
 import { validStaffToken } from "../auth/staff-token";
+import {
+  consumeStaffCode,
+  issueStaffCode,
+  mintSessionTokenHash,
+} from "../admin/staff-codes";
+import { emailConfigured, sendEmail } from "../email/send";
+import { StaffCodeEmail } from "../email/staff-code";
 import { serverEnv } from "../env";
 import { createClient } from "../supabase/server";
 
@@ -98,24 +105,28 @@ export async function staffSignIn(
 export async function staffSendCode(
   input: unknown,
 ): Promise<ActionResult<{ sent: true }>> {
-  const parsed = z
-    .object({ token: tokenField, captchaToken: captchaField })
-    .safeParse(input);
+  const parsed = z.object({ token: tokenField }).safeParse(input);
   if (!parsed.success || !validStaffToken(parsed.data.token)) return generic();
   const email = await passwordVerifiedEmail();
   if (!email) return fail("session_expired", "Start again");
-  if (!allowed(`send|${email}`, 3, 10 * 60_000))
+  if (!emailConfigured())
+    return fail("email_not_configured", "Email delivery is not configured");
+  if (!allowed(`send|${email}`, 4, 10 * 60_000))
     return fail("rate_limited", "Too many codes requested");
-  const { error } = await plainClient().auth.signInWithOtp({
-    email,
-    options: {
-      shouldCreateUser: false,
-      captchaToken: parsed.data.captchaToken,
-    },
+  let code: string;
+  try {
+    code = await issueStaffCode(email);
+  } catch {
+    return fail("send_failed", "Could not create the code");
+  }
+  const sent = await sendEmail({
+    to: email,
+    subject: `Carreraa: ${code} — code de connexion / sign-in code`,
+    react: <StaffCodeEmail code={code} />,
+    idempotencyKey: `staff-code-${email}-${Date.now()}`,
+    from: serverEnv().STAFF_EMAIL_FROM,
   });
-  if (error?.code === "captcha_failed")
-    return fail("captcha_failed", "Captcha check failed");
-  if (error) return fail("send_failed", "Could not send the code");
+  if (!sent.ok) return fail("send_failed", "Could not send the code");
   return ok({ sent: true });
 }
 
@@ -135,14 +146,16 @@ export async function staffVerifyCode(
   if (!parsed.success || !validStaffToken(parsed.data.token)) return generic();
   const email = await passwordVerifiedEmail();
   if (!email) return fail("session_expired", "Start again");
-  if (!allowed(`verify|${email}`, 6, 10 * 60_000))
+  if (!allowed(`verify|${email}`, 8, 10 * 60_000))
     return fail("rate_limited", "Too many attempts");
+  if (!(await consumeStaffCode(email, parsed.data.code))) return generic();
 
+  const tokenHash = await mintSessionTokenHash(email);
+  if (!tokenHash) return generic();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.verifyOtp({
-    email,
-    token: parsed.data.code,
-    type: "email",
+    type: "magiclink",
+    token_hash: tokenHash,
   });
   if (error || !data.user) return generic();
   const { data: roles } = await supabase
