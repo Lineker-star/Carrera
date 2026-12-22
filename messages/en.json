@@ -2965,6 +2965,8 @@
     "password": "Password",
     "submit": "Sign in",
     "error": "Sign-in failed. Check your details and try again.",
-    "tooMany": "Too many attempts. Wait a few minutes."
+    "tooMany": "Too many attempts. Wait a few minutes.",
+    "captchaRetry": "The bot check failed. Wait for the check to complete and try again.",
+    "captchaMissing": "Bot protection is not configured on this site yet (Turnstile site key missing)."
   }
 }

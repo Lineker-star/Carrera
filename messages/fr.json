@@ -2965,6 +2965,8 @@
     "password": "Mot de passe",
     "submit": "Se connecter",
     "error": "Connexion impossible. Vérifiez vos informations et réessayez.",
-    "tooMany": "Trop de tentatives. Patientez quelques minutes."
+    "tooMany": "Trop de tentatives. Patientez quelques minutes.",
+    "captchaRetry": "La vérification anti-robot a échoué. Attendez qu’elle se termine puis réessayez.",
+    "captchaMissing": "La protection anti-robot n’est pas encore configurée sur ce site (clé Turnstile manquante)."
   }
 }

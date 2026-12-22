@@ -42,7 +42,11 @@ export function StaffSignInForm({ token }: { token: string }) {
           setCaptcha(undefined);
           setWidgetKey((k) => k + 1);
           setError(
-            res.error.code === "rate_limited" ? t("tooMany") : t("error"),
+            res.error.code === "rate_limited"
+              ? t("tooMany")
+              : res.error.code === "captcha_failed"
+                ? t(needsCaptcha ? "captchaRetry" : "captchaMissing")
+                : t("error"),
           );
         });
       }}

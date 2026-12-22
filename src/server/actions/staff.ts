@@ -48,6 +48,8 @@ export async function staffSignIn(
     password: parsed.data.password,
     options: { captchaToken: parsed.data.captchaToken },
   });
+  if (error?.code === "captcha_failed")
+    return fail("captcha_failed", "Captcha check failed");
   if (error || !data.user) return generic;
 
   const { data: roles } = await supabase
