@@ -26,3 +26,11 @@ test("public open jobs board renders without signing in", async ({ page }) => {
   expect(res?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open jobs");
 });
+
+test("verified employers directory renders", async ({ page }) => {
+  const res = await page.goto("/en/companies");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Verified employers",
+  );
+});

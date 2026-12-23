@@ -28,6 +28,7 @@ export async function MarketingFooter() {
             {(
               [
                 ["openings", "/openings"],
+                ["companies", "/companies"],
                 ["how", "/#how"],
                 ["employers", "/#employers"],
                 ["institutions", "/#institutions"],

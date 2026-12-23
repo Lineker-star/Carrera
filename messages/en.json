@@ -21,7 +21,8 @@
     "theme": "Switch theme",
     "signIn": "Sign in",
     "getApp": "Get the app",
-    "openings": "Open jobs"
+    "openings": "Open jobs",
+    "companies": "Employers"
   },
   "shell": {
     "home": "Home",
@@ -3010,5 +3011,14 @@
     "next": "Next",
     "cta": "Get matched to jobs by your skills and apply in one tap.",
     "ctaLink": "Sign in or create an account"
+  },
+  "companies": {
+    "title": "Verified employers",
+    "subtitle": "Companies hiring on Carreraa that we have checked.",
+    "search": "Search employers",
+    "placeholder": "Company name",
+    "searchCta": "Search",
+    "empty": "No employers found",
+    "emptyHint": "Try a different name."
   }
 }

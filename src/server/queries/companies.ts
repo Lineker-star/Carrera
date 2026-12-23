@@ -38,3 +38,17 @@ export async function searchPublicJobs(q: string | undefined, page: number) {
   const rows = data ?? [];
   return { rows, total: Number(rows[0]?.total ?? 0), pageSize: OPENINGS_PAGE };
 }
+
+/** Public directory of verified employers, optionally filtered by name. */
+export async function listPublicCompanies(q?: string) {
+  const db = createPublicClient();
+  let query = db
+    .from("organizations")
+    .select("name, slug, city, industry, size_range")
+    .eq("verification", "verified")
+    .order("name")
+    .limit(100);
+  if (q) query = query.ilike("name", `%${q.replace(/[%_,()]/g, " ")}%`);
+  const { data } = await query;
+  return data ?? [];
+}

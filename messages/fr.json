@@ -21,7 +21,8 @@
     "theme": "Changer de thème",
     "signIn": "Se connecter",
     "getApp": "Obtenir l'app",
-    "openings": "Offres d'emploi"
+    "openings": "Offres d'emploi",
+    "companies": "Employeurs"
   },
   "shell": {
     "home": "Accueil",
@@ -3010,5 +3011,14 @@
     "next": "Suivant",
     "cta": "Soyez jumelé aux offres selon vos compétences et postulez en un geste.",
     "ctaLink": "Connectez-vous ou créez un compte"
+  },
+  "companies": {
+    "title": "Employeurs vérifiés",
+    "subtitle": "Les entreprises vérifiées qui recrutent sur Carreraa.",
+    "search": "Rechercher des employeurs",
+    "placeholder": "Nom de l'entreprise",
+    "searchCta": "Rechercher",
+    "empty": "Aucun employeur trouvé",
+    "emptyHint": "Essayez un autre nom."
   }
 }
