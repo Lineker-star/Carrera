@@ -32,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   try {
     const db = createPublicClient();
-    const [courses, jobs] = await Promise.all([
+    const [courses, jobs, orgs] = await Promise.all([
       db
         .from("courses")
         .select("slug, updated_at")
@@ -43,11 +43,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .select("id, published_at")
         .eq("status", "published")
         .limit(5000),
+      db
+        .from("organizations")
+        .select("slug, updated_at")
+        .eq("verification", "verified")
+        .limit(2000),
     ]);
     for (const c of courses.data ?? [])
       out.push(entry(`/courses/${c.slug}`, c.updated_at, 0.7));
     for (const j of jobs.data ?? [])
       out.push(entry(`/j/${j.id}`, j.published_at, 0.6));
+    for (const o of orgs.data ?? [])
+      out.push(entry(`/company/${o.slug}`, o.updated_at, 0.5));
   } catch {
     // the static entries are still valid if the database is unreachable
   }

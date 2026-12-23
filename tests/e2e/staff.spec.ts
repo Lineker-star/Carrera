@@ -15,3 +15,8 @@ test("hero offers Android and iPhone install buttons", async ({ page }) => {
     hero.getByRole("button", { name: "Download for iPhone" }),
   ).toBeVisible();
 });
+
+test("unknown company page is a 404", async ({ page }) => {
+  const res = await page.goto("/en/company/does-not-exist-xyz");
+  expect(res?.status()).toBe(404);
+});

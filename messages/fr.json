@@ -2982,5 +2982,13 @@
     "sendFailed": "Impossible d’envoyer le code. Réessayez dans un instant.",
     "codeSent": "Code envoyé. Consultez la boîte de l’adresse e-mail de l’équipe (et les spams).",
     "emailNotConfigured": "L’envoi d’e-mails n’est pas encore configuré : ajoutez RESEND_API_KEY dans Vercel."
+  },
+  "company": {
+    "verified": "Employeur vérifié",
+    "size": "{range} employés",
+    "website": "Site web",
+    "openRoles": "{count, plural, =0 {Offres ouvertes} one {# offre ouverte} other {# offres ouvertes}}",
+    "noRoles": "Aucune offre ouverte pour le moment.",
+    "browseJobs": "Voir toutes les offres"
   }
 }

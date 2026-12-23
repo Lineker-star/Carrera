@@ -181,7 +181,17 @@ export default async function PublicJobPage({
         <header className="space-y-2">
           <h1 className="text-3xl font-bold">{job.title}</h1>
           <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
-            <span className="font-medium text-foreground">{org.name}</span>
+            <Link
+              href={
+                {
+                  pathname: "/company/[slug]",
+                  params: { slug: org.slug },
+                } as never
+              }
+              className="font-medium text-foreground hover:underline"
+            >
+              {org.name}
+            </Link>
             {org.verified ? (
               <span className="inline-flex items-center gap-1 text-sm text-brand-text">
                 <BadgeCheck className="size-4" aria-hidden="true" />
