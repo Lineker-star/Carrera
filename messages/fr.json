@@ -20,7 +20,8 @@
     "betaLanguage": "Traduction bêta",
     "theme": "Changer de thème",
     "signIn": "Se connecter",
-    "getApp": "Obtenir l'app"
+    "getApp": "Obtenir l'app",
+    "openings": "Offres d'emploi"
   },
   "shell": {
     "home": "Accueil",
@@ -2995,5 +2996,19 @@
     "openRoles": "{count, plural, =0 {Offres ouvertes} one {# offre ouverte} other {# offres ouvertes}}",
     "noRoles": "Aucune offre ouverte pour le moment.",
     "browseJobs": "Voir toutes les offres"
+  },
+  "openings": {
+    "title": "Offres d'emploi",
+    "subtitle": "Des employeurs vérifiés recrutent maintenant. Créez un compte gratuit pour postuler.",
+    "search": "Rechercher des offres",
+    "placeholder": "Intitulé, compétence ou entreprise",
+    "searchCta": "Rechercher",
+    "empty": "Aucune offre ne correspond à votre recherche",
+    "emptyHint": "Essayez un autre mot-clé.",
+    "pages": "Pagination",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "cta": "Soyez jumelé aux offres selon vos compétences et postulez en un geste.",
+    "ctaLink": "Connectez-vous ou créez un compte"
   }
 }

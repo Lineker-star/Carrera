@@ -20,7 +20,8 @@
     "betaLanguage": "Beta translation",
     "theme": "Switch theme",
     "signIn": "Sign in",
-    "getApp": "Get the app"
+    "getApp": "Get the app",
+    "openings": "Open jobs"
   },
   "shell": {
     "home": "Home",
@@ -2995,5 +2996,19 @@
     "openRoles": "{count, plural, =0 {Open roles} one {# open role} other {# open roles}}",
     "noRoles": "No open roles right now.",
     "browseJobs": "Browse all jobs"
+  },
+  "openings": {
+    "title": "Open jobs",
+    "subtitle": "Verified employers hiring now. Create a free account to apply.",
+    "search": "Search jobs",
+    "placeholder": "Job title, skill or company",
+    "searchCta": "Search",
+    "empty": "No open jobs match your search",
+    "emptyHint": "Try a different keyword.",
+    "pages": "Pagination",
+    "prev": "Previous",
+    "next": "Next",
+    "cta": "Get matched to jobs by your skills and apply in one tap.",
+    "ctaLink": "Sign in or create an account"
   }
 }

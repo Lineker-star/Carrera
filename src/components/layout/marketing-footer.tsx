@@ -27,6 +27,7 @@ export async function MarketingFooter() {
           <ul className="space-y-2 text-sm">
             {(
               [
+                ["openings", "/openings"],
                 ["how", "/#how"],
                 ["employers", "/#employers"],
                 ["institutions", "/#institutions"],

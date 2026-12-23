@@ -20,3 +20,9 @@ test("unknown company page is a 404", async ({ page }) => {
   const res = await page.goto("/en/company/does-not-exist-xyz");
   expect(res?.status()).toBe(404);
 });
+
+test("public open jobs board renders without signing in", async ({ page }) => {
+  const res = await page.goto("/en/openings");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open jobs");
+});

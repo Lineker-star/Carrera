@@ -21,3 +21,20 @@ export async function getPublicCompany(slug: string) {
     .limit(50);
   return { org, jobs: jobs ?? [] };
 }
+
+const OPENINGS_PAGE = 12;
+
+/** Public job board: anonymous search over published jobs (RLS + search_jobs as anon). */
+export async function searchPublicJobs(q: string | undefined, page: number) {
+  const db = createPublicClient();
+  const { data, error } = await db.rpc("search_jobs", {
+    p_query: q ?? "",
+    p_filters: {} as never,
+    p_sort: q ? "relevance" : "new",
+    p_limit: OPENINGS_PAGE,
+    p_offset: (page - 1) * OPENINGS_PAGE,
+  });
+  if (error) throw new Error(`search_jobs failed: ${error.message}`);
+  const rows = data ?? [];
+  return { rows, total: Number(rows[0]?.total ?? 0), pageSize: OPENINGS_PAGE };
+}
