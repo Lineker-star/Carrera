@@ -51,6 +51,12 @@ export default async function CompanyPage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <Link
+        href="/companies"
+        className="text-sm text-muted-foreground hover:underline"
+      >
+        ← {t("allEmployers")}
+      </Link>
       <header className="space-y-2">
         <h1 className="text-3xl font-bold">{org.name}</h1>
         <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">

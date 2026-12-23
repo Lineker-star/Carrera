@@ -2996,7 +2996,8 @@
     "website": "Website",
     "openRoles": "{count, plural, =0 {Open roles} one {# open role} other {# open roles}}",
     "noRoles": "No open roles right now.",
-    "browseJobs": "Browse all jobs"
+    "browseJobs": "Browse all jobs",
+    "allEmployers": "All employers"
   },
   "openings": {
     "title": "Open jobs",

@@ -2996,7 +2996,8 @@
     "website": "Site web",
     "openRoles": "{count, plural, =0 {Offres ouvertes} one {# offre ouverte} other {# offres ouvertes}}",
     "noRoles": "Aucune offre ouverte pour le moment.",
-    "browseJobs": "Voir toutes les offres"
+    "browseJobs": "Voir toutes les offres",
+    "allEmployers": "Tous les employeurs"
   },
   "openings": {
     "title": "Offres d'emploi",
