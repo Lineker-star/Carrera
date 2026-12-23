@@ -52,3 +52,51 @@ export async function listPublicCompanies(q?: string) {
   const { data } = await query;
   return data ?? [];
 }
+
+export type SalaryRow = {
+  type: string;
+  count: number;
+  median: number;
+  min: number;
+  max: number;
+};
+
+const MIN_SAMPLES = 3;
+
+/** Monthly salary ranges per job type from published jobs that show their pay (XAF only). */
+export async function getSalaryInsights(): Promise<SalaryRow[]> {
+  const db = createPublicClient();
+  const { data } = await db
+    .from("jobs")
+    .select("type, salary_min_minor, salary_max_minor, salary_period")
+    .eq("status", "published")
+    .eq("salary_visible", true)
+    .eq("currency", "XAF")
+    .limit(2000);
+  const byType = new Map<string, number[]>();
+  for (const j of data ?? []) {
+    const lo = j.salary_min_minor ?? j.salary_max_minor;
+    const hi = j.salary_max_minor ?? j.salary_min_minor;
+    if (lo == null || hi == null) continue;
+    const factor =
+      j.salary_period === "month" ? 1 : j.salary_period === "year" ? 1 / 12 : 0;
+    if (!factor) continue;
+    const mid = ((lo + hi) / 2) * factor;
+    byType.set(j.type, [...(byType.get(j.type) ?? []), mid]);
+  }
+  const rows: SalaryRow[] = [];
+  for (const [type, vals] of byType) {
+    if (vals.length < MIN_SAMPLES) continue;
+    vals.sort((a, b) => a - b);
+    const m = vals.length >> 1;
+    const median = vals.length % 2 ? vals[m]! : (vals[m - 1]! + vals[m]!) / 2;
+    rows.push({
+      type,
+      count: vals.length,
+      median: Math.round(median),
+      min: Math.round(vals[0]!),
+      max: Math.round(vals[vals.length - 1]!),
+    });
+  }
+  return rows.sort((a, b) => b.count - a.count);
+}

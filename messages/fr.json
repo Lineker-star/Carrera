@@ -22,7 +22,8 @@
     "signIn": "Se connecter",
     "getApp": "Obtenir l'app",
     "openings": "Offres d'emploi",
-    "companies": "Employeurs"
+    "companies": "Employeurs",
+    "salaries": "Salaires"
   },
   "shell": {
     "home": "Accueil",
@@ -3021,5 +3022,16 @@
     "searchCta": "Rechercher",
     "empty": "Aucun employeur trouvé",
     "emptyHint": "Essayez un autre nom."
+  },
+  "salaries": {
+    "title": "Salaires",
+    "subtitle": "Fourchettes de salaire mensuel issues des offres publiées sur Carreraa, par type de contrat.",
+    "type": "Type de contrat",
+    "median": "Typique (médiane)",
+    "range": "Fourchette",
+    "samples": "Offres",
+    "empty": "Pas encore assez de données",
+    "emptyHint": "Nous n'affichons une fourchette que lorsqu'au moins trois offres publient leur salaire.",
+    "note": "Basé sur les offres publiées qui affichent un salaire, en XAF par mois. Les salaires annuels sont convertis en mensuel. À titre indicatif."
   }
 }

@@ -22,7 +22,8 @@
     "signIn": "Sign in",
     "getApp": "Get the app",
     "openings": "Open jobs",
-    "companies": "Employers"
+    "companies": "Employers",
+    "salaries": "Salaries"
   },
   "shell": {
     "home": "Home",
@@ -3021,5 +3022,16 @@
     "searchCta": "Search",
     "empty": "No employers found",
     "emptyHint": "Try a different name."
+  },
+  "salaries": {
+    "title": "Salary insights",
+    "subtitle": "Monthly pay ranges from jobs posted on Carreraa, by contract type.",
+    "type": "Contract type",
+    "median": "Typical (median)",
+    "range": "Range",
+    "samples": "Jobs",
+    "empty": "Not enough data yet",
+    "emptyHint": "We only show a range once at least three jobs publish their pay.",
+    "note": "Based on published jobs that display a salary, in XAF per month. Yearly pay is converted to monthly. Indicative only."
   }
 }

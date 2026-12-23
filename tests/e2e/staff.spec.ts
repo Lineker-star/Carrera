@@ -34,3 +34,11 @@ test("verified employers directory renders", async ({ page }) => {
     "Verified employers",
   );
 });
+
+test("salary insights page renders", async ({ page }) => {
+  const res = await page.goto("/en/salaries");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Salary insights",
+  );
+});
