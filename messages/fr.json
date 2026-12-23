@@ -2006,6 +2006,11 @@
       "passport": "Mon passeport",
       "jobs": "Trouver un emploi",
       "plus": "Carreraa Plus"
+    },
+    "invite": {
+      "title": "Invitez un ami",
+      "body": "Vous connaissez quelqu'un qui construit sa carrière ? Partagez Carreraa avec lui.",
+      "text": "Rejoins-moi sur Carreraa — apprends, prouve tes compétences, décroche un emploi."
     }
   },
   "messages": {

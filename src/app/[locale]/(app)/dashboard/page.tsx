@@ -7,6 +7,8 @@ import {
 import { Photo } from "@/components/brand/photo";
 import { ProgressRing } from "@/components/brand/progress-ring";
 import { buttonVariants } from "@/components/ui/button";
+import { ShareButtons } from "@/features/passport/share-buttons";
+import { publicEnv } from "@/lib/env";
 import { JobCard } from "@/features/jobs/job-card";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -198,6 +200,20 @@ export default async function DashboardPage({
             ))}
           </ul>
         )}
+      </section>
+
+      <section
+        aria-labelledby="invite-h"
+        className="space-y-3 rounded-2xl border bg-card p-5"
+      >
+        <h2 id="invite-h" className="text-lg font-semibold">
+          {t("invite.title")}
+        </h2>
+        <p className="text-sm text-muted-foreground">{t("invite.body")}</p>
+        <ShareButtons
+          url={`${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}`}
+          text={t("invite.text")}
+        />
       </section>
 
       <section aria-labelledby="quick-h" className="space-y-3">
