@@ -1,5 +1,12 @@
 # Progress
 
+## Public discovery, ACADEXXA prep and network suggestions — 2026-12-24
+
+- Public pages: /openings, /companies, /company/[slug], /salaries; invite card on the dashboard; footer and sitemap entries.
+- ACADEXXA: job pages suggest matching free courses. Fixed a 500 on /j/[id] caused by a bad company link.
+- Network: People you may know (migration 0047, pgTAP people_you_may_know.test.sql passed on the linked project).
+- Verified: typecheck, lint, i18n, 96 unit tests, build; CI green on each push.
+
 ## Rebrand, staff 2FA and native feel — 2026-12-22
 
 - Rebrand to Carreraa (carreraa.site), migration 0045, Supabase site URL and redirects updated.

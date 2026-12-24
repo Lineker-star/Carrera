@@ -157,6 +157,14 @@ export async function searchPeople(q: string): Promise<PersonResult[]> {
   return (await rpc<PersonResult[]>("search_people", { p_q: q || null })) ?? [];
 }
 
+export type Suggestion = Person & { mutual: number; shared_skills: number };
+
+export async function getPeopleYouMayKnow(limit = 8): Promise<Suggestion[]> {
+  return (
+    (await rpc<Suggestion[]>("people_you_may_know", { p_limit: limit })) ?? []
+  );
+}
+
 export async function getMyNetwork(): Promise<MyNetwork> {
   return (
     (await rpc<MyNetwork>("my_network")) ?? {

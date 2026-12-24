@@ -2388,7 +2388,10 @@
       "message": "Message",
       "remove": "Supprimer",
       "follow": "Suivre",
-      "unfollow": "Ne plus suivre"
+      "unfollow": "Ne plus suivre",
+      "suggested": "Personnes que vous connaissez peut-être",
+      "mutual": "{count, plural, one {# relation en commun} other {# relations en commun}}",
+      "sharedSkills": "{count, plural, one {# compétence en commun} other {# compétences en commun}}"
     },
     "report": {
       "open": "Signaler",

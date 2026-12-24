@@ -9,6 +9,7 @@ import { PersonName } from "@/features/network/post-parts";
 import { requireOnboardedUser } from "@/server/auth/guards";
 import {
   getMyNetwork,
+  getPeopleYouMayKnow,
   searchPeople,
   type Person,
 } from "@/server/queries/network";
@@ -52,10 +53,11 @@ export default async function PeoplePage({
   await requireOnboardedUser("/network/people");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
-  const [t, mine, results] = await Promise.all([
+  const [t, mine, results, suggestions] = await Promise.all([
     getTranslations("network.people"),
     getMyNetwork(),
     q ? searchPeople(q) : Promise.resolve([]),
+    q ? Promise.resolve([]) : getPeopleYouMayKnow(8),
   ]);
   const connected = new Set(mine.connections.map((c) => c.id));
   const sent = new Set(mine.outgoing.map((c) => c.id));
@@ -106,6 +108,25 @@ export default async function PeoplePage({
               ))}
             </ul>
           )}
+        </section>
+      ) : null}
+      {suggestions.length > 0 ? (
+        <section aria-labelledby="pymk-h" className="space-y-2">
+          <h2 id="pymk-h" className="text-lg font-semibold">
+            {t("suggested")}
+          </h2>
+          <ul className="divide-y rounded-xl border bg-card">
+            {suggestions.map((p) => (
+              <PersonRow key={p.id} person={p}>
+                <span className="text-xs text-muted-foreground">
+                  {p.mutual > 0
+                    ? t("mutual", { count: p.mutual })
+                    : t("sharedSkills", { count: p.shared_skills })}
+                </span>
+                <PersonActions userId={p.id} relation="none" />
+              </PersonRow>
+            ))}
+          </ul>
         </section>
       ) : null}
       {mine.incoming.length > 0 ? (

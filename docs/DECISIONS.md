@@ -413,3 +413,7 @@ User-facing name is now Carreraa (UI, emails, PDFs, manifest, bot texts, Android
 ## D-099 — Staff second factor uses app-sent codes, not Supabase email
 
 Supabase cannot carry a code on the free plan (no template edits, built-in sender limited). The staff code is generated server-side, stored as a salted SHA-256 in `staff_login_codes` (service role only), emailed through Resend and consumed once. After both factors a one-time admin-generated magic-link token is exchanged by the server for the session. Limit: a password-only session can still be obtained by calling Supabase Auth directly; the app-level gate protects the staff UI path, so keep the password long and unique and consider Supabase TOTP MFA for DB-level enforcement.
+
+## D-100 — Public discovery pages and LinkedIn-style network suggestions
+
+Added read-only public pages that use existing RLS (no new table): `/openings` (anonymous `search_jobs`), `/companies` and `/company/[slug]` (verified organizations only), `/salaries` (median/range per contract type from published jobs that show pay, XAF, at least three samples per type). Job pages suggest ACADEXXA courses matching the job's skills (link-out). Migration 0047 adds `people_you_may_know()`: suggestions from mutual connections and shared skills, public active profiles only, excluding blocked, connected and pending people. A profile-view counter ("who viewed you") was deliberately not added: it needs a privacy design (visibility, retention) first.

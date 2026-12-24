@@ -4779,6 +4779,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      people_you_may_know: { Args: { p_limit?: number }; Returns: Json }
       person_json: { Args: { u: string }; Returns: Json }
       portfolio_paths_ok: {
         Args: { p_paths: string[]; p_user: string }
