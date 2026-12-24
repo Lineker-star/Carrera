@@ -69,9 +69,7 @@ export default async function OpeningsPage({
       ) : (
         <ul className="space-y-3">
           {rows.map((j) => (
-            <li key={j.id}>
-              <JobCard job={j} />
-            </li>
+            <JobCard key={j.id} job={j} />
           ))}
         </ul>
       )}

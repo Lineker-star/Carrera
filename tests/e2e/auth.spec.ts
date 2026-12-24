@@ -30,6 +30,7 @@ test.describe("route guards", () => {
 
   test("invalid phone shows a validation error", async ({ page }) => {
     await page.goto("/en/sign-in");
+    await page.getByRole("tab", { name: "Phone" }).click();
     await page.getByLabel("Phone number").fill("12");
     const send = page.getByRole("button", { name: "Send me a code" });
     await expect(send).toBeEnabled({ timeout: 30_000 });
@@ -46,6 +47,7 @@ test("phone OTP sign-in, settings edit, language switch and sign-out", async ({
   test.slow();
   await ensureUser(TEST_PHONE, { onboarded: true });
   await page.goto("/en/sign-in");
+  await page.getByRole("tab", { name: "Phone" }).click();
   await page.getByLabel("Phone number").fill(TEST_PHONE);
   const send = page.getByRole("button", { name: "Send me a code" });
   await expect(send).toBeEnabled({ timeout: 30_000 }); // waits for Turnstile token
@@ -87,4 +89,12 @@ test("phone OTP sign-in, settings edit, language switch and sign-out", async ({
   await expect(page).toHaveURL(/\/fr$/);
   await page.goto("/fr/settings");
   await expect(page).toHaveURL(/\/fr\/sign-in/);
+});
+
+test("sign-in defaults to the email code form", async ({ page }) => {
+  await page.goto("/en/sign-in");
+  await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Email me a code" }),
+  ).toBeVisible();
 });

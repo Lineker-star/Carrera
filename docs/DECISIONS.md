@@ -425,3 +425,7 @@ Migration 0048 adds `recommendations` (author, recipient, relationship, 30–120
 ## D-102 — Post reactions extend post_likes
 
 Migration 0049 adds a `reaction` column (like, celebrate, insightful, support) to `post_likes` instead of a new table, so existing likes stay valid. `react_post()` sets, switches or removes (same reaction again) the caller's reaction; `post_reactions()` returns per-post counts and the caller's own reaction. Feed and post queries merge these in; `get_feed`/`get_post` are unchanged.
+
+## D-103 — Email one-time code is the default sign-in for everyone
+
+Sign-in and sign-up are one flow: enter an email, receive a 6-digit code through Resend, enter it. First use creates the account. Codes reuse `staff_login_codes` (migration 0050 adds `purpose` so a public code can never satisfy the staff second factor): salted SHA-256, 10 minutes, 5 wrong guesses lock it, at most 4 codes per address per 10 minutes plus per-IP throttles, older codes are retired when a new one is issued. The session is minted server-side (admin `generateLink` then `verifyOtp`). If the code email cannot be sent (Resend down or the `carreraa.site` domain not yet verified) the app falls back to Supabase's sign-in link email so nobody is locked out. Phone code and Google stay as alternatives; Google needs the owner steps in LAUNCH.md. Captcha is not applied to the code flow while Turnstile is unconfigured; throttling is the control.

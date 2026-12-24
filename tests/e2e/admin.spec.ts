@@ -58,6 +58,7 @@ test("admin console: KPIs, suspend and reinstate, flags, banner, FAQ and audit",
     const tp = await tctx.newPage();
     // sign-in is blocked at the auth layer
     await tp.goto("/en/sign-in");
+    await tp.getByRole("tab", { name: "Phone" }).click();
     await tp.getByLabel("Phone number").fill(p.admTarget);
     await tp.getByRole("button", { name: "Send me a code" }).click();
     await tp.waitForTimeout(3000);

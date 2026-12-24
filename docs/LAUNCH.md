@@ -75,6 +75,14 @@ Everything below needs an account, dashboard or decision that only the owner has
 
 On 2026-12-22 `[auth.captcha] enabled = false` was pushed to production so the staff link could sign in before Turnstile existed. While off, SMS/email sign-in has no bot protection. Set up Turnstile (see DEPLOY_VERCEL.md), then set `enabled = true`, paste the secret in the Supabase dashboard (or `TURNSTILE_SECRET`) and run `supabase config push`.
 
+## 12. Email code sign-in and Google sign-in (owner actions)
+
+Everyone now signs in with an emailed 6-digit code (this also creates the account).
+
+1. **Verify your sending domain in Resend** (Domains, add `carreraa.site`, add the DNS records it shows). Until this is done Resend only delivers to your own address, so the app automatically falls back to Supabase's sign-in link email (rate limited on the free plan). In Vercel set `EMAIL_FROM` to `Carreraa <noreply@carreraa.site>` once the domain shows Verified.
+2. **Google sign-in**: in Google Cloud Console create an OAuth client (Web). Authorised redirect URI: `https://xupdmbhfxkrtlerwzsqb.supabase.co/auth/v1/callback`. In Supabase dashboard go to Authentication, Providers, Google, switch it on and paste the client id and secret. In Vercel set `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` and redeploy. The Continue with Google button then appears at the top of the sign-in page.
+3. Optional: set Supabase Site URL and redirect URLs already include carreraa.site (config.toml).
+
 ## Environment variables
 
 See `.env.example` for the full list. Required in production: Supabase URL/anon/service keys, `NEXT_PUBLIC_SITE_URL`, `CREDENTIAL_SIGNING_KEY`, `CRON_SECRET`, `RESEND_API_KEY`, VAPID pair, `ANALYTICS_SALT`, Sentry DSNs, payment and AI keys, `NEXT_PUBLIC_SUPPORT_EMAIL`.

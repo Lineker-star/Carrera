@@ -12,11 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link, useRouter } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
-import {
-  requestEmailLink,
-  requestPhoneOtp,
-  startGoogleSignIn,
-} from "@/server/actions/auth";
+import { requestPhoneOtp, startGoogleSignIn } from "@/server/actions/auth";
+import { requestLoginCode, verifyLoginCode } from "@/server/actions/email-auth";
 import { emailSchema } from "./schemas";
 import { captchaRequired, Turnstile } from "./turnstile";
 
@@ -33,6 +30,7 @@ export function SignInForm({ next }: { next?: string }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [codeFor, setCodeFor] = useState<string | null>(null);
   const [token, setToken] = useState<string | undefined>();
   const [widgetKey, setWidgetKey] = useState(0);
   const needsCaptcha = captchaRequired();
@@ -75,13 +73,10 @@ export function SignInForm({ next }: { next?: string }) {
   const onEmail = email.handleSubmit((values) => {
     setError(null);
     start(async () => {
-      const res = await requestEmailLink({
-        email: values.email,
-        captchaToken: token,
-        next,
-      });
+      const res = await requestLoginCode({ email: values.email, next });
       if (res.ok) {
-        setSentTo(res.data.email);
+        if (res.data.via === "code") setCodeFor(res.data.email);
+        else setSentTo(res.data.email);
         return;
       }
       setError(res.error.code);
@@ -101,6 +96,12 @@ export function SignInForm({ next }: { next?: string }) {
   const fieldError = (code?: string) =>
     code ? e(code as Parameters<typeof e>[0]) : null;
 
+  if (codeFor) {
+    return (
+      <CodeStep email={codeFor} next={next} onBack={() => setCodeFor(null)} />
+    );
+  }
+
   if (sentTo) {
     return (
       <div role="status" className="space-y-2 text-center">
@@ -115,21 +116,39 @@ export function SignInForm({ next }: { next?: string }) {
 
   return (
     <div className="space-y-5">
+      {googleEnabled ? (
+        <>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={onGoogle}
+            disabled={pending}
+          >
+            {t("google")}
+          </Button>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            {t("or")}
+            <span className="h-px flex-1 bg-border" />
+          </div>
+        </>
+      ) : null}
       <Tabs
-        defaultValue="phone"
+        defaultValue="email"
         onValueChange={() => {
           setError(null);
           refreshCaptcha();
         }}
       >
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="phone">
-            <MessageSquare className="size-4" aria-hidden="true" />
-            {t("tabs.phone")}
-          </TabsTrigger>
           <TabsTrigger value="email">
             <Mail className="size-4" aria-hidden="true" />
             {t("tabs.email")}
+          </TabsTrigger>
+          <TabsTrigger value="phone">
+            <MessageSquare className="size-4" aria-hidden="true" />
+            {t("tabs.phone")}
           </TabsTrigger>
         </TabsList>
 
@@ -219,25 +238,123 @@ export function SignInForm({ next }: { next?: string }) {
           {fieldError(error)}
         </p>
       ) : null}
+    </div>
+  );
+}
 
-      {googleEnabled ? (
-        <>
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" />
-            {t("or")}
-            <span className="h-px flex-1 bg-border" />
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            onClick={onGoogle}
-            disabled={pending}
-          >
-            {t("google")}
-          </Button>
-        </>
+function CodeStep({
+  email,
+  next,
+  onBack,
+}: {
+  email: string;
+  next?: string;
+  onBack: () => void;
+}) {
+  const t = useTranslations("auth");
+  const e = useTranslations("errors");
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const [resent, setResent] = useState(false);
+  const [code, setCode] = useState("");
+  const msg = (c: string) => e(c as Parameters<typeof e>[0]);
+
+  const submit = (value: string) => {
+    setError(null);
+    start(async () => {
+      const res = await verifyLoginCode({ email, code: value, next });
+      if (res.ok) {
+        router.replace(res.data.next);
+        router.refresh();
+        return;
+      }
+      setError(res.error.code);
+    });
+  };
+  const resend = () => {
+    setError(null);
+    setResent(false);
+    start(async () => {
+      const res = await requestLoginCode({ email, next });
+      if (res.ok) setResent(true);
+      else setError(res.error.code);
+    });
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="space-y-1 text-center">
+        <Mail className="mx-auto size-10 text-brand-text" aria-hidden="true" />
+        <h2 className="text-xl font-bold">{t("code.title")}</h2>
+        <p className="text-muted-foreground">{t("code.body", { email })}</p>
+      </div>
+      <form
+        noValidate
+        className="space-y-4"
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          if (/^\d{6}$/.test(code)) submit(code);
+          else setError("invalid_code");
+        }}
+      >
+        <div className="space-y-2">
+          <Label htmlFor="login-code">{t("verify.label")}</Label>
+          <Input
+            id="login-code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            autoFocus
+            value={code}
+            onChange={(ev) => {
+              const v = ev.target.value.replace(/\D/g, "").slice(0, 6);
+              setCode(v);
+              if (v.length === 6) submit(v);
+            }}
+            className="text-center font-mono text-2xl tracking-[0.5em]"
+          />
+        </div>
+        <Button type="submit" className="w-full" disabled={pending}>
+          {pending ? (
+            <Loader2 className="animate-spin" aria-hidden="true" />
+          ) : null}
+          {t("verify.submit")}
+        </Button>
+      </form>
+      {error ? (
+        <p
+          role="alert"
+          className="rounded-md bg-destructive/10 p-3 text-sm text-destructive"
+        >
+          {msg(error)}
+        </p>
       ) : null}
+      {resent ? (
+        <p role="status" className="text-sm text-brand-text">
+          {t("verify.resent")}
+        </p>
+      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-sm">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={resend}
+          disabled={pending}
+        >
+          {t("verify.resend")}
+        </Button>
+        <Button
+          type="button"
+          variant="link"
+          size="sm"
+          className="text-muted-foreground"
+          onClick={onBack}
+        >
+          {t("code.change")}
+        </Button>
+      </div>
     </div>
   );
 }

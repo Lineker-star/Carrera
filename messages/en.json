@@ -170,7 +170,7 @@
   "auth": {
     "signIn": {
       "title": "Sign in or create your account",
-      "subtitle": "No password needed. We send you a code or a link."
+      "subtitle": "Create your account or sign in with a one-time code we email you. No password to remember."
     },
     "tabs": {
       "phone": "Phone",
@@ -183,7 +183,7 @@
     },
     "email": {
       "label": "Email address",
-      "submit": "Send me a link"
+      "submit": "Email me a code"
     },
     "or": "or",
     "google": "Continue with Google",
@@ -200,7 +200,12 @@
       "resent": "A new code is on its way.",
       "change": "Use another number"
     },
-    "linkInvalid": "This sign-in link is invalid or has expired. Please request a new one."
+    "linkInvalid": "This sign-in link is invalid or has expired. Please request a new one.",
+    "code": {
+      "title": "Enter the code we emailed you",
+      "body": "We sent a 6-digit code to {email}. It expires in 10 minutes.",
+      "change": "Use another email"
+    }
   },
   "settings": {
     "title": "Account settings",
@@ -1862,6 +1867,79 @@
       "byFeature": "By feature",
       "byModel": "By model",
       "name": "Name"
+    },
+    "guide": {
+      "title": "What do you want to do next?",
+      "subtitle": "Tell us your goal and we will show real jobs, courses and next steps. No waiting, no AI needed.",
+      "goals": "Your goal",
+      "goal": {
+        "job": "Find a job",
+        "learn": "Learn a skill",
+        "network": "Grow my network",
+        "business": "Start a business",
+        "gigs": "Earn from gigs"
+      },
+      "queryLabel": "What are you looking for?",
+      "placeholder": {
+        "job": "Job title or skill, for example accountant",
+        "learn": "Skill or topic, for example Excel"
+      },
+      "search": "Search",
+      "noJobs": "No jobs match that yet. Try a broader word or turn on job alerts.",
+      "noCourses": "No Carreraa course matches that yet. Check the ACADEXXA courses below.",
+      "allJobs": "See all {count} jobs",
+      "pick": "Pick a goal above to get started.",
+      "profileDone": "Your profile is complete, so employers can find you.",
+      "profileTodo": "{count, plural, one {# profile step left} other {# profile steps left}} to stand out to employers.",
+      "openPassport": "Open my Passport",
+      "next": {
+        "network": {
+          "people": {
+            "title": "Find people",
+            "body": "Search for people and send connection requests."
+          },
+          "mentors": {
+            "title": "Find a mentor",
+            "body": "Book time with someone who has done what you want to do."
+          },
+          "groups": {
+            "title": "Join a group",
+            "body": "Meet people with the same interests."
+          },
+          "events": {
+            "title": "Go to an event",
+            "body": "Workshops and meetups, online and in person."
+          }
+        },
+        "business": {
+          "startups": {
+            "title": "Your startup",
+            "body": "Create a startup page and show your progress."
+          },
+          "cofounders": {
+            "title": "Find a co-founder",
+            "body": "Meet people who complement your skills."
+          },
+          "resources": {
+            "title": "Learn the basics",
+            "body": "Guides and templates for early-stage founders."
+          },
+          "funding": {
+            "title": "Funding",
+            "body": "Grants and programmes you can apply to."
+          }
+        },
+        "gigs": {
+          "browse": {
+            "title": "Browse gigs",
+            "body": "Short projects you can quote on."
+          },
+          "mine": {
+            "title": "My gigs",
+            "body": "Track the gigs you posted or applied to."
+          }
+        }
+      }
     }
   },
   "payments": {

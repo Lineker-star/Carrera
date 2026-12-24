@@ -1,5 +1,10 @@
 # Progress
 
+## Email-code sign-in and career guide — 2026-12-25
+
+- Sign-in is now email + 6-digit code (also creates the account), with link fallback; migration 0050; Google button shown first when enabled; phone kept as a second tab.
+- Career guide on /assistant: pick a goal (job, learn, network, business, gigs) and get real jobs, courses (Carreraa + ACADEXXA) and next steps without an AI key.
+
 ## Reactions and header navigation — 2026-12-24
 
 - Post reactions (migration 0049, pgTAP post_reactions.test.sql passed on the linked project), reaction buttons on posts, EN+FR.

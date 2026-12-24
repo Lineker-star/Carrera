@@ -158,6 +158,7 @@ export async function deleteOrgsOwnedBy(national: string) {
 export async function signIn(page: Page, national: string, next?: string) {
   const q = next ? `?next=${encodeURIComponent(next)}` : "";
   await page.goto(`/en/sign-in${q}`);
+  await page.getByRole("tab", { name: "Phone" }).click();
   await page.getByLabel("Phone number").fill(national);
   const send = page.getByRole("button", { name: "Send me a code" });
   await expect(send).toBeEnabled({ timeout: 30_000 });

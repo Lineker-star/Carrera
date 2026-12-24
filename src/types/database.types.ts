@@ -3754,6 +3754,7 @@ export type Database = {
           email: string
           expires_at: string
           id: string
+          purpose: string
           used_at: string | null
         }
         ComputedFields: never
@@ -3764,6 +3765,7 @@ export type Database = {
           email: string
           expires_at: string
           id?: string
+          purpose?: string
           used_at?: string | null
         }
         Update: {
@@ -3773,6 +3775,7 @@ export type Database = {
           email?: string
           expires_at?: string
           id?: string
+          purpose?: string
           used_at?: string | null
         }
         Relationships: []

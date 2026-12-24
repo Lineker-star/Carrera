@@ -170,7 +170,7 @@
   "auth": {
     "signIn": {
       "title": "Connectez-vous ou créez votre compte",
-      "subtitle": "Pas de mot de passe. Nous vous envoyons un code ou un lien."
+      "subtitle": "Créez votre compte ou connectez-vous avec un code à usage unique envoyé par e-mail. Aucun mot de passe à retenir."
     },
     "tabs": {
       "phone": "Téléphone",
@@ -183,7 +183,7 @@
     },
     "email": {
       "label": "Adresse e-mail",
-      "submit": "Envoyer un lien"
+      "submit": "M'envoyer un code"
     },
     "or": "ou",
     "google": "Continuer avec Google",
@@ -200,7 +200,12 @@
       "resent": "Un nouveau code est en route.",
       "change": "Utiliser un autre numéro"
     },
-    "linkInvalid": "Ce lien de connexion est invalide ou a expiré. Demandez-en un nouveau."
+    "linkInvalid": "Ce lien de connexion est invalide ou a expiré. Demandez-en un nouveau.",
+    "code": {
+      "title": "Saisissez le code reçu par e-mail",
+      "body": "Nous avons envoyé un code à 6 chiffres à {email}. Il expire dans 10 minutes.",
+      "change": "Utiliser une autre adresse"
+    }
   },
   "settings": {
     "title": "Paramètres du compte",
@@ -1862,6 +1867,79 @@
       "byFeature": "Par fonctionnalité",
       "byModel": "Par modèle",
       "name": "Nom"
+    },
+    "guide": {
+      "title": "Que voulez-vous faire ensuite ?",
+      "subtitle": "Dites-nous votre objectif et nous vous montrons de vraies offres, des cours et les prochaines étapes. Sans attente, sans IA.",
+      "goals": "Votre objectif",
+      "goal": {
+        "job": "Trouver un emploi",
+        "learn": "Apprendre une compétence",
+        "network": "Développer mon réseau",
+        "business": "Lancer une entreprise",
+        "gigs": "Gagner avec des missions"
+      },
+      "queryLabel": "Que cherchez-vous ?",
+      "placeholder": {
+        "job": "Intitulé ou compétence, par exemple comptable",
+        "learn": "Compétence ou sujet, par exemple Excel"
+      },
+      "search": "Rechercher",
+      "noJobs": "Aucune offre ne correspond pour le moment. Essayez un mot plus large ou activez les alertes emploi.",
+      "noCourses": "Aucun cours Carreraa ne correspond pour le moment. Voyez les cours ACADEXXA ci-dessous.",
+      "allJobs": "Voir les {count} offres",
+      "pick": "Choisissez un objectif ci-dessus pour commencer.",
+      "profileDone": "Votre profil est complet : les employeurs peuvent vous trouver.",
+      "profileTodo": "{count, plural, one {# étape de profil restante} other {# étapes de profil restantes}} pour vous démarquer auprès des employeurs.",
+      "openPassport": "Ouvrir mon Passeport",
+      "next": {
+        "network": {
+          "people": {
+            "title": "Trouver des personnes",
+            "body": "Recherchez des personnes et envoyez des demandes de connexion."
+          },
+          "mentors": {
+            "title": "Trouver un mentor",
+            "body": "Réservez du temps avec quelqu'un qui a déjà fait ce que vous visez."
+          },
+          "groups": {
+            "title": "Rejoindre un groupe",
+            "body": "Rencontrez des personnes aux mêmes centres d'intérêt."
+          },
+          "events": {
+            "title": "Aller à un événement",
+            "body": "Ateliers et rencontres, en ligne et en présentiel."
+          }
+        },
+        "business": {
+          "startups": {
+            "title": "Votre startup",
+            "body": "Créez une page startup et montrez vos progrès."
+          },
+          "cofounders": {
+            "title": "Trouver un cofondateur",
+            "body": "Rencontrez des personnes qui complètent vos compétences."
+          },
+          "resources": {
+            "title": "Apprendre les bases",
+            "body": "Guides et modèles pour les fondateurs en démarrage."
+          },
+          "funding": {
+            "title": "Financement",
+            "body": "Subventions et programmes auxquels candidater."
+          }
+        },
+        "gigs": {
+          "browse": {
+            "title": "Parcourir les missions",
+            "body": "De courts projets sur lesquels faire un devis."
+          },
+          "mine": {
+            "title": "Mes missions",
+            "body": "Suivez les missions que vous avez publiées ou auxquelles vous avez répondu."
+          }
+        }
+      }
     }
   },
   "payments": {

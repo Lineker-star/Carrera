@@ -4,6 +4,7 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
+import { GOALS, GoalCoach, type Goal } from "@/features/assistant/goal-coach";
 import { ChatPanel } from "@/features/assistant/chat-panel";
 import { Link } from "@/i18n/navigation";
 import { getAiStatus, listConversations } from "@/server/queries/ai";
@@ -18,9 +19,17 @@ export async function generateMetadata({
 
 export default async function AssistantPage({
   params,
+  searchParams,
 }: PageProps<"/[locale]/assistant">) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const sp = await searchParams;
+  const rawGoal = Array.isArray(sp.goal) ? sp.goal[0] : sp.goal;
+  const goal = (GOALS as readonly string[]).includes(rawGoal ?? "")
+    ? (rawGoal as Goal)
+    : undefined;
+  const rawQ = Array.isArray(sp.q) ? sp.q[0] : sp.q;
+  const q = rawQ?.trim().slice(0, 80) || undefined;
   const [t, format, status, conversations] = await Promise.all([
     getTranslations("assistant.chat"),
     getFormatter(),
@@ -29,6 +38,7 @@ export default async function AssistantPage({
   ]);
   return (
     <div className="space-y-6">
+      <GoalCoach goal={goal} q={q} />
       {status.configured ? (
         <ChatPanel
           conversationId={null}

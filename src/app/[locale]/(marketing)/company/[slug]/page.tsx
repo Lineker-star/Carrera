@@ -104,11 +104,10 @@ export default async function CompanyPage({
         ) : (
           <ul className="space-y-3">
             {jobs.map((j) => (
-              <li key={j.id}>
-                <JobCard
-                  job={{ ...j, org_name: org.name, org_verified: true }}
-                />
-              </li>
+              <JobCard
+                key={j.id}
+                job={{ ...j, org_name: org.name, org_verified: true }}
+              />
             ))}
           </ul>
         )}
