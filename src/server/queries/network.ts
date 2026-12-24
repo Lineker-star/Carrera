@@ -20,6 +20,8 @@ export type FeedPost = {
   likes: number;
   comments: number;
   liked: boolean;
+  reactions?: Record<string, number>;
+  mine?: string | null;
 };
 
 export type PostDetail = Omit<FeedPost, "comments"> & {
@@ -137,21 +139,41 @@ async function rpc<T>(
   return (data ?? null) as T | null;
 }
 
+async function withReactions<T extends { id: string }>(
+  posts: T[],
+): Promise<
+  (T & { reactions?: Record<string, number>; mine?: string | null })[]
+> {
+  if (posts.length === 0) return posts;
+  const rows = await rpc<
+    { post_id: string; counts: Record<string, number>; mine: string | null }[]
+  >("post_reactions", { p_posts: posts.map((p) => p.id) });
+  const by = new Map((rows ?? []).map((r) => [r.post_id, r]));
+  return posts.map((p) => ({
+    ...p,
+    reactions: by.get(p.id)?.counts ?? {},
+    mine: by.get(p.id)?.mine ?? null,
+  }));
+}
+
 export async function getFeed(
   scope: "all" | "following" | "group",
   groupId?: string,
 ): Promise<FeedPost[]> {
-  return (
+  const posts =
     (await rpc<FeedPost[]>("get_feed", {
       p_scope: scope,
       p_group: groupId ?? null,
       p_before: null,
-    })) ?? []
-  );
+    })) ?? [];
+  return withReactions(posts);
 }
 
-export const getPost = (id: string) =>
-  rpc<PostDetail>("get_post", { p_post: id });
+export async function getPost(id: string) {
+  const post = await rpc<PostDetail>("get_post", { p_post: id });
+  if (!post) return post;
+  return (await withReactions([post]))[0] ?? post;
+}
 
 export async function searchPeople(q: string): Promise<PersonResult[]> {
   return (await rpc<PersonResult[]>("search_people", { p_q: q || null })) ?? [];

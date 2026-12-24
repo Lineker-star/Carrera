@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { REACTIONS } from "@/features/network/reactions";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
 
@@ -380,4 +381,21 @@ export async function reportContent(
     },
     [],
   );
+}
+
+export async function reactToPost(
+  input: unknown,
+): Promise<ActionResult<string | null>> {
+  const p = z
+    .object({ postId: id, reaction: z.enum(REACTIONS) })
+    .safeParse(input);
+  if (!p.success) return invalid();
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const { data, error } = await ctx.supabase.rpc("react_post", {
+    p_post: p.data.postId,
+    p_reaction: p.data.reaction,
+  });
+  if (error) return mapDbError(error);
+  return ok(typeof data === "string" ? data : null);
 }

@@ -1,5 +1,10 @@
 # Progress
 
+## Reactions and header navigation — 2026-12-24
+
+- Post reactions (migration 0049, pgTAP post_reactions.test.sql passed on the linked project), reaction buttons on posts, EN+FR.
+- Public pages in the header nav (fits 1024px and 1280px), loading skeletons.
+
 ## Written recommendations — 2026-12-24
 
 - Migration 0048, pgTAP recommendations.test.sql (passed on the linked project), Passport review section, public profile section and form, EN+FR, unit tests.

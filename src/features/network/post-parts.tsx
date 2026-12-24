@@ -1,6 +1,13 @@
 "use client";
 
-import { Heart, MessageSquare, Trash2 } from "lucide-react";
+import {
+  HandHeart,
+  Heart,
+  Lightbulb,
+  MessageSquare,
+  PartyPopper,
+  Trash2,
+} from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -11,9 +18,10 @@ import {
   createPost,
   deleteComment,
   deletePost,
-  toggleLike,
+  reactToPost,
 } from "@/server/actions/network";
 import type { FeedPost, Person } from "@/server/queries/network";
+import { REACTIONS } from "./reactions";
 import { ReportButton } from "./report-button";
 import { useAction } from "./use-action";
 
@@ -100,6 +108,13 @@ export function PostComposer({
   );
 }
 
+const ICONS = {
+  like: Heart,
+  celebrate: PartyPopper,
+  insightful: Lightbulb,
+  support: HandHeart,
+} as const;
+
 export function PostCard({
   post,
   mine,
@@ -144,25 +159,43 @@ export function PostCard({
       ) : null}
       <p className="text-sm break-words whitespace-pre-wrap">{post.body}</p>
       <footer className="flex flex-wrap items-center gap-1">
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="min-h-11"
-          aria-pressed={post.liked}
-          disabled={pending}
-          onClick={() => run(() => toggleLike(post.id))}
+        <div
+          role="group"
+          aria-label={t("reactions.label")}
+          className="flex flex-wrap items-center"
         >
-          <Heart
-            aria-hidden="true"
-            className={post.liked ? "fill-current text-destructive" : ""}
-          />
-          <span className="sr-only">{t("like")}</span>
-          <span aria-hidden="true">{post.likes}</span>
-          <span className="sr-only">
-            {t("likesCount", { count: post.likes })}
-          </span>
-        </Button>
+          {REACTIONS.map((r) => {
+            const Icon = ICONS[r];
+            const n =
+              post.reactions?.[r] ??
+              (r === "like" && !post.reactions ? post.likes : 0);
+            const on =
+              post.mine === r ||
+              (!post.reactions && r === "like" && post.liked);
+            return (
+              <Button
+                key={r}
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="min-h-11 px-2"
+                aria-pressed={on}
+                disabled={pending}
+                aria-label={t("reactions." + r)}
+                title={t("reactions." + r)}
+                onClick={() =>
+                  run(() => reactToPost({ postId: post.id, reaction: r }))
+                }
+              >
+                <Icon
+                  aria-hidden="true"
+                  className={on ? "fill-current text-brand-text" : ""}
+                />
+                {n > 0 ? <span className="text-xs">{n}</span> : null}
+              </Button>
+            );
+          })}
+        </div>
         {!detail ? (
           <Link
             href={`/network/posts/${post.id}`}

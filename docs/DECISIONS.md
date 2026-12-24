@@ -421,3 +421,7 @@ Added read-only public pages that use existing RLS (no new table): `/openings` (
 ## D-101 — Written recommendations need a connection and the recipient's approval
 
 Migration 0048 adds `recommendations` (author, recipient, relationship, 30–1200 chars). Only accepted connections can write one (5 per day), a rewrite returns it to pending, and it appears on the public profile only after the recipient accepts (`public_recommendations()`). Both people can delete it; reads are limited to author, recipient and admins. The recipient is notified in-app.
+
+## D-102 — Post reactions extend post_likes
+
+Migration 0049 adds a `reaction` column (like, celebrate, insightful, support) to `post_likes` instead of a new table, so existing likes stay valid. `react_post()` sets, switches or removes (same reaction again) the caller's reaction; `post_reactions()` returns per-post counts and the caller's own reaction. Feed and post queries merge these in; `get_feed`/`get_post` are unchanged.

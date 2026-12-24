@@ -2399,7 +2399,14 @@
       "emptyAllTitle": "Aucune publication",
       "emptyAllBody": "Soyez le premier à partager quelque chose avec la communauté.",
       "emptyFollowingTitle": "Rien pour le moment",
-      "emptyFollowingBody": "Connectez-vous à des personnes ou suivez-les pour voir leurs publications ici."
+      "emptyFollowingBody": "Connectez-vous à des personnes ou suivez-les pour voir leurs publications ici.",
+      "reactions": {
+        "label": "Réagir à cette publication",
+        "like": "J'aime",
+        "celebrate": "Féliciter",
+        "insightful": "Instructif",
+        "support": "Soutenir"
+      }
     },
     "people": {
       "title": "Personnes",

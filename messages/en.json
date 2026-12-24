@@ -2399,7 +2399,14 @@
       "emptyAllTitle": "No posts yet",
       "emptyAllBody": "Be the first to share something with the community.",
       "emptyFollowingTitle": "Nothing here yet",
-      "emptyFollowingBody": "Connect with people or follow them to see their posts here."
+      "emptyFollowingBody": "Connect with people or follow them to see their posts here.",
+      "reactions": {
+        "label": "React to this post",
+        "like": "Like",
+        "celebrate": "Celebrate",
+        "insightful": "Insightful",
+        "support": "Support"
+      }
     },
     "people": {
       "title": "People",

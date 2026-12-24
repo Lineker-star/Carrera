@@ -3125,17 +3125,20 @@ export type Database = {
         Row: {
           created_at: string
           post_id: string
+          reaction: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
+          reaction?: string
           user_id: string
         }
         Update: {
           created_at?: string
           post_id?: string
+          reaction?: string
           user_id?: string
         }
         Relationships: [
@@ -4820,6 +4823,7 @@ export type Database = {
         Args: { p_paths: string[]; p_user: string }
         Returns: boolean
       }
+      post_reactions: { Args: { p_posts: string[] }; Returns: Json }
       process_job_alerts: { Args: { p_frequency: string }; Returns: number }
       profile_completeness: {
         Args: {
@@ -4840,6 +4844,10 @@ export type Database = {
       rate_application: {
         Args: { p_app: string; p_rating: number }
         Returns: undefined
+      }
+      react_post: {
+        Args: { p_post: string; p_reaction?: string }
+        Returns: string
       }
       release_gig_milestone: {
         Args: { p_milestone: string }
