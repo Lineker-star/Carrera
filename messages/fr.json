@@ -426,7 +426,9 @@
     "payout_too_small": "Le retrait minimum est de 5 000 XAF.",
     "insufficient_balance": "Ce montant dépasse votre solde disponible.",
     "reference_required": "Saisissez la référence de la transaction mobile money.",
-    "blocked": "Vous ne pouvez pas écrire à cette personne."
+    "blocked": "Vous ne pouvez pas écrire à cette personne.",
+    "not_connected": "Vous ne pouvez recommander que vos connexions. Envoyez d'abord une demande de connexion.",
+    "recommendation_limit": "Limite quotidienne de recommandations atteinte. Réessayez demain."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -957,6 +959,37 @@
           "title": "Attestation introuvable",
           "body": "Aucune attestation ne correspond à ce code. Vérifiez le code et réessayez."
         }
+      }
+    },
+    "recommend": {
+      "title": "Recommandations",
+      "intro": "Les personnes avec qui vous êtes connecté peuvent écrire une recommandation pour vous. Elle n'apparaît sur votre profil public qu'après votre acceptation.",
+      "emptyReceived": "Aucune recommandation pour le moment. Demandez à un collègue, un responsable ou un mentor d'en écrire une depuis votre profil public.",
+      "given": "Recommandations que vous avez écrites",
+      "publicTitle": "Recommandations",
+      "write": "Recommander {name}",
+      "relationship": "Comment le/la connaissez-vous ?",
+      "body": "Votre recommandation",
+      "placeholder": "Sur quoi avez-vous travaillé ensemble, et qu'est-ce qui l'a distingué(e) ?",
+      "hint": "30 à 1200 caractères. Vous ne pouvez recommander que vos connexions. La personne l'approuve avant affichage.",
+      "send": "Envoyer la recommandation",
+      "cancel": "Annuler",
+      "sent": "Recommandation envoyée. Elle s'affichera une fois acceptée.",
+      "accept": "Accepter et afficher",
+      "hide": "Masquer",
+      "delete": "Supprimer",
+      "status": {
+        "pending": "En attente de validation",
+        "visible": "Affichée sur le profil",
+        "hidden": "Masquée"
+      },
+      "relationships": {
+        "colleague": "Collègue",
+        "manager": "Responsable",
+        "mentor": "Mentor",
+        "classmate": "Camarade de classe",
+        "client": "Client",
+        "other": "Autre"
       }
     }
   },

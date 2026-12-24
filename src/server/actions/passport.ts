@@ -10,6 +10,8 @@ import {
   handleSchema,
   idSchema,
   portfolioSchema,
+  recommendSchema,
+  respondRecommendationSchema,
   revokeSchema,
   skillLevelSchema,
   visibilitySchema,
@@ -403,6 +405,53 @@ export async function revokeCredential(
     p_code: parsed.data.code,
     p_reason: parsed.data.reason,
   });
+  if (error) return mapDbError(error);
+  return done(null);
+}
+
+// ---------------------------------------------------------- recommendations
+export async function writeRecommendation(
+  input: unknown,
+): Promise<ActionResult<null>> {
+  const parsed = recommendSchema.safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "Invalid recommendation");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const { error } = await ctx.supabase.rpc("write_recommendation", {
+    p_recipient: parsed.data.userId,
+    p_relationship: parsed.data.relationship,
+    p_body: parsed.data.body,
+  });
+  if (error) return mapDbError(error);
+  return done(null);
+}
+
+export async function respondRecommendation(
+  input: unknown,
+): Promise<ActionResult<null>> {
+  const parsed = respondRecommendationSchema.safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "Invalid request");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const { error } = await ctx.supabase.rpc("respond_recommendation", {
+    p_id: parsed.data.id,
+    p_visible: parsed.data.visible,
+  });
+  if (error) return mapDbError(error);
+  return done(null);
+}
+
+export async function deleteRecommendation(
+  input: unknown,
+): Promise<ActionResult<null>> {
+  const parsed = idSchema.safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "Invalid request");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const { error } = await ctx.supabase
+    .from("recommendations")
+    .delete()
+    .eq("id", parsed.data.id);
   if (error) return mapDbError(error);
   return done(null);
 }

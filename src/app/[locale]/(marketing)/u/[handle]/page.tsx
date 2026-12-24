@@ -21,6 +21,9 @@ import { ShareButtons } from "@/features/passport/share-buttons";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { getCurrentUser } from "@/server/auth/guards";
+import { getPublicRecommendations } from "@/server/queries/recommendations";
+import { RecommendationList } from "@/features/passport/recommendation-list";
+import { RecommendForm } from "@/features/passport/recommendation-forms";
 import {
   avatarUrl,
   getMyEndorsementsGiven,
@@ -53,10 +56,12 @@ export default async function PublicProfilePage({
   const p = await getPublicProfile(handle);
   if (!p) notFound();
   const l = (locale === "en" ? "en" : "fr") as "en" | "fr";
-  const [t, format, viewer] = await Promise.all([
+  const [t, format, viewer, recs, tr] = await Promise.all([
     getTranslations("passport.public"),
     getFormatter(),
     getCurrentUser(),
+    getPublicRecommendations(p.id),
+    getTranslations("passport.recommend"),
   ]);
   const given =
     viewer && viewer.id !== p.id
@@ -84,7 +89,9 @@ export default async function PublicProfilePage({
   };
 
   return (
-    <ClientMessages ns={["passport.endorse", "passport.share"]}>
+    <ClientMessages
+      ns={["passport.endorse", "passport.share", "passport.recommend"]}
+    >
       <article className="mx-auto max-w-3xl space-y-8 px-4 py-8 md:py-12">
         <script
           type="application/ld+json"
@@ -360,6 +367,18 @@ export default async function PublicProfilePage({
                 </li>
               ))}
             </ul>
+          </section>
+        ) : null}
+
+        {recs.length > 0 || (viewer && viewer.id !== p.id) ? (
+          <section aria-labelledby="rec-h" className="space-y-3">
+            <h2 id="rec-h" className="text-xl font-semibold">
+              {tr("publicTitle")}
+            </h2>
+            {recs.length > 0 ? <RecommendationList items={recs} /> : null}
+            {viewer && viewer.id !== p.id ? (
+              <RecommendForm userId={p.id} name={p.full_name ?? p.handle} />
+            ) : null}
           </section>
         ) : null}
 

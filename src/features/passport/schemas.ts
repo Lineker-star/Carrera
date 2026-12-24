@@ -115,3 +115,21 @@ export const revokeSchema = z.object({
   code: z.string().min(8).max(24),
   reason: text(3, 300),
 });
+
+export const RECOMMENDATION_RELATIONSHIPS = [
+  "colleague",
+  "manager",
+  "mentor",
+  "classmate",
+  "client",
+  "other",
+] as const;
+export const recommendSchema = z.object({
+  userId: z.uuid(),
+  relationship: z.enum(RECOMMENDATION_RELATIONSHIPS),
+  body: z.string().trim().min(30).max(1200),
+});
+export const respondRecommendationSchema = z.object({
+  id: z.uuid(),
+  visible: z.boolean(),
+});

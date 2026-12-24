@@ -417,3 +417,7 @@ Supabase cannot carry a code on the free plan (no template edits, built-in sende
 ## D-100 — Public discovery pages and LinkedIn-style network suggestions
 
 Added read-only public pages that use existing RLS (no new table): `/openings` (anonymous `search_jobs`), `/companies` and `/company/[slug]` (verified organizations only), `/salaries` (median/range per contract type from published jobs that show pay, XAF, at least three samples per type). Job pages suggest ACADEXXA courses matching the job's skills (link-out). Migration 0047 adds `people_you_may_know()`: suggestions from mutual connections and shared skills, public active profiles only, excluding blocked, connected and pending people. A profile-view counter ("who viewed you") was deliberately not added: it needs a privacy design (visibility, retention) first.
+
+## D-101 — Written recommendations need a connection and the recipient's approval
+
+Migration 0048 adds `recommendations` (author, recipient, relationship, 30–1200 chars). Only accepted connections can write one (5 per day), a rewrite returns it to pending, and it appears on the public profile only after the recipient accepts (`public_recommendations()`). Both people can delete it; reads are limited to author, recipient and admins. The recipient is notified in-app.

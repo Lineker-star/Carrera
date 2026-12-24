@@ -3518,6 +3518,40 @@ export type Database = {
           },
         ]
       }
+      recommendations: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          recipient_id: string
+          relationship: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          recipient_id: string
+          relationship: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          recipient_id?: string
+          relationship?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reports: {
         Row: {
           created_at: string
@@ -4714,6 +4748,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      my_recommendations: { Args: Record<PropertyKey, never>; Returns: Json }
       my_saved_jobs: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -4795,6 +4830,7 @@ export type Database = {
         }
         Returns: Json
       }
+      public_recommendations: { Args: { p_user: string }; Returns: Json }
       purge_deleted_accounts: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -4878,6 +4914,10 @@ export type Database = {
       }
       respond_intro: {
         Args: { p_accept: boolean; p_id: string }
+        Returns: undefined
+      }
+      respond_recommendation: {
+        Args: { p_id: string; p_visible: boolean }
         Returns: undefined
       }
       restore_account: { Args: Record<PropertyKey, never>; Returns: undefined }
@@ -5214,6 +5254,10 @@ export type Database = {
           p_target_id: string
           p_target_type: string
         }
+        Returns: undefined
+      }
+      write_recommendation: {
+        Args: { p_body: string; p_recipient: string; p_relationship: string }
         Returns: undefined
       }
     }

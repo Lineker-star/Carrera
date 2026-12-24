@@ -64,6 +64,8 @@ const KNOWN = [
   "handle_reserved",
   "cannot_endorse_self",
   "endorsement_limit",
+  "not_connected",
+  "recommendation_limit",
   "onboarding_required",
   "not_found",
   "payment_limit",

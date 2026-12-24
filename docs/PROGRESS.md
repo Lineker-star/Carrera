@@ -1,5 +1,9 @@
 # Progress
 
+## Written recommendations — 2026-12-24
+
+- Migration 0048, pgTAP recommendations.test.sql (passed on the linked project), Passport review section, public profile section and form, EN+FR, unit tests.
+
 ## Public discovery, ACADEXXA prep and network suggestions — 2026-12-24
 
 - Public pages: /openings, /companies, /company/[slug], /salaries; invite card on the dashboard; footer and sitemap entries.

@@ -23,6 +23,8 @@ import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { requireOnboardedUser } from "@/server/auth/guards";
 import { getPassport } from "@/server/queries/passport";
+import { getMyRecommendations } from "@/server/queries/recommendations";
+import { RecommendationList } from "@/features/passport/recommendation-list";
 
 export async function generateMetadata({
   params,
@@ -67,11 +69,13 @@ export default async function PassportPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { user } = await requireOnboardedUser("/passport");
-  const [t, tp, p, externalCerts] = await Promise.all([
+  const [t, tp, p, externalCerts, recs, tr] = await Promise.all([
     getTranslations("passport"),
     getTranslations("partners"),
     getPassport(user.id),
     listMyExternalCertificates(user.id),
+    getMyRecommendations(),
+    getTranslations("passport.recommend"),
   ]);
   const siteUrl = publicEnv().NEXT_PUBLIC_SITE_URL;
   const vis = (p.profile.visibility ?? {}) as Record<string, string>;
@@ -169,6 +173,24 @@ export default async function PassportPage({
         intro={t("wallet.intro")}
       >
         <CredentialsWallet rows={p.credentials} siteUrl={siteUrl} />
+      </Section>
+
+      <Section id="rec-h" title={tr("title")} intro={tr("intro")}>
+        <div className="space-y-4">
+          {recs.received.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {tr("emptyReceived")}
+            </p>
+          ) : (
+            <RecommendationList items={recs.received} manage="recipient" />
+          )}
+          {recs.given.length > 0 ? (
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold">{tr("given")}</h3>
+              <RecommendationList items={recs.given} manage="author" />
+            </div>
+          ) : null}
+        </div>
       </Section>
 
       <Section id="ext-h" title={tp("certs.title")} intro={tp("certs.intro")}>

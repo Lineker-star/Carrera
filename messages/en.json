@@ -426,7 +426,9 @@
     "payout_too_small": "The minimum payout is 5,000 XAF.",
     "insufficient_balance": "This is more than your available balance.",
     "reference_required": "Enter the mobile money transaction reference.",
-    "blocked": "You can't message this person."
+    "blocked": "You can't message this person.",
+    "not_connected": "You can only recommend people you are connected with. Send a connection request first.",
+    "recommendation_limit": "Daily recommendation limit reached. Try again tomorrow."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -957,6 +959,37 @@
           "title": "Credential not found",
           "body": "No credential matches this code. Check the code and try again."
         }
+      }
+    },
+    "recommend": {
+      "title": "Recommendations",
+      "intro": "People you are connected with can write a recommendation for you. It only appears on your public profile after you accept it.",
+      "emptyReceived": "No recommendations yet. Ask a colleague, manager or mentor to write one from your public profile.",
+      "given": "Recommendations you wrote",
+      "publicTitle": "Recommendations",
+      "write": "Recommend {name}",
+      "relationship": "How do you know them?",
+      "body": "Your recommendation",
+      "placeholder": "What did you work on together, and what made them stand out?",
+      "hint": "30 to 1200 characters. You can only recommend people you are connected with. They approve it before it is shown.",
+      "send": "Send recommendation",
+      "cancel": "Cancel",
+      "sent": "Recommendation sent. It shows once they accept it.",
+      "accept": "Accept and show",
+      "hide": "Hide",
+      "delete": "Delete",
+      "status": {
+        "pending": "Waiting for review",
+        "visible": "Shown on profile",
+        "hidden": "Hidden"
+      },
+      "relationships": {
+        "colleague": "Colleague",
+        "manager": "Manager",
+        "mentor": "Mentor",
+        "classmate": "Classmate",
+        "client": "Client",
+        "other": "Other"
       }
     }
   },
