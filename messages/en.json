@@ -23,7 +23,8 @@
     "getApp": "Get the app",
     "openings": "Open jobs",
     "companies": "Employers",
-    "salaries": "Salaries"
+    "salaries": "Salaries",
+    "courses": "Courses"
   },
   "shell": {
     "home": "Home",

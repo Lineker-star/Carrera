@@ -8,10 +8,12 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
 const sections = [
-  ["pillars", "/#pillars"],
+  ["courses", "/courses"],
+  ["openings", "/openings"],
+  ["companies", "/companies"],
+  ["salaries", "/salaries"],
   ["how", "/#how"],
   ["employers", "/#employers"],
-  ["institutions", "/#institutions"],
   ["faq", "/#faq"],
 ] as const;
 
@@ -27,10 +29,15 @@ export async function MarketingHeader() {
         <nav aria-label={t("main")} className="ms-6 hidden lg:block">
           <ul className="flex items-center gap-1">
             {sections.map(([key, href]) => (
-              <li key={key}>
+              <li
+                key={key}
+                className={
+                  href.startsWith("/#") ? "hidden xl:block" : undefined
+                }
+              >
                 <Link
                   href={href}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+                  className="rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
                 >
                   {t(key)}
                 </Link>
