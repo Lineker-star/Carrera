@@ -2970,6 +2970,11 @@
       "body": "Carreraa travaille avec ses plateformes sœurs : ACADEXXA pour les cours et certificats, One Village pour les emplois, missions et services de confiance.",
       "acadexxa": "ACADEXXA — cours et certificats",
       "onevillage": "One Village — emplois et services"
+    },
+    "suggest": {
+      "title": "Préparez-vous sur ACADEXXA",
+      "body": "Des cours gratuits de notre plateforme sœur en lien avec ce poste. Obtenez un certificat et ajoutez-le à votre Passeport.",
+      "open": "Ouvrir sur ACADEXXA"
     }
   },
   "staff": {

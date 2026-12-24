@@ -45,3 +45,38 @@ export async function listMyExternalCertificates(userId: string) {
     .order("created_at", { ascending: false });
   return data ?? [];
 }
+
+/** ACADEXXA courses whose title or domain mentions any of the given skill/role terms. */
+export async function suggestPartnerCourses(
+  terms: string[],
+  limit = 3,
+): Promise<PartnerCourse[]> {
+  const clean = [
+    ...new Set(
+      terms
+        .map((t) =>
+          t
+            .replace(/[%_,().*]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 40),
+        )
+        .filter((t) => t.length >= 3),
+    ),
+  ].slice(0, 8);
+  if (clean.length === 0) return [];
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("partner_courses")
+    .select(cols)
+    .eq("provider", "acadexxa")
+    .eq("active", true)
+    .or(
+      clean
+        .flatMap((t) => [`title.ilike.%${t}%`, `domain.ilike.%${t}%`])
+        .join(","),
+    )
+    .order("title", { ascending: true })
+    .limit(Math.min(limit, 6));
+  return (data ?? []) as PartnerCourse[];
+}

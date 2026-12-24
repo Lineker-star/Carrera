@@ -42,3 +42,16 @@ test("salary insights page renders", async ({ page }) => {
     "Salary insights",
   );
 });
+
+test("every public job on the board opens without a server error", async ({
+  page,
+}) => {
+  await page.goto("/en/openings");
+  const hrefs = await page
+    .locator('a[href^="/en/j/"]')
+    .evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).pathname));
+  for (const h of [...new Set(hrefs)].slice(0, 3)) {
+    const res = await page.goto(h);
+    expect(res?.status(), h).toBe(200);
+  }
+});

@@ -1,4 +1,5 @@
 import { ClientMessages } from "@/i18n/client-messages-provider";
+import { PartnerSuggestions } from "@/features/partners/partner-suggestions";
 import { ShareButtons } from "@/features/passport/share-buttons";
 import {
   BadgeCheck,
@@ -182,12 +183,7 @@ export default async function PublicJobPage({
           <h1 className="text-3xl font-bold">{job.title}</h1>
           <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
             <Link
-              href={
-                {
-                  pathname: "/company/[slug]",
-                  params: { slug: org.slug },
-                } as never
-              }
+              href={`/company/${org.slug}`}
               className="font-medium text-foreground hover:underline"
             >
               {org.name}
@@ -323,6 +319,9 @@ export default async function PublicJobPage({
             </ul>
           </section>
         ) : null}
+        <PartnerSuggestions
+          terms={data.skills.flatMap((s) => [s.name.en, s.name.fr])}
+        />
 
         <section aria-labelledby="apply" className="space-y-3">
           <h2 id="apply" className="text-xl font-semibold">
