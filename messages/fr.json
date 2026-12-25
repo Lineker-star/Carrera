@@ -2303,6 +2303,12 @@
           ]
         },
         {
+          "h": "Vues de profil",
+          "p": [
+            "Lorsque vous êtes connecté et que vous ouvrez le profil public d'un autre membre, nous enregistrons cette visite pour que le membre voie qui a consulté son profil (votre nom, titre et la date). Les visites sont supprimées après 90 jours. Vous pouvez naviguer en privé dans les paramètres de confidentialité de votre Passeport : vos visites ne sont alors pas enregistrées et vous ne voyez pas qui a consulté le vôtre."
+          ]
+        },
+        {
           "h": "Durée de conservation",
           "p": [
             "Tant que votre compte est actif. Quand vous supprimez votre compte, vos données personnelles sont effacées après un délai de grâce de 30 jours, sauf les enregistrements que la loi nous oblige à conserver (par exemple les paiements) et les statistiques anonymisées."

@@ -1,5 +1,9 @@
 # Progress
 
+## Privacy policy: profile views — 2026-12-25
+
+- Added a Profile views section (90-day retention, private browsing) to the privacy policy, EN+FR. Still a draft for legal review.
+
 ## Application tracker — 2026-12-25
 
 - /applications now shows a stage summary (applied → hired), filter tabs (in progress, all, not selected, withdrawn) via ?status=, and a filtered empty state; EN+FR. typecheck, lint, i18n (2418 keys), 100 unit tests and build pass. No DB change.

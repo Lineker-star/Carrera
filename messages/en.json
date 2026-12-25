@@ -2303,6 +2303,12 @@
           ]
         },
         {
+          "h": "Profile views",
+          "p": [
+            "When you are signed in and open another member's public profile, we record that visit so the member can see who viewed their profile (your name, headline and the date). Visits are deleted after 90 days. You can browse privately in your Passport privacy settings: your visits are then not recorded, and you do not see who viewed yours."
+          ]
+        },
+        {
           "h": "How long we keep it",
           "p": [
             "While your account is active. When you delete your account we remove your personal data after a 30-day grace period, except records we must keep by law (for example payment records) and anonymised statistics."
