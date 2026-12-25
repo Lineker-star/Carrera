@@ -57,7 +57,7 @@ export function PullToRefresh() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+3.5rem)] z-30 flex justify-center md:hidden"
+      className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+3.5rem)] z-30 flex justify-center lg:hidden"
       style={{ transform: `translateY(${pending ? 16 : pull / 2}px)` }}
     >
       <span className="grid size-10 place-items-center rounded-full border bg-card shadow-lg">

@@ -48,7 +48,7 @@ export function InstallBanner() {
   return (
     <aside
       aria-label={t("bannerTitle")}
-      className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 rounded-2xl border p-3 shadow-soft glass md:hidden"
+      className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 rounded-2xl border p-3 shadow-soft glass lg:hidden"
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
         {ios ? (

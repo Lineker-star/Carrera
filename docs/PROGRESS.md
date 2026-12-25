@@ -1,5 +1,11 @@
 # Progress
 
+## Responsive and native-feel pass — 2026-12-26
+
+- Tablets now get the native shell too: tab bar, app bar and More sheet apply below 1024px (sidebar only on desktop); the sheet is centred and wider on tablets.
+- Global phone/tablet polish: compact page titles, tables scroll sideways, no horizontal overflow, 16px form fields (no iOS zoom), jobs section links as a swipe rail, thin route progress bar on in-app navigation.
+- No DB change. Signed-in screens not opened in a browser (no test session).
+
 ## Native mobile app feel — 2026-12-26
 
 - Phones and tablets (below `md`) now use a native-style shell: app bar with logo + section title and a back arrow on deeper pages (`MobileBar`), a five-tab bottom bar (Home, Jobs, Learn, Network, More) with unread badge and tap-active-tab-to-scroll-top, and a "More" bottom sheet with every area as an icon grid plus language and theme (`MoreSheet`). The old overflow menu was removed.

@@ -68,12 +68,15 @@ export default async function JobsPage({
     <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <nav aria-label={tj("sections")} className="flex gap-2 text-sm">
+        <nav
+          aria-label={tj("sections")}
+          className="hscroll w-full text-sm sm:w-auto sm:overflow-visible"
+        >
           <Link
             href="/jobs/saved"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "min-h-11",
+              "min-h-11 shrink-0 snap-start rounded-full",
             )}
           >
             {tj("savedTitle")}
@@ -82,7 +85,7 @@ export default async function JobsPage({
             href="/jobs/alerts"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "min-h-11",
+              "min-h-11 shrink-0 snap-start rounded-full",
             )}
           >
             {tj("alerts.title")}
@@ -91,7 +94,7 @@ export default async function JobsPage({
             href="/applications"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "min-h-11",
+              "min-h-11 shrink-0 snap-start rounded-full",
             )}
           >
             {tj("applications.title")}

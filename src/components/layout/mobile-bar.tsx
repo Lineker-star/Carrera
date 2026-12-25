@@ -28,7 +28,7 @@ export function MobileBar({ extra }: { extra?: ReactNode }) {
     : "";
   if (nested) {
     return (
-      <div className="flex min-w-0 items-center gap-1 md:hidden">
+      <div className="flex min-w-0 items-center gap-1 lg:hidden">
         <button
           type="button"
           aria-label={t("back")}
@@ -46,7 +46,7 @@ export function MobileBar({ extra }: { extra?: ReactNode }) {
     );
   }
   return (
-    <div className="flex min-w-0 items-center gap-2 md:hidden">
+    <div className="flex min-w-0 items-center gap-2 lg:hidden">
       <Link href="/dashboard" aria-label="Carreraa" className="shrink-0">
         <Logo size={28} />
       </Link>

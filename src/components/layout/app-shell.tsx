@@ -8,6 +8,7 @@ import { InstallBanner } from "./install-banner";
 import { OnlineStatus } from "./online-status";
 import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
+import { RouteProgress } from "./route-progress";
 import { MobileBar } from "./mobile-bar";
 import { AppBadge } from "./app-badge";
 import { PushPrompt } from "./push-prompt";
@@ -41,7 +42,7 @@ export async function AppShell({
   const vapid = publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   return (
     <div className="flex min-h-dvh">
-      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 lg:flex">
         <Link href="/dashboard" aria-label="Carreraa">
           <Logo />
         </Link>
@@ -63,14 +64,14 @@ export async function AppShell({
             <Link
               href="/search"
               aria-label={t("search")}
-              className="hidden size-11 items-center justify-center rounded-lg hover:bg-muted md:inline-flex"
+              className="hidden size-11 items-center justify-center rounded-lg hover:bg-muted lg:inline-flex"
             >
               <Search className="size-5" aria-hidden="true" />
             </Link>
             <MessagesLink unread={messageUnread} userId={userId} />
             <NotificationBell unread={unread} userId={userId} locale={locale} />
-            <LanguageSwitcher className="hidden md:flex" />
-            <span className="hidden md:inline-flex">
+            <LanguageSwitcher className="hidden lg:flex" />
+            <span className="hidden lg:inline-flex">
               <ThemeToggle />
             </span>
           </div>
@@ -78,11 +79,12 @@ export async function AppShell({
         <OnlineStatus />
         <main
           id="main"
-          className="page-enter w-full max-w-[96rem] flex-1 p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:p-8 md:pb-8 xl:px-10"
+          className="page-enter w-full max-w-[96rem] flex-1 p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:p-8 md:pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-8 xl:px-10"
         >
           {children}
         </main>
       </div>
+      <RouteProgress />
       <PullToRefresh />
       <InstallBanner />
       {vapid ? <PushPrompt publicKey={vapid} /> : null}

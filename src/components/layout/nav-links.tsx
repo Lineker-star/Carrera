@@ -112,7 +112,7 @@ export function BottomNav({
     <>
       <nav
         aria-label={t("primaryNav")}
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
       >
         <ul className="grid grid-cols-5 px-1">
           {TABS.map(({ key, href, icon: Icon }) => {

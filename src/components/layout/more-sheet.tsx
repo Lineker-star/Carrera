@@ -77,7 +77,7 @@ export function MoreSheet({
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="max-h-[85dvh] gap-3 rounded-t-3xl px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+        className="mx-auto max-h-[85dvh] w-full gap-3 rounded-t-3xl px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:max-w-xl"
       >
         <span
           aria-hidden="true"
@@ -85,7 +85,7 @@ export function MoreSheet({
         />
         <SheetTitle className="sr-only">{t("more")}</SheetTitle>
         <SheetDescription className="sr-only">{t("moreHint")}</SheetDescription>
-        <ul className="grid grid-cols-4 gap-1 overflow-y-auto">
+        <ul className="grid grid-cols-4 gap-1 overflow-y-auto sm:grid-cols-5">
           {tiles.map(({ href, key, Icon, badge }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (

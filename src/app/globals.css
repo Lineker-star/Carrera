@@ -510,3 +510,55 @@ html[data-lite="true"] .bg-aurora::after {
 html[data-lite="true"] .bg-wash {
   background-image: none;
 }
+
+/* ---- Phone / tablet polish (installed-app feel) ---- */
+html,
+body {
+  overflow-x: clip;
+}
+@media (max-width: 1023px) {
+  /* the app bar already names the section, so page titles stay compact */
+  main#main h1 {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+  main#main h2 {
+    font-size: 1.0625rem;
+  }
+  /* wide tables scroll sideways instead of widening the page */
+  main#main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  main#main {
+    overflow-wrap: anywhere;
+  }
+  /* fields are at least 16px so iOS never zooms the page on focus */
+  main#main input:not([type="checkbox"]):not([type="radio"]),
+  main#main select,
+  main#main textarea {
+    font-size: max(16px, 1em);
+  }
+}
+@media (display-mode: standalone) and (max-width: 1023px) {
+  a,
+  label {
+    -webkit-touch-callout: none;
+  }
+}
+
+@keyframes route-progress {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="route-progress"] {
+    animation: none !important;
+  }
+}
