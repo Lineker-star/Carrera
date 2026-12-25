@@ -14,8 +14,8 @@ export async function MarketingFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:px-8">
-        <div className="space-y-3">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-6 px-4 py-8 sm:px-6 sm:py-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_auto] md:gap-8 lg:px-8">
+        <div className="col-span-2 space-y-3 md:col-span-1">
           <Logo />
           <p className="max-w-xs text-sm text-muted-foreground">
             {t("tagline")}
@@ -89,7 +89,7 @@ export async function MarketingFooter() {
             </li>
           </ul>
         </nav>
-        <LanguageSwitcher className="md:justify-end" />
+        <LanguageSwitcher className="col-span-2 md:col-span-1 md:justify-end" />
       </div>
       <div className="border-t">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6 lg:px-8">

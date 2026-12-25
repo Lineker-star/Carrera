@@ -1,5 +1,12 @@
 # Progress
 
+## Phone rebuild of the public site — 2026-12-26
+
+- Measured at 360px: landing page went from about 8,800px tall to about 4,700px. Compact hero (smaller title, 3-line intro, short photo banner, one primary button, install buttons side by side), pillars and how-it-works as swipe rails, employer/institution photos and long intros hidden on phones, phone mockup hidden, tighter section spacing, 2-column footer.
+- New sticky Get started / Sign in bar on phones (appears after the hero, hides near the footer). Carreraa AI launcher is an icon-only round button on phones.
+- Courses: filters in a 2-column grid, shorter course images on phones.
+- No DB change. Checked with Playwright screenshots at 360px (home, courses, jobs, salaries, companies, sign-in): no horizontal overflow.
+
 ## Responsive and native-feel pass — 2026-12-26
 
 - Tablets now get the native shell too: tab bar, app bar and More sheet apply below 1024px (sidebar only on desktop); the sheet is centred and wider on tablets.

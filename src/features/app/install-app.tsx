@@ -82,14 +82,14 @@ export function InstallApp({
 
   const btn = cn(
     buttonVariants({ size: "lg" }),
-    "h-12 gap-2 bg-highlight px-5 text-base text-highlight-foreground hover:bg-highlight/90",
+    "h-11 gap-1.5 bg-white/15 px-2 text-[0.8125rem] whitespace-nowrap text-white [&_svg]:hidden sm:[&_svg]:block ring-1 ring-white/30 hover:bg-white/25 sm:h-12 sm:gap-2 sm:px-5 sm:text-base",
   );
   const androidHref = links.playStore ?? links.apk;
   const steps = (k: "androidSteps" | "iosSteps") => t.raw(k) as string[];
 
   return (
     <div className={className}>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
         {androidHref ? (
           <a
             href={androidHref}

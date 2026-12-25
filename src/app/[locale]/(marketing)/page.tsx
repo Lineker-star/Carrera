@@ -18,6 +18,7 @@ import { PhoneMockup } from "@/components/brand/phone-mockup";
 import { buttonVariants } from "@/components/ui/button";
 import { InstallApp } from "@/features/app/install-app";
 import { StandaloneRedirect } from "@/features/app/standalone-redirect";
+import { MobileCtaBar } from "@/features/marketing/mobile-cta-bar";
 import { Link } from "@/i18n/navigation";
 import { partnerUrl } from "@/lib/partners";
 import { publicEnv } from "@/lib/env";
@@ -61,12 +62,13 @@ const cta =
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, ta, tb, te, faqs] = await Promise.all([
+  const [t, ta, tb, te, faqs, tn] = await Promise.all([
     getTranslations("home"),
     getTranslations("app"),
     getTranslations("brand"),
     getTranslations("partners.ecosystem"),
     listPublicFaqs(),
+    getTranslations("nav"),
   ]);
   const env = publicEnv();
   const appLinks = {
@@ -79,6 +81,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <StandaloneRedirect />
+      <MobileCtaBar start={t("hero.ctaStart")} signIn={tn("signIn")} />
 
       {/* Hero: photo-led, text left, collage right */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">
@@ -91,18 +94,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div
           className={cn(
             wrap,
-            "relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-24",
+            "relative grid items-center gap-6 py-8 sm:gap-10 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-24",
           )}
         >
           <div>
-            <p className="mb-4 inline-block rounded-full bg-highlight px-3 py-1 text-xs font-semibold text-highlight-foreground">
+            <p className="mb-3 inline-block rounded-full bg-highlight px-3 py-1 text-xs font-semibold text-highlight-foreground">
               {t("hero.eyebrow")}
             </p>
-            <h1 className="max-w-3xl text-[2.25rem] leading-[1.08] font-extrabold text-balance sm:text-5xl xl:text-6xl">
+            <h1 className="max-w-3xl text-[1.875rem] leading-[1.1] font-extrabold text-balance sm:text-5xl xl:text-6xl">
               {t("hero.title")}
             </h1>
-            <p className="mt-5 max-w-xl text-lg opacity-90">{t("hero.body")}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-3 line-clamp-3 max-w-xl text-base opacity-90 sm:mt-5 sm:line-clamp-none sm:text-lg">
+              {t("hero.body")}
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row">
               <Link
                 href="/sign-in"
                 className={cn(buttonVariants({ size: "lg" }), cta, "gap-2")}
@@ -114,12 +119,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 />
               </Link>
             </div>
-            <InstallApp links={appLinks} className="mt-4" />
-            <p className="mt-6 text-sm opacity-80">{t("hero.note")}</p>
+            <InstallApp links={appLinks} className="mt-3 sm:mt-4" />
+            <p className="mt-6 hidden text-sm opacity-80 sm:block">
+              {t("hero.note")}
+            </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] shadow-2xl ring-1 shadow-black/30 ring-white/25 lg:aspect-[5/5]">
+            <div className="relative aspect-[16/8] overflow-hidden rounded-3xl shadow-2xl ring-1 shadow-black/30 ring-white/25 sm:aspect-[4/3] sm:rounded-[2.5rem] lg:aspect-[5/5]">
               <Photo
                 name="friends"
                 priority
@@ -144,7 +151,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <div
               aria-hidden="true"
-              className="absolute end-3 bottom-4 flex items-center gap-2 rounded-2xl px-3.5 py-2 text-sm font-bold text-white shadow-lg glass sm:end-6 sm:bottom-6"
+              className="absolute end-3 bottom-4 hidden items-center gap-2 rounded-2xl px-3.5 py-2 text-sm font-bold text-white shadow-lg glass sm:end-6 sm:bottom-6 sm:flex"
             >
               <GraduationCap className="size-5 text-highlight" />
               {t("pillars.learn.title")} · {t("pillars.prove.title")} ·{" "}
@@ -156,20 +163,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Four pillars with photos */}
       <section id="pillars" className="bg-wash">
-        <div className={cn(wrap, "py-16 lg:py-24")}>
-          <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">
+        <div className={cn(wrap, "py-10 sm:py-16 lg:py-24")}>
+          <h2 className="max-w-2xl text-2xl font-bold sm:text-4xl">
             {t("pillars.title")}
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             {t("pillars.subtitle")}
           </p>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="hscroll mt-6 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
             {pillars.map(({ key, icon: Icon, photo }) => (
               <li
                 key={key}
-                className="group card-hover overflow-hidden rounded-3xl border border-border/60 bg-card shadow-soft"
+                className="group w-[78%] shrink-0 card-hover snap-start overflow-hidden rounded-3xl border border-border/60 bg-card shadow-soft sm:w-auto"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[4/3]">
                   <Photo
                     name={photo}
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
@@ -180,8 +187,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="p-5">
-                  <h3 className="text-xl font-bold">
+                <div className="p-4 sm:p-5">
+                  <h3 className="text-lg font-bold sm:text-xl">
                     {t(`pillars.${key}.title`)}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground">
@@ -196,14 +203,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* How it works */}
       <section id="how" className="bg-surface bg-wash">
-        <div className={cn(wrap, "py-16 lg:py-24")}>
-          <h2 className="text-3xl font-bold sm:text-4xl">{t("how.title")}</h2>
+        <div className={cn(wrap, "py-10 sm:py-16 lg:py-24")}>
+          <h2 className="text-2xl font-bold sm:text-4xl">{t("how.title")}</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             {t("how.subtitle")}
           </p>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="hscroll mt-6 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s} className="relative">
+              <li
+                key={s}
+                className="relative w-[72%] shrink-0 snap-start rounded-2xl border bg-card p-4 sm:w-auto sm:border-0 sm:bg-transparent sm:p-0"
+              >
                 <span
                   aria-hidden="true"
                   className="absolute start-12 top-5 hidden h-px w-[calc(100%-2rem)] bg-border lg:block rtl:rotate-180"
@@ -239,17 +249,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div
             className={cn(
               wrap,
-              "grid items-center gap-8 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24",
+              "grid items-center gap-6 py-10 sm:gap-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-24",
             )}
           >
             <div className={cn(index === 1 && "lg:order-2")}>
               <span className="mb-4 grid size-12 place-items-center rounded-xl bg-secondary text-secondary-foreground">
                 <Icon className="size-6" aria-hidden="true" />
               </span>
-              <h2 className="text-3xl font-bold sm:text-4xl">
+              <h2 className="text-2xl font-bold sm:text-4xl">
                 {t(`${key}.title`)}
               </h2>
-              <p className="mt-4 max-w-xl text-muted-foreground">
+              <p className="mt-4 hidden max-w-xl text-muted-foreground sm:block">
                 {t(`${key}.body`)}
               </p>
               <ul className="mt-6 space-y-3">
@@ -279,7 +289,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <div
               className={cn(
-                "relative aspect-[4/3] overflow-hidden rounded-[2rem] ring-1 shadow-soft ring-foreground/5",
+                "relative hidden aspect-[4/3] overflow-hidden rounded-[2rem] ring-1 shadow-soft ring-foreground/5 sm:block",
                 index === 1 && "lg:order-1",
               )}
             >
@@ -293,7 +303,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Partner ecosystem */}
       <section
         aria-labelledby="eco-h"
-        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8"
+        className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8"
       >
         <div className="grid gap-6 rounded-3xl border bg-surface bg-wash p-6 shadow-soft md:grid-cols-[1.2fr_1fr] md:p-10">
           <div className="space-y-2">
@@ -349,12 +359,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div
           className={cn(
             wrap,
-            "relative grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24",
+            "relative grid items-center gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-2 lg:py-24",
           )}
         >
-          <PhoneMockup className="order-2 lg:order-1" />
+          <PhoneMockup className="order-2 hidden sm:block lg:order-1" />
           <div className="order-1 lg:order-2">
-            <h2 className="text-3xl font-bold sm:text-4xl">{ta("title")}</h2>
+            <h2 className="text-2xl font-bold sm:text-4xl">{ta("title")}</h2>
             <p className="mt-4 max-w-xl opacity-90">{ta("subtitle")}</p>
             <ul className="mt-6 space-y-3">
               {(["f1", "f2", "f3", "f4"] as const).map((k) => (
@@ -378,10 +388,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           id="faq"
           className={cn(
             wrap,
-            "grid gap-8 py-16 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-24",
+            "grid gap-5 py-10 sm:gap-8 sm:py-16 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-24",
           )}
         >
-          <h2 className="text-3xl font-bold sm:text-4xl lg:sticky lg:top-24 lg:self-start">
+          <h2 className="text-2xl font-bold sm:text-4xl lg:sticky lg:top-24 lg:self-start">
             {t("faq.title")}
           </h2>
           <div className="divide-y rounded-3xl border border-border/60 bg-card shadow-soft">
@@ -413,11 +423,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div
           className={cn(
             wrap,
-            "relative grid items-center gap-6 py-16 text-white lg:grid-cols-[1fr_auto] lg:gap-16 lg:py-20",
+            "relative grid items-center gap-5 py-10 text-white sm:py-16 lg:grid-cols-[1fr_auto] lg:gap-16 lg:py-20",
           )}
         >
           <div>
-            <h2 className="text-3xl font-bold sm:text-4xl">{t("cta.title")}</h2>
+            <h2 className="text-2xl font-bold sm:text-4xl">{t("cta.title")}</h2>
             <p className="mt-4 max-w-2xl opacity-90">{t("cta.body")}</p>
           </div>
           <Link

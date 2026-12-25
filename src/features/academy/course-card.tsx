@@ -16,7 +16,7 @@ export async function CourseCardView({ course }: { course: CourseCard }) {
         }).format(course.price_minor);
   return (
     <li className="flex card-hover flex-col overflow-hidden rounded-2xl border bg-card">
-      <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
+      <div className="relative aspect-[21/9] overflow-hidden bg-secondary sm:aspect-[16/9]">
         <Photo
           name={photoFor(course.slug)}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

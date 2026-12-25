@@ -65,11 +65,11 @@ export default async function CatalogPage({
 
       <form
         method="get"
-        className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-6"
+        className="grid grid-cols-2 gap-x-2 gap-y-3 rounded-2xl border bg-card p-3 sm:gap-3 sm:rounded-xl sm:p-4 lg:grid-cols-6"
         role="search"
       >
-        <div className="space-y-1 sm:col-span-2">
-          <label htmlFor="q" className="text-sm font-medium">
+        <div className="col-span-2 space-y-1">
+          <label htmlFor="q" className="text-xs font-medium sm:text-sm">
             {t("search")}
           </label>
           <input
@@ -82,7 +82,7 @@ export default async function CatalogPage({
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="category" className="text-sm font-medium">
+          <label htmlFor="category" className="text-xs font-medium sm:text-sm">
             {t("category")}
           </label>
           <select
@@ -100,7 +100,7 @@ export default async function CatalogPage({
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="level" className="text-sm font-medium">
+          <label htmlFor="level" className="text-xs font-medium sm:text-sm">
             {t("levelLabel")}
           </label>
           <select
@@ -118,7 +118,7 @@ export default async function CatalogPage({
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="language" className="text-sm font-medium">
+          <label htmlFor="language" className="text-xs font-medium sm:text-sm">
             {t("languageLabel")}
           </label>
           <select
@@ -133,7 +133,7 @@ export default async function CatalogPage({
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="price" className="text-sm font-medium">
+          <label htmlFor="price" className="text-xs font-medium sm:text-sm">
             {t("priceLabel")}
           </label>
           <select
@@ -148,7 +148,7 @@ export default async function CatalogPage({
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="sort" className="text-sm font-medium">
+          <label htmlFor="sort" className="text-xs font-medium sm:text-sm">
             {t("sortLabel")}
           </label>
           <select
