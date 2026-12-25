@@ -1427,6 +1427,13 @@
         "video": "Video call",
         "phone": "Phone",
         "onsite": "On-site"
+      },
+      "pipelineLabel": "Your applications by stage",
+      "filterLabel": "Filter applications",
+      "filterEmpty": "No applications in this stage.",
+      "filter": {
+        "active": "In progress",
+        "all": "All"
       }
     },
     "pipeline": {

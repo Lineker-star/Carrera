@@ -1427,6 +1427,13 @@
         "video": "Appel vidéo",
         "phone": "Téléphone",
         "onsite": "Sur place"
+      },
+      "pipelineLabel": "Vos candidatures par étape",
+      "filterLabel": "Filtrer les candidatures",
+      "filterEmpty": "Aucune candidature à cette étape.",
+      "filter": {
+        "active": "En cours",
+        "all": "Toutes"
       }
     },
     "pipeline": {

@@ -1,5 +1,9 @@
 # Progress
 
+## Application tracker — 2026-12-25
+
+- /applications now shows a stage summary (applied → hired), filter tabs (in progress, all, not selected, withdrawn) via ?status=, and a filtered empty state; EN+FR. typecheck, lint, i18n (2418 keys), 100 unit tests and build pass. No DB change.
+
 ## Who viewed your profile — 2026-12-25
 
 - Migration 0051, pgTAP profile_views.test.sql passed on the linked project; Passport section, private-browsing setting, EN+FR.
