@@ -8,7 +8,10 @@ import { InstallBanner } from "./install-banner";
 import { OnlineStatus } from "./online-status";
 import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
-import { MobileMenu } from "./mobile-menu";
+import { MobileBar } from "./mobile-bar";
+import { AppBadge } from "./app-badge";
+import { PushPrompt } from "./push-prompt";
+import { publicEnv } from "@/lib/env";
 import { PullToRefresh } from "./pull-to-refresh";
 import { OrgSwitcher, type SwitcherOrg } from "./org-switcher";
 import { LanguageSwitcher } from "./language-switcher";
@@ -35,6 +38,7 @@ export async function AppShell({
   locale: "fr" | "en";
 }) {
   const t = await getTranslations("shell");
+  const vapid = publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-e bg-sidebar p-4 md:flex">
@@ -46,14 +50,16 @@ export async function AppShell({
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-          <Link href="/dashboard" aria-label="Carreraa" className="md:hidden">
-            <Logo size={28} />
-          </Link>
-          <div className="ms-1 w-28 min-w-0 md:hidden">
-            <OrgSwitcher orgs={orgs} />
-          </div>
+          <MobileBar
+            extra={
+              orgs.length > 0 ? (
+                <div className="ms-1 w-28 min-w-0">
+                  <OrgSwitcher orgs={orgs} />
+                </div>
+              ) : null
+            }
+          />
           <div className="ms-auto flex items-center gap-2">
-            <MobileMenu />
             <Link
               href="/search"
               aria-label={t("search")}
@@ -72,14 +78,16 @@ export async function AppShell({
         <OnlineStatus />
         <main
           id="main"
-          className="page-enter w-full max-w-[96rem] flex-1 p-4 pb-24 md:p-8 md:pb-8 xl:px-10"
+          className="page-enter w-full max-w-[96rem] flex-1 p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:p-8 md:pb-8 xl:px-10"
         >
           {children}
         </main>
       </div>
       <PullToRefresh />
       <InstallBanner />
-      <BottomNav />
+      {vapid ? <PushPrompt publicKey={vapid} /> : null}
+      <AppBadge count={unread + messageUnread} />
+      <BottomNav unread={unread} messageUnread={messageUnread} />
       <Toaster />
     </div>
   );

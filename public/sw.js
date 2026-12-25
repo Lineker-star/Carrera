@@ -1,11 +1,12 @@
 /* Carreraa service worker: offline fallback, static asset caching, last-seen jobs, web push.
  * Hand-written (no build plugin) so it works with Turbopack; see docs/DECISIONS.md D-082. */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC = `carrera-static-${VERSION}`;
 const PAGES = `carrera-pages-${VERSION}`;
 const OFFLINE_URLS = ["/fr/offline", "/en/offline"];
 // pages worth reading again without a connection; everything else is network only
-const CACHEABLE_PAGE = /^\/(fr|en)\/(jobs(\/saved)?|learn|passport)?$/;
+const CACHEABLE_PAGE =
+  /^\/(fr|en)\/(dashboard|network|jobs(\/saved)?|learn|passport)?$/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -102,6 +103,8 @@ self.addEventListener("push", (event) => {
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",
       data: { url: data.url || "/" },
+      vibrate: [80, 40, 80],
+      renotify: Boolean(data.tag),
     }),
   );
 });

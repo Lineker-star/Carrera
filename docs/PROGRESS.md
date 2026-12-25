@@ -1,5 +1,12 @@
 # Progress
 
+## Native mobile app feel — 2026-12-26
+
+- Phones and tablets (below `md`) now use a native-style shell: app bar with logo + section title and a back arrow on deeper pages (`MobileBar`), a five-tab bottom bar (Home, Jobs, Learn, Network, More) with unread badge and tap-active-tab-to-scroll-top, and a "More" bottom sheet with every area as an icon grid plus language and theme (`MoreSheet`). The old overflow menu was removed.
+- Dashboard is compact on phones: two-up stat tiles, swipe rails for courses, jobs and quick actions instead of long vertical lists, shorter hero.
+- Push: first-run prompt inside the installed app (`PushPrompt`), shared `push-client`, unread count on the app icon (Badging API), richer notification (vibration, re-notify by tag), service worker v2 caches dashboard and network for offline reading. Manifest shortcuts for Network and Assistant.
+- Unit tests for the route helpers. No DB change. Signed-in screens were not opened in a browser (no test session available).
+
 ## New-course notifications — 2026-12-26
 
 - Migrations 0053 and 0054: a `courses` notification category (own switch in Settings, Notifications) and `notify_new_courses()`, run by the 5-minute notification cron. A newly published Carreraa course or a new ACADEXXA course goes to members whose skills match or who chose a learning goal, at most one a day each. Existing catalogue is not announced. pgTAP course_alerts.test.sql added. EN+FR.

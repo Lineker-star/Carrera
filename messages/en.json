@@ -63,7 +63,11 @@
     "offline": "You are offline. Saved pages still work.",
     "backOnline": "Back online",
     "stats": "Statistics",
-    "announce": "Announcements"
+    "announce": "Announcements",
+    "back": "Back",
+    "moreHint": "All areas of Carreraa",
+    "applications": "Applications",
+    "plus": "Plus"
   },
   "brand": {
     "verified": "Verified",
@@ -3205,7 +3209,12 @@
     "bannerTitle": "Install the Carreraa app",
     "bannerBody": "Full screen, faster, works offline.",
     "bannerIos": "Tap Share, then Add to Home Screen.",
-    "bannerCta": "Install"
+    "bannerCta": "Install",
+    "pushTitle": "Never miss an opportunity",
+    "pushBody": "Turn on notifications for jobs, messages, courses and interviews.",
+    "pushCta": "Turn on",
+    "pushOn": "Notifications are on",
+    "pushFailed": "Could not turn on notifications."
   },
   "search": {
     "title": "Search",

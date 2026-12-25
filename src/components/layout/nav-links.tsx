@@ -5,6 +5,7 @@ import {
   Briefcase,
   Home,
   IdCard,
+  LayoutGrid,
   Hammer,
   Rocket,
   Users,
@@ -13,7 +14,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { MoreSheet } from "@/components/layout/more-sheet";
 import { Link, usePathname } from "@/i18n/navigation";
+import { tabOf } from "@/lib/mobile-route";
 import { cn } from "@/lib/utils";
 
 export type AppNavKey =
@@ -74,38 +78,60 @@ export function SidebarNav() {
   );
 }
 
-export function BottomNav() {
+const TABS = [
+  { key: "home", href: "/dashboard", icon: Home },
+  { key: "jobs", href: "/jobs", icon: Briefcase },
+  { key: "learn", href: "/learn", icon: BookOpen },
+  { key: "network", href: "/network", icon: Users },
+] as const;
+
+/** Native-style bottom tab bar: four primary tabs + a "More" sheet. Tapping the active tab scrolls to top. */
+export function BottomNav({
+  unread = 0,
+  messageUnread = 0,
+}: {
+  unread?: number;
+  messageUnread?: number;
+}) {
   const t = useTranslations("shell");
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const current = tabOf(pathname);
+  const moreBadge = unread + messageUnread;
+  const itemCls = (active: boolean) =>
+    cn(
+      "group flex min-h-16 w-full flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold transition-colors active:scale-95",
+      active ? "text-brand-text" : "text-muted-foreground",
+    );
+  const pill = (active: boolean) =>
+    cn(
+      "relative grid h-8 w-14 place-items-center rounded-full transition-colors",
+      active ? "bg-brand/15" : "group-active:bg-muted",
+    );
   return (
-    <nav
-      aria-label={t("primaryNav")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgba(0,0,0,0.35)] backdrop-blur-xl md:hidden"
-    >
-      <ul className="grid grid-cols-5 px-1">
-        {appNav
-          .filter(
-            (n) => !["network", "gigs", "hub", "assistant"].includes(n.key),
-          )
-          .map(({ key, href, icon: Icon }) => {
-            const active = isActive(pathname, href);
+    <>
+      <nav
+        aria-label={t("primaryNav")}
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+      >
+        <ul className="grid grid-cols-5 px-1">
+          {TABS.map(({ key, href, icon: Icon }) => {
+            const active = current === key;
             return (
               <li key={key}>
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  onClick={() => navigator.vibrate?.(6)}
-                  className={cn(
-                    "group flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold transition-colors active:scale-95",
-                    active ? "text-brand-text" : "text-muted-foreground",
-                  )}
+                  onClick={(e) => {
+                    navigator.vibrate?.(6);
+                    if (pathname === href) {
+                      e.preventDefault();
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                  className={itemCls(active)}
                 >
-                  <span
-                    className={cn(
-                      "grid h-8 w-14 place-items-center rounded-full transition-colors",
-                      active ? "bg-brand/15" : "group-active:bg-muted",
-                    )}
-                  >
+                  <span className={pill(active)}>
                     <Icon
                       className={cn("size-[1.35rem]", active && "stroke-[2.4]")}
                       aria-hidden="true"
@@ -116,8 +142,46 @@ export function BottomNav() {
               </li>
             );
           })}
-      </ul>
-    </nav>
+          <li>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              onClick={() => {
+                navigator.vibrate?.(6);
+                setOpen(true);
+              }}
+              className={itemCls(current === "more")}
+            >
+              <span className={pill(current === "more")}>
+                <LayoutGrid
+                  className={cn(
+                    "size-[1.35rem]",
+                    current === "more" && "stroke-[2.4]",
+                  )}
+                  aria-hidden="true"
+                />
+                {moreBadge > 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute end-1.5 top-0 grid min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground"
+                  >
+                    {moreBadge > 9 ? "9+" : moreBadge}
+                  </span>
+                ) : null}
+              </span>
+              {t("more")}
+            </button>
+          </li>
+        </ul>
+      </nav>
+      <MoreSheet
+        open={open}
+        onOpenChange={setOpen}
+        messageUnread={messageUnread}
+        unread={unread}
+      />
+    </>
   );
 }
 

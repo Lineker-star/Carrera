@@ -58,8 +58,8 @@ export default async function DashboardPage({
   const inProgress = enrollments.filter((e) => !e.completed_at).slice(0, 3);
   const name = profile.full_name?.split(" ")[0];
   return (
-    <div className="space-y-8">
-      <header className="relative isolate overflow-hidden rounded-[2rem] bg-primary p-6 text-white shadow-soft sm:p-8 lg:p-10">
+    <div className="flex flex-col gap-6 md:gap-8">
+      <header className="relative isolate overflow-hidden rounded-3xl bg-primary p-5 text-white shadow-soft sm:rounded-[2rem] sm:p-8 lg:p-10">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <Photo name="learners" sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-800/75 to-teal-700/30" />
@@ -68,16 +68,18 @@ export default async function DashboardPage({
         <h1 className="max-w-2xl text-2xl font-extrabold text-balance md:text-4xl">
           {name ? t("hello", { name }) : t("helloAnon")}
         </h1>
-        <p className="mt-2 max-w-xl text-white/85">{t("subtitle")}</p>
+        <p className="mt-2 hidden max-w-xl text-white/85 sm:block">
+          {t("subtitle")}
+        </p>
       </header>
 
       <section
         aria-label={t("overview")}
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
       >
         <Link
           href="/settings"
-          className="flex items-center gap-3 rounded-xl border bg-card p-4 hover:bg-muted/50"
+          className="col-span-2 flex items-center gap-3 rounded-2xl border bg-card p-3 hover:bg-muted/50 sm:p-4 lg:col-span-1"
         >
           <ProgressRing
             value={completeness.score}
@@ -97,7 +99,7 @@ export default async function DashboardPage({
         </Link>
         <Link
           href="/applications"
-          className="rounded-xl border bg-card p-4 hover:bg-muted/50"
+          className="rounded-2xl border bg-card p-3 hover:bg-muted/50 sm:p-4"
         >
           <span className="block text-sm text-muted-foreground">
             {t("applications")}
@@ -109,7 +111,7 @@ export default async function DashboardPage({
         </Link>
         <Link
           href="/notifications"
-          className="rounded-xl border bg-card p-4 hover:bg-muted/50"
+          className="rounded-2xl border bg-card p-3 hover:bg-muted/50 sm:p-4"
         >
           <span className="block text-sm text-muted-foreground">
             {t("notifications")}
@@ -119,7 +121,7 @@ export default async function DashboardPage({
             {t("unread")}
           </span>
         </Link>
-        <div className="rounded-xl border bg-card p-4">
+        <div className="col-span-2 rounded-2xl border bg-card p-3 sm:p-4 lg:col-span-1">
           <span className="block text-sm text-muted-foreground">
             {t("nextInterview")}
           </span>
@@ -154,9 +156,9 @@ export default async function DashboardPage({
             {t("noCourses")}
           </p>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="hscroll sm:grid sm:grid-cols-3 sm:overflow-visible">
             {inProgress.map((e) => (
-              <li key={e.id}>
+              <li key={e.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
                 <Link
                   href={`/learn/${e.courses!.slug}`}
                   className="block rounded-xl border bg-card p-4 hover:bg-muted/50"
@@ -194,7 +196,7 @@ export default async function DashboardPage({
             {t("noJobs")}
           </p>
         ) : (
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul className="hscroll md:grid md:grid-cols-2 md:overflow-visible [&>li]:w-[85%] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-auto">
             {jobs.rows.slice(0, 4).map((j) => (
               <JobCard key={j.id} job={j} />
             ))}
@@ -216,11 +218,17 @@ export default async function DashboardPage({
         />
       </section>
 
-      <section aria-labelledby="quick-h" className="space-y-3">
-        <h2 id="quick-h" className="text-lg font-semibold">
+      <section
+        aria-labelledby="quick-h"
+        className="order-first space-y-3 md:order-last"
+      >
+        <h2
+          id="quick-h"
+          className="sr-only text-lg font-semibold md:not-sr-only"
+        >
           {t("quick")}
         </h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="hscroll md:flex md:flex-wrap md:overflow-visible">
           {(
             [
               ["/assistant", "assistant"],
@@ -232,7 +240,10 @@ export default async function DashboardPage({
             <Link
               key={key}
               href={href}
-              className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "min-h-11 shrink-0 snap-start rounded-full",
+              )}
             >
               {t(`links.${key}`)}
             </Link>

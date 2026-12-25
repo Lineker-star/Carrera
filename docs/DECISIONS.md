@@ -441,3 +441,7 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 - **Carreraa AI (front page).** `/api/ai/guide` needs no sign-in. With a provider it streams plain text from a system prompt that carries the whole knowledge base (`src/server/ai/knowledge.ts`) plus real jobs and courses found for the question (no tools, no invented listings). Without a provider, when the visitor's daily free questions (hashed-IP counter in `public_ai_usage`) or the monthly budget are used up, it answers from the same knowledge base and interest-based orientation, with real job/course links. The chat panel is loaded lazily to protect the first-load JS budget.
 - **Admin.** New statistics page (`admin_stats`), user directory with filters, paging and a detail page (`admin_list_users`, `admin_user_detail`), and announcements (`admin_announce`: in-app notification to an audience, admin only, audited, 5 per day).
 - **Auth.** Signed-in users and finished sign-ins now land on `/dashboard` (was `/settings`).
+
+## D-106 Native mobile shell (2026-12-26)
+
+- Below the `md` breakpoint the signed-in app mimics a native app: bottom tab bar with a More sheet, app bar with back navigation, swipe rails instead of long lists, push opt-in prompt and app-icon badge. Desktop layout is unchanged. Still a PWA (no new store wrapper). The push prompt only appears in the installed app (or after the install banner is dismissed) and only when VAPID keys are configured; owners must set the VAPID env vars in Vercel for push to work.

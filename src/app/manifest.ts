@@ -40,6 +40,8 @@ export default function manifest(): MetadataRoute.Manifest {
       shortcut("Learn", "/learn?source=shortcut"),
       shortcut("Messages", "/messages?source=shortcut"),
       shortcut("Passport", "/passport?source=shortcut"),
+      shortcut("Network", "/network?source=shortcut"),
+      shortcut("Assistant", "/assistant?source=shortcut"),
     ],
     prefer_related_applications: false,
     related_applications: [

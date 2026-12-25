@@ -63,7 +63,11 @@
     "offline": "Vous êtes hors ligne. Les pages enregistrées restent disponibles.",
     "backOnline": "De nouveau en ligne",
     "stats": "Statistiques",
-    "announce": "Annonces"
+    "announce": "Annonces",
+    "back": "Retour",
+    "moreHint": "Toutes les rubriques de Carreraa",
+    "applications": "Candidatures",
+    "plus": "Plus"
   },
   "brand": {
     "verified": "Vérifié",
@@ -3205,7 +3209,12 @@
     "bannerTitle": "Installez l’application Carreraa",
     "bannerBody": "Plein écran, plus rapide, fonctionne hors ligne.",
     "bannerIos": "Touchez Partager, puis Sur l’écran d’accueil.",
-    "bannerCta": "Installer"
+    "bannerCta": "Installer",
+    "pushTitle": "Ne ratez aucune opportunité",
+    "pushBody": "Activez les notifications pour les offres, messages, cours et entretiens.",
+    "pushCta": "Activer",
+    "pushOn": "Notifications activées",
+    "pushFailed": "Impossible d’activer les notifications."
   },
   "search": {
     "title": "Recherche",

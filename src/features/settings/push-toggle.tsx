@@ -5,25 +5,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  removePushSubscription,
-  savePushSubscription,
-} from "@/server/actions/notifications";
-
-function keyToBytes(base64: string): Uint8Array<ArrayBuffer> {
-  const pad = "=".repeat((4 - (base64.length % 4)) % 4);
-  const raw = atob((base64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
-  const out = new Uint8Array(new ArrayBuffer(raw.length));
-  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-  return out;
-}
-
-function toB64(buf: ArrayBuffer | null): string {
-  if (!buf) return "";
-  let s = "";
-  for (const b of new Uint8Array(buf)) s += String.fromCharCode(b);
-  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
+import { removePushSubscription } from "@/server/actions/notifications";
+import { enablePush, pushSupport } from "./push-client";
 
 type State = "unsupported" | "denied" | "off" | "on";
 
@@ -34,18 +17,7 @@ export function PushToggle({ publicKey }: { publicKey: string }) {
   const [pending, start] = useTransition();
 
   useEffect(() => {
-    void (async () => {
-      if (
-        !("serviceWorker" in navigator) ||
-        !("PushManager" in window) ||
-        !("Notification" in window)
-      )
-        return setState("unsupported");
-      if (Notification.permission === "denied") return setState("denied");
-      const reg = await navigator.serviceWorker.getRegistration();
-      const sub = await reg?.pushManager.getSubscription();
-      setState(sub ? "on" : "off");
-    })();
+    void pushSupport().then(setState);
   }, []);
 
   if (state === null) return null;
@@ -58,32 +30,11 @@ export function PushToggle({ publicKey }: { publicKey: string }) {
 
   const enable = () =>
     start(async () => {
-      try {
-        const perm = await Notification.requestPermission();
-        if (perm !== "granted") return setState("denied");
-        const reg =
-          (await navigator.serviceWorker.getRegistration()) ??
-          (await navigator.serviceWorker.register("/sw.js", { scope: "/" }));
-        await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: keyToBytes(publicKey),
-        });
-        const res = await savePushSubscription({
-          endpoint: sub.endpoint,
-          p256dh: toB64(sub.getKey("p256dh")),
-          auth: toB64(sub.getKey("auth")),
-          userAgent: navigator.userAgent.slice(0, 300),
-        });
-        if (!res.ok) {
-          await sub.unsubscribe();
-          return void toast.error(t("pushFailed"));
-        }
-        setState("on");
-        toast.success(t("pushEnabled"));
-      } catch {
-        toast.error(t("pushFailed"));
-      }
+      const res = await enablePush(publicKey);
+      if (res === "denied") return setState("denied");
+      if (res === "failed") return void toast.error(t("pushFailed"));
+      setState("on");
+      toast.success(t("pushEnabled"));
     });
 
   const disable = () =>
