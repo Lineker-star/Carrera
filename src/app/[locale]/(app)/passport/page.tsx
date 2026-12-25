@@ -3,7 +3,11 @@ import { partnerUrl, ACADEXXA_VERIFY_PATH } from "@/lib/partners";
 import { listMyExternalCertificates } from "@/server/queries/partners";
 import { Download, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getFormatter,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import {
   AvatarUpload,
@@ -23,6 +27,7 @@ import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { requireOnboardedUser } from "@/server/auth/guards";
 import { getPassport } from "@/server/queries/passport";
+import { getMyProfileViews } from "@/server/queries/profile-views";
 import { getMyRecommendations } from "@/server/queries/recommendations";
 import { RecommendationList } from "@/features/passport/recommendation-list";
 
@@ -69,14 +74,18 @@ export default async function PassportPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { user } = await requireOnboardedUser("/passport");
-  const [t, tp, p, externalCerts, recs, tr] = await Promise.all([
-    getTranslations("passport"),
-    getTranslations("partners"),
-    getPassport(user.id),
-    listMyExternalCertificates(user.id),
-    getMyRecommendations(),
-    getTranslations("passport.recommend"),
-  ]);
+  const [t, tp, p, externalCerts, recs, tr, views, tv, format] =
+    await Promise.all([
+      getTranslations("passport"),
+      getTranslations("partners"),
+      getPassport(user.id),
+      listMyExternalCertificates(user.id),
+      getMyRecommendations(),
+      getTranslations("passport.recommend"),
+      getMyProfileViews(30),
+      getTranslations("passport.views"),
+      getFormatter(),
+    ]);
   const siteUrl = publicEnv().NEXT_PUBLIC_SITE_URL;
   const vis = (p.profile.visibility ?? {}) as Record<string, string>;
   const visState: VisibilityState = {
@@ -88,6 +97,7 @@ export default async function PassportPage({
       ]),
     ) as VisibilityState["sections"],
     open_to_work: p.profile.open_to_work,
+    browse_private: vis.views === "private",
     hasHandle: Boolean(p.profile.handle),
   };
   const publicUrl = p.profile.handle
@@ -173,6 +183,56 @@ export default async function PassportPage({
         intro={t("wallet.intro")}
       >
         <CredentialsWallet rows={p.credentials} siteUrl={siteUrl} />
+      </Section>
+
+      <Section id="views-h" title={tv("title")} intro={tv("intro")}>
+        <div className="space-y-3">
+          <p className="text-sm font-medium">
+            {tv("summary", { count: views.total, days: views.days })}
+          </p>
+          {views.viewers.length > 0 ? (
+            <ul className="divide-y rounded-xl border">
+              {views.viewers.map((v) => (
+                <li
+                  key={v.id}
+                  className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"
+                >
+                  <span className="min-w-0">
+                    {v.handle ? (
+                      <Link
+                        href={`/u/${v.handle}`}
+                        className="font-semibold hover:underline"
+                      >
+                        {v.name ?? v.handle}
+                      </Link>
+                    ) : (
+                      <span className="font-semibold">{v.name ?? "—"}</span>
+                    )}
+                    {v.headline ? (
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {v.headline}
+                      </span>
+                    ) : null}
+                  </span>
+                  <time
+                    dateTime={v.last_viewed}
+                    className="text-xs text-muted-foreground"
+                  >
+                    {format.dateTime(new Date(v.last_viewed), {
+                      dateStyle: "medium",
+                    })}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {views.total > views.viewers.length ? (
+            <p className="text-xs text-muted-foreground">{tv("hidden")}</p>
+          ) : null}
+          {views.total === 0 ? (
+            <p className="text-sm text-muted-foreground">{tv("empty")}</p>
+          ) : null}
+        </div>
       </Section>
 
       <Section id="rec-h" title={tr("title")} intro={tr("intro")}>

@@ -21,6 +21,7 @@ import { ShareButtons } from "@/features/passport/share-buttons";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { getCurrentUser } from "@/server/auth/guards";
+import { recordProfileView } from "@/server/queries/profile-views";
 import { getPublicRecommendations } from "@/server/queries/recommendations";
 import { RecommendationList } from "@/features/passport/recommendation-list";
 import { RecommendForm } from "@/features/passport/recommendation-forms";
@@ -63,6 +64,7 @@ export default async function PublicProfilePage({
     getPublicRecommendations(p.id),
     getTranslations("passport.recommend"),
   ]);
+  if (viewer && viewer.id !== p.id) await recordProfileView(p.id);
   const given =
     viewer && viewer.id !== p.id
       ? await getMyEndorsementsGiven(viewer.id, p.id)

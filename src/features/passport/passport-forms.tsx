@@ -151,6 +151,7 @@ export type VisibilityState = {
   profile: "public" | "private";
   sections: Record<VisibilitySection, "public" | "private">;
   open_to_work: boolean;
+  browse_private: boolean;
   hasHandle: boolean;
 };
 
@@ -171,6 +172,7 @@ export function VisibilityForm({ initial }: { initial: VisibilityState }) {
             profile: state.profile,
             sections: state.sections,
             open_to_work: state.open_to_work,
+            browse_private: state.browse_private,
           });
           if (!res.ok) return void toast.error(err(res.error.code));
           toast.success(t("saved"));
@@ -230,6 +232,22 @@ export function VisibilityForm({ initial }: { initial: VisibilityState }) {
           }
         />
         {t("openToWork")}
+      </label>
+      <label className="flex min-h-11 items-center gap-3 text-sm">
+        <input
+          type="checkbox"
+          className="size-5"
+          checked={state.browse_private}
+          onChange={(e) =>
+            setState({ ...state, browse_private: e.target.checked })
+          }
+        />
+        <span>
+          <span className="block">{t("browsePrivate")}</span>
+          <span className="block text-xs text-muted-foreground">
+            {t("browsePrivateHelp")}
+          </span>
+        </span>
       </label>
       <Button type="submit" disabled={pending} className="min-h-11">
         {pending ? (

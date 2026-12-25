@@ -71,7 +71,11 @@ export async function saveVisibility(
   const { error } = await ctx.supabase
     .from("profiles")
     .update({
-      visibility: { profile: parsed.data.profile, ...parsed.data.sections },
+      visibility: {
+        profile: parsed.data.profile,
+        ...parsed.data.sections,
+        views: parsed.data.browse_private ? "private" : "public",
+      },
       open_to_work: parsed.data.open_to_work,
     })
     .eq("id", ctx.user.id);

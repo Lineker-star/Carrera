@@ -3230,6 +3230,28 @@ export type Database = {
         }
         Relationships: []
       }
+      profile_views: {
+        Row: {
+          created_at: string
+          day: string
+          profile_id: string
+          viewer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day?: string
+          profile_id: string
+          viewer_id: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          profile_id?: string
+          viewer_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           analytics_opt_out: boolean
@@ -4754,6 +4776,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      my_profile_views: { Args: { p_days?: number }; Returns: Json }
       my_recommendations: { Args: Record<PropertyKey, never>; Returns: Json }
       my_saved_jobs: {
         Args: Record<PropertyKey, never>
@@ -4852,6 +4875,7 @@ export type Database = {
         Args: { p_post: string; p_reaction?: string }
         Returns: string
       }
+      record_profile_view: { Args: { p_profile: string }; Returns: undefined }
       release_gig_milestone: {
         Args: { p_milestone: string }
         Returns: undefined

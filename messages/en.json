@@ -836,7 +836,9 @@
         "education": "Education",
         "portfolio": "Portfolio",
         "credentials": "Credentials"
-      }
+      },
+      "browsePrivate": "Browse other profiles privately",
+      "browsePrivateHelp": "When on, people whose profile you open see only a count, not your name."
     },
     "skills": {
       "title": "Skills",
@@ -997,6 +999,13 @@
         "client": "Client",
         "other": "Other"
       }
+    },
+    "views": {
+      "title": "Who viewed your profile",
+      "intro": "Signed-in people who opened your public profile in the last 30 days. Each person counts once a day and records older than 90 days are deleted.",
+      "summary": "{count, plural, =0 {No profile views in the last {days} days} one {# person viewed your profile in the last {days} days} other {# people viewed your profile in the last {days} days}}",
+      "hidden": "Some viewers browse privately, so their names are not shown.",
+      "empty": "Share your public profile to get views. Only signed-in visitors are counted."
     }
   },
   "academy": {

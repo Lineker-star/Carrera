@@ -1,5 +1,9 @@
 # Progress
 
+## Who viewed your profile — 2026-12-25
+
+- Migration 0051, pgTAP profile_views.test.sql passed on the linked project; Passport section, private-browsing setting, EN+FR.
+
 ## Email-code sign-in and career guide — 2026-12-25
 
 - Sign-in is now email + 6-digit code (also creates the account), with link fallback; migration 0050; Google button shown first when enabled; phone kept as a second tab.

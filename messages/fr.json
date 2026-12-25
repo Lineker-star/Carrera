@@ -836,7 +836,9 @@
         "education": "Formation",
         "portfolio": "Portfolio",
         "credentials": "Attestations"
-      }
+      },
+      "browsePrivate": "Consulter les profils en privé",
+      "browsePrivateHelp": "Si activé, les personnes dont vous ouvrez le profil voient seulement un compteur, pas votre nom."
     },
     "skills": {
       "title": "Compétences",
@@ -997,6 +999,13 @@
         "client": "Client",
         "other": "Autre"
       }
+    },
+    "views": {
+      "title": "Qui a consulté votre profil",
+      "intro": "Les personnes connectées qui ont ouvert votre profil public ces 30 derniers jours. Chaque personne compte une fois par jour et les enregistrements de plus de 90 jours sont supprimés.",
+      "summary": "{count, plural, =0 {Aucune consultation de profil ces {days} derniers jours} one {# personne a consulté votre profil ces {days} derniers jours} other {# personnes ont consulté votre profil ces {days} derniers jours}}",
+      "hidden": "Certains visiteurs naviguent en mode privé : leur nom n'est pas affiché.",
+      "empty": "Partagez votre profil public pour être consulté. Seuls les visiteurs connectés sont comptés."
     }
   },
   "academy": {

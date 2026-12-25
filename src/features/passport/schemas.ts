@@ -22,6 +22,7 @@ export const visibilitySchema = z.object({
     z.enum(["public", "private"]),
   ),
   open_to_work: z.boolean(),
+  browse_private: z.boolean().optional(),
 });
 export type VisibilityInput = z.infer<typeof visibilitySchema>;
 
