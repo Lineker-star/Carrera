@@ -342,7 +342,7 @@ export default async function PublicJobPage({
           ) : job.apply_method === "platform" ? (
             user ? (
               <ApplyPanel
-                aiEnabled={aiConfigured()}
+                aiEnabled={await aiConfigured()}
                 jobId={id}
                 questions={job.screening_questions}
                 documents={docs.map((d) => ({

@@ -281,6 +281,6 @@ export async function completeOnboarding(): Promise<ActionResult<null>> {
   if (e) return mapDbError(e);
   revalidatePath("/", "layout");
   const locale = await getLocale();
-  redirect({ href: "/settings", locale });
+  redirect({ href: "/dashboard", locale });
   return ok(null);
 }

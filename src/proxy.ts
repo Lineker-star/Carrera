@@ -75,7 +75,7 @@ async function handle(request: NextRequest) {
     return redirectTo(`/${locale}/sign-in`, `?next=${next}`);
   }
   if (kind === "auth" && user) {
-    return redirectTo(`/${locale}/settings`);
+    return redirectTo(`/${locale}/dashboard`);
   }
   return response;
 }

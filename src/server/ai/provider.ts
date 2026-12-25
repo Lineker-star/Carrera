@@ -3,6 +3,7 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createOpenAI } from "@ai-sdk/openai";
 import type { EmbeddingModel, LanguageModel } from "ai";
 import { serverEnv } from "../env";
+import { aiRuntime, type AiProviderId } from "./runtime";
 
 /**
  * Provider abstraction (spec 11.1). Model ids are env-configurable because
@@ -35,9 +36,24 @@ const DEFAULTS = {
 
 export type AiKind = "chat" | "fast";
 
-export function aiProviderName() {
-  const env = serverEnv();
-  const p = env.AI_PROVIDER;
+const ENV_KEY = {
+  google: "GOOGLE_GENERATIVE_AI_API_KEY",
+  groq: "GROQ_API_KEY",
+  openrouter: "OPENROUTER_API_KEY",
+  openai: "OPENAI_API_KEY",
+} as const;
+
+/** The key for a provider: the one saved in the admin console wins over the environment. */
+async function apiKey(p: AiProviderId): Promise<string | undefined> {
+  const rt = await aiRuntime();
+  return rt.keys[p] ?? serverEnv()[ENV_KEY[p]];
+}
+
+/** Provider in use: chosen in the admin console when that provider has a key, otherwise the environment. */
+export async function aiProviderName() {
+  const rt = await aiRuntime();
+  if (rt.provider && (await apiKey(rt.provider))) return rt.provider;
+  const p = serverEnv().AI_PROVIDER;
   if (!p) return null;
   if (
     p === "mock" &&
@@ -48,77 +64,96 @@ export function aiProviderName() {
   return p;
 }
 
-const KEY_BY_PROVIDER = {
-  google: "GOOGLE_GENERATIVE_AI_API_KEY",
-  groq: "GROQ_API_KEY",
-  openrouter: "OPENROUTER_API_KEY",
-  openai: "OPENAI_API_KEY",
-} as const;
-
 /** True when a provider and its credentials are configured. */
-export function aiConfigured(): boolean {
-  const p = aiProviderName();
+export async function aiConfigured(): Promise<boolean> {
+  const p = await aiProviderName();
   if (!p) return false;
   if (p === "mock") return true;
-  return Boolean(serverEnv()[KEY_BY_PROVIDER[p]]);
+  return Boolean(await apiKey(p));
 }
 
-export function modelId(kind: AiKind): string {
+export async function modelId(kind: AiKind): Promise<string> {
   const env = serverEnv();
-  const p = aiProviderName() ?? "google";
+  const rt = await aiRuntime();
+  const p = (await aiProviderName()) ?? "google";
+  const fromAdmin =
+    rt.provider === p ? (kind === "chat" ? rt.modelChat : rt.modelFast) : null;
   return (
+    fromAdmin ??
     (kind === "chat" ? env.AI_MODEL_CHAT : env.AI_MODEL_FAST) ??
     DEFAULTS[p][kind]
   );
 }
 
-export async function getModel(kind: AiKind): Promise<LanguageModel> {
-  const env = serverEnv();
-  const p = aiProviderName();
-  if (!p) throw new Error("ai_not_configured");
-  const id = modelId(kind);
+async function build(p: AiProviderId, id: string): Promise<LanguageModel> {
   switch (p) {
-    case "mock": {
-      const { createMockModel } = await import("./mock-model");
-      return createMockModel();
-    }
     case "google":
-      return createGoogleGenerativeAI({
-        apiKey: env.GOOGLE_GENERATIVE_AI_API_KEY,
-      })(id);
+      return createGoogleGenerativeAI({ apiKey: await apiKey("google") })(id);
     case "openai":
-      return createOpenAI({ apiKey: env.OPENAI_API_KEY }).chat(id);
+      return createOpenAI({ apiKey: await apiKey("openai") }).chat(id);
     case "groq":
       return createOpenAI({
-        apiKey: env.GROQ_API_KEY,
+        apiKey: await apiKey("groq"),
         baseURL: "https://api.groq.com/openai/v1",
       }).chat(id);
     case "openrouter":
       return createOpenAI({
-        apiKey: env.OPENROUTER_API_KEY,
+        apiKey: await apiKey("openrouter"),
         baseURL: "https://openrouter.ai/api/v1",
       }).chat(id);
   }
 }
 
-function embedProviderName(): "google" | "openai" | "mock" | null {
+/** A model for one named provider and kind, used by the admin "test connection" button. */
+export async function modelForProvider(
+  p: AiProviderId,
+  kind: AiKind,
+): Promise<{ model: LanguageModel; id: string } | null> {
+  if (!(await apiKey(p))) return null;
+  const rt = await aiRuntime();
+  const id =
+    (rt.provider === p
+      ? kind === "chat"
+        ? rt.modelChat
+        : rt.modelFast
+      : null) ?? DEFAULTS[p][kind];
+  return { model: await build(p, id), id };
+}
+
+export async function getModel(kind: AiKind): Promise<LanguageModel> {
+  const p = await aiProviderName();
+  if (!p) throw new Error("ai_not_configured");
+  if (p === "mock") {
+    const { createMockModel } = await import("./mock-model");
+    return createMockModel();
+  }
+  return build(p, await modelId(kind));
+}
+
+export function defaultModels(p: AiProviderId) {
+  return DEFAULTS[p];
+}
+
+async function embedProviderName(): Promise<
+  "google" | "openai" | "mock" | null
+> {
   const env = serverEnv();
-  const p = aiProviderName();
+  const p = await aiProviderName();
   if (!p) return null;
   if (p === "mock") return "mock";
   if (env.AI_EMBED_PROVIDER) return env.AI_EMBED_PROVIDER;
   return p === "google" || p === "openai" ? p : "google";
 }
 
-export function embeddingsConfigured(): boolean {
-  const e = embedProviderName();
+export async function embeddingsConfigured(): Promise<boolean> {
+  const e = await embedProviderName();
   if (!e) return false;
   if (e === "mock") return true;
-  return Boolean(serverEnv()[KEY_BY_PROVIDER[e]]);
+  return Boolean(await apiKey(e));
 }
 
-export function embeddingModelName(): string {
-  const e = embedProviderName() ?? "google";
+export async function embeddingModelName(): Promise<string> {
+  const e = (await embedProviderName()) ?? "google";
   return serverEnv().AI_MODEL_EMBED ?? DEFAULTS[e].embed;
 }
 
@@ -127,9 +162,9 @@ export async function getEmbeddingModel(): Promise<{
   providerOptions: Record<string, Record<string, unknown>>;
 }> {
   const env = serverEnv();
-  const e = embedProviderName();
+  const e = await embedProviderName();
   if (!e) throw new Error("ai_not_configured");
-  const id = embeddingModelName();
+  const id = await embeddingModelName();
   if (e === "mock") {
     const { createMockEmbeddingModel } = await import("./mock-model");
     return {
@@ -140,13 +175,13 @@ export async function getEmbeddingModel(): Promise<{
   if (e === "google") {
     return {
       model: createGoogleGenerativeAI({
-        apiKey: env.GOOGLE_GENERATIVE_AI_API_KEY,
+        apiKey: await apiKey("google"),
       }).embeddingModel(id),
       providerOptions: { google: { outputDimensionality: env.AI_EMBED_DIM } },
     };
   }
   return {
-    model: createOpenAI({ apiKey: env.OPENAI_API_KEY }).embedding(id),
+    model: createOpenAI({ apiKey: await apiKey("openai") }).embedding(id),
     providerOptions: { openai: { dimensions: env.AI_EMBED_DIM } },
   };
 }

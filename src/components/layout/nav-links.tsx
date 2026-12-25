@@ -124,6 +124,8 @@ export function BottomNav() {
 export type AdminNavKey =
   | "overview"
   | "users"
+  | "stats"
+  | "announce"
   | "flags"
   | "audit"
   | "content"
@@ -139,6 +141,7 @@ export type AdminNavKey =
 
 export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "overview", href: "/admin" },
+  { key: "stats", href: "/admin/stats" },
   { key: "users", href: "/admin/users" },
   { key: "orgs", href: "/admin/orgs" },
   { key: "courses", href: "/admin/courses" },
@@ -149,6 +152,7 @@ export const adminNav: { key: AdminNavKey; href: string }[] = [
   { key: "payouts", href: "/admin/payouts" },
   { key: "disputes", href: "/admin/disputes" },
   { key: "hubAdmin", href: "/admin/hub" },
+  { key: "announce", href: "/admin/announcements" },
   { key: "content", href: "/admin/content" },
   { key: "flags", href: "/admin/flags" },
   { key: "audit", href: "/admin/audit" },

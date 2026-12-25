@@ -56,6 +56,8 @@ const serverSchema = z.object({
   GROQ_API_KEY: z.string().min(1).optional(),
   OPENROUTER_API_KEY: z.string().min(1).optional(),
   OPENAI_API_KEY: z.string().min(1).optional(),
+  /** Optional dedicated secret that encrypts AI provider keys saved in the admin console. */
+  AI_SETTINGS_SECRET: z.string().min(24).optional(),
   /** Shared secret for scheduled routes such as /api/cron/embeddings. */
   CRON_SECRET: z.string().min(16).optional(),
   /** Primary payment provider. `mock` is an offline sandbox for tests; refused in production. */

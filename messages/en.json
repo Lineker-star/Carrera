@@ -42,7 +42,7 @@
     "courses": "Courses",
     "reports": "Reports",
     "payments": "Payments",
-    "ai": "AI usage",
+    "ai": "AI manager",
     "audit": "Audit log",
     "flags": "Feature flags",
     "notifications": "Notifications",
@@ -61,7 +61,9 @@
     "refreshing": "Refreshing",
     "search": "Search",
     "offline": "You are offline. Saved pages still work.",
-    "backOnline": "Back online"
+    "backOnline": "Back online",
+    "stats": "Statistics",
+    "announce": "Announcements"
   },
   "brand": {
     "verified": "Verified",
@@ -741,7 +743,51 @@
       "reason": "Reason for suspension",
       "suspend": "Suspend",
       "reinstate": "Reinstate",
-      "saved": "Saved"
+      "saved": "Saved",
+      "count": "{count} users",
+      "filters": "Filter users",
+      "filter": {
+        "all": "All",
+        "new": "New this week",
+        "incomplete": "Incomplete profiles",
+        "employers": "Employers",
+        "staff": "Staff",
+        "suspended": "Suspended"
+      },
+      "lastSeen": "Last sign-in {date}",
+      "neverSignedIn": "Never signed in",
+      "profileDone": "Profile {pct}%",
+      "pages": "Pages",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "detailTitle": "User",
+      "back": "All users",
+      "publicProfile": "View public profile",
+      "activity": "Activity",
+      "memberships": "Roles and organisations",
+      "personas": "Goals",
+      "d": {
+        "email": "Email",
+        "phone": "Phone",
+        "city": "City",
+        "language": "Language",
+        "joined": "Joined",
+        "lastSignIn": "Last sign-in",
+        "profile": "Profile completeness",
+        "openToWork": "Open to work",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "c": {
+        "applications": "Applications",
+        "enrollments": "Courses started",
+        "completed": "Courses completed",
+        "posts": "Posts",
+        "connections": "Connections",
+        "reports_against": "Reports against",
+        "ai_conversations": "AI conversations"
+      }
     },
     "flags": {
       "title": "Feature flags",
@@ -790,6 +836,119 @@
       "save": "Save",
       "delete": "Delete",
       "saved": "Saved"
+    },
+    "aiSettings": {
+      "title": "AI settings",
+      "keysTitle": "Provider API keys",
+      "keysHelp": "Keys are encrypted before they are stored and are never shown again. A key saved here overrides the one in the server environment.",
+      "providers": {
+        "google": "Google Gemini",
+        "openai": "OpenAI",
+        "groq": "Groq (Llama)",
+        "openrouter": "OpenRouter (many models)"
+      },
+      "keyLabel": "API key",
+      "keyPlaceholder": "Paste a new key to replace it",
+      "keySaved": "Saved ····{last4}",
+      "keyEnv": "Set on the server",
+      "keyNone": "No key",
+      "saveKey": "Save key",
+      "test": "Test",
+      "removeKey": "Remove saved key",
+      "removeConfirm": "Remove this saved key?",
+      "keyStored": "Key saved",
+      "keyRemoved": "Key removed",
+      "saveFailed": "Could not save. Try again.",
+      "testOk": "Works: {model} answered in {ms} ms",
+      "testFailed": "The provider did not accept the request. Check the key.",
+      "modelTitle": "Model and limits",
+      "active": "Active provider",
+      "useEnv": "Use the server environment",
+      "activeHelp": "Carreraa AI and the career coach use this provider. Add its key above first.",
+      "modelChat": "Chat model",
+      "modelFast": "Fast model (CV, letters, paths)",
+      "budget": "Monthly budget (USD)",
+      "publicLimit": "Free questions per visitor per day (front-page Carreraa AI)",
+      "publicBot": "Let Carreraa AI answer visitors with the AI model (otherwise it answers from the built-in guide)",
+      "save": "Save settings",
+      "saved": "Settings saved"
+    },
+    "stats": {
+      "title": "Statistics",
+      "range": "Time range",
+      "lastDays": "Last {count} days",
+      "rate": {
+        "complete": "Profiles 80%+ complete",
+        "active": "Active in 30 days",
+        "completion": "Course completion",
+        "verified": "Employers verified"
+      },
+      "group": {
+        "people": "People",
+        "work": "Work",
+        "learning": "Learning",
+        "community": "Community"
+      },
+      "total": {
+        "users": "Members",
+        "active_30d": "Active (30 days)",
+        "profiles_complete": "Complete profiles",
+        "open_to_work": "Open to work",
+        "orgs": "Organisations",
+        "orgs_verified": "Verified",
+        "jobs_published": "Live jobs",
+        "applications": "Applications",
+        "courses_published": "Live courses",
+        "enrollments": "Enrollments",
+        "completions": "Completions",
+        "posts": "Posts",
+        "connections": "Connections",
+        "messages": "Messages",
+        "recommendations": "Recommendations",
+        "ai_conversations": "AI conversations"
+      },
+      "trends": "Trends, last {count} days",
+      "sum": "{count} in total",
+      "bar": "{date}: {count}",
+      "series": {
+        "signups": "New members",
+        "applications": "Applications",
+        "enrollments": "Course enrollments",
+        "posts": "Posts"
+      },
+      "personas": "What members come for",
+      "cities": "Top cities",
+      "none": "No data yet.",
+      "persona": {
+        "learner": "Learning",
+        "job_seeker": "Finding work",
+        "worker": "Working",
+        "mentor": "Mentoring",
+        "entrepreneur": "Business",
+        "instructor": "Teaching"
+      }
+    },
+    "announce": {
+      "title": "Announcements",
+      "intro": "Send an in-app notification to members. It appears in their notification list with an optional link. You can send up to 5 a day.",
+      "titleEn": "Title (English)",
+      "titleFr": "Title (French)",
+      "bodyEn": "Message (English)",
+      "bodyFr": "Message (French)",
+      "link": "Link inside Carreraa (optional)",
+      "linkHelp": "Starts with /, for example /courses or /openings.",
+      "city": "Only this city (optional)",
+      "audience": "Audience",
+      "aud": {
+        "all": "Everyone",
+        "learners": "Learners",
+        "job_seekers": "Job seekers",
+        "employers": "Employers",
+        "entrepreneurs": "Entrepreneurs"
+      },
+      "confirm": "Send this announcement now? It cannot be recalled.",
+      "send": "Send announcement",
+      "sent": "Sent to {count} members"
     }
   },
   "passport": {
@@ -3182,5 +3341,31 @@
     "empty": "Not enough data yet",
     "emptyHint": "We only show a range once at least three jobs publish their pay.",
     "note": "Based on published jobs that display a salary, in XAF per month. Yearly pay is converted to monthly. Indicative only."
+  },
+  "guide": {
+    "launcher": "Ask Carreraa AI",
+    "title": "Carreraa AI",
+    "tagline": "Your guide and career coach",
+    "close": "Close",
+    "log": "Conversation",
+    "welcome": "Hello! I am **Carreraa AI**. I can show you around Carreraa and help you choose a career, build skills, and find jobs and courses.\n\nWhat would you like to do?",
+    "prompts": {
+      "p1": "What is Carreraa?",
+      "p2": "How do I get started?",
+      "p3": "Help me choose a career",
+      "p4": "Find me a job",
+      "p5": "Which courses can I take?"
+    },
+    "thinking": "Thinking…",
+    "error": "Sorry, something went wrong. Please try again.",
+    "inputLabel": "Your question",
+    "placeholder": "Ask about careers, jobs, courses…",
+    "send": "Send",
+    "jobsFound": "Jobs that may fit:",
+    "coursesFound": "Courses that may help:",
+    "noMatch": "I could not find a precise answer in basic mode. Try asking about **getting started**, **courses**, **jobs**, **your network**, **gigs** or **business**, or [create a free account](/sign-in) to get full career coaching.",
+    "limit": "You have used today's free questions. Come back tomorrow, or [sign in](/sign-in) to use your career guide.",
+    "disclaimer": "AI can make mistakes. Never share codes or passwords.",
+    "followUp": "What are you drawn to?"
   }
 }

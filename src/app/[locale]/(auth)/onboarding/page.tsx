@@ -28,7 +28,7 @@ export default async function OnboardingPage({
   const user = await requireUser("/onboarding");
   const state = await getOnboardingState(user.id);
   if (editStep === null && state.profile.onboarding_step >= ONBOARDING_TOTAL)
-    redirect({ href: "/settings", locale });
+    redirect({ href: "/dashboard", locale });
 
   return (
     <OnboardingWizard

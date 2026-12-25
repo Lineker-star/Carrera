@@ -16,7 +16,7 @@ export function toVectorLiteral(v: number[]): string {
 
 /** Embeds one text (used for semantic search tools). */
 export async function embedQuery(text: string): Promise<number[] | null> {
-  if (!embeddingsConfigured()) return null;
+  if (!(await embeddingsConfigured())) return null;
   const { model, providerOptions } = await getEmbeddingModel();
   const { embeddings } = await embedMany({
     model,
@@ -31,7 +31,7 @@ export async function embedQuery(text: string): Promise<number[] | null> {
  * vectors. Safe to call repeatedly; failed rows are retried up to 5 times.
  */
 export async function processEmbeddingQueue(limit = 20) {
-  if (!embeddingsConfigured())
+  if (!(await embeddingsConfigured()))
     return { processed: 0, failed: 0, skipped: "not_configured" as const };
   const admin = createAdminClient();
   const dim = serverEnv().AI_EMBED_DIM;
@@ -99,7 +99,7 @@ export async function processEmbeddingQueue(limit = 20) {
       } else processed++;
     }
     const tokens = usage?.tokens ?? 0;
-    const name = embeddingModelName();
+    const name = await embeddingModelName();
     await recordAiCall({
       userId: null,
       feature: "embed",

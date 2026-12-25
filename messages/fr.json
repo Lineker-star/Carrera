@@ -42,7 +42,7 @@
     "courses": "Cours",
     "reports": "Signalements",
     "payments": "Paiements",
-    "ai": "Usage IA",
+    "ai": "Gestion IA",
     "audit": "Journal d'audit",
     "flags": "Fonctionnalités",
     "notifications": "Notifications",
@@ -61,7 +61,9 @@
     "refreshing": "Actualisation",
     "search": "Recherche",
     "offline": "Vous êtes hors ligne. Les pages enregistrées restent disponibles.",
-    "backOnline": "De nouveau en ligne"
+    "backOnline": "De nouveau en ligne",
+    "stats": "Statistiques",
+    "announce": "Annonces"
   },
   "brand": {
     "verified": "Vérifié",
@@ -741,7 +743,51 @@
       "reason": "Motif de la suspension",
       "suspend": "Suspendre",
       "reinstate": "Rétablir",
-      "saved": "Enregistré"
+      "saved": "Enregistré",
+      "count": "{count} utilisateurs",
+      "filters": "Filtrer les utilisateurs",
+      "filter": {
+        "all": "Tous",
+        "new": "Nouveaux cette semaine",
+        "incomplete": "Profils incomplets",
+        "employers": "Employeurs",
+        "staff": "Équipe",
+        "suspended": "Suspendus"
+      },
+      "lastSeen": "Dernière connexion {date}",
+      "neverSignedIn": "Jamais connecté",
+      "profileDone": "Profil {pct} %",
+      "pages": "Pages",
+      "prev": "Précédent",
+      "next": "Suivant",
+      "pageOf": "Page {page} sur {pages}",
+      "detailTitle": "Utilisateur",
+      "back": "Tous les utilisateurs",
+      "publicProfile": "Voir le profil public",
+      "activity": "Activité",
+      "memberships": "Rôles et organisations",
+      "personas": "Objectifs",
+      "d": {
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "city": "Ville",
+        "language": "Langue",
+        "joined": "Inscription",
+        "lastSignIn": "Dernière connexion",
+        "profile": "Complétude du profil",
+        "openToWork": "Ouvert aux offres",
+        "yes": "Oui",
+        "no": "Non"
+      },
+      "c": {
+        "applications": "Candidatures",
+        "enrollments": "Cours commencés",
+        "completed": "Cours terminés",
+        "posts": "Publications",
+        "connections": "Relations",
+        "reports_against": "Signalements reçus",
+        "ai_conversations": "Conversations IA"
+      }
     },
     "flags": {
       "title": "Drapeaux de fonctionnalités",
@@ -790,6 +836,119 @@
       "save": "Enregistrer",
       "delete": "Supprimer",
       "saved": "Enregistré"
+    },
+    "aiSettings": {
+      "title": "Réglages IA",
+      "keysTitle": "Clés API des fournisseurs",
+      "keysHelp": "Les clés sont chiffrées avant d'être enregistrées et ne sont plus jamais affichées. Une clé enregistrée ici remplace celle de l'environnement du serveur.",
+      "providers": {
+        "google": "Google Gemini",
+        "openai": "OpenAI",
+        "groq": "Groq (Llama)",
+        "openrouter": "OpenRouter (nombreux modèles)"
+      },
+      "keyLabel": "Clé API",
+      "keyPlaceholder": "Collez une nouvelle clé pour la remplacer",
+      "keySaved": "Enregistrée ····{last4}",
+      "keyEnv": "Définie sur le serveur",
+      "keyNone": "Aucune clé",
+      "saveKey": "Enregistrer la clé",
+      "test": "Tester",
+      "removeKey": "Supprimer la clé enregistrée",
+      "removeConfirm": "Supprimer cette clé enregistrée ?",
+      "keyStored": "Clé enregistrée",
+      "keyRemoved": "Clé supprimée",
+      "saveFailed": "Enregistrement impossible. Réessayez.",
+      "testOk": "Ça fonctionne : {model} a répondu en {ms} ms",
+      "testFailed": "Le fournisseur a refusé la requête. Vérifiez la clé.",
+      "modelTitle": "Modèle et limites",
+      "active": "Fournisseur actif",
+      "useEnv": "Utiliser l'environnement du serveur",
+      "activeHelp": "Carreraa AI et le coach carrière utilisent ce fournisseur. Ajoutez d'abord sa clé ci-dessus.",
+      "modelChat": "Modèle de chat",
+      "modelFast": "Modèle rapide (CV, lettres, parcours)",
+      "budget": "Budget mensuel (USD)",
+      "publicLimit": "Questions gratuites par visiteur et par jour (Carreraa AI en page d'accueil)",
+      "publicBot": "Laisser Carreraa AI répondre aux visiteurs avec le modèle IA (sinon il répond depuis le guide intégré)",
+      "save": "Enregistrer les réglages",
+      "saved": "Réglages enregistrés"
+    },
+    "stats": {
+      "title": "Statistiques",
+      "range": "Période",
+      "lastDays": "{count} derniers jours",
+      "rate": {
+        "complete": "Profils complets à 80 %+",
+        "active": "Actifs sur 30 jours",
+        "completion": "Taux de réussite des cours",
+        "verified": "Employeurs vérifiés"
+      },
+      "group": {
+        "people": "Personnes",
+        "work": "Travail",
+        "learning": "Apprentissage",
+        "community": "Communauté"
+      },
+      "total": {
+        "users": "Membres",
+        "active_30d": "Actifs (30 jours)",
+        "profiles_complete": "Profils complets",
+        "open_to_work": "Ouverts aux offres",
+        "orgs": "Organisations",
+        "orgs_verified": "Vérifiées",
+        "jobs_published": "Offres en ligne",
+        "applications": "Candidatures",
+        "courses_published": "Cours en ligne",
+        "enrollments": "Inscriptions",
+        "completions": "Cours terminés",
+        "posts": "Publications",
+        "connections": "Relations",
+        "messages": "Messages",
+        "recommendations": "Recommandations",
+        "ai_conversations": "Conversations IA"
+      },
+      "trends": "Tendances, {count} derniers jours",
+      "sum": "{count} au total",
+      "bar": "{date} : {count}",
+      "series": {
+        "signups": "Nouveaux membres",
+        "applications": "Candidatures",
+        "enrollments": "Inscriptions aux cours",
+        "posts": "Publications"
+      },
+      "personas": "Ce que cherchent les membres",
+      "cities": "Principales villes",
+      "none": "Pas encore de données.",
+      "persona": {
+        "learner": "Apprendre",
+        "job_seeker": "Trouver du travail",
+        "worker": "Travailler",
+        "mentor": "Mentorat",
+        "entrepreneur": "Entreprendre",
+        "instructor": "Enseigner"
+      }
+    },
+    "announce": {
+      "title": "Annonces",
+      "intro": "Envoyez une notification dans l'application aux membres. Elle apparaît dans leur liste de notifications avec un lien facultatif. Vous pouvez en envoyer 5 par jour.",
+      "titleEn": "Titre (anglais)",
+      "titleFr": "Titre (français)",
+      "bodyEn": "Message (anglais)",
+      "bodyFr": "Message (français)",
+      "link": "Lien dans Carreraa (facultatif)",
+      "linkHelp": "Commence par /, par exemple /courses ou /openings.",
+      "city": "Uniquement cette ville (facultatif)",
+      "audience": "Public",
+      "aud": {
+        "all": "Tout le monde",
+        "learners": "Apprenants",
+        "job_seekers": "Chercheurs d'emploi",
+        "employers": "Employeurs",
+        "entrepreneurs": "Entrepreneurs"
+      },
+      "confirm": "Envoyer cette annonce maintenant ? Elle ne peut pas être rappelée.",
+      "send": "Envoyer l'annonce",
+      "sent": "Envoyée à {count} membres"
     }
   },
   "passport": {
@@ -3182,5 +3341,31 @@
     "empty": "Pas encore assez de données",
     "emptyHint": "Nous n'affichons une fourchette que lorsqu'au moins trois offres publient leur salaire.",
     "note": "Basé sur les offres publiées qui affichent un salaire, en XAF par mois. Les salaires annuels sont convertis en mensuel. À titre indicatif."
+  },
+  "guide": {
+    "launcher": "Demander à Carreraa AI",
+    "title": "Carreraa AI",
+    "tagline": "Votre guide et coach de carrière",
+    "close": "Fermer",
+    "log": "Conversation",
+    "welcome": "Bonjour ! Je suis **Carreraa AI**. Je peux vous faire découvrir Carreraa et vous aider à choisir un métier, développer vos compétences et trouver des emplois et des cours.\n\nQue souhaitez-vous faire ?",
+    "prompts": {
+      "p1": "Qu'est-ce que Carreraa ?",
+      "p2": "Comment commencer ?",
+      "p3": "Aidez-moi à choisir un métier",
+      "p4": "Trouvez-moi un emploi",
+      "p5": "Quels cours puis-je suivre ?"
+    },
+    "thinking": "Je réfléchis…",
+    "error": "Désolé, une erreur est survenue. Veuillez réessayer.",
+    "inputLabel": "Votre question",
+    "placeholder": "Posez une question sur les métiers, emplois, cours…",
+    "send": "Envoyer",
+    "jobsFound": "Emplois qui pourraient convenir :",
+    "coursesFound": "Cours qui pourraient aider :",
+    "noMatch": "Je n'ai pas trouvé de réponse précise en mode de base. Essayez de demander **comment commencer**, **cours**, **emplois**, **réseau**, **prestations** ou **entreprise**, ou [créez un compte gratuit](/sign-in) pour un vrai coaching de carrière.",
+    "limit": "Vous avez utilisé les questions gratuites du jour. Revenez demain, ou [connectez-vous](/sign-in) pour utiliser votre guide de carrière.",
+    "disclaimer": "L'IA peut se tromper. Ne partagez jamais vos codes ni mots de passe.",
+    "followUp": "Qu'est-ce qui vous attire ?"
   }
 }

@@ -15,7 +15,7 @@ export async function getAiStatus() {
     used: 0,
     limit: 30,
   };
-  return { configured: aiConfigured(), used: q.used, limit: q.limit };
+  return { configured: await aiConfigured(), used: q.used, limit: q.limit };
 }
 
 export async function listConversations(limit = 15) {

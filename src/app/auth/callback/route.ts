@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const next = safeNext(
     searchParams.get("next"),
-    `/${routing.defaultLocale}/settings`,
+    `/${routing.defaultLocale}/dashboard`,
   );
 
   if (code) {

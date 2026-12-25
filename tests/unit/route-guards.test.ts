@@ -34,14 +34,14 @@ describe("route guards", () => {
 
 describe("safeNext", () => {
   it("rejects control characters", () => {
-    expect(safeNext("/\t/evil.com")).toBe("/settings");
-    expect(safeNext("/a b")).toBe("/settings");
+    expect(safeNext("/\t/evil.com")).toBe("/dashboard");
+    expect(safeNext("/a b")).toBe("/dashboard");
   });
   it("accepts relative paths and rejects open redirects", () => {
     expect(safeNext("/jobs?x=1")).toBe("/jobs?x=1");
-    expect(safeNext("//evil.com")).toBe("/settings");
-    expect(safeNext("https://evil.com")).toBe("/settings");
-    expect(safeNext("/\\evil.com")).toBe("/settings");
-    expect(safeNext(null)).toBe("/settings");
+    expect(safeNext("//evil.com")).toBe("/dashboard");
+    expect(safeNext("https://evil.com")).toBe("/dashboard");
+    expect(safeNext("/\\evil.com")).toBe("/dashboard");
+    expect(safeNext(null)).toBe("/dashboard");
   });
 });

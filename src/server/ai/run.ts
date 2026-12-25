@@ -44,7 +44,7 @@ export async function runObject<S extends z.ZodType>(
   const gate = await beginAiCall(input.userId);
   if (!gate.ok) return gate;
   const kind = input.kind ?? "fast";
-  const model = modelId(kind);
+  const model = await modelId(kind);
   const started = Date.now();
   try {
     const result = await generateText({
@@ -92,7 +92,7 @@ export async function runText(
   const gate = await beginAiCall(input.userId);
   if (!gate.ok) return gate;
   const kind = input.kind ?? "fast";
-  const model = modelId(kind);
+  const model = await modelId(kind);
   const started = Date.now();
   try {
     const result = await generateText({

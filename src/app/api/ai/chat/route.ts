@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   if (!user) return json(401, "unauthorized");
   const parsed = bodySchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json(400, "invalid_input");
-  if (!aiConfigured()) return json(503, "ai_unavailable");
+  if (!(await aiConfigured())) return json(503, "ai_unavailable");
 
   const supabase = await createClient();
   const tools = createTools(supabase, user.id);
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
       : m,
   ) as UIMessage[];
 
-  const model = modelId("chat");
+  const model = await modelId("chat");
   const started = Date.now();
   const result = streamText({
     model: await getModel("chat"),

@@ -29,7 +29,7 @@ test("instructor builds a course, moderator approves, learner completes it and g
   const ictx = await browser.newContext();
   const ip = await ictx.newPage();
   await signIn(ip, p.aInstructor);
-  await expect(ip).toHaveURL(/\/en\/settings/);
+  await expect(ip).toHaveURL(/\/en\/dashboard/);
   await ip.goto("/en/studio");
   await expect(async () => {
     await ip.getByLabel("Course title").fill(title);
@@ -93,7 +93,7 @@ test("instructor builds a course, moderator approves, learner completes it and g
   const actx = await browser.newContext();
   const ap = await actx.newPage();
   await signIn(ap, p.aAdmin);
-  await expect(ap).toHaveURL(/\/en\/settings/);
+  await expect(ap).toHaveURL(/\/en\/dashboard/);
   await ap.goto("/en/admin/courses");
   const card = ap
     .getByRole("listitem")
@@ -121,7 +121,7 @@ test("instructor builds a course, moderator approves, learner completes it and g
     lp.getByRole("link", { name: new RegExp(title) }).first(),
   ).toBeVisible();
   await signIn(lp, p.aLearner);
-  await expect(lp).toHaveURL(/\/en\/settings/);
+  await expect(lp).toHaveURL(/\/en\/dashboard/);
   await lp.goto(`/en/courses/${course!.slug}`);
   await expect(
     lp.getByRole("heading", { name: title, level: 1 }),

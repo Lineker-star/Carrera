@@ -58,7 +58,8 @@ test("phone OTP sign-in, settings edit, language switch and sign-out", async ({
   await page.getByLabel("6-digit code").fill(TEST_OTP);
   await page.getByRole("button", { name: "Verify and continue" }).click();
 
-  await expect(page).toHaveURL(/\/en\/settings/);
+  await expect(page).toHaveURL(/\/en\/dashboard/);
+  await page.goto("/en/settings");
   await expect(
     page.getByRole("heading", { name: "Account settings", level: 1 }),
   ).toBeVisible();
@@ -66,7 +67,7 @@ test("phone OTP sign-in, settings edit, language switch and sign-out", async ({
 
   // signed-in users are bounced away from auth pages
   await page.goto("/en/sign-in");
-  await expect(page).toHaveURL(/\/en\/settings/);
+  await expect(page).toHaveURL(/\/en\/dashboard/);
 
   // let React hydrate before typing so the form state owns the input value
   await page.waitForLoadState("networkidle");

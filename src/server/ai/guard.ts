@@ -2,6 +2,7 @@ import "server-only";
 import { createAdminClient } from "../admin/client";
 import { serverEnv } from "../env";
 import { aiConfigured } from "./provider";
+import { aiRuntime } from "./runtime";
 
 export type AiFeature = "chat" | "cv" | "path" | "coach" | "letter" | "embed";
 export type AiBlock =
@@ -15,10 +16,12 @@ export type AiBlock =
 
 /** Checks configuration, the global monthly budget and the user's daily quota (counting one request). */
 export async function beginAiCall(userId: string): Promise<AiBlock> {
-  if (!aiConfigured()) return { ok: false, code: "ai_unavailable" };
+  if (!(await aiConfigured())) return { ok: false, code: "ai_unavailable" };
   const admin = createAdminClient();
   const month = await admin.rpc("ai_month_cost_micro");
-  const budgetMicro = serverEnv().AI_MONTHLY_BUDGET_USD * 1_000_000;
+  const budgetMicro =
+    ((await aiRuntime()).budgetUsd ?? serverEnv().AI_MONTHLY_BUDGET_USD) *
+    1_000_000;
   if (!month.error && Number(month.data ?? 0) >= budgetMicro)
     return { ok: false, code: "ai_budget_reached" };
   const { data, error } = await admin.rpc("ai_consume_quota", {

@@ -6,7 +6,9 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { EmptyState } from "@/components/brand/empty-state";
+import { AiSettingsForm } from "@/features/admin/ai-settings-form";
 import { aiProviderName, modelId } from "@/server/ai/provider";
+import { getAiSettingsView } from "@/server/queries/ai-settings";
 import { requirePlatformRole } from "@/server/auth/guards";
 import { serverEnv } from "@/server/env";
 import { aiUsageSummary } from "@/server/queries/ai";
@@ -27,13 +29,17 @@ export default async function AdminAiPage({
   const { locale } = await params;
   setRequestLocale(locale);
   await requirePlatformRole(["admin", "finance"]);
-  const [t, format, summary] = await Promise.all([
-    getTranslations("assistant.admin"),
-    getFormatter(),
-    aiUsageSummary(30),
-  ]);
-  const budget = serverEnv().AI_MONTHLY_BUDGET_USD;
-  const provider = aiProviderName();
+  const [t, format, summary, view, provider, chatModel, fastModel] =
+    await Promise.all([
+      getTranslations("assistant.admin"),
+      getFormatter(),
+      aiUsageSummary(30),
+      getAiSettingsView(),
+      aiProviderName(),
+      modelId("chat"),
+      modelId("fast"),
+    ]);
+  const budget = view.budgetUsd ?? serverEnv().AI_MONTHLY_BUDGET_USD;
   const fmtUsd = (micro: number) =>
     format.number(usd(micro), {
       style: "currency",
@@ -54,12 +60,13 @@ export default async function AdminAiPage({
           {provider
             ? t("provider", {
                 provider,
-                chat: modelId("chat"),
-                fast: modelId("fast"),
+                chat: chatModel,
+                fast: fastModel,
               })
             : t("notConfigured")}
         </p>
       </div>
+      <AiSettingsForm view={view} />
       {!summary || summary.totals.calls === 0 ? (
         <EmptyState
           icon={Sparkles}
