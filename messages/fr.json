@@ -323,6 +323,10 @@
         "account": {
           "label": "Compte",
           "hint": "Tout le reste"
+        },
+        "courses": {
+          "label": "Nouveaux cours",
+          "hint": "Cours adaptés à vos compétences et objectifs, de Carreraa et ACADEXXA (un par jour au maximum)"
         }
       },
       "pushOnBody": "Les notifications push sont activées sur cet appareil.",

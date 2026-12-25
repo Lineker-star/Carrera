@@ -6,5 +6,6 @@ export const CATEGORIES = [
   "payments",
   "messages",
   "account",
+  "courses",
 ] as const;
 export type NotificationCategory = (typeof CATEGORIES)[number];

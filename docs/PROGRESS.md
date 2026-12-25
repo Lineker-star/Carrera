@@ -1,5 +1,9 @@
 # Progress
 
+## New-course notifications — 2026-12-26
+
+- Migrations 0053 and 0054: a `courses` notification category (own switch in Settings, Notifications) and `notify_new_courses()`, run by the 5-minute notification cron. A newly published Carreraa course or a new ACADEXXA course goes to members whose skills match or who chose a learning goal, at most one a day each. Existing catalogue is not announced. pgTAP course_alerts.test.sql added. EN+FR.
+
 ## Admin management, AI manager and Carreraa AI — 2026-12-26
 
 - Migration 0052 (ai_settings, ai_provider_keys, public_ai_usage, admin_stats, admin_list_users, admin_user_detail, admin_announce) with pgTAP admin_management.test.sql. Applied to the linked project, types regenerated, pgTAP passed.

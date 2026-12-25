@@ -926,6 +926,7 @@ export type Database = {
           instructor_name: string | null
           language: string
           level: string
+          notified_at: string | null
           owner_org_id: string | null
           price_minor: number
           published_at: string | null
@@ -956,6 +957,7 @@ export type Database = {
           instructor_name?: string | null
           language?: string
           level?: string
+          notified_at?: string | null
           owner_org_id?: string | null
           price_minor?: number
           published_at?: string | null
@@ -985,6 +987,7 @@ export type Database = {
           instructor_name?: string | null
           language?: string
           level?: string
+          notified_at?: string | null
           owner_org_id?: string | null
           price_minor?: number
           published_at?: string | null
@@ -2961,6 +2964,7 @@ export type Database = {
           domain: string | null
           id: string
           level: string | null
+          notified_at: string | null
           provider: string
           slug: string
           synced_at: string
@@ -2975,6 +2979,7 @@ export type Database = {
           domain?: string | null
           id?: string
           level?: string | null
+          notified_at?: string | null
           provider: string
           slug: string
           synced_at?: string
@@ -2988,6 +2993,7 @@ export type Database = {
           domain?: string | null
           id?: string
           level?: string | null
+          notified_at?: string | null
           provider?: string
           slug?: string
           synced_at?: string
@@ -4912,6 +4918,7 @@ export type Database = {
       my_startups: { Args: Record<PropertyKey, never>; Returns: Json }
       my_suspended: { Args: Record<PropertyKey, never>; Returns: boolean }
       notification_category: { Args: { p_kind: string }; Returns: string }
+      notify_new_courses: { Args: Record<PropertyKey, never>; Returns: number }
       notify_user: {
         Args: {
           p_body: Json
@@ -5188,6 +5195,7 @@ export type Database = {
           instructor_name: string | null
           language: string
           level: string
+          notified_at: string | null
           owner_org_id: string | null
           price_minor: number
           published_at: string | null

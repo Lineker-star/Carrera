@@ -323,6 +323,10 @@
         "account": {
           "label": "Account",
           "hint": "Everything else"
+        },
+        "courses": {
+          "label": "New courses",
+          "hint": "Courses that match your skills and goals, from Carreraa and ACADEXXA (one a day at most)"
         }
       },
       "pushOnBody": "Push notifications are on for this device.",

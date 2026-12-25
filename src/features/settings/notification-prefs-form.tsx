@@ -15,7 +15,8 @@ export type PrefRow = {
     | "jobs"
     | "payments"
     | "messages"
-    | "account";
+    | "account"
+    | "courses";
   in_app: boolean;
   email: boolean;
   push: boolean;

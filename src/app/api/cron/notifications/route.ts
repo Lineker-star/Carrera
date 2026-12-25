@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { createAdminClient } from "@/server/admin/client";
 import { serverEnv } from "@/server/env";
 import { deliverNotifications } from "@/server/notifications/deliver";
 
@@ -20,6 +21,13 @@ export async function GET(req: Request) {
   if (!authorized(req))
     return Response.json({ error: { code: "unauthorized" } }, { status: 401 });
   try {
+    // announce newly published courses first so their notifications go out in the same run
+    await createAdminClient()
+      .rpc("notify_new_courses")
+      .then(
+        () => undefined,
+        () => undefined,
+      );
     return Response.json(await deliverNotifications(50));
   } catch (e) {
     return Response.json(
