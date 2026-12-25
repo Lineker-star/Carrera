@@ -172,6 +172,68 @@ export type Database = {
           },
         ]
       }
+      ai_provider_keys: {
+        Row: {
+          key_cipher: string
+          key_last4: string
+          provider: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          key_cipher: string
+          key_last4: string
+          provider: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          key_cipher?: string
+          key_last4?: string
+          provider?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      ai_settings: {
+        Row: {
+          id: boolean
+          model_chat: string | null
+          model_fast: string | null
+          monthly_budget_usd: number | null
+          provider: string | null
+          public_bot_enabled: boolean
+          public_daily_limit: number
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          model_chat?: string | null
+          model_fast?: string | null
+          monthly_budget_usd?: number | null
+          provider?: string | null
+          public_bot_enabled?: boolean
+          public_daily_limit?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: boolean
+          model_chat?: string | null
+          model_fast?: string | null
+          monthly_budget_usd?: number | null
+          provider?: string | null
+          public_bot_enabled?: boolean
+          public_daily_limit?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       ai_usage_daily: {
         Row: {
           cost_micro_usd: number
@@ -3335,6 +3397,25 @@ export type Database = {
         }
         Relationships: []
       }
+      public_ai_usage: {
+        Row: {
+          day: string
+          key: string
+          n: number
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          key: string
+          n?: number
+        }
+        Update: {
+          day?: string
+          key?: string
+          n?: number
+        }
+        Relationships: []
+      }
       push_subscriptions: {
         Row: {
           auth: string
@@ -4135,6 +4216,16 @@ export type Database = {
         Returns: undefined
       }
       add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
+      admin_announce: {
+        Args: {
+          p_audience?: string
+          p_body: Json
+          p_city?: string
+          p_link: string
+          p_title: Json
+        }
+        Returns: number
+      }
       admin_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_decide_investor: {
         Args: { p_user: string; p_verify: boolean }
@@ -4159,6 +4250,28 @@ export type Database = {
       admin_list_investor_applications: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      admin_list_users: {
+        Args: {
+          p_filter?: string
+          p_limit?: number
+          p_offset?: number
+          p_q: string
+        }
+        Returns: {
+          city: string
+          completeness: number
+          created_at: string
+          email: string
+          full_name: string
+          handle: string
+          id: string
+          last_sign_in_at: string
+          phone: string
+          roles: string[]
+          suspended_at: string
+          total: number
+        }[]
       }
       admin_save_banner: {
         Args: {
@@ -4232,6 +4345,8 @@ export type Database = {
         Args: { p_reason?: string; p_suspended: boolean; p_user: string }
         Returns: undefined
       }
+      admin_stats: { Args: { p_days?: number }; Returns: Json }
+      admin_user_detail: { Args: { p_user: string }; Returns: Json }
       ai_consume_quota: { Args: { p_user: string }; Returns: Json }
       ai_daily_limit: { Args: { p_user: string }; Returns: number }
       ai_month_cost_micro: { Args: Record<PropertyKey, never>; Returns: number }
@@ -4858,6 +4973,10 @@ export type Database = {
             Database["public"]["Tables"]["profiles"]["ComputedFields"]
           >
         }
+        Returns: Json
+      }
+      public_ai_consume: {
+        Args: { p_key: string; p_limit: number }
         Returns: Json
       }
       public_recommendations: { Args: { p_user: string }; Returns: Json }

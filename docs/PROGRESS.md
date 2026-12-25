@@ -2,7 +2,7 @@
 
 ## Admin management, AI manager and Carreraa AI — 2026-12-26
 
-- Migration 0052 (ai_settings, ai_provider_keys, public_ai_usage, admin_stats, admin_list_users, admin_user_detail, admin_announce) with pgTAP admin_management.test.sql. Pending: apply to the linked project and run `pnpm db:types`.
+- Migration 0052 (ai_settings, ai_provider_keys, public_ai_usage, admin_stats, admin_list_users, admin_user_detail, admin_announce) with pgTAP admin_management.test.sql. Applied to the linked project, types regenerated, pgTAP passed.
 - Admin: AI manager (encrypted keys, provider/model, test button, budget, public-bot switch), statistics, user directory + detail, announcements. EN+FR.
 - Carreraa AI widget on all public pages, knowledge base + career orientation, works without an AI key.
 - Auth: dashboard is the landing page after sign-in.
