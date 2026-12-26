@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Carreraa",
     short_name: "Carreraa",
     description: "Africa's career operating system — Learn. Prove. Work. Grow.",
-    start_url: "/?source=pwa",
+    start_url: "/discover?source=pwa",
     scope: "/",
     display: "standalone",
     display_override: ["standalone", "minimal-ui"],

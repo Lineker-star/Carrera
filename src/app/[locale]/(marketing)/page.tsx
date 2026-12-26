@@ -18,7 +18,6 @@ import { PhoneMockup } from "@/components/brand/phone-mockup";
 import { buttonVariants } from "@/components/ui/button";
 import { InstallApp } from "@/features/app/install-app";
 import { StandaloneRedirect } from "@/features/app/standalone-redirect";
-import { MobileCtaBar } from "@/features/marketing/mobile-cta-bar";
 import { Link } from "@/i18n/navigation";
 import { partnerUrl } from "@/lib/partners";
 import { publicEnv } from "@/lib/env";
@@ -62,13 +61,12 @@ const cta =
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, ta, tb, te, faqs, tn] = await Promise.all([
+  const [t, ta, tb, te, faqs] = await Promise.all([
     getTranslations("home"),
     getTranslations("app"),
     getTranslations("brand"),
     getTranslations("partners.ecosystem"),
     listPublicFaqs(),
-    getTranslations("nav"),
   ]);
   const env = publicEnv();
   const appLinks = {
@@ -81,7 +79,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <StandaloneRedirect />
-      <MobileCtaBar start={t("hero.ctaStart")} signIn={tn("signIn")} />
 
       {/* Hero: photo-led, text left, collage right */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground dark:bg-surface dark:text-foreground">

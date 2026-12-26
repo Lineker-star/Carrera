@@ -1,5 +1,11 @@
 # Progress
 
+## Guest-first mobile, Discover, security hardening — 2026-12-26
+
+- **No login wall on phones.** The installed app now opens on Discover (`/discover`) for visitors and on the dashboard for members. Phones and tablets get the native tab bar on every public page (Discover, Jobs, Courses, Employers, Join). Sign-in is only asked when someone applies, enrols or saves (existing `next=` flow).
+- **Discover**: search, Cameroon city chips (public board now filters by city, e.g. `/openings?city=Douala`), fresh jobs, popular courses, verified employers, ACADEXXA courses, join card. Job cards show a pulsing New badge for jobs under 3 days old and a WhatsApp share button. Sections glide in on scroll (CSS scroll-driven, reduced-motion safe).
+- **Security**: migration 0055 revokes EXECUTE from anon on member-only security-definer RPCs and from API roles on trigger functions, and makes new functions private by default; pgTAP revoke_anon_rpc.test.sql. Audit: RLS on every public table, every security-definer function pins search_path, `pnpm audit --prod` clean, CSP nonce + HSTS + frame/referrer/permissions headers confirmed on production, cron and bot endpoints use constant-time secret checks, JSON-LD output escaped.
+
 ## Phone rebuild of the public site — 2026-12-26
 
 - Measured at 360px: landing page went from about 8,800px tall to about 4,700px. Compact hero (smaller title, 3-line intro, short photo banner, one primary button, install buttons side by side), pillars and how-it-works as swipe rails, employer/institution photos and long intros hidden on phones, phone mockup hidden, tighter section spacing, 2-column footer.

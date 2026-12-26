@@ -25,11 +25,15 @@ export async function getPublicCompany(slug: string) {
 const OPENINGS_PAGE = 12;
 
 /** Public job board: anonymous search over published jobs (RLS + search_jobs as anon). */
-export async function searchPublicJobs(q: string | undefined, page: number) {
+export async function searchPublicJobs(
+  q: string | undefined,
+  page: number,
+  city?: string,
+) {
   const db = createPublicClient();
   const { data, error } = await db.rpc("search_jobs", {
     p_query: q ?? "",
-    p_filters: {} as never,
+    p_filters: (city ? { city } : {}) as never,
     p_sort: q ? "relevance" : "new",
     p_limit: OPENINGS_PAGE,
     p_offset: (page - 1) * OPENINGS_PAGE,

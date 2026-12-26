@@ -445,3 +445,8 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 ## D-106 Native mobile shell (2026-12-26)
 
 - Below the `md` breakpoint the signed-in app mimics a native app: bottom tab bar with a More sheet, app bar with back navigation, swipe rails instead of long lists, push opt-in prompt and app-icon badge. Desktop layout is unchanged. Still a PWA (no new store wrapper). The push prompt only appears in the installed app (or after the install banner is dismissed) and only when VAPID keys are configured; owners must set the VAPID env vars in Vercel for push to work.
+
+## D-107 Guest-first mobile and RPC hardening (2026-12-26)
+
+- The PWA `start_url` is `/discover`. Visitors browse jobs, courses and employers freely on the installed app; members are sent to the dashboard by a client check of the Supabase auth cookie (a UI hint only, route protection stays in `proxy.ts` and RLS).
+- Postgres grants EXECUTE on functions to PUBLIC by default. Migration 0055 closes the member-only RPCs to anon. New functions are private by default (`alter default privileges ... revoke execute ... from public, anon`); a migration that needs a function callable by visitors or by RLS must grant it explicitly.

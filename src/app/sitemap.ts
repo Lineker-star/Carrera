@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [
     entry("/", null, 1),
     entry("/courses", null, 0.8),
+    entry("/discover", null, 0.9),
     entry("/openings", null, 0.8),
     entry("/companies", null, 0.6),
     entry("/salaries", null, 0.6),

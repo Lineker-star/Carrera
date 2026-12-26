@@ -28,20 +28,24 @@ export default async function OpeningsPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.trim().slice(0, 120);
+  const cityRaw = (Array.isArray(sp.city) ? sp.city[0] : sp.city)?.trim();
+  const city = cityRaw && cityRaw.length <= 60 ? cityRaw : undefined;
   const page = Math.max(
     1,
     Number(Array.isArray(sp.page) ? sp.page[0] : sp.page) || 1,
   );
   const [t, { rows, total, pageSize }] = await Promise.all([
     getTranslations("openings"),
-    searchPublicJobs(q || undefined, page),
+    searchPublicJobs(q || undefined, page, city),
   ]);
   const href = (p: number) =>
-    `/openings?${new URLSearchParams({ ...(q ? { q } : {}), ...(p > 1 ? { page: String(p) } : {}) }).toString()}`;
+    `/openings?${new URLSearchParams({ ...(q ? { q } : {}), ...(city ? { city } : {}), ...(p > 1 ? { page: String(p) } : {}) }).toString()}`;
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 md:py-12">
       <div>
-        <h1 className="text-3xl font-bold">{t("title")}</h1>
+        <h1 className="text-2xl font-bold sm:text-3xl">
+          {city ? t("inCity", { city }) : t("title")}
+        </h1>
         <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>
       </div>
       <form method="get" role="search" className="flex gap-2">

@@ -1,6 +1,7 @@
-import { BadgeCheck, MapPin } from "lucide-react";
+import { BadgeCheck, MapPin, Share2 } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { publicEnv } from "@/lib/env";
 import { formatSalary } from "./format";
 
 export type JobCardData = {
@@ -29,6 +30,14 @@ export type JobCardData = {
   status?: string;
   featured?: boolean;
 };
+
+const FRESH_MS = 3 * 24 * 3600 * 1000;
+/** Posted in the last three days. Kept outside the component so render stays pure. */
+function isFresh(iso?: string | null): boolean {
+  return (
+    Boolean(iso) && Date.now() - new Date(iso as string).getTime() < FRESH_MS
+  );
+}
 
 export async function JobCard({
   job,
@@ -68,6 +77,15 @@ export async function JobCard({
     <li className="card-hover rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
+          {isFresh(job.published_at) ? (
+            <p className="me-1 mb-1 inline-flex items-center gap-1 rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-text">
+              <span
+                aria-hidden="true"
+                className="size-1.5 animate-pulse rounded-full bg-brand motion-reduce:animate-none"
+              />
+              {t("new")}
+            </p>
+          ) : null}
           {job.featured ? (
             <p className="mb-1 inline-block rounded-full bg-highlight/20 px-2 py-0.5 text-xs font-semibold text-foreground">
               {t("featured")}
@@ -96,6 +114,17 @@ export async function JobCard({
             {score}%
           </span>
         ) : null}
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(
+            `${t("shareText", { title: job.title, org: job.org_name })} ${publicEnv().NEXT_PUBLIC_SITE_URL}/j/${job.id}`,
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("shareWhatsapp")}
+          className="-me-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted active:bg-muted"
+        >
+          <Share2 className="size-[1.15rem]" aria-hidden="true" />
+        </a>
       </div>
       <ul className="mt-3 flex flex-wrap gap-2 text-xs">
         <li className="rounded-full bg-muted px-2 py-1">

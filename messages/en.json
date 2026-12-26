@@ -1900,7 +1900,10 @@
     "matchExplain": "{matched} of {total} skills match",
     "matchPartial": "{count} to level up",
     "matchSemantic": "similar to your profile",
-    "featured": "Featured"
+    "featured": "Featured",
+    "new": "New",
+    "shareWhatsapp": "Share on WhatsApp",
+    "shareText": "Job on Carreraa: {title} at {org}."
   },
   "notifications": {
     "title": "Notifications",
@@ -3333,7 +3336,8 @@
     "prev": "Previous",
     "next": "Next",
     "cta": "Get matched to jobs by your skills and apply in one tap.",
-    "ctaLink": "Sign in or create an account"
+    "ctaLink": "Sign in or create an account",
+    "inCity": "Jobs in {city}"
   },
   "companies": {
     "title": "Verified employers",
@@ -3380,5 +3384,33 @@
     "limit": "You have used today's free questions. Come back tomorrow, or [sign in](/sign-in) to use your career guide.",
     "disclaimer": "AI can make mistakes. Never share codes or passwords.",
     "followUp": "What are you drawn to?"
+  },
+  "guestNav": {
+    "label": "Main navigation",
+    "discover": "Discover",
+    "jobs": "Jobs",
+    "courses": "Courses",
+    "companies": "Employers",
+    "join": "Join",
+    "account": "My space"
+  },
+  "discover": {
+    "metaTitle": "Discover jobs, courses and employers in Cameroon",
+    "title": "Your next step starts here",
+    "subtitle": "Real jobs, courses and verified employers in Cameroon. Browse freely, sign in only when you apply.",
+    "search": "Search",
+    "placeholder": "Job title, skill or company",
+    "cities": "Jobs in your city",
+    "fresh": "Fresh opportunities",
+    "all": "See all",
+    "noJobs": "New jobs are added every day. Check back soon.",
+    "learn": "Start learning today",
+    "employers": "Employers hiring",
+    "verified": "Verified",
+    "joinTitle": "Make it yours, free",
+    "join1": "Apply in one tap with your Skill Passport",
+    "join2": "Get job and course alerts on your phone",
+    "join3": "Earn certificates employers can verify",
+    "join": "Create free account"
   }
 }

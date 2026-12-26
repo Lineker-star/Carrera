@@ -1900,7 +1900,10 @@
     "matchExplain": "{matched} compétences sur {total} correspondent",
     "matchPartial": "{count} à améliorer",
     "matchSemantic": "proche de votre profil",
-    "featured": "À la une"
+    "featured": "À la une",
+    "new": "Nouveau",
+    "shareWhatsapp": "Partager sur WhatsApp",
+    "shareText": "Offre sur Carreraa : {title} chez {org}."
   },
   "notifications": {
     "title": "Notifications",
@@ -3333,7 +3336,8 @@
     "prev": "Précédent",
     "next": "Suivant",
     "cta": "Soyez jumelé aux offres selon vos compétences et postulez en un geste.",
-    "ctaLink": "Connectez-vous ou créez un compte"
+    "ctaLink": "Connectez-vous ou créez un compte",
+    "inCity": "Emplois à {city}"
   },
   "companies": {
     "title": "Employeurs vérifiés",
@@ -3380,5 +3384,33 @@
     "limit": "Vous avez utilisé les questions gratuites du jour. Revenez demain, ou [connectez-vous](/sign-in) pour utiliser votre guide de carrière.",
     "disclaimer": "L'IA peut se tromper. Ne partagez jamais vos codes ni mots de passe.",
     "followUp": "Qu'est-ce qui vous attire ?"
+  },
+  "guestNav": {
+    "label": "Navigation principale",
+    "discover": "Découvrir",
+    "jobs": "Emplois",
+    "courses": "Cours",
+    "companies": "Employeurs",
+    "join": "Rejoindre",
+    "account": "Mon espace"
+  },
+  "discover": {
+    "metaTitle": "Découvrez emplois, cours et employeurs au Cameroun",
+    "title": "Votre prochaine étape commence ici",
+    "subtitle": "De vrais emplois, des cours et des employeurs vérifiés au Cameroun. Parcourez librement, connectez-vous seulement pour postuler.",
+    "search": "Rechercher",
+    "placeholder": "Poste, compétence ou entreprise",
+    "cities": "Emplois dans votre ville",
+    "fresh": "Nouvelles opportunités",
+    "all": "Voir tout",
+    "noJobs": "De nouvelles offres arrivent chaque jour. Revenez bientôt.",
+    "learn": "Commencez à apprendre aujourd’hui",
+    "employers": "Employeurs qui recrutent",
+    "verified": "Vérifié",
+    "joinTitle": "Faites-en votre espace, gratuitement",
+    "join1": "Postulez en un geste avec votre Passeport de compétences",
+    "join2": "Recevez des alertes emplois et cours sur votre téléphone",
+    "join3": "Obtenez des certificats vérifiables par les employeurs",
+    "join": "Créer un compte gratuit"
   }
 }
