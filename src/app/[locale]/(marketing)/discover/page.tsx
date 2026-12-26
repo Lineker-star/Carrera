@@ -1,4 +1,10 @@
-import { ArrowRight, BadgeCheck, Building2, Search } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  Search,
+  Share2,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
@@ -7,6 +13,7 @@ import { CourseCardView } from "@/features/academy/course-card";
 import { JobCard } from "@/features/jobs/job-card";
 import { PartnerCourses } from "@/features/partners/partner-courses";
 import { Link } from "@/i18n/navigation";
+import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { searchCourses } from "@/server/queries/academy";
 import {
@@ -246,6 +253,18 @@ export default async function DiscoverPage({
           {t("join")}
           <ArrowRight className="size-5 rtl:rotate-180" aria-hidden="true" />
         </Link>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`${t("inviteText")} ${publicEnv().NEXT_PUBLIC_SITE_URL}/${locale}/discover`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "h-12 w-full gap-2 sm:ms-2 sm:w-auto",
+          )}
+        >
+          <Share2 className="size-5" aria-hidden="true" />
+          {t("invite")}
+        </a>
       </section>
     </div>
   );

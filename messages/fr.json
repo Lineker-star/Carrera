@@ -2312,6 +2312,11 @@
       "title": "Invitez un ami",
       "body": "Vous connaissez quelqu'un qui construit sa carrière ? Partagez Carreraa avec lui.",
       "text": "Rejoins-moi sur Carreraa — apprends, prouve tes compétences, décroche un emploi."
+    },
+    "greeting": {
+      "morning": "Bonjour, {name}",
+      "afternoon": "Bon après-midi, {name}",
+      "evening": "Bonsoir, {name}"
     }
   },
   "messages": {
@@ -2676,7 +2681,8 @@
         "celebrate": "Féliciter",
         "insightful": "Instructif",
         "support": "Soutenir"
-      }
+      },
+      "composerPill": "Partagez quelque chose avec votre communauté…"
     },
     "people": {
       "title": "Personnes",
@@ -2828,6 +2834,20 @@
       "accepting": "J'accepte de nouvelles demandes",
       "save": "Enregistrer le profil",
       "saved": "Profil enregistré"
+    },
+    "rail": {
+      "title": "Personnes que vous pourriez connaître",
+      "all": "Voir tout",
+      "mutual": "{count} relations en commun",
+      "skills": "{count} compétences en commun"
+    },
+    "pulse": {
+      "title": "En ce moment",
+      "titleCity": "En ce moment à {city}",
+      "jobs": "offres ouvertes",
+      "jobsIn": "offres ouvertes à {city}",
+      "events": "événements à venir",
+      "people": "personnes à rencontrer"
     }
   },
   "gigs": {
@@ -3411,6 +3431,8 @@
     "join1": "Postulez en un geste avec votre Passeport de compétences",
     "join2": "Recevez des alertes emplois et cours sur votre téléphone",
     "join3": "Obtenez des certificats vérifiables par les employeurs",
-    "join": "Créer un compte gratuit"
+    "join": "Créer un compte gratuit",
+    "invite": "Inviter un ami sur WhatsApp",
+    "inviteText": "Emplois, cours et employeurs au Cameroun, tout sur Carreraa :"
   }
 }

@@ -1,5 +1,13 @@
 # Progress
 
+## Social and local pass, more native mobile — 2026-12-26
+
+- **Feed (phones)**: "Share something with your community" pill plus a floating write button open the composer in a bottom sheet; desktop keeps the inline composer. Reactions pop and vibrate.
+- **Local pulse** (dashboard and feed): live counts of jobs open in the member city, upcoming events and people to meet, each linking into the community. **People you may know** swipe rail with one-tap connect.
+- **Dashboard** greets by time of day in Cameroon (Bonjour / Bon après-midi / Bonsoir).
+- **Native feel**: the app bar hides when scrolling down and returns on the first upward flick. Discover gets a WhatsApp invite button.
+- No DB change. Signed-in screens not opened in a browser (no test session).
+
 ## Guest-first mobile, Discover, security hardening — 2026-12-26
 
 - **No login wall on phones.** The installed app now opens on Discover (`/discover`) for visitors and on the dashboard for members. Phones and tablets get the native tab bar on every public page (Discover, Jobs, Courses, Employers, Join). Sign-in is only asked when someone applies, enrols or saves (existing `next=` flow).

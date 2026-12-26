@@ -9,6 +9,7 @@ import { OnlineStatus } from "./online-status";
 import { MessagesLink } from "./messages-link";
 import { NotificationBell } from "./notification-bell";
 import { RouteProgress } from "./route-progress";
+import { AutoHideHeader } from "./auto-hide-header";
 import { MobileBar } from "./mobile-bar";
 import { AppBadge } from "./app-badge";
 import { PushPrompt } from "./push-prompt";
@@ -50,7 +51,7 @@ export async function AppShell({
         <SidebarNav />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <AutoHideHeader className="sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <MobileBar
             extra={
               orgs.length > 0 ? (
@@ -75,7 +76,7 @@ export async function AppShell({
               <ThemeToggle />
             </span>
           </div>
-        </header>
+        </AutoHideHeader>
         <OnlineStatus />
         <main
           id="main"

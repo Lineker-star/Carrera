@@ -43,9 +43,11 @@ export function PersonName({ person }: { person: Person }) {
 export function PostComposer({
   groupId,
   groups,
+  onDone,
 }: {
   groupId?: string;
   groups?: { id: string; name: string }[];
+  onDone?: () => void;
 }) {
   const t = useTranslations("network.feed");
   const [body, setBody] = useState("");
@@ -58,7 +60,10 @@ export function PostComposer({
         ev.preventDefault();
         run(
           () => createPost({ body, groupId: group || null }),
-          () => setBody(""),
+          () => {
+            setBody("");
+            onDone?.();
+          },
           t("posted"),
         );
       }}
@@ -183,13 +188,15 @@ export function PostCard({
                 disabled={pending}
                 aria-label={t("reactions." + r)}
                 title={t("reactions." + r)}
-                onClick={() =>
-                  run(() => reactToPost({ postId: post.id, reaction: r }))
-                }
+                onClick={() => {
+                  navigator.vibrate?.(8);
+                  run(() => reactToPost({ postId: post.id, reaction: r }));
+                }}
               >
                 <Icon
+                  key={String(on)}
                   aria-hidden="true"
-                  className={on ? "fill-current text-brand-text" : ""}
+                  className={on ? "like-pop fill-current text-brand-text" : ""}
                 />
                 {n > 0 ? <span className="text-xs">{n}</span> : null}
               </Button>

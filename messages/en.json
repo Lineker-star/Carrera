@@ -2312,6 +2312,11 @@
       "title": "Invite a friend",
       "body": "Know someone who is building their career? Share Carreraa with them.",
       "text": "Join me on Carreraa — learn, prove your skills, get hired."
+    },
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
     }
   },
   "messages": {
@@ -2676,7 +2681,8 @@
         "celebrate": "Celebrate",
         "insightful": "Insightful",
         "support": "Support"
-      }
+      },
+      "composerPill": "Share something with your community…"
     },
     "people": {
       "title": "People",
@@ -2828,6 +2834,20 @@
       "accepting": "Accepting new requests",
       "save": "Save profile",
       "saved": "Profile saved"
+    },
+    "rail": {
+      "title": "People you may know",
+      "all": "See all",
+      "mutual": "{count} mutual connections",
+      "skills": "{count} skills in common"
+    },
+    "pulse": {
+      "title": "Happening now",
+      "titleCity": "Happening in {city}",
+      "jobs": "jobs open",
+      "jobsIn": "jobs open in {city}",
+      "events": "upcoming events",
+      "people": "people to meet"
     }
   },
   "gigs": {
@@ -3411,6 +3431,8 @@
     "join1": "Apply in one tap with your Skill Passport",
     "join2": "Get job and course alerts on your phone",
     "join3": "Earn certificates employers can verify",
-    "join": "Create free account"
+    "join": "Create free account",
+    "invite": "Invite a friend on WhatsApp",
+    "inviteText": "Jobs, courses and employers in Cameroon, all on Carreraa:"
   }
 }

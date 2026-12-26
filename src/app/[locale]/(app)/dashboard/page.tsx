@@ -20,6 +20,20 @@ import {
   searchJobs,
 } from "@/server/queries/jobs";
 import { getMyCompleteness } from "@/server/queries/onboarding";
+import { LocalPulse } from "@/features/network/local-pulse";
+import { getPeopleYouMayKnow } from "@/server/queries/network";
+
+/** Time of day in Cameroon, for the greeting. Outside the component so render stays pure. */
+function dayPart(): "morning" | "afternoon" | "evening" {
+  const h = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone: "Africa/Douala",
+    }).format(new Date()),
+  );
+  return h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+}
 
 export async function generateMetadata({
   params,
@@ -35,16 +49,25 @@ export default async function DashboardPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { user, profile } = await requireOnboardedUser("/dashboard");
-  const [t, format, completeness, enrollments, applications, unread, jobs] =
-    await Promise.all([
-      getTranslations("dashboard"),
-      getFormatter(),
-      getMyCompleteness(),
-      listMyEnrollments(user.id),
-      listMyApplications(),
-      countUnreadNotifications(user.id),
-      searchJobs({ sort: "match" }),
-    ]);
+  const [
+    t,
+    format,
+    completeness,
+    enrollments,
+    applications,
+    unread,
+    jobs,
+    people,
+  ] = await Promise.all([
+    getTranslations("dashboard"),
+    getFormatter(),
+    getMyCompleteness(),
+    listMyEnrollments(user.id),
+    listMyApplications(),
+    countUnreadNotifications(user.id),
+    searchJobs({ sort: "match" }),
+    getPeopleYouMayKnow(8).catch(() => []),
+  ]);
   const active = applications.filter(
     (a) => !["rejected", "withdrawn", "hired"].includes(a.status),
   );
@@ -66,7 +89,7 @@ export default async function DashboardPage({
           <div className="bg-aurora" />
         </div>
         <h1 className="max-w-2xl text-2xl font-extrabold text-balance md:text-4xl">
-          {name ? t("hello", { name }) : t("helloAnon")}
+          {name ? t(`greeting.${dayPart()}`, { name }) : t("helloAnon")}
         </h1>
         <p className="mt-2 hidden max-w-xl text-white/85 sm:block">
           {t("subtitle")}
@@ -141,6 +164,8 @@ export default async function DashboardPage({
           )}
         </div>
       </section>
+
+      <LocalPulse city={profile.city} people={people.length} />
 
       <section aria-labelledby="learn-h" className="space-y-3">
         <div className="flex items-center justify-between gap-3">
