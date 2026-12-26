@@ -1,4 +1,6 @@
+-- pgTAP: member-only RPCs are closed to anon, public readers and RLS helpers stay open
 begin;
+create extension if not exists pgtap with schema extensions;
 select plan(7);
 
 -- member-only RPCs are closed to anonymous callers but open to signed-in members
