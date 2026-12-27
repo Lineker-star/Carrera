@@ -67,7 +67,14 @@
     "back": "Retour",
     "moreHint": "Toutes les rubriques de Carreraa",
     "applications": "Candidatures",
-    "plus": "Plus"
+    "plus": "Plus",
+    "partners": "Partenaires",
+    "adminGroups": {
+      "people": "Personnes",
+      "content": "Contenu",
+      "money": "Argent",
+      "system": "Système"
+    }
   },
   "brand": {
     "verified": "Vérifié",
@@ -444,7 +451,8 @@
     "reference_required": "Saisissez la référence de la transaction mobile money.",
     "blocked": "Vous ne pouvez pas écrire à cette personne.",
     "not_connected": "Vous ne pouvez recommander que vos connexions. Envoyez d'abord une demande de connexion.",
-    "recommendation_limit": "Limite quotidienne de recommandations atteinte. Réessayez demain."
+    "recommendation_limit": "Limite quotidienne de recommandations atteinte. Réessayez demain.",
+    "sync_failed": "Les sites partenaires sont injoignables. Réessayez dans quelques minutes."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -732,7 +740,29 @@
       "messages_7d": "Messages (7 jours)",
       "reports_open": "Signalements ouverts",
       "signups": "Inscriptions, 14 derniers jours",
-      "signupBar": "{date} : {count} inscriptions"
+      "signupBar": "{date} : {count} inscriptions",
+      "waiting": "{count, plural, one {1 élément attend une revue.} other {# éléments attendent une revue.}}",
+      "allClear": "Tout est traité. Rien n'est en attente.",
+      "needsAttention": "À traiter",
+      "quickActions": "Actions rapides",
+      "actions": {
+        "postJob": "Publier une offre partenaire",
+        "addCourse": "Ajouter un cours ACADEXXA",
+        "studio": "Créer un cours",
+        "announce": "Envoyer une annonce"
+      },
+      "partners": {
+        "title": "Plateformes partenaires",
+        "manage": "Gérer",
+        "acadexxa": "Cours ACADEXXA",
+        "services": "Prestataires One Village",
+        "jobs": "Offres partenaires"
+      },
+      "groups": {
+        "people": "Personnes et employeurs",
+        "work": "Emploi et formation",
+        "activity": "Activité"
+      }
     },
     "users": {
       "title": "Utilisateurs",
@@ -957,6 +987,61 @@
       "confirm": "Envoyer cette annonce maintenant ? Elle ne peut pas être rappelée.",
       "send": "Envoyer l'annonce",
       "sent": "Envoyée à {count} membres"
+    },
+    "partners": {
+      "title": "Partenaires",
+      "subtitle": "Reliez Carreraa à ACADEXXA pour les cours et à One Village pour les emplois et services locaux. Les éléments synchronisés se mettent à jour chaque jour ; ceux que vous ajoutez restent jusqu'à suppression.",
+      "syncNow": "Synchroniser",
+      "synced": "synchronisé",
+      "never": "jamais",
+      "lastSync": "Dernière synchro : {when}",
+      "expired": "{count} expirée(s)",
+      "tileCourses": "Cours ACADEXXA en ligne",
+      "tileServices": "Prestataires One Village en ligne",
+      "tileJobs": "Offres partenaires en ligne",
+      "jobsHeading": "Emplois sur One Village",
+      "jobsHelp": "Publiez une vraie offre pour laquelle les candidats postulent sur One Village. Seuls les liens onevillage.site sont acceptés. Elle apparaît sur Découvrir, Offres et Emplois.",
+      "jobTitle": "Intitulé du poste",
+      "employer": "Employeur",
+      "city": "Ville",
+      "jobType": "Contrat",
+      "closesOn": "Date limite (facultatif)",
+      "jobUrl": "Lien de l'offre sur One Village",
+      "jobUrlHint": "Doit commencer par https://www.onevillage.site",
+      "summary": "Courte description (facultatif)",
+      "postJob": "Publier l'offre",
+      "jobAdded": "Offre publiée.",
+      "noJobsTitle": "Aucune offre partenaire",
+      "noJobsBody": "Publiez la première vraie offre ci-dessus. Rien n'est affiché au public d'ici là.",
+      "coursesHeading": "Cours sur ACADEXXA",
+      "coursesHelp": "Le catalogue se synchronise chaque jour depuis ACADEXXA. Ajoutez un cours à la main ou masquez-en un du catalogue public.",
+      "courseUrl": "Lien ou identifiant du cours",
+      "courseUrlHint": "Collez la page du cours sur app.acadexxa.online",
+      "courseTitle": "Titre du cours",
+      "level": "Niveau",
+      "anyLevel": "Tous niveaux",
+      "domain": "Domaine (facultatif)",
+      "addCourse": "Ajouter le cours",
+      "courseAdded": "Cours ajouté.",
+      "searchCourses": "Rechercher un cours",
+      "search": "Rechercher",
+      "noCoursesTitle": "Aucun cours trouvé",
+      "noCoursesBody": "Lancez une synchro ou ajoutez un cours à la main.",
+      "servicesHeading": "Prestataires sur One Village",
+      "servicesHelp": "Prestataires vérifiés repris des pages publiques de One Village. Masquez-en un pour le retirer de Carreraa.",
+      "noServicesTitle": "Aucun prestataire synchronisé",
+      "noServicesBody": "Utilisez Synchroniser pour importer les prestataires vérifiés.",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer définitivement cet élément ?",
+      "statusLive": "En ligne",
+      "statusHidden": "Masqué",
+      "statusExpired": "Expiré",
+      "statusRetired": "Retiré par le partenaire",
+      "manual": "ajouté à la main",
+      "openLink": "Ouvrir le lien",
+      "closes": "Clôture le {date}"
     }
   },
   "passport": {
@@ -3314,6 +3399,17 @@
       "title": "Préparez-vous sur ACADEXXA",
       "body": "Des cours gratuits de notre plateforme sœur en lien avec ce poste. Obtenez un certificat et ajoutez-le à votre Passeport.",
       "open": "Ouvrir sur ACADEXXA"
+    },
+    "onevillage": {
+      "jobsTitle": "Emplois sur One Village",
+      "jobsIntro": "Des offres choisies par l'équipe Carreraa. Vous postulez sur One Village.",
+      "servicesTitle": "Services locaux vérifiés",
+      "servicesIntro": "Des prestataires de confiance de One Village, notre plateforme sœur.",
+      "browseAll": "Parcourir One Village",
+      "applyOn": "Postuler sur One Village",
+      "viewProfile": "Voir sur One Village",
+      "closes": "Clôture le {date}",
+      "moreServices": "{count} autres prestataires sur One Village."
     }
   },
   "staff": {

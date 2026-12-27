@@ -10,8 +10,8 @@ export async function AdminShell({ children }: { children: ReactNode }) {
   const t = await getTranslations("shell");
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
-      <aside className="border-b bg-sidebar p-4 md:sticky md:top-0 md:h-dvh md:w-64 md:shrink-0 md:overflow-y-auto md:border-e md:border-b-0">
-        <div className="mb-4 flex items-center justify-between md:mb-6 md:block">
+      <aside className="sticky top-0 z-30 border-b bg-sidebar px-4 pt-3 pb-2 md:z-auto md:h-dvh md:w-64 md:shrink-0 md:overflow-y-auto md:border-e md:border-b-0 md:p-4">
+        <div className="mb-2 flex items-center justify-between md:mb-6 md:block">
           <Link href="/" aria-label="Carreraa">
             <Logo />
           </Link>
@@ -22,7 +22,7 @@ export async function AdminShell({ children }: { children: ReactNode }) {
         <AdminNav />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 items-center justify-end gap-2 border-b px-4">
+        <header className="flex h-12 items-center justify-end gap-2 border-b px-4 md:h-14">
           <LanguageSwitcher collapse />
           <ThemeToggle />
         </header>

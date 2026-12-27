@@ -41,3 +41,43 @@ export function partnerUrl(
 }
 
 export const ACADEXXA_VERIFY_PATH = "/verify-certificate";
+
+/** True when `raw` is an https URL on the partner's own domain. Used before storing any partner link. */
+export function isPartnerUrl(key: PartnerKey, raw: string): boolean {
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:" || u.username || u.password) return false;
+    return key === "acadexxa"
+      ? u.hostname === "app.acadexxa.online"
+      : u.hostname === "www.onevillage.site" ||
+          u.hostname === "onevillage.site";
+  } catch {
+    return false;
+  }
+}
+
+/** Extracts the ACADEXXA course slug from a course URL or a bare slug. */
+export function acadexxaSlug(input: string): string | null {
+  const v = input.trim();
+  const bare = /^[a-z0-9][a-z0-9-]{1,120}$/.exec(v);
+  if (bare) return v;
+  if (!isPartnerUrl("acadexxa", v)) return null;
+  const m = /^\/courses\/([a-z0-9][a-z0-9-]{1,120})\/?$/.exec(
+    new URL(v).pathname,
+  );
+  return m?.[1] ?? null;
+}
+
+/** Adds attribution parameters to a stored partner link. Returns "#" if the link is not on the partner's domain. */
+export function attributeUrl(
+  key: PartnerKey,
+  raw: string,
+  campaign: string,
+): string {
+  if (!isPartnerUrl(key, raw)) return "#";
+  const u = new URL(raw);
+  u.searchParams.set("utm_source", "carrera");
+  u.searchParams.set("utm_medium", "partner");
+  u.searchParams.set("utm_campaign", campaign);
+  return u.toString();
+}

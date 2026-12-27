@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "../admin/client";
+import { createLooseAdminClient } from "../admin/loose";
 
 const ORIGIN = "https://app.acadexxa.online";
 type Level = "beginner" | "intermediate" | "advanced" | "expert" | "master";
@@ -131,10 +132,11 @@ export async function syncAcadexxa(enrichBatch = 12) {
       "slug",
       slugs.filter((s) => known.has(s)),
     );
-  const { count: retired } = await admin
+  const { count: retired } = await createLooseAdminClient()
     .from("partner_courses")
     .update({ active: false }, { count: "exact" })
     .eq("provider", "acadexxa")
+    .eq("source", "sync")
     .lt("synced_at", now);
 
   const { data: todo } = await admin

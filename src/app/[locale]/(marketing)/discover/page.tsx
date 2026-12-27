@@ -12,6 +12,8 @@ import { StandaloneRedirect } from "@/features/app/standalone-redirect";
 import { CourseCardView } from "@/features/academy/course-card";
 import { JobCard } from "@/features/jobs/job-card";
 import { PartnerCourses } from "@/features/partners/partner-courses";
+import { PartnerJobs } from "@/features/partners/partner-jobs";
+import { PartnerServices } from "@/features/partners/partner-services";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
@@ -221,8 +223,10 @@ export default async function DiscoverPage({
         </section>
       ) : null}
 
-      <div className="reveal">
+      <div className="reveal space-y-6">
+        <PartnerJobs />
         <PartnerCourses />
+        <PartnerServices />
       </div>
 
       <section

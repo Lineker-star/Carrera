@@ -450,3 +450,10 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 
 - The PWA `start_url` is `/discover`. Visitors browse jobs, courses and employers freely on the installed app; members are sent to the dashboard by a client check of the Supabase auth cookie (a UI hint only, route protection stays in `proxy.ts` and RLS).
 - Postgres grants EXECUTE on functions to PUBLIC by default. Migration 0055 closes the member-only RPCs to anon. New functions are private by default (`alter default privileges ... revoke execute ... from public, anon`); a migration that needs a function callable by visitors or by RLS must grant it explicitly.
+
+## D-108 Real data only, and admin-managed partner links (2026-12-27)
+
+- **No seeded data on the live site.** All demo users, the two `demo-` organisations (and so every demo job and course), demo groups, hub rows, gig quotes and two orphan chats were removed from production with `scripts/unseed-demo.mjs`, plus leftover `e2e-group-*` test groups. `seed-demo.mjs` now refuses to run against the production project unless `ALLOW_PROD_SEED=1`. The three hub guides written as editorial content stay.
+- **One Village has no jobs feed**, only public pages of verified service providers (`/p/<id>` in its sitemap). Carreraa therefore mirrors those as "services" (daily sync, link-out only) and lets admins post jobs by hand that are applied for on One Village (`partner_listings`, kind `job`). Only `https` links on the partner's own domain are accepted (checked in Zod and again by `isPartnerUrl` when rendering) and every outbound link carries UTM attribution.
+- **ACADEXXA catalogue control.** `partner_courses` gains `source` (sync/admin) and `hidden`. The sync never retires or un-hides admin choices; admins can add a course by URL, hide any course, and run both syncs on demand.
+- **Writes go through RLS, not the service role.** Admin actions use the signed-in admin's client; policies require `is_admin()`. Synced rows cannot be deleted, only hidden. Every change is written to the audit log.

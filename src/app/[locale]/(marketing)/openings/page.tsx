@@ -4,6 +4,7 @@ import { Briefcase } from "lucide-react";
 import { EmptyState } from "@/components/brand/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import { JobCard } from "@/features/jobs/job-card";
+import { PartnerJobs } from "@/features/partners/partner-jobs";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { searchPublicJobs } from "@/server/queries/companies";
@@ -100,6 +101,7 @@ export default async function OpeningsPage({
           </Link>
         ) : null}
       </nav>
+      <PartnerJobs city={city} q={q || undefined} />
       <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
         {t("cta")}{" "}
         <Link href="/sign-in" className="font-medium text-brand-text underline">

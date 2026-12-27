@@ -29,6 +29,17 @@ export function requireEnvAndConsent(scriptName) {
     );
     process.exit(1);
   }
+  // Demo data must never reach the live site: only the unseed script may touch production.
+  if (
+    scriptName === "seed-demo" &&
+    url.includes("xupdmbhfxkrtlerwzsqb") &&
+    process.env.ALLOW_PROD_SEED !== "1"
+  ) {
+    console.error(
+      "seed-demo: refusing to seed the production project (demo data was removed on purpose).",
+    );
+    process.exit(1);
+  }
   if (!process.argv.includes("--yes")) {
     let host = "(unparseable URL)";
     try {

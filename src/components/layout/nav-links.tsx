@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MoreSheet } from "@/components/layout/more-sheet";
 import { Link, usePathname } from "@/i18n/navigation";
 import { tabOf } from "@/lib/mobile-route";
@@ -196,6 +196,7 @@ export type AdminNavKey =
   | "orgs"
   | "courses"
   | "jobsQueue"
+  | "partners"
   | "reports"
   | "ai"
   | "payments"
@@ -203,52 +204,97 @@ export type AdminNavKey =
   | "disputes"
   | "hubAdmin";
 
-export const adminNav: { key: AdminNavKey; href: string }[] = [
-  { key: "overview", href: "/admin" },
-  { key: "stats", href: "/admin/stats" },
-  { key: "users", href: "/admin/users" },
-  { key: "orgs", href: "/admin/orgs" },
-  { key: "courses", href: "/admin/courses" },
-  { key: "jobsQueue", href: "/admin/jobs" },
-  { key: "reports", href: "/admin/reports" },
-  { key: "ai", href: "/admin/ai" },
-  { key: "payments", href: "/admin/payments" },
-  { key: "payouts", href: "/admin/payouts" },
-  { key: "disputes", href: "/admin/disputes" },
-  { key: "hubAdmin", href: "/admin/hub" },
-  { key: "announce", href: "/admin/announcements" },
-  { key: "content", href: "/admin/content" },
-  { key: "flags", href: "/admin/flags" },
-  { key: "audit", href: "/admin/audit" },
+export type AdminNavGroup = "main" | "people" | "content" | "money" | "system";
+
+export const adminNav: {
+  key: AdminNavKey;
+  href: string;
+  group: AdminNavGroup;
+}[] = [
+  { key: "overview", href: "/admin", group: "main" },
+  { key: "stats", href: "/admin/stats", group: "main" },
+  { key: "users", href: "/admin/users", group: "people" },
+  { key: "orgs", href: "/admin/orgs", group: "people" },
+  { key: "reports", href: "/admin/reports", group: "people" },
+  { key: "jobsQueue", href: "/admin/jobs", group: "content" },
+  { key: "courses", href: "/admin/courses", group: "content" },
+  { key: "partners", href: "/admin/partners", group: "content" },
+  { key: "hubAdmin", href: "/admin/hub", group: "content" },
+  { key: "announce", href: "/admin/announcements", group: "content" },
+  { key: "content", href: "/admin/content", group: "content" },
+  { key: "payments", href: "/admin/payments", group: "money" },
+  { key: "payouts", href: "/admin/payouts", group: "money" },
+  { key: "disputes", href: "/admin/disputes", group: "money" },
+  { key: "ai", href: "/admin/ai", group: "system" },
+  { key: "flags", href: "/admin/flags", group: "system" },
+  { key: "audit", href: "/admin/audit", group: "system" },
+];
+
+const GROUP_ORDER: AdminNavGroup[] = [
+  "main",
+  "people",
+  "content",
+  "money",
+  "system",
 ];
 
 export function AdminNav() {
   const t = useTranslations("shell");
   const pathname = usePathname();
+  const ref = useRef<HTMLUListElement>(null);
+  // keep the current section visible in the swipe rail on phones
+  useEffect(() => {
+    const el = ref.current?.querySelector<HTMLElement>("[aria-current=page]");
+    el?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
+  const link = (key: AdminNavKey, href: string) => {
+    const active =
+      href === "/admin" ? pathname === href : isActive(pathname, href);
+    return (
+      <Link
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap md:min-h-10",
+          active
+            ? "bg-sidebar-primary text-sidebar-primary-foreground"
+            : "text-sidebar-foreground hover:bg-sidebar-accent",
+        )}
+      >
+        {t(key)}
+      </Link>
+    );
+  };
   return (
     <nav aria-label={t("adminNav")}>
-      <ul className="flex gap-1 overflow-x-auto md:block md:space-y-1 md:overflow-visible">
-        {adminNav.map(({ key, href }) => {
-          const active =
-            href === "/admin" ? pathname === href : isActive(pathname, href);
-          return (
-            <li key={key}>
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-10 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap",
-                  active
-                    ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent",
-                )}
-              >
-                {t(key)}
-              </Link>
-            </li>
-          );
-        })}
+      <ul
+        ref={ref}
+        className="-mx-4 no-scrollbar flex gap-1 overflow-x-auto px-4 pb-1 md:hidden"
+      >
+        {adminNav.map(({ key, href }) => (
+          <li key={key} className="shrink-0">
+            {link(key, href)}
+          </li>
+        ))}
       </ul>
+      <div className="hidden space-y-4 md:block">
+        {GROUP_ORDER.map((g) => (
+          <div key={g}>
+            {g === "main" ? null : (
+              <p className="mb-1 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {t(`adminGroups.${g}`)}
+              </p>
+            )}
+            <ul className="space-y-0.5">
+              {adminNav
+                .filter((n) => n.group === g)
+                .map(({ key, href }) => (
+                  <li key={key}>{link(key, href)}</li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </nav>
   );
 }

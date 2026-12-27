@@ -67,7 +67,14 @@
     "back": "Back",
     "moreHint": "All areas of Carreraa",
     "applications": "Applications",
-    "plus": "Plus"
+    "plus": "Plus",
+    "partners": "Partners",
+    "adminGroups": {
+      "people": "People",
+      "content": "Content",
+      "money": "Money",
+      "system": "System"
+    }
   },
   "brand": {
     "verified": "Verified",
@@ -444,7 +451,8 @@
     "reference_required": "Enter the mobile money transaction reference.",
     "blocked": "You can't message this person.",
     "not_connected": "You can only recommend people you are connected with. Send a connection request first.",
-    "recommendation_limit": "Daily recommendation limit reached. Try again tomorrow."
+    "recommendation_limit": "Daily recommendation limit reached. Try again tomorrow.",
+    "sync_failed": "The partner sites could not be reached. Try again in a few minutes."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -732,7 +740,29 @@
       "messages_7d": "Messages (7 days)",
       "reports_open": "Open reports",
       "signups": "Sign-ups, last 14 days",
-      "signupBar": "{date}: {count} sign-ups"
+      "signupBar": "{date}: {count} sign-ups",
+      "waiting": "{count, plural, one {1 item is waiting for review.} other {# items are waiting for review.}}",
+      "allClear": "Everything is reviewed. Nothing is waiting.",
+      "needsAttention": "Needs attention",
+      "quickActions": "Quick actions",
+      "actions": {
+        "postJob": "Post a partner job",
+        "addCourse": "Add an ACADEXXA course",
+        "studio": "Create a course",
+        "announce": "Send an announcement"
+      },
+      "partners": {
+        "title": "Partner platforms",
+        "manage": "Manage",
+        "acadexxa": "ACADEXXA courses",
+        "services": "One Village providers",
+        "jobs": "Partner jobs"
+      },
+      "groups": {
+        "people": "People and employers",
+        "work": "Jobs and learning",
+        "activity": "Activity"
+      }
     },
     "users": {
       "title": "Users",
@@ -957,6 +987,61 @@
       "confirm": "Send this announcement now? It cannot be recalled.",
       "send": "Send announcement",
       "sent": "Sent to {count} members"
+    },
+    "partners": {
+      "title": "Partners",
+      "subtitle": "Link Carreraa to ACADEXXA for courses and to One Village for local jobs and services. Synced items refresh daily; items you add stay until you remove them.",
+      "syncNow": "Sync now",
+      "synced": "synced",
+      "never": "never",
+      "lastSync": "Last sync: {when}",
+      "expired": "{count} expired",
+      "tileCourses": "ACADEXXA courses live",
+      "tileServices": "One Village providers live",
+      "tileJobs": "Partner jobs live",
+      "jobsHeading": "Jobs on One Village",
+      "jobsHelp": "Post a real opening that candidates apply for on One Village. Only links on onevillage.site are accepted. It appears on Discover, Openings and Jobs.",
+      "jobTitle": "Job title",
+      "employer": "Employer",
+      "city": "City",
+      "jobType": "Contract",
+      "closesOn": "Closing date (optional)",
+      "jobUrl": "Link to the job on One Village",
+      "jobUrlHint": "Must start with https://www.onevillage.site",
+      "summary": "Short description (optional)",
+      "postJob": "Post job",
+      "jobAdded": "Job posted.",
+      "noJobsTitle": "No partner jobs yet",
+      "noJobsBody": "Post the first real opening above. Nothing is shown to the public until you do.",
+      "coursesHeading": "Courses on ACADEXXA",
+      "coursesHelp": "The catalogue syncs from ACADEXXA daily. Add a course by hand, or hide one from the public catalogue.",
+      "courseUrl": "Course link or slug",
+      "courseUrlHint": "Paste the course page from app.acadexxa.online",
+      "courseTitle": "Course title",
+      "level": "Level",
+      "anyLevel": "Any level",
+      "domain": "Subject (optional)",
+      "addCourse": "Add course",
+      "courseAdded": "Course added.",
+      "searchCourses": "Search courses",
+      "search": "Search",
+      "noCoursesTitle": "No courses found",
+      "noCoursesBody": "Run a sync or add a course by hand.",
+      "servicesHeading": "Providers on One Village",
+      "servicesHelp": "Verified service providers mirrored from One Village public pages. Hide one to remove it from Carreraa.",
+      "noServicesTitle": "No providers synced yet",
+      "noServicesBody": "Use Sync now to import verified providers.",
+      "hide": "Hide",
+      "show": "Show",
+      "delete": "Delete",
+      "confirmDelete": "Delete this listing for good?",
+      "statusLive": "Live",
+      "statusHidden": "Hidden",
+      "statusExpired": "Expired",
+      "statusRetired": "Removed by partner",
+      "manual": "added by hand",
+      "openLink": "Open link",
+      "closes": "Closes {date}"
     }
   },
   "passport": {
@@ -3314,6 +3399,17 @@
       "title": "Get ready on ACADEXXA",
       "body": "Free courses from our sister platform that relate to this role. Earn a certificate and add it to your Passport.",
       "open": "Open on ACADEXXA"
+    },
+    "onevillage": {
+      "jobsTitle": "Jobs on One Village",
+      "jobsIntro": "Openings picked by the Carreraa team. You apply on One Village.",
+      "servicesTitle": "Verified local services",
+      "servicesIntro": "Trusted providers from One Village, our sister platform.",
+      "browseAll": "Browse One Village",
+      "applyOn": "Apply on One Village",
+      "viewProfile": "View on One Village",
+      "closes": "Closes {date}",
+      "moreServices": "{count} more providers on One Village."
     }
   },
   "staff": {

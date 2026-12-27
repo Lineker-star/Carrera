@@ -1,4 +1,5 @@
 import { PartnerBanner } from "@/features/partners/partner-banner";
+import { PartnerServices } from "@/features/partners/partner-services";
 import { Hammer } from "lucide-react";
 import type { Metadata } from "next";
 import {
@@ -119,6 +120,7 @@ export default async function GigsPage({
           ))}
         </ul>
       )}
+      <PartnerServices />
       <PartnerBanner variant="gigs" />
     </div>
   );

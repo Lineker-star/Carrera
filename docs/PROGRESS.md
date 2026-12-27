@@ -1,5 +1,12 @@
 # Progress
 
+## Real data only, partner links and admin rework — 2026-12-27
+
+- **Cleanup (production)**: removed every seeded record (8 demo accounts, 2 demo organisations with all their jobs and courses, demo groups, hub rows, gig quotes, orphan chats) and leftover e2e test groups. The site now holds only real accounts. `seed-demo` refuses to run on production.
+- **Partners**: new `/admin/partners` page. Post a job that candidates apply for on One Village (https links on onevillage.site only, optional closing date, auto-hidden when expired), add an ACADEXXA course by link, hide any partner course or provider, and sync both partners on demand. Public rails: partner jobs on Discover, Openings and Jobs; verified One Village providers on Discover and Gigs. The daily cron now syncs both partners.
+- **Admin dashboard**: "Needs attention" queues (organisations, jobs, courses, reports) with an all-clear state, quick actions, partner counters, grouped KPIs. Admin navigation is grouped on desktop and a swipe rail on phones with 44px targets and a sticky header.
+- DB: migration 0056 (`partner_listings`, `partner_courses.source/hidden`, `admin_partner_stats`) + pgTAP `partner_listings.test.sql`.
+
 ## Social and local pass, more native mobile — 2026-12-26
 
 - **Feed (phones)**: "Share something with your community" pill plus a floating write button open the composer in a bottom sheet; desktop keeps the inline composer. Reactions pop and vibrate.
