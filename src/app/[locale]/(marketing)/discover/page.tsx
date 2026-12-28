@@ -230,6 +230,24 @@ export default async function DiscoverPage({
       </div>
 
       <section
+        aria-labelledby="hire-h"
+        className="reveal flex flex-wrap items-center justify-between gap-3 rounded-3xl border bg-wash p-5"
+      >
+        <div className="min-w-0 flex-1 basis-56">
+          <h2 id="hire-h" className="text-lg font-bold">
+            {t("hireTitle")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t("hireBody")}</p>
+        </div>
+        <Link
+          href="/org/new"
+          className={cn(buttonVariants(), "min-h-11 shrink-0")}
+        >
+          {t("hireCta")}
+        </Link>
+      </section>
+
+      <section
         aria-labelledby="join-h"
         className="reveal space-y-4 rounded-3xl border bg-card p-5 shadow-soft"
       >

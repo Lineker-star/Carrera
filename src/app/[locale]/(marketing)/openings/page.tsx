@@ -65,7 +65,32 @@ export default async function OpeningsPage({
           {t("searchCta")}
         </button>
       </form>
-      {rows.length === 0 ? (
+      {rows.length === 0 && !q && !city ? (
+        <EmptyState
+          icon={Briefcase}
+          title={t("firstTitle")}
+          description={t("firstBody")}
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              <Link
+                href="/org/new"
+                className={cn(buttonVariants(), "min-h-11")}
+              >
+                {t("firstEmployer")}
+              </Link>
+              <Link
+                href="/courses"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "min-h-11",
+                )}
+              >
+                {t("firstLearn")}
+              </Link>
+            </div>
+          }
+        />
+      ) : rows.length === 0 ? (
         <EmptyState
           icon={Briefcase}
           title={t("empty")}

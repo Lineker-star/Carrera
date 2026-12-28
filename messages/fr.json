@@ -3453,7 +3453,11 @@
     "next": "Suivant",
     "cta": "Soyez jumelé aux offres selon vos compétences et postulez en un geste.",
     "ctaLink": "Connectez-vous ou créez un compte",
-    "inCity": "Emplois à {city}"
+    "inCity": "Emplois à {city}",
+    "firstTitle": "Soyez le premier à publier une offre",
+    "firstBody": "Carreraa ne liste que de vraies offres, et elles arrivent. Les employeurs publient gratuitement ; les autres peuvent déjà se former.",
+    "firstEmployer": "Publier une offre",
+    "firstLearn": "Voir les cours"
   },
   "companies": {
     "title": "Employeurs vérifiés",
@@ -3529,6 +3533,9 @@
     "join3": "Obtenez des certificats vérifiables par les employeurs",
     "join": "Créer un compte gratuit",
     "invite": "Inviter un ami sur WhatsApp",
-    "inviteText": "Emplois, cours et employeurs au Cameroun, tout sur Carreraa :"
+    "inviteText": "Emplois, cours et employeurs au Cameroun, tout sur Carreraa :",
+    "hireTitle": "Vous recrutez au Cameroun ?",
+    "hireBody": "Créez votre organisation, faites-vous vérifier et touchez les talents locaux gratuitement.",
+    "hireCta": "Publier une offre"
   }
 }

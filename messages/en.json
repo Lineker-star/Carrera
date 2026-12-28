@@ -3453,7 +3453,11 @@
     "next": "Next",
     "cta": "Get matched to jobs by your skills and apply in one tap.",
     "ctaLink": "Sign in or create an account",
-    "inCity": "Jobs in {city}"
+    "inCity": "Jobs in {city}",
+    "firstTitle": "Be the first to post a job",
+    "firstBody": "Carreraa only lists real openings, and they are being added now. Employers can post for free; everyone else can start learning today.",
+    "firstEmployer": "Post a job",
+    "firstLearn": "Browse courses"
   },
   "companies": {
     "title": "Verified employers",
@@ -3529,6 +3533,9 @@
     "join3": "Earn certificates employers can verify",
     "join": "Create free account",
     "invite": "Invite a friend on WhatsApp",
-    "inviteText": "Jobs, courses and employers in Cameroon, all on Carreraa:"
+    "inviteText": "Jobs, courses and employers in Cameroon, all on Carreraa:",
+    "hireTitle": "Hiring in Cameroon?",
+    "hireBody": "Create your organisation, get verified and reach local talent for free.",
+    "hireCta": "Post a job"
   }
 }

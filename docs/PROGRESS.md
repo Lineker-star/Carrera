@@ -1,5 +1,9 @@
 # Progress
 
+## Honest empty states for a real-data site — 2026-12-28
+
+- Openings shows "Be the first to post a job" (post a job / browse courses) when the platform has no jobs yet, instead of a misleading no-match message. Discover gets a "Hiring in Cameroon?" card to /org/new. EN+FR. Checked at 360px: no overflow. Tests 120, build green. No DB change.
+
 ## Real data only, partner links and admin rework — 2026-12-27
 
 - **Cleanup (production)**: removed every seeded record (8 demo accounts, 2 demo organisations with all their jobs and courses, demo groups, hub rows, gig quotes, orphan chats) and leftover e2e test groups. The site now holds only real accounts. `seed-demo` refuses to run on production.
