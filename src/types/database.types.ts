@@ -2961,12 +2961,15 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
+          created_by: string | null
           domain: string | null
+          hidden: boolean
           id: string
           level: string | null
           notified_at: string | null
           provider: string
           slug: string
+          source: string
           synced_at: string
           title: string
           title_enriched: boolean
@@ -2976,12 +2979,15 @@ export type Database = {
         Insert: {
           active?: boolean
           created_at?: string
+          created_by?: string | null
           domain?: string | null
+          hidden?: boolean
           id?: string
           level?: string | null
           notified_at?: string | null
           provider: string
           slug: string
+          source?: string
           synced_at?: string
           title: string
           title_enriched?: boolean
@@ -2990,15 +2996,82 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
+          created_by?: string | null
           domain?: string | null
+          hidden?: boolean
           id?: string
           level?: string | null
           notified_at?: string | null
           provider?: string
           slug?: string
+          source?: string
           synced_at?: string
           title?: string
           title_enriched?: boolean
+          url?: string
+        }
+        Relationships: []
+      }
+      partner_listings: {
+        Row: {
+          active: boolean
+          city: string | null
+          closes_on: string | null
+          created_at: string
+          created_by: string | null
+          employer: string | null
+          id: string
+          job_type: Database["public"]["Enums"]["job_type"] | null
+          kind: string
+          provider: string
+          slug: string
+          source: string
+          summary: string | null
+          synced_at: string
+          title: string
+          title_enriched: boolean
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          city?: string | null
+          closes_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          employer?: string | null
+          id?: string
+          job_type?: Database["public"]["Enums"]["job_type"] | null
+          kind: string
+          provider: string
+          slug: string
+          source?: string
+          summary?: string | null
+          synced_at?: string
+          title: string
+          title_enriched?: boolean
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          active?: boolean
+          city?: string | null
+          closes_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          employer?: string | null
+          id?: string
+          job_type?: Database["public"]["Enums"]["job_type"] | null
+          kind?: string
+          provider?: string
+          slug?: string
+          source?: string
+          summary?: string | null
+          synced_at?: string
+          title?: string
+          title_enriched?: boolean
+          updated_at?: string
           url?: string
         }
         Relationships: []
@@ -4279,6 +4352,7 @@ export type Database = {
           total: number
         }[]
       }
+      admin_partner_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_save_banner: {
         Args: {
           p_active: boolean
