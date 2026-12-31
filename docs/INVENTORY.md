@@ -2,7 +2,7 @@
 
 Built by comparing `MASTER_SPEC.md` with the code, the database and the live site. Status is what was observed, not what earlier notes say. Update this file as items are finished.
 
-**Built:** all 14 phases of the spec have working screens and database rules: accounts, Skill Passport, courses and studio, jobs and applicant tracking, assistant, payments, notifications, messages, network, gigs, entrepreneur hub, partners and admin (about 100 pages, 95 tables).
+**Built:** all 14 phases of the spec have working screens and database rules: accounts, Skill Passport, courses and studio, jobs and applicant tracking, assistant, payments, notifications, messages, network, gigs, entrepreneur hub, partners and admin (109 pages, 103 tables).
 **Not proven:** signed-in screens have not been opened in a browser since the mobile redesign, because there is no test account or staging project.
 
 ## 1. Defects found in this scan
@@ -13,7 +13,7 @@ Built by comparing `MASTER_SPEC.md` with the code, the database and the live sit
 | D2  | Partner sync only ran between 03:00 and 03:05 UTC: ACADEXXA last synced 23 December, One Village never | Fixed on `feat/round-one`: any run can do it, plus a daily Vercel cron                                                                                |
 | D3  | Moderators could only take down jobs, not posts, comments, courses or other content                    | Fixed on `feat/round-one` (migration 0057)                                                                                                            |
 | D4  | Users had no way to contact the team: no help page, no support address                                 | Fixed on `feat/round-one` (migration 0058)                                                                                                            |
-| D5  | Database tests never ran for changes pushed to `main`, and the CI job could not start                  | Job repaired and pgTAP passes; the generated-types step still fails until types are regenerated after migration                                       |
+| D5  | Database tests never ran for changes pushed to `main`, and the CI job could not start                  | Job repaired and pgTAP passes; the generated-types step is not proven yet (image registry limit, and types must be regenerated after migration)       |
 | D6  | Feature flags other than `payments_live` can be switched in admin but change nothing                   | Open                                                                                                                                                  |
 | D7  | The `domain_events` table is written to but nothing reads it (74 rows waiting)                         | Open: remove it or add a consumer                                                                                                                     |
 | D8  | A verified employer can republish a job straight after moderators remove it                            | Open                                                                                                                                                  |
