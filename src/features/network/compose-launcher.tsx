@@ -56,7 +56,7 @@ export function ComposeLauncher({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="bottom"
-          className="mx-auto max-h-[90dvh] w-full gap-3 rounded-t-3xl px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:max-w-xl"
+          className="mx-auto max-h-[90dvh] w-full gap-3 overflow-y-auto rounded-t-3xl px-4 pt-12 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:max-w-xl"
         >
           <SheetTitle className="sr-only">{t("composerLabel")}</SheetTitle>
           <SheetDescription className="sr-only">

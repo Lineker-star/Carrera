@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EmptyState } from "@/components/brand/empty-state";
-import { JoinButton } from "@/features/network/group-parts";
+import { GroupOwnerTools, JoinButton } from "@/features/network/group-parts";
 import { PostCard, PostComposer } from "@/features/network/post-parts";
 import { Link } from "@/i18n/navigation";
 import { requireOnboardedUser } from "@/server/auth/guards";
@@ -40,12 +40,22 @@ export default async function GroupPage({
         {t("back")}
       </Link>
       <header className="space-y-2">
-        <h1 className="text-2xl font-bold">{group.name}</h1>
+        <h1 className="text-2xl font-bold break-words">{group.name}</h1>
         <p className="text-sm text-muted-foreground">{group.description}</p>
         <p className="text-xs text-muted-foreground">
           {t("members", { count: group.members })}
         </p>
-        <JoinButton groupId={group.id} joined={group.joined} />
+        {group.owned ? (
+          <GroupOwnerTools
+            group={{
+              id: group.id,
+              name: group.name,
+              description: group.description,
+            }}
+          />
+        ) : (
+          <JoinButton groupId={group.id} joined={group.joined} />
+        )}
       </header>
       {group.joined ? (
         <PostComposer groupId={group.id} />

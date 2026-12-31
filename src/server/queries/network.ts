@@ -1,4 +1,5 @@
 import "server-only";
+import type { PostPhoto } from "@/lib/post-media";
 import { createClient } from "../supabase/server";
 
 export type Person = {
@@ -20,6 +21,8 @@ export type FeedPost = {
   likes: number;
   comments: number;
   liked: boolean;
+  edited_at?: string | null;
+  photos?: PostPhoto[];
   reactions?: Record<string, number>;
   mine?: string | null;
 };
@@ -53,6 +56,7 @@ export type NetworkGroup = {
   description: string;
   members: number;
   joined: boolean;
+  owned?: boolean;
 };
 
 export type NetworkEvent = {
@@ -69,6 +73,7 @@ export type NetworkEvent = {
   host: Person;
   group_name: string | null;
   going: number;
+  edited_at?: string | null;
   my_status: "going" | "interested" | null;
 };
 

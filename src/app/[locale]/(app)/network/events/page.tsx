@@ -7,8 +7,8 @@ import {
 } from "next-intl/server";
 import { EmptyState } from "@/components/brand/empty-state";
 import {
-  CancelEventButton,
-  CreateEventForm,
+  EventForm,
+  EventHostTools,
   RsvpButtons,
 } from "@/features/network/event-parts";
 import { PersonName } from "@/features/network/post-parts";
@@ -63,6 +63,7 @@ export default async function EventsPage({
                 {" · "}
                 {e.mode === "online" ? t("online") : e.location}
                 {e.group_name ? ` · ${e.group_name}` : ""}
+                {e.edited_at ? ` · ${t("edited")}` : ""}
               </p>
               {e.description ? (
                 <p className="text-sm whitespace-pre-wrap">{e.description}</p>
@@ -86,15 +87,13 @@ export default async function EventsPage({
               ) : null}
               <div className="flex flex-wrap items-center gap-2">
                 <RsvpButtons eventId={e.id} status={e.my_status} />
-                {e.host_id === user.id ? (
-                  <CancelEventButton eventId={e.id} />
-                ) : null}
               </div>
+              {e.host_id === user.id ? <EventHostTools event={e} /> : null}
             </li>
           ))}
         </ul>
       )}
-      <CreateEventForm groups={mine} />
+      <EventForm groups={mine} />
     </div>
   );
 }

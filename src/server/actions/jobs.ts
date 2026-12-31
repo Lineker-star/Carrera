@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { jobSchema, jobSkillsSchema } from "@/features/jobs/schemas";
 import { fail, ok, type ActionResult } from "@/lib/result";
+import { sweepPostPhotosAfter } from "../admin/post-media";
 import { authedContext, mapDbError } from "../auth/action-context";
 
 const done = <T>(data: T): ActionResult<T> => {
@@ -192,5 +193,6 @@ export async function resolveReport(
     p_takedown: parsed.data.takedown,
   });
   if (error) return mapDbError(error);
+  if (parsed.data.takedown) sweepPostPhotosAfter();
   return done(null);
 }

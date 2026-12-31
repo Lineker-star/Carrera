@@ -457,7 +457,10 @@
     "not_connected": "You can only recommend people you are connected with. Send a connection request first.",
     "recommendation_limit": "Daily recommendation limit reached. Try again tomorrow.",
     "sync_failed": "The partner sites could not be reached. Try again in a few minutes.",
-    "invalid_partner_url": "This link is not on the partner's site."
+    "invalid_partner_url": "This link is not on the partner's site.",
+    "photo_missing": "A photo is no longer available. Remove it and add it again.",
+    "event_ended": "This event is over, so it can no longer be changed.",
+    "capacity_below_going": "More people are already going than this capacity allows."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -2835,7 +2838,17 @@
         "insightful": "Insightful",
         "support": "Support"
       },
-      "composerPill": "Share something with your community…"
+      "composerPill": "Share something with your community…",
+      "menu": "Post options",
+      "edit": "Edit",
+      "edited": "Edited",
+      "editLabel": "Edit your post",
+      "save": "Save",
+      "saved": "Changes saved",
+      "cancelEdit": "Cancel",
+      "deleteTitle": "Delete this post?",
+      "deleteBody": "The post, its photos and its comments will no longer be visible. This cannot be undone.",
+      "deleted": "Post deleted"
     },
     "people": {
       "title": "People",
@@ -2891,7 +2904,17 @@
       "back": "All groups",
       "joinToPost": "Join this group to post.",
       "noPostsTitle": "No posts yet",
-      "noPostsBody": "Start the conversation."
+      "noPostsBody": "Start the conversation.",
+      "owner": "You own this",
+      "edit": "Edit group",
+      "editTitle": "Edit the group",
+      "save": "Save",
+      "saved": "Changes saved",
+      "cancelEdit": "Cancel",
+      "delete": "Delete group",
+      "deleteTitle": "Delete {name}?",
+      "deleteBody": "Every post in this group, from all members, will be deleted. Events stay without a group. Members will be told. This cannot be undone.",
+      "deleted": "Group deleted"
     },
     "events": {
       "title": "Events",
@@ -2919,7 +2942,17 @@
       "noGroup": "No group",
       "create": "Create event",
       "created": "Event created",
-      "eventTitle": "Title"
+      "eventTitle": "Title",
+      "edit": "Edit event",
+      "edited": "Updated",
+      "editTitle": "Edit the event",
+      "editHint": "People who answered are told when the time, place or link changes.",
+      "save": "Save",
+      "saved": "Changes saved",
+      "cancelEdit": "Close",
+      "cancelTitle": "Cancel {title}?",
+      "cancelBody": "Everyone who answered will be told that the event will not take place. This cannot be undone.",
+      "cancelled": "Event cancelled"
     },
     "qna": {
       "title": "Questions & answers",
@@ -3001,6 +3034,21 @@
       "jobsIn": "jobs open in {city}",
       "events": "upcoming events",
       "people": "people to meet"
+    },
+    "confirm": {
+      "keep": "Keep it"
+    },
+    "photos": {
+      "add": "Add photos ({count}/{max})",
+      "alt": "Describe photo {n}",
+      "altPlaceholder": "What it shows",
+      "remove": "Remove photo {n}",
+      "limit": "A post can have up to {max} photos.",
+      "unreadable": "{name} could not be opened as a photo.",
+      "fallbackAlt": "Photo {n} shared by {name}",
+      "viewer": "Photo {n} of {total}",
+      "previous": "Previous photo",
+      "next": "Next photo"
     }
   },
   "gigs": {

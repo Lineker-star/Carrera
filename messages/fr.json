@@ -457,7 +457,10 @@
     "not_connected": "Vous ne pouvez recommander que vos connexions. Envoyez d'abord une demande de connexion.",
     "recommendation_limit": "Limite quotidienne de recommandations atteinte. Réessayez demain.",
     "sync_failed": "Les sites partenaires sont injoignables. Réessayez dans quelques minutes.",
-    "invalid_partner_url": "Ce lien n'est pas sur le site du partenaire."
+    "invalid_partner_url": "Ce lien n'est pas sur le site du partenaire.",
+    "photo_missing": "Une photo n'est plus disponible. Retirez-la puis ajoutez-la de nouveau.",
+    "event_ended": "Cet événement est terminé et ne peut plus être modifié.",
+    "capacity_below_going": "Le nombre de participants dépasse déjà cette capacité."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -2835,7 +2838,17 @@
         "insightful": "Instructif",
         "support": "Soutenir"
       },
-      "composerPill": "Partagez quelque chose avec votre communauté…"
+      "composerPill": "Partagez quelque chose avec votre communauté…",
+      "menu": "Options de la publication",
+      "edit": "Modifier",
+      "edited": "Modifié",
+      "editLabel": "Modifier votre publication",
+      "save": "Enregistrer",
+      "saved": "Modifications enregistrées",
+      "cancelEdit": "Annuler",
+      "deleteTitle": "Supprimer cette publication ?",
+      "deleteBody": "La publication, ses photos et ses commentaires ne seront plus visibles. Cette action est définitive.",
+      "deleted": "Publication supprimée"
     },
     "people": {
       "title": "Personnes",
@@ -2891,7 +2904,17 @@
       "back": "Tous les groupes",
       "joinToPost": "Rejoignez ce groupe pour publier.",
       "noPostsTitle": "Aucune publication",
-      "noPostsBody": "Lancez la conversation."
+      "noPostsBody": "Lancez la conversation.",
+      "owner": "Votre groupe",
+      "edit": "Modifier le groupe",
+      "editTitle": "Modifier le groupe",
+      "save": "Enregistrer",
+      "saved": "Modifications enregistrées",
+      "cancelEdit": "Annuler",
+      "delete": "Supprimer le groupe",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteBody": "Toutes les publications du groupe, de tous les membres, seront supprimées. Les événements restent, sans groupe. Les membres seront prévenus. Cette action est définitive.",
+      "deleted": "Groupe supprimé"
     },
     "events": {
       "title": "Événements",
@@ -2919,7 +2942,17 @@
       "noGroup": "Aucun groupe",
       "create": "Créer l'événement",
       "created": "Événement créé",
-      "eventTitle": "Titre"
+      "eventTitle": "Titre",
+      "edit": "Modifier l'événement",
+      "edited": "Mis à jour",
+      "editTitle": "Modifier l'événement",
+      "editHint": "Les personnes ayant répondu sont prévenues si l'heure, le lieu ou le lien change.",
+      "save": "Enregistrer",
+      "saved": "Modifications enregistrées",
+      "cancelEdit": "Fermer",
+      "cancelTitle": "Annuler {title} ?",
+      "cancelBody": "Toutes les personnes ayant répondu seront prévenues que l'événement n'aura pas lieu. Cette action est définitive.",
+      "cancelled": "Événement annulé"
     },
     "qna": {
       "title": "Questions et réponses",
@@ -3001,6 +3034,21 @@
       "jobsIn": "offres ouvertes à {city}",
       "events": "événements à venir",
       "people": "personnes à rencontrer"
+    },
+    "confirm": {
+      "keep": "Conserver"
+    },
+    "photos": {
+      "add": "Ajouter des photos ({count}/{max})",
+      "alt": "Décrire la photo {n}",
+      "altPlaceholder": "Ce que l'on voit",
+      "remove": "Retirer la photo {n}",
+      "limit": "Une publication peut contenir jusqu'à {max} photos.",
+      "unreadable": "Impossible d'ouvrir {name} comme photo.",
+      "fallbackAlt": "Photo {n} partagée par {name}",
+      "viewer": "Photo {n} sur {total}",
+      "previous": "Photo précédente",
+      "next": "Photo suivante"
     }
   },
   "gigs": {

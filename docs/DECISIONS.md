@@ -465,3 +465,12 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 - **Support without a table grant for visitors.** `create_support_ticket` is service-role only, so the user id and the rate-limit key (salted hash of the address, 5 a day) cannot be forged. Replies are emailed by the server; staff are told when the email did not go out.
 - **Logos** live in the public `org-assets` bucket under the organisation id; a check constraint stops one organisation from pointing at another's file. SVG is refused.
 - **Certificate PDFs** are printable copies. They are generated on request only while the credential is valid, and never cached, so a revoked one stops at once.
+
+## D-110 Editing network content and photos in posts (2026-12-31)
+
+- **Photos are shrunk on the device.** Redrawing saves mobile data and drops hidden camera details such as the GPS position. A file the browser cannot read is refused rather than sent as is. The server still checks the real file type and size.
+- **Public bucket, owned rows.** `post-media` is public like avatars, so a photo in a post can be opened by anyone who has its unguessable link. `post_photos` rows are written only by `create_post` and `update_post`, which require the file to exist in the author's own folder. Uploads are capped at 100 a day per member.
+- **One sweep deletes files.** `unused_post_photos()` (service role) decides which files no visible post uses. It runs after a deletion or takedown and with every notifications worker run.
+- **Posts need text**, also with photos: moderation lists, reports and notices rely on it.
+- **Attendee notices come from a trigger** on `events`, so cancellation by a moderator is covered too. Wording and capacity changes are silent; more than 5 time or place changes a day are refused.
+- **Deleting a group deletes its posts**, from all members, and keeps its events without a group. The address of a group never changes when it is renamed. Transfer of ownership is not built.

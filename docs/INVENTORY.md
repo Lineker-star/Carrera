@@ -34,8 +34,8 @@ Built by comparing `MASTER_SPEC.md` with the code, the database and the live sit
 
 ### Next: makes the daily product work
 
-1. Edit posts, events and groups (today they can only be created or removed); leave and delete an organisation
-2. Photos in posts, and files in messages
+1. ~~Edit posts, events and groups~~ (done, migration 0060); leave and delete an organisation; hand a group to another owner
+2. ~~Photos in posts~~ (done, migration 0060); files in messages
 3. Replies to comments, and mentions
 4. Job filters in a bottom sheet on phones; duplicate a job; export applicants to CSV
 5. Change sign-in email, see and end other sessions

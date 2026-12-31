@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { REACTIONS } from "@/features/network/reactions";
+import { detectImageKind, IMAGE_EXT, IMAGE_MIME } from "@/lib/files";
+import { MAX_POST_PHOTO_BYTES, MAX_POST_PHOTOS } from "@/lib/post-media";
 import { fail, ok, type ActionResult } from "@/lib/result";
+import { sweepPostPhotosAfter } from "../admin/post-media";
 import { authedContext, mapDbError } from "../auth/action-context";
 
 const id = z.uuid();
@@ -70,23 +73,85 @@ export async function setFollow(input: unknown): Promise<ActionResult<null>> {
   );
 }
 
+const photosSchema = z
+  .array(
+    z.object({
+      path: z.string().max(120),
+      alt: z.string().trim().max(300),
+      width: z.number().int().min(1).max(10000),
+      height: z.number().int().min(1).max(10000),
+    }),
+  )
+  .max(MAX_POST_PHOTOS)
+  .default([]);
+
+/** Stores one photo in the member's own folder and returns its path; a post then refers to it. */
+export async function uploadPostPhoto(
+  formData: FormData,
+): Promise<ActionResult<string>> {
+  const file = formData.get("photo");
+  if (!(file instanceof File) || file.size === 0) return invalid();
+  if (file.size > MAX_POST_PHOTO_BYTES)
+    return fail("file_too_large", "File too large");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const kind = detectImageKind(bytes);
+  if (!kind) return fail("file_type", "Unsupported file type");
+  const path = `${ctx.user.id}/${crypto.randomUUID()}.${IMAGE_EXT[kind]}`;
+  const { error } = await ctx.supabase.storage
+    .from("post-media")
+    .upload(path, bytes, {
+      contentType: IMAGE_MIME[kind],
+      cacheControl: "86400",
+    });
+  if (error) return fail("upload_failed", error.message);
+  return ok(path);
+}
+
 export async function createPost(
   input: unknown,
 ): Promise<ActionResult<string>> {
   const p = z
-    .object({ body: text(1, 3000), groupId: id.nullable().optional() })
+    .object({
+      body: text(1, 3000),
+      groupId: id.nullable().optional(),
+      photos: photosSchema,
+    })
     .safeParse(input);
   if (!p.success) return invalid();
   return call<string>("create_post", {
     p_body: p.data.body,
     p_group: p.data.groupId ?? null,
+    p_photos: p.data.photos,
   });
+}
+
+export async function updatePost(input: unknown): Promise<ActionResult<null>> {
+  const p = z
+    .object({ postId: id, body: text(1, 3000), photos: photosSchema })
+    .safeParse(input);
+  if (!p.success) return invalid();
+  const res = await call<string[]>(
+    "update_post",
+    { p_post: p.data.postId, p_body: p.data.body, p_photos: p.data.photos },
+    ["/network", `/network/posts/${p.data.postId}`],
+  );
+  if (!res.ok) return res;
+  if (res.data?.length) {
+    const ctx = await authedContext();
+    // a file that stays behind is picked up by the daily sweep
+    if (ctx.ok) await ctx.supabase.storage.from("post-media").remove(res.data);
+  }
+  return ok(null);
 }
 
 export async function deletePost(input: unknown): Promise<ActionResult<null>> {
   const p = id.safeParse(input);
   if (!p.success) return invalid();
-  return call("delete_post", { p_post: p.data });
+  const res = await call("delete_post", { p_post: p.data });
+  if (res.ok) sweepPostPhotosAfter();
+  return res;
 }
 
 export async function toggleLike(
@@ -142,6 +207,37 @@ export async function createGroup(
   );
 }
 
+export async function updateGroup(input: unknown): Promise<ActionResult<null>> {
+  const p = z
+    .object({
+      groupId: id,
+      name: text(3, 80),
+      description: z.string().trim().max(1000),
+    })
+    .safeParse(input);
+  if (!p.success) return invalid();
+  return call(
+    "update_group",
+    {
+      p_group: p.data.groupId,
+      p_name: p.data.name,
+      p_description: p.data.description,
+    },
+    ["/network/groups"],
+  );
+}
+
+export async function deleteGroup(input: unknown): Promise<ActionResult<null>> {
+  const p = id.safeParse(input);
+  if (!p.success) return invalid();
+  const res = await call("delete_group", { p_group: p.data }, [
+    "/network/groups",
+    "/network",
+  ]);
+  if (res.ok) sweepPostPhotosAfter();
+  return res;
+}
+
 export async function setGroupMembership(
   input: unknown,
 ): Promise<ActionResult<null>> {
@@ -157,25 +253,26 @@ export async function setGroupMembership(
   );
 }
 
-const eventSchema = z
-  .object({
-    title: text(3, 140),
-    description: z.string().trim().max(4000),
-    mode: z.enum(["online", "offline"]),
-    location: z.string().trim().max(200).optional(),
-    url: z.string().trim().max(500).optional(),
-    startsAt: z.iso.datetime({ offset: true }),
-    endsAt: z.iso.datetime({ offset: true }).optional(),
-    capacity: z.number().int().min(1).max(100000).optional(),
-    groupId: id.nullable().optional(),
-  })
-  .refine(
-    (v) =>
-      v.mode === "offline" ? !!v.location : /^https:\/\//.test(v.url ?? ""),
-    {
-      message: "location_or_url",
-    },
-  );
+const eventFields = z.object({
+  title: text(3, 140),
+  description: z.string().trim().max(4000),
+  mode: z.enum(["online", "offline"]),
+  location: z.string().trim().max(200).optional(),
+  url: z.string().trim().max(500).optional(),
+  startsAt: z.iso.datetime({ offset: true }),
+  endsAt: z.iso.datetime({ offset: true }).optional(),
+  capacity: z.number().int().min(1).max(100000).optional(),
+});
+
+const hasPlace = (v: z.infer<typeof eventFields>) =>
+  v.mode === "offline" ? !!v.location : /^https:\/\//.test(v.url ?? "");
+
+const eventSchema = eventFields
+  .extend({ groupId: id.nullable().optional() })
+  .refine(hasPlace, { message: "location_or_url" });
+const eventEditSchema = eventFields
+  .extend({ eventId: id })
+  .refine(hasPlace, { message: "location_or_url" });
 
 export async function createEvent(
   input: unknown,
@@ -195,6 +292,27 @@ export async function createEvent(
       p_ends: v.endsAt ?? null,
       p_capacity: v.capacity ?? null,
       p_group: v.groupId ?? null,
+    },
+    ["/network/events"],
+  );
+}
+
+export async function updateEvent(input: unknown): Promise<ActionResult<null>> {
+  const p = eventEditSchema.safeParse(input);
+  if (!p.success) return invalid();
+  const v = p.data;
+  return call(
+    "update_event",
+    {
+      p_event: v.eventId,
+      p_title: v.title,
+      p_description: v.description,
+      p_mode: v.mode,
+      p_location: v.location ?? null,
+      p_url: v.url ?? null,
+      p_starts: v.startsAt,
+      p_ends: v.endsAt ?? null,
+      p_capacity: v.capacity ?? null,
     },
     ["/network/events"],
   );

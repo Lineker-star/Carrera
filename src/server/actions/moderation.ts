@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { LIVE_TYPES } from "@/features/admin/live-types";
 import { fail, ok, type ActionResult } from "@/lib/result";
+import { sweepPostPhotosAfter } from "../admin/post-media";
 import { authedContext, mapDbError } from "../auth/action-context";
 
 const schema = z.object({
@@ -30,6 +31,7 @@ export async function removeContent(
     },
   );
   if (error) return mapDbError(error);
+  if (parsed.data.type === "post") sweepPostPhotosAfter();
   revalidatePath("/", "layout");
   return ok(null);
 }

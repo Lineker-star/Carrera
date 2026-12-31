@@ -2,7 +2,7 @@ import { UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EmptyState } from "@/components/brand/empty-state";
-import { CreateGroupForm, JoinButton } from "@/features/network/group-parts";
+import { GroupForm, JoinButton } from "@/features/network/group-parts";
 import { Link } from "@/i18n/navigation";
 import { requireOnboardedUser } from "@/server/auth/guards";
 import { listGroups } from "@/server/queries/network";
@@ -55,12 +55,18 @@ export default async function GroupsPage({
                   {t("members", { count: g.members })}
                 </p>
               </div>
-              <JoinButton groupId={g.id} joined={g.joined} />
+              {g.owned ? (
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium">
+                  {t("owner")}
+                </span>
+              ) : (
+                <JoinButton groupId={g.id} joined={g.joined} />
+              )}
             </li>
           ))}
         </ul>
       )}
-      <CreateGroupForm />
+      <GroupForm />
     </div>
   );
 }

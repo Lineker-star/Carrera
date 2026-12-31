@@ -1,5 +1,16 @@
 # Progress
 
+## Editing posts, events and groups; photos in posts — 2026-12-31
+
+- **Posts**: a "⋯" menu lets the author edit text and photos (post shows "Edited") or delete after a confirmation.
+- **Photos**: up to 4 per post with an optional description each. Photos are shrunk in the browser (longest edge 1600px, 800 KB at most) before sending. Grid in the feed, large viewer on tap.
+- **Events**: the host can edit until the event ends. People who answered are told when the time, place or link changes, and now also when an event is cancelled (nobody was told before). Capacity cannot drop below the people going.
+- **Groups**: the owner can edit or delete. Owners no longer see a Leave button that could only fail.
+- **Files**: photos of deleted or removed posts, deleted groups, purged accounts and abandoned drafts are deleted from storage by one sweep.
+- **Data download** now includes posts, comments and hosted events.
+- DB: migration 0060 and `network_editing.test.sql` (35 checks).
+- Checks: typecheck, lint, 132 unit tests and build pass. New components rendered in a browser with sample data at 360px (FR, light) and 1280px (EN, dark): no overflow. Real sign-in, upload and saving not exercised (no test account).
+
 ## Full scan and round one of fixes — 2026-12-31
 
 - New `docs/INVENTORY.md`: defects, owner items and missing features in order.

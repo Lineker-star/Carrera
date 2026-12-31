@@ -1,11 +1,20 @@
 "use client";
 
+import { Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { cancelEvent, createEvent, rsvpEvent } from "@/server/actions/network";
+import {
+  cancelEvent,
+  createEvent,
+  rsvpEvent,
+  updateEvent,
+} from "@/server/actions/network";
+import type { NetworkEvent } from "@/server/queries/network";
+import { toLocalInput } from "./local-input";
 import { useAction } from "./use-action";
 
 export function RsvpButtons({
@@ -47,40 +56,94 @@ export function RsvpButtons({
   );
 }
 
-export function CancelEventButton({ eventId }: { eventId: string }) {
+/** Edit and cancel, for the host. */
+export function EventHostTools({ event }: { event: NetworkEvent }) {
   const t = useTranslations("network.events");
+  const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const { pending, run } = useAction();
+  if (editing)
+    return <EventForm event={event} onClose={() => setEditing(false)} />;
   return (
-    <Button
-      type="button"
-      size="sm"
-      variant="ghost"
-      className="min-h-11"
-      disabled={pending}
-      onClick={() => run(() => cancelEvent(eventId))}
-    >
-      {t("cancel")}
-    </Button>
+    <div className="flex flex-wrap gap-2 border-t pt-2">
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="min-h-11"
+        onClick={() => setEditing(true)}
+      >
+        <Pencil aria-hidden="true" />
+        {t("edit")}
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="ghost"
+        className="min-h-11 text-destructive"
+        onClick={() => setConfirming(true)}
+      >
+        {t("cancel")}
+      </Button>
+      <ConfirmDialog
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t("cancelTitle", { title: event.title })}
+        description={t("cancelBody")}
+        confirmLabel={t("cancel")}
+        pending={pending}
+        onConfirm={() =>
+          run(
+            () => cancelEvent(event.id),
+            () => setConfirming(false),
+            t("cancelled"),
+          )
+        }
+      />
+    </div>
   );
 }
 
-export function CreateEventForm({
-  groups,
+const EMPTY = {
+  title: "",
+  description: "",
+  location: "",
+  url: "",
+  startsAt: "",
+  endsAt: "",
+  capacity: "",
+  groupId: "",
+};
+
+/** Creates an event, or edits the given one (its group cannot change). */
+export function EventForm({
+  groups = [],
+  event,
+  onClose,
 }: {
-  groups: { id: string; name: string }[];
+  groups?: { id: string; name: string }[];
+  event?: NetworkEvent;
+  onClose?: () => void;
 }) {
   const t = useTranslations("network.events");
-  const [mode, setMode] = useState<"online" | "offline">("online");
-  const [form, setForm] = useState({
-    title: "",
-    description: "",
-    location: "",
-    url: "",
-    startsAt: "",
-    endsAt: "",
-    capacity: "",
-    groupId: "",
-  });
+  const id = useId();
+  const [mode, setMode] = useState<"online" | "offline">(
+    event?.mode ?? "online",
+  );
+  const [form, setForm] = useState(() =>
+    event
+      ? {
+          title: event.title,
+          description: event.description,
+          location: event.location ?? "",
+          url: event.url ?? "",
+          startsAt: toLocalInput(event.starts_at),
+          endsAt: event.ends_at ? toLocalInput(event.ends_at) : "",
+          capacity: event.capacity ? String(event.capacity) : "",
+          groupId: "",
+        }
+      : EMPTY,
+  );
   const { pending, run } = useAction();
   const set = (k: keyof typeof form) => (ev: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: ev.target.value }));
@@ -90,41 +153,41 @@ export function CreateEventForm({
       className="space-y-3 rounded-xl border bg-card p-4"
       onSubmit={(ev) => {
         ev.preventDefault();
+        const values = {
+          title: form.title,
+          description: form.description,
+          mode,
+          location: mode === "offline" ? form.location : undefined,
+          url: mode === "online" ? form.url : undefined,
+          startsAt: iso(form.startsAt),
+          endsAt: iso(form.endsAt),
+          capacity: form.capacity ? Number(form.capacity) : undefined,
+        };
+        if (event)
+          return run(
+            () => updateEvent({ ...values, eventId: event.id }),
+            onClose,
+            t("saved"),
+          );
         run(
-          () =>
-            createEvent({
-              title: form.title,
-              description: form.description,
-              mode,
-              location: mode === "offline" ? form.location : undefined,
-              url: mode === "online" ? form.url : undefined,
-              startsAt: iso(form.startsAt),
-              endsAt: iso(form.endsAt),
-              capacity: form.capacity ? Number(form.capacity) : undefined,
-              groupId: form.groupId || null,
-            }),
-          () =>
-            setForm({
-              title: "",
-              description: "",
-              location: "",
-              url: "",
-              startsAt: "",
-              endsAt: "",
-              capacity: "",
-              groupId: "",
-            }),
+          () => createEvent({ ...values, groupId: form.groupId || null }),
+          () => setForm(EMPTY),
           t("created"),
         );
       }}
     >
-      <h2 className="text-base font-semibold">{t("createTitle")}</h2>
+      <h2 className="text-base font-semibold">
+        {t(event ? "editTitle" : "createTitle")}
+      </h2>
+      {event ? (
+        <p className="text-xs text-muted-foreground">{t("editHint")}</p>
+      ) : null}
       <div className="space-y-1">
-        <label htmlFor="ev-title" className="text-sm font-medium">
+        <label htmlFor={`${id}-title`} className="text-sm font-medium">
           {t("eventTitle")}
         </label>
         <Input
-          id="ev-title"
+          id={`${id}-title`}
           required
           minLength={3}
           maxLength={140}
@@ -133,11 +196,11 @@ export function CreateEventForm({
         />
       </div>
       <div className="space-y-1">
-        <label htmlFor="ev-desc" className="text-sm font-medium">
+        <label htmlFor={`${id}-desc`} className="text-sm font-medium">
           {t("description")}
         </label>
         <Textarea
-          id="ev-desc"
+          id={`${id}-desc`}
           maxLength={4000}
           value={form.description}
           onChange={set("description")}
@@ -149,7 +212,7 @@ export function CreateEventForm({
           <label key={m} className="flex min-h-11 items-center gap-2 text-sm">
             <input
               type="radio"
-              name="ev-mode"
+              name={`${id}-mode`}
               checked={mode === m}
               onChange={() => setMode(m)}
             />
@@ -159,11 +222,11 @@ export function CreateEventForm({
       </fieldset>
       {mode === "online" ? (
         <div className="space-y-1">
-          <label htmlFor="ev-url" className="text-sm font-medium">
+          <label htmlFor={`${id}-url`} className="text-sm font-medium">
             {t("url")}
           </label>
           <Input
-            id="ev-url"
+            id={`${id}-url`}
             type="url"
             required
             placeholder="https://"
@@ -173,11 +236,11 @@ export function CreateEventForm({
         </div>
       ) : (
         <div className="space-y-1">
-          <label htmlFor="ev-loc" className="text-sm font-medium">
+          <label htmlFor={`${id}-loc`} className="text-sm font-medium">
             {t("location")}
           </label>
           <Input
-            id="ev-loc"
+            id={`${id}-loc`}
             required
             maxLength={200}
             value={form.location}
@@ -187,11 +250,11 @@ export function CreateEventForm({
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <label htmlFor="ev-start" className="text-sm font-medium">
+          <label htmlFor={`${id}-start`} className="text-sm font-medium">
             {t("starts")}
           </label>
           <Input
-            id="ev-start"
+            id={`${id}-start`}
             type="datetime-local"
             required
             value={form.startsAt}
@@ -199,11 +262,11 @@ export function CreateEventForm({
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="ev-end" className="text-sm font-medium">
+          <label htmlFor={`${id}-end`} className="text-sm font-medium">
             {t("ends")}
           </label>
           <Input
-            id="ev-end"
+            id={`${id}-end`}
             type="datetime-local"
             value={form.endsAt}
             onChange={set("endsAt")}
@@ -212,11 +275,11 @@ export function CreateEventForm({
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <label htmlFor="ev-cap" className="text-sm font-medium">
+          <label htmlFor={`${id}-cap`} className="text-sm font-medium">
             {t("capacity")}
           </label>
           <Input
-            id="ev-cap"
+            id={`${id}-cap`}
             type="number"
             min={1}
             value={form.capacity}
@@ -225,11 +288,11 @@ export function CreateEventForm({
         </div>
         {groups.length > 0 ? (
           <div className="space-y-1">
-            <label htmlFor="ev-group" className="text-sm font-medium">
+            <label htmlFor={`${id}-group`} className="text-sm font-medium">
               {t("group")}
             </label>
             <select
-              id="ev-group"
+              id={`${id}-group`}
               className="min-h-11 w-full rounded-lg border bg-background px-2 text-sm"
               value={form.groupId}
               onChange={set("groupId")}
@@ -244,9 +307,22 @@ export function CreateEventForm({
           </div>
         ) : null}
       </div>
-      <Button type="submit" className="min-h-11" disabled={pending}>
-        {t("create")}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit" className="min-h-11" disabled={pending}>
+          {t(event ? "save" : "create")}
+        </Button>
+        {onClose ? (
+          <Button
+            type="button"
+            variant="ghost"
+            className="min-h-11"
+            disabled={pending}
+            onClick={onClose}
+          >
+            {t("cancelEdit")}
+          </Button>
+        ) : null}
+      </div>
     </form>
   );
 }

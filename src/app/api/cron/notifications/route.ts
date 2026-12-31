@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/server/admin/client";
+import { sweepPostPhotos } from "@/server/admin/post-media";
 import { serverEnv } from "@/server/env";
 import { deliverNotifications } from "@/server/notifications/deliver";
 
@@ -28,7 +29,11 @@ export async function GET(req: Request) {
         () => undefined,
         () => undefined,
       );
-    return Response.json(await deliverNotifications(50));
+    const delivered = await deliverNotifications(50);
+    return Response.json({
+      ...delivered,
+      photosRemoved: await sweepPostPhotos(),
+    });
   } catch (e) {
     return Response.json(
       {

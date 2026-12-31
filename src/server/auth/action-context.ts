@@ -76,6 +76,9 @@ const KNOWN = [
   "insufficient_balance",
   "reference_required",
   "blocked",
+  "photo_missing",
+  "event_ended",
+  "capacity_below_going",
   "rate_limited",
 ] as const;
 
