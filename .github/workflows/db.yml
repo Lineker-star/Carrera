@@ -44,7 +44,7 @@ jobs:
       - name: Generated types are up to date
         if: ${{ !cancelled() }}
         run: |
-          supabase gen types typescript --local > "$RUNNER_TEMP/types.ts"
+          "$RUNNER_TEMP/report" gen-types bash -c 'supabase gen types typescript --local > "$RUNNER_TEMP/types.ts"'
           "$RUNNER_TEMP/report" types diff -U1 src/types/database.types.ts "$RUNNER_TEMP/types.ts"
 
   push-staging:

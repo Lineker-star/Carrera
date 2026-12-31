@@ -1,5 +1,7 @@
 import { ClientMessages } from "@/i18n/client-messages-provider";
-import { BadgeCheck, ShieldAlert, ShieldX } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { BadgeCheck, Download, ShieldAlert, ShieldX } from "lucide-react";
 import type { Metadata } from "next";
 import QRCode from "qrcode";
 import {
@@ -108,6 +110,15 @@ export default async function VerifyCredentialPage({
 
         {good && c ? (
           <div className="space-y-3">
+            <a
+              href={`/api/certificates/${c.code}?lang=${l}`}
+              target="_blank"
+              rel="noopener"
+              className={cn(buttonVariants(), "min-h-11")}
+            >
+              <Download aria-hidden="true" />
+              {t("downloadPdf")}
+            </a>
             <ShareButtons url={url} text={c.title[l]} />
             <a
               href={linkedInCertUrl({

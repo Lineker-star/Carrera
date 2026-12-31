@@ -256,3 +256,42 @@ export function ReceiptEmail(p: {
     </Shell>
   );
 }
+
+/** Answer from the support team, with the original question quoted. */
+export function SupportReplyEmail(p: {
+  locale: EmailLocale;
+  name: string;
+  question: string;
+  reply: string;
+  helpUrl: string;
+}) {
+  const fr = p.locale === "fr";
+  const c = COPY[p.locale];
+  const text = {
+    fontSize: 15,
+    lineHeight: "22px",
+    color: "#334155",
+    whiteSpace: "pre-line" as const,
+  };
+  return (
+    <Html lang={p.locale}>
+      <Head />
+      <Preview>{p.reply.slice(0, 120)}</Preview>
+      <Body style={{ backgroundColor: "#f8fafc", fontFamily: "sans-serif" }}>
+        <Container style={{ padding: 24, maxWidth: 560 }}>
+          <Heading as="h1" style={{ fontSize: 20, color: "#0f172a" }}>
+            {fr ? `Bonjour ${p.name},` : `Hello ${p.name},`}
+          </Heading>
+          <Text style={text}>{p.reply}</Text>
+          <Text style={{ fontSize: 13, color: "#64748b", marginTop: 24 }}>
+            {fr ? "Votre message :" : "Your message:"}
+          </Text>
+          <Text style={{ ...text, fontSize: 13, color: "#64748b" }}>
+            {p.question}
+          </Text>
+          <Cta href={p.helpUrl} label={c.open} />
+        </Container>
+      </Body>
+    </Html>
+  );
+}

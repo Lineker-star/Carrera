@@ -2,6 +2,8 @@ import { BadgeCheck, Globe, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { OrgLogo } from "@/components/brand/org-logo";
+import { orgLogoUrl } from "@/lib/org-logo";
 import { ClientMessages } from "@/i18n/client-messages-provider";
 import { JobCard } from "@/features/jobs/job-card";
 import { ShareButtons } from "@/features/passport/share-buttons";
@@ -38,6 +40,7 @@ export default async function CompanyPage({
     "@type": "Organization",
     name: org.name,
     url: org.website ?? url,
+    logo: orgLogoUrl(org.logo_path) ?? undefined,
     description: org.description ?? undefined,
     address: org.city
       ? { "@type": "PostalAddress", addressLocality: org.city }
@@ -58,7 +61,10 @@ export default async function CompanyPage({
         ← {t("allEmployers")}
       </Link>
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold">{org.name}</h1>
+        <div className="flex items-center gap-4">
+          <OrgLogo path={org.logo_path} size={72} className="rounded-2xl" />
+          <h1 className="min-w-0 text-3xl font-bold">{org.name}</h1>
+        </div>
         <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1 text-brand-text">
             <BadgeCheck className="size-4" aria-hidden="true" />

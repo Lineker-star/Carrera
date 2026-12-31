@@ -7,8 +7,20 @@ import {
 } from "next-intl/server";
 import { EmptyState } from "@/components/brand/empty-state";
 import { ReportActions } from "@/features/jobs/admin-actions";
+import { Link } from "@/i18n/navigation";
 import { requirePlatformRole } from "@/server/auth/guards";
 import { openReports } from "@/server/queries/jobs";
+
+/** Types `remove_content()` can take down. Users are suspended from their own admin page instead. */
+const REMOVABLE = new Set([
+  "job",
+  "course",
+  "post",
+  "comment",
+  "question",
+  "answer",
+  "startup",
+]);
 
 export async function generateMetadata({
   params,
@@ -61,6 +73,14 @@ export default async function AdminReportsPage({
               {r.details ? (
                 <p className="text-sm whitespace-pre-line">{r.details}</p>
               ) : null}
+              {r.target_type === "user" ? (
+                <Link
+                  className="text-sm underline"
+                  href={`/admin/users/${r.target_id}`}
+                >
+                  {t("viewTarget")}
+                </Link>
+              ) : null}
               {r.target_type === "job" ? (
                 <a
                   className="text-sm underline"
@@ -73,7 +93,7 @@ export default async function AdminReportsPage({
               ) : null}
               <ReportActions
                 reportId={r.id}
-                canTakedown={r.target_type === "job"}
+                canTakedown={REMOVABLE.has(r.target_type)}
               />
             </li>
           ))}

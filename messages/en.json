@@ -24,7 +24,8 @@
     "openings": "Open jobs",
     "companies": "Employers",
     "salaries": "Salaries",
-    "courses": "Courses"
+    "courses": "Courses",
+    "help": "Help"
   },
   "shell": {
     "home": "Home",
@@ -74,7 +75,10 @@
       "content": "Content",
       "money": "Money",
       "system": "System"
-    }
+    },
+    "live": "Live content",
+    "support": "Support",
+    "help": "Help"
   },
   "brand": {
     "verified": "Verified",
@@ -452,7 +456,8 @@
     "blocked": "You can't message this person.",
     "not_connected": "You can only recommend people you are connected with. Send a connection request first.",
     "recommendation_limit": "Daily recommendation limit reached. Try again tomorrow.",
-    "sync_failed": "The partner sites could not be reached. Try again in a few minutes."
+    "sync_failed": "The partner sites could not be reached. Try again in a few minutes.",
+    "invalid_partner_url": "This link is not on the partner's site."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -700,6 +705,13 @@
       "reason": "Reason",
       "confirmRevoke": "Confirm revocation",
       "cancel": "Cancel"
+    },
+    "logo": {
+      "label": "Logo",
+      "hint": "JPG, PNG or WebP, up to 500 KB. Square images look best.",
+      "saved": "Logo saved",
+      "remove": "Remove logo",
+      "removed": "Logo removed"
     }
   },
   "admin": {
@@ -762,7 +774,8 @@
         "people": "People and employers",
         "work": "Jobs and learning",
         "activity": "Activity"
-      }
+      },
+      "support_open": "Support requests"
     },
     "users": {
       "title": "Users",
@@ -1042,6 +1055,59 @@
       "manual": "added by hand",
       "openLink": "Open link",
       "closes": "Closes {date}"
+    },
+    "live": {
+      "title": "Live content",
+      "subtitle": "Everything the public can see right now. Removing an item hides it at once and sends your reason to its owner.",
+      "types": "Content type",
+      "type": {
+        "job": "Jobs",
+        "course": "Courses",
+        "post": "Posts",
+        "question": "Questions",
+        "event": "Events",
+        "gig": "Gigs",
+        "startup": "Startups"
+      },
+      "search": "Search by title or owner",
+      "searchCta": "Search",
+      "empty": "Nothing live here",
+      "emptyBody": "Items appear here as soon as members publish them.",
+      "noMatch": "No live item matches",
+      "count": "{count, plural, one {# live item} other {# live items}}",
+      "paused": "paused",
+      "remove": "Remove",
+      "removeItem": "Remove {label}",
+      "reason": "Reason (sent to the owner)",
+      "confirm": "Remove now",
+      "cancel": "Cancel",
+      "removed": "Removed. The owner has been told.",
+      "pages": "Pages",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "support": {
+      "title": "Support",
+      "subtitle": "Messages sent from the Help page. Answers are emailed, and members also see them in the app.",
+      "views": "Filter requests",
+      "view": {
+        "open": "Open",
+        "done": "Answered and closed"
+      },
+      "emptyTitle": "No open requests",
+      "emptyBody": "New messages from the Help page appear here.",
+      "doneEmpty": "Nothing answered yet",
+      "member": "Member profile",
+      "visitor": "Visitor",
+      "reply": "Your answer",
+      "send": "Send answer",
+      "close": "Close without answering",
+      "confirmClose": "Close this request without answering?",
+      "answered": "Answer emailed.",
+      "notEmailed": "Answer saved, but the email could not be sent. Write to this person yourself.",
+      "closed": "Request closed.",
+      "ourReply": "Our answer",
+      "closedNoReply": "Closed without an answer"
     }
   },
   "passport": {
@@ -1155,7 +1221,8 @@
         "active": "Valid",
         "revoked": "Revoked",
         "expired": "Expired"
-      }
+      },
+      "pdf": "PDF"
     },
     "entry": {
       "edit": "Edit",
@@ -1219,7 +1286,8 @@
           "title": "Credential not found",
           "body": "No credential matches this code. Check the code and try again."
         }
-      }
+      },
+      "downloadPdf": "Download the certificate (PDF)"
     },
     "recommend": {
       "title": "Recommendations",
@@ -1978,7 +2046,7 @@
       "resolution": "Resolution note",
       "dismiss": "Dismiss",
       "resolve": "Resolve",
-      "takedown": "Take down job",
+      "takedown": "Take down",
       "resolved": "Report resolved"
     },
     "sections": "Job sections",
@@ -3537,5 +3605,67 @@
     "hireTitle": "Hiring in Cameroon?",
     "hireBody": "Create your organisation, get verified and reach local talent for free.",
     "hireCta": "Post a job"
+  },
+  "help": {
+    "title": "Help centre",
+    "subtitle": "Find an answer, or write to the Carreraa team.",
+    "guides": "Where to start",
+    "guide": {
+      "start": {
+        "title": "Your account",
+        "body": "Sign in with a code sent to your email. The first sign-in creates your account."
+      },
+      "jobs": {
+        "title": "Find a job",
+        "body": "Search open jobs without an account. Sign in when you want to apply."
+      },
+      "courses": {
+        "title": "Learn a skill",
+        "body": "Take courses here or on ACADEXXA and add certificates to your Passport."
+      },
+      "employers": {
+        "title": "Hire people",
+        "body": "Create your organisation, send your documents for verification, then post jobs."
+      },
+      "safety": {
+        "title": "Stay safe",
+        "body": "No employer may ask you to pay for a job. Report any offer that does."
+      }
+    },
+    "faq": "Common questions",
+    "contact": "Write to us",
+    "contactBody": "We answer by email.",
+    "mine": "Your requests",
+    "status": {
+      "open": "Waiting for an answer",
+      "answered": "Answered",
+      "closed": "Closed"
+    },
+    "form": {
+      "name": "Your name",
+      "email": "Your email",
+      "topic": "Subject",
+      "message": "Your message",
+      "messageHint": "Never send passwords, sign-in codes or Mobile Money PINs.",
+      "send": "Send message",
+      "sentTitle": "Message sent",
+      "sentBody": "The answer will come to your email address.",
+      "topics": {
+        "account": "My account",
+        "jobs": "Jobs and applications",
+        "courses": "Courses and certificates",
+        "payments": "Payments",
+        "employer": "I am an employer",
+        "safety": "Report a scam or abuse",
+        "privacy": "My personal data",
+        "other": "Something else"
+      },
+      "errors": {
+        "invalid_email": "Check your email address.",
+        "invalid_input": "Fill in every field. The message needs at least 10 characters.",
+        "rate_limited": "You have sent several messages today. Try again tomorrow.",
+        "unknown": "Your message was not sent. Try again in a moment."
+      }
+    }
   }
 }

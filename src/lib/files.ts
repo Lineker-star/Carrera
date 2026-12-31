@@ -58,6 +58,7 @@ export const IMAGE_EXT: Record<ImageKind, string> = {
   webp: "webp",
 };
 export const MAX_AVATAR_BYTES = 200 * 1024;
+export const MAX_LOGO_BYTES = 500 * 1024;
 export const MAX_PORTFOLIO_BYTES = 3 * 1024 * 1024;
 
 export function detectImageKind(bytes: Uint8Array): ImageKind | null {

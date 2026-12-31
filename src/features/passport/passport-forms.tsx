@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Copy,
+  Download,
   ExternalLink,
   Loader2,
   Pencil,
@@ -1049,6 +1050,17 @@ export function CredentialsWallet({
               <ExternalLink className="size-4" aria-hidden="true" />
               {c.verification_code}
             </a>
+            {c.status === "active" ? (
+              <a
+                href={`/api/certificates/${c.verification_code}?lang=${locale === "en" ? "en" : "fr"}`}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-11 items-center gap-1 text-sm underline"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                {t("pdf")}
+              </a>
+            ) : null}
             <Button
               type="button"
               size="sm"

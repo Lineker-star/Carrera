@@ -5,6 +5,7 @@ import {
   BookCheck,
   Hammer,
   IdCard,
+  LifeBuoy,
   MessageCircle,
   Moon,
   Rocket,
@@ -69,6 +70,7 @@ export function MoreSheet({
     { href: "/hub", key: "hub", Icon: Rocket },
     { href: "/search", key: "search", Icon: Search },
     { href: "/plus", key: "plus", Icon: Crown },
+    { href: "/help", key: "help", Icon: LifeBuoy },
     { href: "/settings", key: "me", Icon: Settings },
   ];
   return (

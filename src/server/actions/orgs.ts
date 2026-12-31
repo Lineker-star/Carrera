@@ -8,8 +8,12 @@ import {
   orgSettingsSchema,
 } from "@/features/orgs/schemas";
 import {
+  IMAGE_EXT,
+  IMAGE_MIME,
+  MAX_LOGO_BYTES,
   MAX_VERIFICATION_BYTES,
   VERIFICATION_MIME,
+  detectImageKind,
   detectVerificationKind,
   sanitizeFilename,
 } from "@/lib/files";
@@ -221,4 +225,64 @@ export async function submitVerification(
   }
   revalidatePath("/", "layout");
   return ok(null);
+}
+
+/** Points the organisation at a new logo (or none) and deletes the previous file. Owners and admins only (RLS). */
+async function setLogo(
+  ctx: Extract<Awaited<ReturnType<typeof authedContext>>, { ok: true }>,
+  orgId: string,
+  path: string | null,
+): Promise<ActionResult<null>> {
+  const { data: prev } = await ctx.supabase
+    .from("organizations")
+    .select("logo_path")
+    .eq("id", orgId)
+    .maybeSingle();
+  const { data, error } = await ctx.supabase
+    .from("organizations")
+    .update({ logo_path: path })
+    .eq("id", orgId)
+    .select("id");
+  if (error || !data?.length) {
+    if (path) await ctx.supabase.storage.from("org-assets").remove([path]);
+    return error ? mapDbError(error) : fail("forbidden", "Not allowed");
+  }
+  if (prev?.logo_path)
+    await ctx.supabase.storage.from("org-assets").remove([prev.logo_path]);
+  revalidatePath("/", "layout");
+  return ok(null);
+}
+
+export async function uploadOrgLogo(
+  orgId: string,
+  formData: FormData,
+): Promise<ActionResult<null>> {
+  if (!z.uuid().safeParse(orgId).success)
+    return fail("invalid_input", "Invalid organization");
+  const file = formData.get("logo");
+  if (!(file instanceof File) || file.size === 0)
+    return fail("invalid_input", "No file");
+  if (file.size > MAX_LOGO_BYTES)
+    return fail("file_too_large", "File too large");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const kind = detectImageKind(bytes);
+  if (!kind) return fail("file_type", "Unsupported file type");
+  const path = `${orgId}/${crypto.randomUUID()}.${IMAGE_EXT[kind]}`;
+  const { error } = await ctx.supabase.storage
+    .from("org-assets")
+    .upload(path, bytes, { contentType: IMAGE_MIME[kind] });
+  if (error) return fail("upload_failed", error.message);
+  return setLogo(ctx, orgId, path);
+}
+
+export async function removeOrgLogo(
+  orgId: string,
+): Promise<ActionResult<null>> {
+  if (!z.uuid().safeParse(orgId).success)
+    return fail("invalid_input", "Invalid organization");
+  const ctx = await authedContext();
+  if (!ctx.ok) return ctx.error;
+  return setLogo(ctx, orgId, null);
 }

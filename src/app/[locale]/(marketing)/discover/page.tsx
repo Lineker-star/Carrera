@@ -1,12 +1,7 @@
-import {
-  ArrowRight,
-  BadgeCheck,
-  Building2,
-  Search,
-  Share2,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, Search, Share2 } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { OrgLogo } from "@/components/brand/org-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { StandaloneRedirect } from "@/features/app/standalone-redirect";
 import { CourseCardView } from "@/features/academy/course-card";
@@ -203,9 +198,7 @@ export default async function DiscoverPage({
                   href={`/company/${o.slug}`}
                   className="flex h-full flex-col gap-2 rounded-2xl border bg-card p-3 active:bg-muted"
                 >
-                  <span className="grid size-10 place-items-center rounded-xl bg-secondary text-secondary-foreground">
-                    <Building2 className="size-5" aria-hidden="true" />
-                  </span>
+                  <OrgLogo path={o.logo_path} size={40} />
                   <span className="line-clamp-2 text-sm font-semibold">
                     {o.name}
                   </span>

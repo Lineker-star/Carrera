@@ -5,7 +5,9 @@ export async function getPublicCompany(slug: string) {
   const db = createPublicClient();
   const { data: org } = await db
     .from("organizations")
-    .select("id, name, slug, description, website, city, industry, size_range")
+    .select(
+      "id, name, slug, description, website, city, industry, size_range, logo_path",
+    )
     .eq("slug", slug)
     .eq("verification", "verified")
     .maybeSingle();
@@ -48,7 +50,7 @@ export async function listPublicCompanies(q?: string) {
   const db = createPublicClient();
   let query = db
     .from("organizations")
-    .select("name, slug, city, industry, size_range")
+    .select("name, slug, city, industry, size_range, logo_path")
     .eq("verification", "verified")
     .order("name")
     .limit(100);

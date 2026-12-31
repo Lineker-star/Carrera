@@ -33,7 +33,7 @@ export async function MarketingFooter() {
                 ["how", "/#how"],
                 ["employers", "/#employers"],
                 ["institutions", "/#institutions"],
-                ["faq", "/#faq"],
+                ["help", "/help"],
               ] as const
             ).map(([key, href]) => (
               <li key={key}>

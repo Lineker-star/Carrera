@@ -1,6 +1,7 @@
 import "server-only";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { fail, type ActionResult } from "@/lib/result";
+import { kickDelivery } from "../notifications/kick";
 import { createClient } from "../supabase/server";
 import { getCurrentUser } from "./guards";
 
@@ -12,6 +13,7 @@ export async function authedContext() {
       ok: false as const,
       error: fail("unauthorized", "Sign in required"),
     };
+  kickDelivery();
   return { ok: true as const, user, supabase: await createClient() };
 }
 

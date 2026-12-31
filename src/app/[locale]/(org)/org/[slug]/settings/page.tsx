@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { OrgLogo } from "@/components/brand/org-logo";
+import { OrgLogoUpload } from "@/features/orgs/logo-upload";
 import { OrgSettingsForm, VerificationUpload } from "@/features/orgs/org-forms";
 import { requireUser } from "@/server/auth/guards";
 import { getLatestVerification, getOrgContext } from "@/server/queries/orgs";
@@ -36,6 +38,10 @@ export default async function OrgSettingsPage({
         <h2 id="details-h" className="text-lg font-semibold">
           {t("title")}
         </h2>
+        <div className="flex items-center gap-4">
+          <OrgLogo path={org.logo_path} size={64} />
+          <OrgLogoUpload orgId={org.id} hasLogo={Boolean(org.logo_path)} />
+        </div>
         <OrgSettingsForm
           orgId={org.id}
           canEdit

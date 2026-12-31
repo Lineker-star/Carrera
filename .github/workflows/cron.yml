@@ -13,7 +13,7 @@ permissions: {}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Call cron endpoints
         env:
@@ -30,9 +30,11 @@ jobs:
             [ "$code" = "200" ] || FAILED=1
           }
           FAILED=0
-          minute=$(date -u +%M | sed 's/^0//'); hour=$(date -u +%H | sed 's/^0//')
+          # GitHub often delays scheduled runs by hours, so never depend on the minute: call every job each time.
+          # Each endpoint is safe to repeat (partners skips itself when it ran less than 20 hours ago).
           call notifications
           call analytics
-          if [ $((minute % 15)) -lt 5 ]; then call payments; call embeddings; fi
-          if [ "$hour" = "3" ] && [ "$minute" -lt 5 ]; then call partners; fi
+          call payments
+          call embeddings
+          call partners
           exit $FAILED

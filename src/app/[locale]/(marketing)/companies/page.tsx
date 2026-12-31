@@ -1,6 +1,7 @@
 import { Building2 } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { OrgLogo } from "@/components/brand/org-logo";
 import { EmptyState } from "@/components/brand/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -65,12 +66,15 @@ export default async function CompaniesPage({
             <li key={o.slug}>
               <Link
                 href={`/company/${o.slug}`}
-                className="block h-full rounded-xl border bg-card p-4 transition hover:shadow-soft focus-visible:ring-2"
+                className="flex h-full items-center gap-3 rounded-xl border bg-card p-4 transition hover:shadow-soft focus-visible:ring-2"
               >
-                <p className="font-semibold">{o.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {[o.industry, o.city].filter(Boolean).join(" · ")}
-                </p>
+                <OrgLogo path={o.logo_path} />
+                <span className="min-w-0">
+                  <span className="block font-semibold">{o.name}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {[o.industry, o.city].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
               </Link>
             </li>
           ))}

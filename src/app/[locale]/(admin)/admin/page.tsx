@@ -10,12 +10,14 @@ import {
   CheckCircle2,
   GraduationCap,
   Handshake,
+  LifeBuoy,
   Megaphone,
   ShieldAlert,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { countOpenTickets } from "@/server/queries/support";
 import { getPartnerStats } from "@/server/queries/partner-listings";
 import { requirePlatformRole } from "@/server/auth/guards";
 import { getKpis, type Kpis } from "@/server/queries/admin";
@@ -81,17 +83,27 @@ export default async function AdminDashboardPage({
     "support",
     "finance",
   ]);
-  const [t, format, kpis, partners] = await Promise.all([
+  const [t, format, kpis, partners, openTickets] = await Promise.all([
     getTranslations("admin.dashboard"),
     getFormatter(),
     getKpis(),
     roles.some((r) => r === "admin" || r === "moderator")
       ? getPartnerStats()
       : Promise.resolve(null),
+    countOpenTickets(),
   ]);
   if (!kpis) notFound();
   const max = Math.max(1, ...kpis.signups_by_day.map((d) => d.count));
-  const waiting = QUEUES.reduce((n, [k]) => n + kpis[k], 0);
+  const queues = [
+    ...QUEUES.map(([key, href, Icon]) => ({ key, href, Icon, n: kpis[key] })),
+    {
+      key: "support_open" as const,
+      href: "/admin/support",
+      Icon: LifeBuoy,
+      n: openTickets,
+    },
+  ];
+  const waiting = queues.reduce((sum, q) => sum + q.n, 0);
   const isAdmin = roles.includes("admin");
   return (
     <div className="space-y-8">
@@ -106,9 +118,8 @@ export default async function AdminDashboardPage({
         <h2 id="queues" className="text-lg font-semibold">
           {t("needsAttention")}
         </h2>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {QUEUES.map(([key, href, Icon]) => {
-            const n = kpis[key];
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+          {queues.map(({ key, href, Icon, n }) => {
             return (
               <li key={key}>
                 <Link

@@ -202,7 +202,9 @@ export type AdminNavKey =
   | "payments"
   | "payouts"
   | "disputes"
-  | "hubAdmin";
+  | "hubAdmin"
+  | "live"
+  | "support";
 
 export type AdminNavGroup = "main" | "people" | "content" | "money" | "system";
 
@@ -216,6 +218,8 @@ export const adminNav: {
   { key: "users", href: "/admin/users", group: "people" },
   { key: "orgs", href: "/admin/orgs", group: "people" },
   { key: "reports", href: "/admin/reports", group: "people" },
+  { key: "support", href: "/admin/support", group: "people" },
+  { key: "live", href: "/admin/live", group: "content" },
   { key: "jobsQueue", href: "/admin/jobs", group: "content" },
   { key: "courses", href: "/admin/courses", group: "content" },
   { key: "partners", href: "/admin/partners", group: "content" },

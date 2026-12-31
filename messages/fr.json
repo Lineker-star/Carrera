@@ -24,7 +24,8 @@
     "openings": "Offres d'emploi",
     "companies": "Employeurs",
     "salaries": "Salaires",
-    "courses": "Cours"
+    "courses": "Cours",
+    "help": "Aide"
   },
   "shell": {
     "home": "Accueil",
@@ -74,7 +75,10 @@
       "content": "Contenu",
       "money": "Argent",
       "system": "Système"
-    }
+    },
+    "live": "Contenus en ligne",
+    "support": "Assistance",
+    "help": "Aide"
   },
   "brand": {
     "verified": "Vérifié",
@@ -452,7 +456,8 @@
     "blocked": "Vous ne pouvez pas écrire à cette personne.",
     "not_connected": "Vous ne pouvez recommander que vos connexions. Envoyez d'abord une demande de connexion.",
     "recommendation_limit": "Limite quotidienne de recommandations atteinte. Réessayez demain.",
-    "sync_failed": "Les sites partenaires sont injoignables. Réessayez dans quelques minutes."
+    "sync_failed": "Les sites partenaires sont injoignables. Réessayez dans quelques minutes.",
+    "invalid_partner_url": "Ce lien n'est pas sur le site du partenaire."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -700,6 +705,13 @@
       "reason": "Motif",
       "confirmRevoke": "Confirmer la révocation",
       "cancel": "Annuler"
+    },
+    "logo": {
+      "label": "Logo",
+      "hint": "JPG, PNG ou WebP, 500 Ko maximum. Préférez une image carrée.",
+      "saved": "Logo enregistré",
+      "remove": "Retirer le logo",
+      "removed": "Logo retiré"
     }
   },
   "admin": {
@@ -762,7 +774,8 @@
         "people": "Personnes et employeurs",
         "work": "Emploi et formation",
         "activity": "Activité"
-      }
+      },
+      "support_open": "Demandes d'assistance"
     },
     "users": {
       "title": "Utilisateurs",
@@ -1042,6 +1055,59 @@
       "manual": "ajouté à la main",
       "openLink": "Ouvrir le lien",
       "closes": "Clôture le {date}"
+    },
+    "live": {
+      "title": "Contenus en ligne",
+      "subtitle": "Tout ce que le public voit en ce moment. Retirer un élément le masque aussitôt et envoie votre motif à son auteur.",
+      "types": "Type de contenu",
+      "type": {
+        "job": "Offres",
+        "course": "Cours",
+        "post": "Publications",
+        "question": "Questions",
+        "event": "Événements",
+        "gig": "Prestations",
+        "startup": "Startups"
+      },
+      "search": "Rechercher par titre ou auteur",
+      "searchCta": "Rechercher",
+      "empty": "Rien en ligne ici",
+      "emptyBody": "Les éléments apparaissent dès que les membres les publient.",
+      "noMatch": "Aucun élément ne correspond",
+      "count": "{count, plural, one {# élément en ligne} other {# éléments en ligne}}",
+      "paused": "en pause",
+      "remove": "Retirer",
+      "removeItem": "Retirer {label}",
+      "reason": "Motif (envoyé à l'auteur)",
+      "confirm": "Retirer maintenant",
+      "cancel": "Annuler",
+      "removed": "Retiré. L'auteur a été prévenu.",
+      "pages": "Pages",
+      "prev": "Précédent",
+      "next": "Suivant"
+    },
+    "support": {
+      "title": "Assistance",
+      "subtitle": "Messages envoyés depuis la page Aide. Les réponses partent par e-mail et les membres les voient aussi dans l'application.",
+      "views": "Filtrer les demandes",
+      "view": {
+        "open": "En attente",
+        "done": "Traitées"
+      },
+      "emptyTitle": "Aucune demande en attente",
+      "emptyBody": "Les nouveaux messages de la page Aide apparaissent ici.",
+      "doneEmpty": "Aucune demande traitée",
+      "member": "Profil du membre",
+      "visitor": "Visiteur",
+      "reply": "Votre réponse",
+      "send": "Envoyer la réponse",
+      "close": "Clore sans répondre",
+      "confirmClose": "Clore cette demande sans répondre ?",
+      "answered": "Réponse envoyée par e-mail.",
+      "notEmailed": "Réponse enregistrée, mais l'e-mail n'est pas parti. Écrivez vous-même à cette personne.",
+      "closed": "Demande close.",
+      "ourReply": "Notre réponse",
+      "closedNoReply": "Close sans réponse"
     }
   },
   "passport": {
@@ -1155,7 +1221,8 @@
         "active": "Valide",
         "revoked": "Révoquée",
         "expired": "Expirée"
-      }
+      },
+      "pdf": "PDF"
     },
     "entry": {
       "edit": "Modifier",
@@ -1219,7 +1286,8 @@
           "title": "Attestation introuvable",
           "body": "Aucune attestation ne correspond à ce code. Vérifiez le code et réessayez."
         }
-      }
+      },
+      "downloadPdf": "Télécharger le certificat (PDF)"
     },
     "recommend": {
       "title": "Recommandations",
@@ -1978,7 +2046,7 @@
       "resolution": "Note de résolution",
       "dismiss": "Rejeter",
       "resolve": "Résoudre",
-      "takedown": "Retirer l'offre",
+      "takedown": "Retirer",
       "resolved": "Signalement traité"
     },
     "sections": "Sections des offres",
@@ -3537,5 +3605,67 @@
     "hireTitle": "Vous recrutez au Cameroun ?",
     "hireBody": "Créez votre organisation, faites-vous vérifier et touchez les talents locaux gratuitement.",
     "hireCta": "Publier une offre"
+  },
+  "help": {
+    "title": "Centre d'aide",
+    "subtitle": "Trouvez une réponse ou écrivez à l'équipe Carreraa.",
+    "guides": "Par où commencer",
+    "guide": {
+      "start": {
+        "title": "Votre compte",
+        "body": "Connectez-vous avec un code reçu par e-mail. La première connexion crée votre compte."
+      },
+      "jobs": {
+        "title": "Trouver un emploi",
+        "body": "Consultez les offres sans compte. Connectez-vous pour postuler."
+      },
+      "courses": {
+        "title": "Apprendre",
+        "body": "Suivez des cours ici ou sur ACADEXXA et ajoutez vos certificats à votre Passeport."
+      },
+      "employers": {
+        "title": "Recruter",
+        "body": "Créez votre organisation, envoyez vos documents pour vérification, puis publiez vos offres."
+      },
+      "safety": {
+        "title": "Rester prudent",
+        "body": "Aucun employeur ne peut vous faire payer pour un emploi. Signalez toute offre qui le fait."
+      }
+    },
+    "faq": "Questions fréquentes",
+    "contact": "Nous écrire",
+    "contactBody": "Nous répondons par e-mail.",
+    "mine": "Vos demandes",
+    "status": {
+      "open": "En attente de réponse",
+      "answered": "Répondue",
+      "closed": "Close"
+    },
+    "form": {
+      "name": "Votre nom",
+      "email": "Votre e-mail",
+      "topic": "Sujet",
+      "message": "Votre message",
+      "messageHint": "N'envoyez jamais de mot de passe, de code de connexion ni de code PIN Mobile Money.",
+      "send": "Envoyer le message",
+      "sentTitle": "Message envoyé",
+      "sentBody": "La réponse arrivera à votre adresse e-mail.",
+      "topics": {
+        "account": "Mon compte",
+        "jobs": "Offres et candidatures",
+        "courses": "Cours et certificats",
+        "payments": "Paiements",
+        "employer": "Je suis employeur",
+        "safety": "Signaler une arnaque ou un abus",
+        "privacy": "Mes données personnelles",
+        "other": "Autre sujet"
+      },
+      "errors": {
+        "invalid_email": "Vérifiez votre adresse e-mail.",
+        "invalid_input": "Remplissez tous les champs. Le message doit contenir au moins 10 caractères.",
+        "rate_limited": "Vous avez envoyé plusieurs messages aujourd'hui. Réessayez demain.",
+        "unknown": "Votre message n'est pas parti. Réessayez dans un instant."
+      }
+    }
   }
 }

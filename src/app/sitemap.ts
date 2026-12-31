@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/openings", null, 0.8),
     entry("/companies", null, 0.6),
     entry("/salaries", null, 0.6),
+    entry("/help", null, 0.5),
     entry("/legal", null, 0.3),
     ...LEGAL_DOCS.map((d) => entry(`/legal/${d}`, null, 0.3)),
   ];
