@@ -457,3 +457,11 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 - **One Village has no jobs feed**, only public pages of verified service providers (`/p/<id>` in its sitemap). Carreraa therefore mirrors those as "services" (daily sync, link-out only) and lets admins post jobs by hand that are applied for on One Village (`partner_listings`, kind `job`). Only `https` links on the partner's own domain are accepted (checked in Zod and again by `isPartnerUrl` when rendering) and every outbound link carries UTM attribution.
 - **ACADEXXA catalogue control.** `partner_courses` gains `source` (sync/admin) and `hidden`. The sync never retires or un-hides admin choices; admins can add a course by URL, hide any course, and run both syncs on demand.
 - **Writes go through RLS, not the service role.** Admin actions use the signed-in admin's client; policies require `is_admin()`. Synced rows cannot be deleted, only hidden. Every change is written to the audit log.
+
+## D-109 Prompt delivery, takedown, support inbox, logos (2026-12-31)
+
+- **Delivery does not depend on the scheduler.** GitHub runs the 5-minute workflow about every 6 hours. `authedContext()` now calls `kickDelivery()`, which sends pending emails and pushes with `after()` once the response is sent. Because runs are frequent, failed rows back off (5, 20, 45, 80 minutes) in `claim_notification_deliveries`. The workflow calls every endpoint on each run; two daily Vercel crons are the fallback.
+- **One takedown function.** `remove_content(type, id, reason)` serves both reports and `/admin/live`. It always needs a reason, tells the owner and is audited. Users are suspended, never "taken down".
+- **Support without a table grant for visitors.** `create_support_ticket` is service-role only, so the user id and the rate-limit key (salted hash of the address, 5 a day) cannot be forged. Replies are emailed by the server; staff are told when the email did not go out.
+- **Logos** live in the public `org-assets` bucket under the organisation id; a check constraint stops one organisation from pointing at another's file. SVG is refused.
+- **Certificate PDFs** are printable copies. They are generated on request only while the credential is valid, and never cached, so a revoked one stops at once.
