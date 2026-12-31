@@ -4,7 +4,7 @@
 
 - New `docs/INVENTORY.md`: defects, owner items and missing features in order.
 - Help centre `/help` with contact form, `/admin/support` inbox, `/admin/live` content control, takedown for every reported content type, organisation logos, certificate PDF, prompt email and push delivery, scheduler and partner sync repair.
-- DB: migrations 0057-0059 and `moderation_support.test.sql` (20 checks). Validated in the CI Docker database, **not yet applied to production**; the branch must not be merged before they are.
+- DB: migrations 0057-0059 and `moderation_support.test.sql` (20 checks). Validated in the CI Docker database and applied to production on 2026-12-31.
 - Checks: typecheck, lint, i18n (2819 keys), 129 unit tests and build pass; pgTAP passes in CI. Help page checked at 360px and 1280px (no overflow, no serious axe issue). Admin and organisation screens not opened in a browser.
 
 ## Honest empty states for a real-data site — 2026-12-28

@@ -2632,6 +2632,7 @@ export type Database = {
           id: string
           in_app: boolean
           kind: string
+          last_attempt_at: string | null
           link: string | null
           push_state: string
           read_at: string | null
@@ -2651,6 +2652,7 @@ export type Database = {
           id?: string
           in_app?: boolean
           kind: string
+          last_attempt_at?: string | null
           link?: string | null
           push_state?: string
           read_at?: string | null
@@ -2669,6 +2671,7 @@ export type Database = {
           id?: string
           in_app?: boolean
           kind?: string
+          last_attempt_at?: string | null
           link?: string | null
           push_state?: string
           read_at?: string | null
@@ -4107,6 +4110,55 @@ export type Database = {
           },
         ]
       }
+      support_tickets: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          locale: string
+          message: string
+          name: string
+          replied_at: string | null
+          replied_by: string | null
+          reply: string | null
+          sender_key: string
+          status: string
+          topic: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          locale?: string
+          message: string
+          name: string
+          replied_at?: string | null
+          replied_by?: string | null
+          reply?: string | null
+          sender_key: string
+          status?: string
+          topic: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          locale?: string
+          message?: string
+          name?: string
+          replied_at?: string | null
+          replied_by?: string | null
+          reply?: string | null
+          sender_key?: string
+          status?: string
+          topic?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       talent_invites: {
         Row: {
           created_at: string
@@ -4352,6 +4404,23 @@ export type Database = {
           total: number
         }[]
       }
+      admin_live_content: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_q?: string
+          p_type: string
+        }
+        Returns: {
+          created_at: string
+          id: string
+          label: string
+          link: string
+          owner: string
+          status: string
+          total: number
+        }[]
+      }
       admin_partner_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_save_banner: {
         Args: {
@@ -4450,6 +4519,10 @@ export type Database = {
         Args: { p_body: string; p_question: string }
         Returns: string
       }
+      answer_support_ticket: {
+        Args: { p_id: string; p_reply: string }
+        Returns: undefined
+      }
       application_document_path: { Args: { p_app: string }; Returns: string }
       application_job: { Args: { p_app: string }; Returns: string }
       application_status_label: {
@@ -4517,6 +4590,7 @@ export type Database = {
       can_manage_application: { Args: { p_app: string }; Returns: boolean }
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
+      can_support: { Args: Record<PropertyKey, never>; Returns: boolean }
       cancel_event: { Args: { p_event: string }; Returns: undefined }
       cancel_gig_quote: { Args: { p_quote: string }; Returns: undefined }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
@@ -4549,6 +4623,7 @@ export type Database = {
           id: string
           in_app: boolean
           kind: string
+          last_attempt_at: string | null
           link: string | null
           push_state: string
           read_at: string | null
@@ -4687,6 +4762,18 @@ export type Database = {
       }
       create_post: {
         Args: { p_body: string; p_group?: string }
+        Returns: string
+      }
+      create_support_ticket: {
+        Args: {
+          p_email: string
+          p_key: string
+          p_locale: string
+          p_message: string
+          p_name: string
+          p_topic: string
+          p_user: string
+        }
         Returns: string
       }
       decide_payout: {
@@ -5081,6 +5168,10 @@ export type Database = {
         Returns: undefined
       }
       remove_connection: { Args: { p_user: string }; Returns: undefined }
+      remove_content: {
+        Args: { p_id: string; p_reason: string; p_type: string }
+        Returns: undefined
+      }
       report_content: {
         Args: {
           p_details?: string
