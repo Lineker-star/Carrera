@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ["supabase/**"]
   push:
-    branches: [develop]
+    branches: [main, develop, "feat/**"]
     paths: ["supabase/**"]
 
 jobs:
