@@ -2562,6 +2562,10 @@ export type Database = {
           body: string
           conversation_id: string
           created_at: string
+          file_mime: string | null
+          file_name: string | null
+          file_path: string | null
+          file_size: number | null
           id: string
           sender_id: string
         }
@@ -2570,6 +2574,10 @@ export type Database = {
           body: string
           conversation_id: string
           created_at?: string
+          file_mime?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          file_size?: number | null
           id?: string
           sender_id: string
         }
@@ -2577,6 +2585,10 @@ export type Database = {
           body?: string
           conversation_id?: string
           created_at?: string
+          file_mime?: string | null
+          file_name?: string | null
+          file_path?: string | null
+          file_size?: number | null
           id?: string
           sender_id?: string
         }
@@ -3239,6 +3251,7 @@ export type Database = {
           created_at: string
           deleted_at: string | null
           id: string
+          parent_id: string | null
           post_id: string
         }
         ComputedFields: never
@@ -3248,6 +3261,7 @@ export type Database = {
           created_at?: string
           deleted_at?: string | null
           id?: string
+          parent_id?: string | null
           post_id: string
         }
         Update: {
@@ -3256,9 +3270,17 @@ export type Database = {
           created_at?: string
           deleted_at?: string | null
           id?: string
+          parent_id?: string | null
           post_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "post_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "post_comments"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "post_comments_post_id_fkey"
             columns: ["post_id"]
@@ -4394,7 +4416,10 @@ export type Database = {
         Args: { p_app: string; p_body: string }
         Returns: undefined
       }
-      add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
+      add_comment: {
+        Args: { p_body: string; p_parent?: string; p_post: string }
+        Returns: string
+      }
       admin_announce: {
         Args: {
           p_audience?: string
@@ -4639,6 +4664,7 @@ export type Database = {
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
       can_support: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_upload_message_file: { Args: { p_name: string }; Returns: boolean }
       can_upload_post_photo: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -4850,6 +4876,7 @@ export type Database = {
         Args: { p_milestone: string; p_note: string }
         Returns: undefined
       }
+      display_name: { Args: { p_user: string }; Returns: string }
       dispute_gig_milestone: {
         Args: { p_milestone: string; p_reason: string }
         Returns: undefined
@@ -4993,6 +5020,7 @@ export type Database = {
       }
       lesson_course: { Args: { p_lesson: string }; Returns: string }
       lesson_visible: { Args: { p_lesson: string }; Returns: boolean }
+      linkable_handles: { Args: { p_handles: string[] }; Returns: string[] }
       list_cofounders: { Args: { p_q?: string }; Returns: Json }
       list_events: { Args: { p_past?: boolean }; Returns: Json }
       list_gig_disputes: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -5025,6 +5053,11 @@ export type Database = {
         }[]
       }
       match_job_for_me: { Args: { p_job: string }; Returns: Json }
+      mention_targets: {
+        Args: { p_actor: string; p_before?: string; p_text: string }
+        Returns: string[]
+      }
+      mentioned_handles: { Args: { p_text: string }; Returns: string[] }
       moderation_queue: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5133,6 +5166,19 @@ export type Database = {
       my_startups: { Args: Record<PropertyKey, never>; Returns: Json }
       my_suspended: { Args: Record<PropertyKey, never>; Returns: boolean }
       notification_category: { Args: { p_kind: string }; Returns: string }
+      notify_about_post: {
+        Args: {
+          p_actor: string
+          p_kind: string
+          p_link: string
+          p_once?: boolean
+          p_post: string
+          p_text: string
+          p_title: Json
+          p_to: string
+        }
+        Returns: undefined
+      }
       notify_new_courses: { Args: Record<PropertyKey, never>; Returns: number }
       notify_user: {
         Args: {
@@ -5525,7 +5571,12 @@ export type Database = {
         Returns: string
       }
       send_message: {
-        Args: { p_body: string; p_conv: string }
+        Args: {
+          p_body: string
+          p_conv: string
+          p_file_name?: string
+          p_file_path?: string
+        }
         Returns: string
       }
       set_analytics_opt_out: { Args: { p_out: boolean }; Returns: undefined }
@@ -5609,6 +5660,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      unused_message_files: { Args: { p_limit?: number }; Returns: string[] }
       unused_post_photos: { Args: { p_limit?: number }; Returns: string[] }
       update_event: {
         Args: {

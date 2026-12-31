@@ -1,7 +1,7 @@
 -- pgTAP: replies, mentions, comment notices and files in messages (0061)
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(33);
+select plan(34);
 
 insert into auth.users (id, aud, role, email) values
   ('b7000000-0000-0000-0000-00000000000a', 'authenticated', 'authenticated', 'repa@t.local'),
@@ -58,8 +58,11 @@ select set_config('request.jwt.claims', '{"sub":"b7000000-0000-0000-0000-0000000
 select public.delete_comment(pg_temp.cid('Root by B'));
 select public.delete_comment(pg_temp.cid('Second by B'));
 select is(jsonb_array_length(public.get_post(pg_temp.pid()) -> 'comment_list'), 3, 'removed comment with replies stays as a shell, without replies it goes');
-select ok(not (public.get_post(pg_temp.pid()) -> 'comment_list' -> 0) ? 'body' and not (public.get_post(pg_temp.pid()) -> 'comment_list' -> 0) ? 'author',
+-- rows of one transaction share a timestamp, so find the shell by its flag and not by position
+select is((select jsonb_agg(e - 'created_at') from jsonb_array_elements(public.get_post(pg_temp.pid()) -> 'comment_list') e where e ? 'removed'),
+  jsonb_build_array(jsonb_build_object('id', pg_temp.cid('Root by B'), 'parent_id', null, 'removed', true)),
   'the shell carries no text and no author');
+select ok(position('Root by B' in public.get_post(pg_temp.pid())::text) = 0, 'the removed text is nowhere in the answer');
 select throws_ok($$select public.add_comment(pg_temp.pid(), 'Late', pg_temp.cid('Root by B'))$$, 'P0001', 'not_found', 'no reply to a removed comment');
 
 -- files in messages
