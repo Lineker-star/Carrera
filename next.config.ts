@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
         ]
       : [],
   },
+  experimental: {
+    // the default is 1 MB, below what the upload forms promise; Vercel itself refuses more than 4.5 MB
+    serverActions: { bodySizeLimit: "4.4mb" },
+  },
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {

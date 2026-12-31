@@ -1,4 +1,5 @@
 import "server-only";
+import { mentionedHandles } from "@/lib/mentions";
 import type { PostPhoto } from "@/lib/post-media";
 import { createClient } from "../supabase/server";
 
@@ -23,18 +24,25 @@ export type FeedPost = {
   liked: boolean;
   edited_at?: string | null;
   photos?: PostPhoto[];
+  /** Handles mentioned in the texts that open a public profile. */
+  handles?: string[];
   reactions?: Record<string, number>;
   mine?: string | null;
 };
 
+/** `removed`: only a shell is returned, because replies below it are still visible. */
+export type PostComment = {
+  id: string;
+  parent_id?: string | null;
+  created_at: string;
+  body?: string;
+  author_id?: string;
+  author?: Person;
+  removed?: boolean;
+};
+
 export type PostDetail = Omit<FeedPost, "comments"> & {
-  comment_list: {
-    id: string;
-    body: string;
-    created_at: string;
-    author_id: string;
-    author: Person;
-  }[];
+  comment_list: PostComment[];
 };
 
 export type PersonResult = Person & {
@@ -161,6 +169,22 @@ async function withReactions<T extends { id: string }>(
   }));
 }
 
+/** Adds the mentioned handles that may become links. One query for the whole page. */
+async function withHandles<T extends { body: string }>(
+  posts: T[],
+  extra: string[] = [],
+): Promise<(T & { handles: string[] })[]> {
+  const all = [
+    ...new Set(
+      [...posts.map((p) => p.body), ...extra].flatMap(mentionedHandles),
+    ),
+  ];
+  const handles = all.length
+    ? ((await rpc<string[]>("linkable_handles", { p_handles: all })) ?? [])
+    : [];
+  return posts.map((p) => ({ ...p, handles }));
+}
+
 export async function getFeed(
   scope: "all" | "following" | "group",
   groupId?: string,
@@ -171,13 +195,14 @@ export async function getFeed(
       p_group: groupId ?? null,
       p_before: null,
     })) ?? [];
-  return withReactions(posts);
+  return withHandles(await withReactions(posts));
 }
 
 export async function getPost(id: string) {
   const post = await rpc<PostDetail>("get_post", { p_post: id });
   if (!post) return post;
-  return (await withReactions([post]))[0] ?? post;
+  const texts = post.comment_list.map((c) => c.body ?? "");
+  return (await withHandles(await withReactions([post]), texts))[0] ?? post;
 }
 
 export async function searchPeople(q: string): Promise<PersonResult[]> {

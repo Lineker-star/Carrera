@@ -1,5 +1,15 @@
 # Progress
 
+## Replies, mentions and files in messages — 2026-12-31
+
+- **Replies**: every comment can be answered; threads stay one level deep. A removed comment with replies shows an empty shell without its text or author.
+- **Mentions**: typing "@" and two letters suggests people (keyboard and touch). Mentions of public profiles are links in posts and comments.
+- **Notices**: post authors are now told about comments (nobody was before), commenters about replies, and members when they are mentioned. One notice per person per comment, and none while an earlier one of the same kind on that post is unread.
+- **Files in messages**: one PDF, DOCX or photo per message, up to 10 MB, only visible to the people in the conversation. Photos are shrunk first and shown in the thread.
+- **Upload limit fixed**: every upload form failed above 1 MB (the framework default), although the forms promise 3 to 50 MB. The limit is now 4.4 MB. Larger files still fail in the older forms (D9 in INVENTORY).
+- DB: migration 0061 and `replies_files.test.sql` (33 checks).
+- Checks: typecheck, lint, 136 unit tests and build pass; pgTAP passes in CI. Components rendered in a browser with sample data at 360px (FR, light) and 1280px (EN, dark): no overflow, no serious accessibility issue. Real sign-in, upload and sending not exercised (no test account).
+
 ## Editing posts, events and groups; photos in posts — 2026-12-31
 
 - **Posts**: a "⋯" menu lets the author edit text and photos (post shows "Edited") or delete after a confirmation.

@@ -1,6 +1,6 @@
 "use client";
 
-import { Flag, Loader2, SendHorizontal } from "lucide-react";
+import { Flag, Loader2, Paperclip, SendHorizontal, X } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useRouter } from "@/i18n/navigation";
+import { MESSAGE_FILES_BUCKET } from "@/lib/message-files";
 import {
   blockUser,
   markConversationRead,
@@ -20,7 +21,11 @@ import {
   createBrowserSupabase,
 } from "@/server/supabase/browser";
 
-type Msg = { id: string; sender_id: string; body: string; created_at: string };
+import type { ChatMessage } from "@/server/queries/messages";
+import { MessageFile, formatSize } from "./message-file";
+import { prepareMessageFile, type ReadyFile } from "./prepare-file";
+
+type Msg = ChatMessage;
 
 const REASONS = [
   "scam",
@@ -61,6 +66,9 @@ export function Thread({
   const [messages, setMessages] = useState<Msg[]>(initial);
   const [readAt, setReadAt] = useState<string | null>(othersReadAt);
   const [body, setBody] = useState("");
+  const [file, setFile] = useState<ReadyFile | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
   const [pending, start] = useTransition();
   const [reporting, setReporting] = useState<string | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
@@ -152,13 +160,33 @@ export function Thread({
     lastMine && readAt && new Date(readAt) >= new Date(lastMine.created_at);
   const blocked = blockedByMe || blockedMe;
 
+  async function pick(chosen: File | undefined) {
+    if (picker.current) picker.current.value = "";
+    if (!chosen) return;
+    setPreparing(true);
+    const res = await prepareMessageFile(chosen);
+    setPreparing(false);
+    if (!res.ok) return void toast.error(err(res.error.code));
+    setFile(res.data);
+  }
+
   function submit() {
     const text = body.trim();
-    if (!text) return;
+    if ((!text && !file) || pending || preparing) return;
     start(async () => {
-      const res = await sendMessage({ conversationId, body: text });
+      let sent: { path: string; name: string } | undefined;
+      if (file) {
+        const path = `${conversationId}/${userId}/${crypto.randomUUID()}.${file.ext}`;
+        const up = await createBrowserSupabase()
+          .storage.from(MESSAGE_FILES_BUCKET)
+          .upload(path, file.blob, { contentType: file.mime });
+        if (up.error) return void toast.error(err("upload_failed"));
+        sent = { path, name: file.name };
+      }
+      const res = await sendMessage({ conversationId, body: text, file: sent });
       if (!res.ok) return void toast.error(err(res.error.code));
       setBody("");
+      setFile(null);
       setMessages((prev) =>
         prev.some((p) => p.id === res.data.id)
           ? prev
@@ -169,6 +197,9 @@ export function Thread({
                 sender_id: userId,
                 body: text,
                 created_at: new Date().toISOString(),
+                file_name: file?.name,
+                file_mime: file?.mime,
+                file_size: file?.blob.size,
               },
             ],
       );
@@ -192,7 +223,9 @@ export function Thread({
           return (
             <li
               key={m.id}
-              className={mine ? "flex flex-col items-end" : "flex flex-col"}
+              className={
+                mine ? "flex flex-col items-end" : "flex flex-col items-start"
+              }
             >
               <div
                 className={
@@ -201,7 +234,8 @@ export function Thread({
                     : "max-w-[85%] rounded-2xl rounded-es-sm bg-muted px-3 py-2 text-sm break-words whitespace-pre-wrap"
                 }
               >
-                {m.body}
+                {m.file_name ? <MessageFile message={m} /> : null}
+                {m.body ? <span>{m.body}</span> : null}
               </div>
               <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
                 <time dateTime={m.created_at}>
@@ -236,8 +270,8 @@ export function Thread({
             </li>
           );
         })}
-        <div ref={bottom} />
       </ol>
+      <div ref={bottom} className="-mt-4" />
 
       {blocked ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-muted/50 p-3 text-sm">
@@ -272,7 +306,6 @@ export function Thread({
             value={body}
             maxLength={4000}
             rows={3}
-            required
             onChange={(e) => setBody(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
@@ -282,11 +315,56 @@ export function Thread({
             }}
             className="min-h-20"
           />
+          {file ? (
+            <div className="flex items-center gap-2 rounded-lg border bg-muted/50 ps-3 text-sm">
+              <Paperclip className="size-4 shrink-0" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate">{file.name}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">
+                {formatSize(format, file.blob.size)}
+              </span>
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                className="size-11 shrink-0"
+                disabled={pending}
+                aria-label={t("removeFile")}
+                onClick={() => setFile(null)}
+              >
+                <X aria-hidden="true" />
+              </Button>
+            </div>
+          ) : null}
+          <input
+            ref={picker}
+            type="file"
+            hidden
+            accept=".pdf,.docx,image/jpeg,image/png,image/webp"
+            onChange={(ev) => void pick(ev.target.files?.[0])}
+          />
+          <p className="text-xs text-muted-foreground">
+            {t("hint")} {t("fileHint")}.
+          </p>
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground">{t("hint")}</p>
+            <Button
+              type="button"
+              variant="ghost"
+              className="min-h-11"
+              disabled={pending || preparing}
+              onClick={() => picker.current?.click()}
+            >
+              {preparing ? (
+                <Loader2 className="animate-spin" aria-hidden="true" />
+              ) : (
+                <Paperclip aria-hidden="true" />
+              )}
+              {t("attach")}
+            </Button>
             <Button
               type="submit"
-              disabled={pending || body.trim().length === 0}
+              disabled={
+                pending || preparing || (body.trim().length === 0 && !file)
+              }
               className="min-h-11"
             >
               {pending ? (

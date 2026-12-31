@@ -460,7 +460,8 @@
     "invalid_partner_url": "Ce lien n'est pas sur le site du partenaire.",
     "photo_missing": "Une photo n'est plus disponible. Retirez-la puis ajoutez-la de nouveau.",
     "event_ended": "Cet événement est terminé et ne peut plus être modifié.",
-    "capacity_below_going": "Le nombre de participants dépasse déjà cette capacité."
+    "capacity_below_going": "Le nombre de participants dépasse déjà cette capacité.",
+    "file_missing": "Le fichier n'est pas arrivé. Joignez-le de nouveau."
   },
   "onboarding": {
     "meta": "Configurez votre profil",
@@ -2505,7 +2506,12 @@
       "spam": "Spam",
       "inappropriate": "Inapproprié",
       "other": "Autre"
-    }
+    },
+    "attach": "Joindre un fichier",
+    "removeFile": "Retirer le fichier",
+    "openImage": "Ouvrir l'image {name}",
+    "download": "Télécharger {name}",
+    "fileHint": "PDF, DOCX ou photo, 10 Mo maximum"
   },
   "suspended": {
     "title": "Compte suspendu",
@@ -2848,7 +2854,12 @@
       "cancelEdit": "Annuler",
       "deleteTitle": "Supprimer cette publication ?",
       "deleteBody": "La publication, ses photos et ses commentaires ne seront plus visibles. Cette action est définitive.",
-      "deleted": "Publication supprimée"
+      "deleted": "Publication supprimée",
+      "reply": "Répondre",
+      "replyLabel": "Répondre à {name}",
+      "repliesLabel": "Réponses",
+      "commentRemoved": "Ce commentaire n'est plus disponible.",
+      "mentionHint": "Tapez @ pour mentionner quelqu'un"
     },
     "people": {
       "title": "Personnes",
@@ -3049,6 +3060,10 @@
       "viewer": "Photo {n} sur {total}",
       "previous": "Photo précédente",
       "next": "Photo suivante"
+    },
+    "mentions": {
+      "label": "Personnes à mentionner",
+      "found": "{count, plural, one {# personne trouvée} other {# personnes trouvées}}. Utilisez les flèches et Entrée pour choisir."
     }
   },
   "gigs": {

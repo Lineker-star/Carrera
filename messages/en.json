@@ -460,7 +460,8 @@
     "invalid_partner_url": "This link is not on the partner's site.",
     "photo_missing": "A photo is no longer available. Remove it and add it again.",
     "event_ended": "This event is over, so it can no longer be changed.",
-    "capacity_below_going": "More people are already going than this capacity allows."
+    "capacity_below_going": "More people are already going than this capacity allows.",
+    "file_missing": "The file did not arrive. Attach it again."
   },
   "onboarding": {
     "meta": "Set up your profile",
@@ -2505,7 +2506,12 @@
       "spam": "Spam",
       "inappropriate": "Inappropriate",
       "other": "Other"
-    }
+    },
+    "attach": "Attach a file",
+    "removeFile": "Remove the file",
+    "openImage": "Open image {name}",
+    "download": "Download {name}",
+    "fileHint": "PDF, DOCX or photo, up to 10 MB"
   },
   "suspended": {
     "title": "Account suspended",
@@ -2848,7 +2854,12 @@
       "cancelEdit": "Cancel",
       "deleteTitle": "Delete this post?",
       "deleteBody": "The post, its photos and its comments will no longer be visible. This cannot be undone.",
-      "deleted": "Post deleted"
+      "deleted": "Post deleted",
+      "reply": "Reply",
+      "replyLabel": "Reply to {name}",
+      "repliesLabel": "Replies",
+      "commentRemoved": "This comment is no longer available.",
+      "mentionHint": "Type @ to mention someone"
     },
     "people": {
       "title": "People",
@@ -3049,6 +3060,10 @@
       "viewer": "Photo {n} of {total}",
       "previous": "Previous photo",
       "next": "Next photo"
+    },
+    "mentions": {
+      "label": "People to mention",
+      "found": "{count, plural, one {# person found} other {# people found}}. Use the arrow keys and Enter to choose."
     }
   },
   "gigs": {

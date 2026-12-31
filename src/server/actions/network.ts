@@ -6,7 +6,7 @@ import { REACTIONS } from "@/features/network/reactions";
 import { detectImageKind, IMAGE_EXT, IMAGE_MIME } from "@/lib/files";
 import { MAX_POST_PHOTO_BYTES, MAX_POST_PHOTOS } from "@/lib/post-media";
 import { fail, ok, type ActionResult } from "@/lib/result";
-import { sweepPostPhotosAfter } from "../admin/post-media";
+import { sweepUnusedFilesAfter } from "../admin/unused-files";
 import { authedContext, mapDbError } from "../auth/action-context";
 
 const id = z.uuid();
@@ -150,7 +150,7 @@ export async function deletePost(input: unknown): Promise<ActionResult<null>> {
   const p = id.safeParse(input);
   if (!p.success) return invalid();
   const res = await call("delete_post", { p_post: p.data });
-  if (res.ok) sweepPostPhotosAfter();
+  if (res.ok) sweepUnusedFilesAfter();
   return res;
 }
 
@@ -171,14 +171,56 @@ export async function toggleLike(
 export async function addComment(
   input: unknown,
 ): Promise<ActionResult<string>> {
-  const p = z.object({ postId: id, body: text(1, 1500) }).safeParse(input);
+  const p = z
+    .object({
+      postId: id,
+      body: text(1, 1500),
+      parentId: id.nullable().optional(),
+    })
+    .safeParse(input);
   if (!p.success) return invalid();
   return call<string>(
     "add_comment",
-    { p_post: p.data.postId, p_body: p.data.body },
+    {
+      p_post: p.data.postId,
+      p_body: p.data.body,
+      p_parent: p.data.parentId ?? null,
+    },
     [`/network/posts/${p.data.postId}`],
   );
 }
+
+export type MentionPerson = { id: string; name: string; handle: string };
+
+/** People to suggest while "@name" is typed: public profiles with an address. */
+export async function suggestPeople(
+  input: unknown,
+): Promise<ActionResult<MentionPerson[]>> {
+  const p = z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{2,30}$/)
+    .safeParse(input);
+  if (!p.success) return invalid();
+  const res = await call<
+    { id: string; name: string | null; handle: string | null }[]
+  >("search_people", { p_q: p.data }, []);
+  if (!res.ok) return res;
+  const q = p.data.toLowerCase();
+  return ok(
+    (res.data ?? [])
+      .flatMap((x) =>
+        x.handle
+          ? [{ id: x.id, name: x.name ?? x.handle, handle: x.handle }]
+          : [],
+      )
+      // matches in the name or address before matches in the headline
+      .sort((a, b) => Number(hit(b, q)) - Number(hit(a, q)))
+      .slice(0, 5),
+  );
+}
+
+const hit = (p: MentionPerson, q: string) =>
+  p.handle.toLowerCase().includes(q) || p.name.toLowerCase().includes(q);
 
 export async function deleteComment(
   input: unknown,
@@ -234,7 +276,7 @@ export async function deleteGroup(input: unknown): Promise<ActionResult<null>> {
     "/network/groups",
     "/network",
   ]);
-  if (res.ok) sweepPostPhotosAfter();
+  if (res.ok) sweepUnusedFilesAfter();
   return res;
 }
 

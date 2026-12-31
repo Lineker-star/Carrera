@@ -77,6 +77,7 @@ const KNOWN = [
   "reference_required",
   "blocked",
   "photo_missing",
+  "file_missing",
   "event_ended",
   "capacity_below_going",
   "rate_limited",

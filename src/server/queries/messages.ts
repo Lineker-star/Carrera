@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { MESSAGE_FILES_BUCKET } from "@/lib/message-files";
 import { createClient } from "../supabase/server";
 
 export type ConversationSummary = {
@@ -33,6 +34,9 @@ export type ChatMessage = {
   sender_id: string;
   body: string;
   created_at: string;
+  file_name?: string | null;
+  file_mime?: string | null;
+  file_size?: number | null;
 };
 
 export async function listConversations(): Promise<ConversationSummary[]> {
@@ -58,12 +62,40 @@ export async function getConversation(id: string): Promise<{
   if (!info) return null;
   const { data: rows } = await supabase
     .from("messages")
-    .select("id, sender_id, body, created_at")
+    .select(
+      "id, sender_id, body, created_at, file_name, file_mime, file_size" as "*",
+    )
     .eq("conversation_id", id)
     .order("created_at", { ascending: false })
     .limit(200);
   return {
     info: info as unknown as ConversationInfo,
-    messages: ((rows ?? []) as ChatMessage[]).reverse(),
+    messages: ((rows ?? []) as unknown as ChatMessage[]).reverse(),
   };
+}
+
+/** One-minute link to the file of a message the caller can read (RLS), or null. */
+export async function getMessageFileUrl(id: string): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("messages")
+    .select("file_path, file_name, file_mime" as "*")
+    .eq("id", id)
+    .maybeSingle();
+  const m = data as unknown as {
+    file_path: string | null;
+    file_name: string | null;
+    file_mime: string | null;
+  } | null;
+  if (!m?.file_path) return null;
+  const { data: signed } = await supabase.storage
+    .from(MESSAGE_FILES_BUCKET)
+    .createSignedUrl(
+      m.file_path,
+      60,
+      m.file_mime?.startsWith("image/")
+        ? undefined
+        : { download: m.file_name ?? true },
+    );
+  return signed?.signedUrl ?? null;
 }

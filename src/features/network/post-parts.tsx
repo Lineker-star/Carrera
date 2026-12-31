@@ -21,12 +21,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Textarea } from "@/components/ui/textarea";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
-  addComment,
   createPost,
-  deleteComment,
   deletePost,
   reactToPost,
   updatePost,
@@ -38,6 +35,8 @@ import {
   uploadDrafts,
   type DraftPhoto,
 } from "./photo-picker";
+import { MentionText } from "./mention-text";
+import { MentionTextarea } from "./mention-textarea";
 import { PostPhotos } from "./post-photos";
 import { REACTIONS } from "./reactions";
 import { ReportButton } from "./report-button";
@@ -102,12 +101,12 @@ export function PostComposer({
       <label htmlFor={`${id}-body`} className="text-sm font-semibold">
         {t("composerLabel")}
       </label>
-      <Textarea
+      <MentionTextarea
         id={`${id}-body`}
         value={body}
         maxLength={3000}
         placeholder={t("composerPlaceholder")}
-        onChange={(ev) => setBody(ev.target.value)}
+        onValueChange={setBody}
       />
       <PhotoPicker photos={photos} onChange={setPhotos} disabled={pending} />
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -186,11 +185,11 @@ function PostEditor({
       <label htmlFor={id} className="text-sm font-semibold">
         {t("editLabel")}
       </label>
-      <Textarea
+      <MentionTextarea
         id={id}
         value={body}
         maxLength={3000}
-        onChange={(ev) => setBody(ev.target.value)}
+        onValueChange={setBody}
       />
       <PhotoPicker photos={photos} onChange={setPhotos} disabled={pending} />
       <div className="flex justify-end gap-2">
@@ -324,7 +323,9 @@ export function PostCard({
         <PostEditor post={post} onClose={() => setEditing(false)} />
       ) : (
         <>
-          <p className="text-sm break-words whitespace-pre-wrap">{post.body}</p>
+          <p className="text-sm break-words whitespace-pre-wrap">
+            <MentionText text={post.body} handles={post.handles ?? []} />
+          </p>
           <PostPhotos
             photos={post.photos ?? []}
             author={post.author.name ?? n("unknownMember")}
@@ -401,68 +402,5 @@ export function PostCard({
         }
       />
     </article>
-  );
-}
-
-export function CommentForm({ postId }: { postId: string }) {
-  const t = useTranslations("network.feed");
-  const [body, setBody] = useState("");
-  const { pending, run } = useAction();
-  return (
-    <form
-      className="flex flex-col gap-2"
-      onSubmit={(ev) => {
-        ev.preventDefault();
-        run(
-          () => addComment({ postId, body }),
-          () => setBody(""),
-        );
-      }}
-    >
-      <label htmlFor="comment-body" className="text-sm font-semibold">
-        {t("commentLabel")}
-      </label>
-      <Textarea
-        id="comment-body"
-        value={body}
-        maxLength={1500}
-        onChange={(ev) => setBody(ev.target.value)}
-      />
-      <Button
-        type="submit"
-        className="min-h-11 self-end"
-        disabled={pending || body.trim().length === 0}
-      >
-        {t("commentSend")}
-      </Button>
-    </form>
-  );
-}
-
-export function CommentActions({
-  postId,
-  commentId,
-  mine,
-}: {
-  postId: string;
-  commentId: string;
-  mine: boolean;
-}) {
-  const t = useTranslations("network.feed");
-  const { pending, run } = useAction();
-  return mine ? (
-    <Button
-      type="button"
-      size="sm"
-      variant="ghost"
-      className="min-h-11"
-      disabled={pending}
-      onClick={() => run(() => deleteComment({ commentId, postId }))}
-    >
-      <Trash2 aria-hidden="true" />
-      {t("delete")}
-    </Button>
-  ) : (
-    <ReportButton type="comment" id={commentId} />
   );
 }

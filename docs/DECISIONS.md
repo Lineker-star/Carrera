@@ -474,3 +474,12 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 - **Posts need text**, also with photos: moderation lists, reports and notices rely on it.
 - **Attendee notices come from a trigger** on `events`, so cancellation by a moderator is covered too. Wording and capacity changes are silent; more than 5 time or place changes a day are refused.
 - **Deleting a group deletes its posts**, from all members, and keeps its events without a group. The address of a group never changes when it is renamed. Transfer of ownership is not built.
+
+## D-111 Replies, mentions and files in messages (2026-12-31)
+
+- **One level of replies.** Answering a reply joins the same thread; the person answered is still told, and named with a mention.
+- **Mentions are plain text.** `@handle` stays in the text; the same rule in SQL (`mentioned_handles`) and TypeScript (`src/lib/mentions.ts`) finds it. Only public profiles become links. Only public profiles and the writer's own connections are notified, at most 5 per text, never across a block.
+- **Message files go from the browser straight to storage**, because Vercel refuses request bodies above 4.5 MB. The bucket is private; storage policies allow participants only. The server reads the first bytes of the stored file before the message is sent, size and type come from storage, and members can neither replace nor delete a file, so it cannot be swapped afterwards.
+- **Links to files last one minute** and are issued by `/api/messages/files/[id]`, which checks access each time.
+- **Moderators do not see message files.** A report carries the text and the file name only; private conversations are not opened to staff.
+- **No virus scan.** Files are limited to PDF, DOCX and photos (checked by content) and documents are always downloaded, never opened on our domain.
