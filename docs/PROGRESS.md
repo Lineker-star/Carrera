@@ -8,7 +8,7 @@
 - **Groups**: the owner can edit or delete. Owners no longer see a Leave button that could only fail.
 - **Files**: photos of deleted or removed posts, deleted groups, purged accounts and abandoned drafts are deleted from storage by one sweep.
 - **Data download** now includes posts, comments and hosted events.
-- DB: migration 0060 and `network_editing.test.sql` (35 checks).
+- DB: migration 0060 and `network_editing.test.sql` (35 checks). Passed in CI and against production (rolled back); applied to production on 2026-12-31.
 - Checks: typecheck, lint, 132 unit tests and build pass. New components rendered in a browser with sample data at 360px (FR, light) and 1280px (EN, dark): no overflow. Real sign-in, upload and saving not exercised (no test account).
 
 ## Full scan and round one of fixes — 2026-12-31

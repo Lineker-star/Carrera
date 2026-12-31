@@ -1418,6 +1418,7 @@ export type Database = {
           capacity: number | null
           created_at: string
           description: string
+          edited_at: string | null
           ends_at: string | null
           group_id: string | null
           host_id: string
@@ -1434,6 +1435,7 @@ export type Database = {
           capacity?: number | null
           created_at?: string
           description?: string
+          edited_at?: string | null
           ends_at?: string | null
           group_id?: string | null
           host_id: string
@@ -1449,6 +1451,7 @@ export type Database = {
           capacity?: number | null
           created_at?: string
           description?: string
+          edited_at?: string | null
           ends_at?: string | null
           group_id?: string | null
           host_id?: string
@@ -3295,12 +3298,55 @@ export type Database = {
           },
         ]
       }
+      post_photos: {
+        Row: {
+          alt: string
+          created_at: string
+          height: number
+          id: string
+          path: string
+          position: number
+          post_id: string
+          width: number
+        }
+        ComputedFields: never
+        Insert: {
+          alt?: string
+          created_at?: string
+          height: number
+          id?: string
+          path: string
+          position: number
+          post_id: string
+          width: number
+        }
+        Update: {
+          alt?: string
+          created_at?: string
+          height?: number
+          id?: string
+          path?: string
+          position?: number
+          post_id?: string
+          width?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_photos_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           author_id: string
           body: string
           created_at: string
           deleted_at: string | null
+          edited_at: string | null
           group_id: string | null
           id: string
         }
@@ -3310,6 +3356,7 @@ export type Database = {
           body: string
           created_at?: string
           deleted_at?: string | null
+          edited_at?: string | null
           group_id?: string | null
           id?: string
         }
@@ -3318,6 +3365,7 @@ export type Database = {
           body?: string
           created_at?: string
           deleted_at?: string | null
+          edited_at?: string | null
           group_id?: string | null
           id?: string
         }
@@ -4591,6 +4639,10 @@ export type Database = {
       can_manage_job: { Args: { p_job: string }; Returns: boolean }
       can_message: { Args: { a: string; b: string }; Returns: boolean }
       can_support: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_upload_post_photo: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       cancel_event: { Args: { p_event: string }; Returns: undefined }
       cancel_gig_quote: { Args: { p_quote: string }; Returns: undefined }
       cancel_interview: { Args: { p_interview: string }; Returns: undefined }
@@ -4761,7 +4813,7 @@ export type Database = {
         }
       }
       create_post: {
-        Args: { p_body: string; p_group?: string }
+        Args: { p_body: string; p_group?: string; p_photos?: Json }
         Returns: string
       }
       create_support_ticket: {
@@ -4787,6 +4839,7 @@ export type Database = {
       }
       delete_comment: { Args: { p_comment: string }; Returns: undefined }
       delete_gig_listing: { Args: { p_id: string }; Returns: undefined }
+      delete_group: { Args: { p_group: string }; Returns: undefined }
       delete_post: { Args: { p_post: string }; Returns: undefined }
       delete_question_content: {
         Args: { p_id: string; p_kind: string }
@@ -4824,6 +4877,7 @@ export type Database = {
       enroll_in_course: { Args: { p_course: string }; Returns: string }
       expire_jobs: { Args: Record<PropertyKey, never>; Returns: number }
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
+      export_my_data_core: { Args: Record<PropertyKey, never>; Returns: Json }
       fail_order: {
         Args: {
           p_order: string
@@ -5132,6 +5186,7 @@ export type Database = {
         Args: { p_paths: string[]; p_user: string }
         Returns: boolean
       }
+      post_photos_json: { Args: { p_post: string }; Returns: Json }
       post_reactions: { Args: { p_posts: string[] }; Returns: Json }
       process_job_alerts: { Args: { p_frequency: string }; Returns: number }
       profile_completeness: {
@@ -5306,6 +5361,10 @@ export type Database = {
       }
       save_notification_preferences: {
         Args: { p_prefs: Json }
+        Returns: undefined
+      }
+      save_post_photos: {
+        Args: { p_author: string; p_photos: Json; p_post: string }
         Returns: undefined
       }
       save_startup: {
@@ -5549,6 +5608,29 @@ export type Database = {
       unread_message_count: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      unused_post_photos: { Args: { p_limit?: number }; Returns: string[] }
+      update_event: {
+        Args: {
+          p_capacity: number
+          p_description: string
+          p_ends: string
+          p_event: string
+          p_location: string
+          p_mode: string
+          p_starts: string
+          p_title: string
+          p_url: string
+        }
+        Returns: undefined
+      }
+      update_group: {
+        Args: { p_description: string; p_group: string; p_name: string }
+        Returns: undefined
+      }
+      update_post: {
+        Args: { p_body: string; p_photos?: Json; p_post: string }
+        Returns: string[]
       }
       update_session: {
         Args: { p_action: string; p_session: string }
