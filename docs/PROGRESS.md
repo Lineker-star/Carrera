@@ -6,7 +6,7 @@
 - Course media shows upload progress. Assignment files are now checked when the work is submitted, not only when uploaded.
 - CV analysis: the file is deleted as soon as it is read, before the analysis starts.
 - Cleanup now covers every bucket with members' files: abandoned uploads, and the CVs, photos and documents of purged accounts, which used to stay in storage for ever.
-- DB: migration 0062 and `unused_uploads.test.sql` (9 checks).
+- DB: migration 0062 and `unused_uploads.test.sql` (9 checks), passed in CI and against production (rolled back); applied to production on 2027-01-01.
 - Checks: typecheck, lint, 142 unit tests and build pass. Forms exercised in a browser at 360px against a simulated storage server (4.8, 9 and 20 MB files, wrong type, too large). Not exercised against real storage while signed in (no test account).
 
 ## Replies, mentions and files in messages — 2026-12-31

@@ -5662,6 +5662,10 @@ export type Database = {
       }
       unused_message_files: { Args: { p_limit?: number }; Returns: string[] }
       unused_post_photos: { Args: { p_limit?: number }; Returns: string[] }
+      unused_uploads: {
+        Args: { p_bucket: string; p_limit?: number }
+        Returns: string[]
+      }
       update_event: {
         Args: {
           p_capacity: number
