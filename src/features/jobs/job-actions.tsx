@@ -13,6 +13,7 @@ import {
   type ScreeningQuestion,
 } from "@/features/jobs/schemas";
 import { useRouter } from "@/i18n/navigation";
+import { uploadFile } from "@/lib/upload-client";
 import { draftCoverLetterAction } from "@/server/actions/ai";
 import {
   applyToJob,
@@ -193,10 +194,10 @@ export function ApplyPanel({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (!file) return;
-            const fd = new FormData();
-            fd.set("cv", file);
             start(async () => {
-              const res = await uploadApplicationCv(fd);
+              const up = await uploadFile("cv", file);
+              if (!up.ok) return void toast.error(err(up.error.code));
+              const res = await uploadApplicationCv({ path: up.data.path });
               if (!res.ok) return void toast.error(err(res.error.code));
               setDocs((d) => [{ id: res.data.id, name: res.data.name }, ...d]);
               setDocId(res.data.id);

@@ -33,6 +33,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { LESSON_TYPES } from "@/features/academy/schemas";
 import { useRouter } from "@/i18n/navigation";
+import { Progress } from "@/components/ui/progress";
+import { uploadFile } from "@/lib/upload-client";
 import {
   addLesson,
   addModule,
@@ -209,6 +211,7 @@ export function Curriculum({
               >
                 {(handle) => (
                   <ModuleCard
+                    courseId={courseId}
                     module={m}
                     handle={locked ? null : handle}
                     quizzes={quizzes}
@@ -261,6 +264,7 @@ export function Curriculum({
 }
 
 function ModuleCard({
+  courseId,
   module: m,
   handle,
   quizzes,
@@ -268,6 +272,7 @@ function ModuleCard({
   locked,
   onRefresh,
 }: {
+  courseId: string;
   module: StudioModule;
   handle: React.ReactNode;
   quizzes: StudioQuiz[];
@@ -420,6 +425,7 @@ function ModuleCard({
                     </div>
                     {openId === l.id ? (
                       <LessonEditor
+                        courseId={courseId}
                         lesson={l}
                         quiz={quizzes.find((q) => q.lessonId === l.id) ?? null}
                         assignment={
@@ -501,12 +507,14 @@ function ModuleCard({
 
 // -------------------------------------------------------------- lesson editor
 function LessonEditor({
+  courseId,
   lesson: l,
   quiz,
   assignment,
   locked,
   onRefresh,
 }: {
+  courseId: string;
   lesson: StudioLesson;
   quiz: StudioQuiz | null;
   assignment: StudioAssignment | null;
@@ -662,6 +670,7 @@ function LessonEditor({
       </form>
       {mediaType && !locked ? (
         <MediaUpload
+          courseId={courseId}
           lessonId={l.id}
           hasFile={Boolean(l.media_path)}
           onDone={onRefresh}
@@ -682,10 +691,12 @@ function LessonEditor({
 }
 
 function MediaUpload({
+  courseId,
   lessonId,
   hasFile,
   onDone,
 }: {
+  courseId: string;
   lessonId: string;
   hasFile: boolean;
   onDone: () => void;
@@ -693,15 +704,26 @@ function MediaUpload({
   const t = useTranslations("academy.studio");
   const err = useErrMsg();
   const [pending, start] = useTransition();
+  const [percent, setPercent] = useState<number | null>(null);
   return (
     <form
       className="space-y-1"
       onSubmit={(ev) => {
         ev.preventDefault();
-        const fd = new FormData(ev.currentTarget);
-        fd.set("lessonId", lessonId);
+        const file = new FormData(ev.currentTarget).get("file");
+        if (!(file instanceof File)) return;
+        setPercent(0);
         start(async () => {
-          const res = await uploadLessonMedia(fd);
+          const up = await uploadFile("lesson", file, {
+            folder: courseId,
+            onProgress: setPercent,
+          });
+          setPercent(null);
+          if (!up.ok) return void toast.error(err(up.error.code));
+          const res = await uploadLessonMedia({
+            lessonId,
+            path: up.data.path,
+          });
           if (!res.ok) return void toast.error(err(res.error.code));
           toast.success(t("uploaded"));
           onDone();
@@ -730,6 +752,14 @@ function MediaUpload({
           {t("uploadBtn")}
         </Button>
       </div>
+      {percent !== null ? (
+        <div className="max-w-sm space-y-1">
+          <Progress value={percent} aria-label={t("uploadProgress")} />
+          <p className="text-xs text-muted-foreground">
+            {t("uploadingPercent", { percent })}
+          </p>
+        </div>
+      ) : null}
       <p className="text-xs text-muted-foreground">
         {hasFile ? t("hasFile") : t("uploadHint")}
       </p>

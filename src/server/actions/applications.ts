@@ -9,14 +9,9 @@ import {
   reportSchema,
   APPLICATION_STATUSES,
 } from "@/features/jobs/schemas";
-import {
-  MAX_CV_BYTES,
-  MIME_BY_KIND,
-  detectDocumentKind,
-  sanitizeFilename,
-} from "@/lib/files";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
+import { saveCv } from "../uploads";
 
 const done = <T>(data: T): ActionResult<T> => {
   revalidatePath("/", "layout");
@@ -25,41 +20,16 @@ const done = <T>(data: T): ActionResult<T> => {
 const uuid = z.uuid();
 
 // ----------------------------------------------------------------- seeker
+/** Registers a CV the browser already sent to the member's folder. */
 export async function uploadApplicationCv(
-  formData: FormData,
+  input: unknown,
 ): Promise<ActionResult<{ id: string; name: string }>> {
-  const file = formData.get("cv");
-  if (!(file instanceof File) || file.size === 0)
-    return fail("invalid_input", "No file");
-  if (file.size > MAX_CV_BYTES) return fail("file_too_large", "File too large");
+  const parsed = z.object({ path: z.string().max(300) }).safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "No file");
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const kind = detectDocumentKind(bytes);
-  if (!kind) return fail("file_type", "Unsupported file type");
-  const safe = sanitizeFilename(file.name);
-  const path = `${ctx.user.id}/cv-${crypto.randomUUID()}-${safe}`;
-  const up = await ctx.supabase.storage
-    .from("documents")
-    .upload(path, bytes, { contentType: MIME_BY_KIND[kind], upsert: false });
-  if (up.error) return fail("upload_failed", up.error.message);
-  const { data, error } = await ctx.supabase
-    .from("documents")
-    .insert({
-      user_id: ctx.user.id,
-      kind: "cv",
-      storage_path: path,
-      original_name: safe,
-      mime_type: MIME_BY_KIND[kind],
-      size_bytes: bytes.byteLength,
-    })
-    .select("id")
-    .single();
-  if (error) {
-    await ctx.supabase.storage.from("documents").remove([path]);
-    return mapDbError(error);
-  }
-  return done({ id: data.id, name: safe });
+  const res = await saveCv(ctx, parsed.data.path);
+  return res.ok ? done(res.data) : res;
 }
 
 export async function applyToJob(

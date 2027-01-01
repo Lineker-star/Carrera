@@ -1,11 +1,8 @@
 import { shrinkPhoto } from "@/features/network/shrink-photo";
 import { IMAGE_EXT, IMAGE_MIME, sanitizeFilename } from "@/lib/files";
-import {
-  detectMessageFile,
-  MAX_MESSAGE_FILE_BYTES,
-  SNIFF_BYTES,
-} from "@/lib/message-files";
+import { detectMessageFile, MAX_MESSAGE_FILE_BYTES } from "@/lib/message-files";
 import { fail, ok, type ActionResult } from "@/lib/result";
+import { SNIFF_BYTES } from "@/lib/uploads";
 
 export type ReadyFile = {
   blob: Blob;

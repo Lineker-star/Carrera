@@ -1592,7 +1592,9 @@
       "feedback": "Feedback",
       "saveGrade": "Save grade",
       "graded": "Grade saved.",
-      "earnings": "Earnings and payouts"
+      "earnings": "Earnings and payouts",
+      "uploadProgress": "Upload progress",
+      "uploadingPercent": "{percent}% sent. Keep this page open."
     },
     "admin": {
       "title": "Course review",

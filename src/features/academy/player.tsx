@@ -9,12 +9,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useRouter } from "@/i18n/navigation";
+import { uploadFile } from "@/lib/upload-client";
 import {
   completeLesson,
   saveLessonPosition,
   submitAssignment,
   submitQuiz,
-  uploadSubmissionFile,
   type QuizResult,
 } from "@/server/actions/academy";
 
@@ -540,7 +540,7 @@ export function AssignmentPlayer({
             start(async () => {
               let filePath: string | null = null;
               if (file instanceof File && file.size > 0) {
-                const up = await uploadSubmissionFile(fd);
+                const up = await uploadFile("submission", file);
                 if (!up.ok) return void toast.error(err(up.error.code));
                 filePath = up.data.path;
               }

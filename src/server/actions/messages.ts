@@ -3,13 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { sanitizeFilename } from "@/lib/files";
-import {
-  detectMessageFile,
-  MESSAGE_FILES_BUCKET,
-  SNIFF_BYTES,
-} from "@/lib/message-files";
+import { detectMessageFile, MESSAGE_FILES_BUCKET } from "@/lib/message-files";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
+import { readStoredHead, type Ctx } from "../uploads";
 
 const id = z.uuid();
 
@@ -53,28 +50,14 @@ const sendSchema = z
   })
   .refine((v) => v.body.length > 0 || v.file);
 
-type Ctx = Extract<Awaited<ReturnType<typeof authedContext>>, { ok: true }>;
-
-/** Reads the first bytes of the stored file: the name and type sent by a browser prove nothing. */
+/** The name and type sent by a browser prove nothing: look at the stored file itself. */
 async function checkStoredFile(ctx: Ctx, path: string) {
-  const { data } = await ctx.supabase.storage
-    .from(MESSAGE_FILES_BUCKET)
-    .createSignedUrl(path, 30);
-  if (!data) return fail("file_missing", "File not found");
-  try {
-    const res = await fetch(data.signedUrl, {
-      headers: { range: `bytes=0-${SNIFF_BYTES - 1}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return fail("file_missing", "File not readable");
-    const head = new Uint8Array(await res.arrayBuffer()).slice(0, SNIFF_BYTES);
-    const type = detectMessageFile(head);
-    return type && path.endsWith(`.${type.ext}`)
-      ? null
-      : fail("file_type", "Unsupported file type");
-  } catch {
-    return fail("upload_failed", "File check failed");
-  }
+  const res = await readStoredHead(ctx, MESSAGE_FILES_BUCKET, path);
+  if (!res.ok) return res;
+  const type = detectMessageFile(res.data.head);
+  return type && path.endsWith(`.${type.ext}`)
+    ? null
+    : fail("file_type", "Unsupported file type");
 }
 
 export async function sendMessage(

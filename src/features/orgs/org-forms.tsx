@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useRouter } from "@/i18n/navigation";
+import { uploadFile } from "@/lib/upload-client";
 import {
   acceptInvite,
   changeMemberRole,
@@ -249,11 +250,21 @@ export function VerificationUpload({
       className="space-y-3"
       onSubmit={(ev) => {
         ev.preventDefault();
-        const fd = new FormData(ev.currentTarget);
-        fd.set("orgId", orgId);
+        const files = new FormData(ev.currentTarget)
+          .getAll("files")
+          .filter((f): f is File => f instanceof File && f.size > 0);
         setError(null);
+        if (files.length < 1 || files.length > 5) return setError("file_count");
         start(async () => {
-          const res = await submitVerification(fd);
+          const paths: string[] = [];
+          for (const file of files) {
+            const up = await uploadFile("verification", file, {
+              folder: orgId,
+            });
+            if (!up.ok) return setError(up.error.code);
+            paths.push(up.data.path);
+          }
+          const res = await submitVerification({ orgId, paths });
           if (!res.ok) return setError(res.error.code);
           toast.success(t("submitted"));
           router.refresh();

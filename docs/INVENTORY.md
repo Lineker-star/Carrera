@@ -7,17 +7,17 @@ Built by comparing `MASTER_SPEC.md` with the code, the database and the live sit
 
 ## 1. Defects found in this scan
 
-| #   | Defect                                                                                                 | Status                                                                                                                              |
-| --- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | GitHub runs the "every 5 minutes" worker about every 6 hours, so emails and pushes arrive hours late   | Fixed: sent right after each action. Alerts created by database jobs still wait for the worker (daily at 06:10 UTC at the latest)   |
-| D2  | Partner sync only ran between 03:00 and 03:05 UTC: ACADEXXA last synced 23 December, One Village never | Fixed: any run can do it, plus a daily Vercel cron                                                                                  |
-| D3  | Moderators could only take down jobs, not posts, comments, courses or other content                    | Fixed (migration 0057)                                                                                                              |
-| D4  | Users had no way to contact the team: no help page, no support address                                 | Fixed (migration 0058)                                                                                                              |
-| D5  | Database tests never ran for changes pushed to `main`, and the CI job could not start                  | Fixed: job repaired, pgTAP passes, types compared by name                                                                           |
-| D6  | Feature flags other than `payments_live` can be switched in admin but change nothing                   | Open                                                                                                                                |
-| D7  | The `domain_events` table is written to but nothing reads it (74 rows waiting)                         | Open: remove it or add a consumer                                                                                                   |
-| D8  | A verified employer can republish a job straight after moderators remove it                            | Open                                                                                                                                |
-| D9  | Upload forms failed above 1 MB (CV, organisation documents, assignments, course media)                 | Partly fixed: 4.4 MB now works. Larger course media, assignments and documents need direct upload to storage, as message files have |
+| #   | Defect                                                                                                 | Status                                                                                                                            |
+| --- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | GitHub runs the "every 5 minutes" worker about every 6 hours, so emails and pushes arrive hours late   | Fixed: sent right after each action. Alerts created by database jobs still wait for the worker (daily at 06:10 UTC at the latest) |
+| D2  | Partner sync only ran between 03:00 and 03:05 UTC: ACADEXXA last synced 23 December, One Village never | Fixed: any run can do it, plus a daily Vercel cron                                                                                |
+| D3  | Moderators could only take down jobs, not posts, comments, courses or other content                    | Fixed (migration 0057)                                                                                                            |
+| D4  | Users had no way to contact the team: no help page, no support address                                 | Fixed (migration 0058)                                                                                                            |
+| D5  | Database tests never ran for changes pushed to `main`, and the CI job could not start                  | Fixed: job repaired, pgTAP passes, types compared by name                                                                         |
+| D6  | Feature flags other than `payments_live` can be switched in admin but change nothing                   | Open                                                                                                                              |
+| D7  | The `domain_events` table is written to but nothing reads it (74 rows waiting)                         | Open: remove it or add a consumer                                                                                                 |
+| D8  | A verified employer can republish a job straight after moderators remove it                            | Open                                                                                                                              |
+| D9  | Upload forms failed above 1 MB (CV, organisation documents, assignments, course media)                 | Fixed: direct upload to storage (migration 0062 adds the cleanup)                                                                 |
 
 ## 2. Waiting on the owner (code is ready)
 

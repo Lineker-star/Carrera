@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "@/i18n/navigation";
+import { uploadFile } from "@/lib/upload-client";
 import {
   analyzeCv,
   applyCvToPassport,
@@ -31,9 +32,12 @@ export function CvUploadForm({ disabled }: { disabled: boolean }) {
       className="space-y-3 rounded-xl border bg-card p-4"
       onSubmit={(ev) => {
         ev.preventDefault();
-        const fd = new FormData(ev.currentTarget);
+        const file = new FormData(ev.currentTarget).get("file");
+        if (!(file instanceof File)) return;
         start(async () => {
-          const res = await analyzeCv(fd);
+          const up = await uploadFile("cv", file, { sub: "tmp" });
+          if (!up.ok) return void toast.error(err(up.error.code));
+          const res = await analyzeCv(up.data);
           if (!res.ok) return void toast.error(err(res.error.code));
           toast.success(t("done"));
           router.push(`/assistant/cv/${res.data.id}`);

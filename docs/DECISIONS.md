@@ -483,3 +483,10 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 - **Links to files last one minute** and are issued by `/api/messages/files/[id]`, which checks access each time.
 - **Moderators do not see message files.** A report carries the text and the file name only; private conversations are not opened to staff.
 - **No virus scan.** Files are limited to PDF, DOCX and photos (checked by content) and documents are always downloaded, never opened on our domain.
+
+## D-112 Files above 4.4 MB go straight to storage (2027-01-01)
+
+- **One helper on each side.** `uploadFile()` (`src/lib/upload-client.ts`) sends, `acceptUpload()` (`src/server/uploads.ts`) verifies; both read the same table of buckets, sizes and types (`src/lib/uploads.ts`). Storage policies, unchanged, decide who may write where. Small images (avatars, logos, portfolio, post photos) still pass through server actions.
+- **Plain request instead of the storage library**, because only `XMLHttpRequest` reports progress. A broken connection means starting again; resumable upload would need another dependency and is not built.
+- **Analysed CVs are temporary.** They pass through `<user>/tmp/`, are deleted once read, and any left by a closed page go within the next cleanup run after an hour.
+- **Cleanup deletes only what no row refers to**, older than a day. A new table that stores file paths in one of these buckets must be added to `unused_uploads()`, or its files will be deleted.

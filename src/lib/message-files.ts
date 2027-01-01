@@ -9,8 +9,6 @@ import {
 export const MESSAGE_FILES_BUCKET = "message-files";
 /** Same ceiling as the bucket. The browser sends the file straight to storage. */
 export const MAX_MESSAGE_FILE_BYTES = 10 * 1024 * 1024;
-/** Enough bytes to recognise every accepted type. */
-export const SNIFF_BYTES = 16;
 
 export type MessageFileType = { ext: string; mime: string; image: boolean };
 

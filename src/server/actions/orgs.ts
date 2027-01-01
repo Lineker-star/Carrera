@@ -11,16 +11,14 @@ import {
   IMAGE_EXT,
   IMAGE_MIME,
   MAX_LOGO_BYTES,
-  MAX_VERIFICATION_BYTES,
-  VERIFICATION_MIME,
   detectImageKind,
-  detectVerificationKind,
-  sanitizeFilename,
 } from "@/lib/files";
+import { isUploadPath } from "@/lib/uploads";
 import { normalizePhone } from "@/lib/phone";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { z } from "zod";
 import { authedContext, mapDbError } from "../auth/action-context";
+import { acceptUpload, discardUploads } from "../uploads";
 
 export async function createOrganization(
   input: unknown,
@@ -174,53 +172,38 @@ export async function acceptInvite(
   return ok({ slug: data });
 }
 
+/** Sends documents the browser already put in the organisation's folder for review. */
 export async function submitVerification(
-  formData: FormData,
+  input: unknown,
 ): Promise<ActionResult<null>> {
-  const orgId = formData.get("orgId");
-  if (typeof orgId !== "string" || !z.uuid().safeParse(orgId).success)
-    return fail("invalid_input", "Invalid organization");
-  const files = formData
-    .getAll("files")
-    .filter((f): f is File => f instanceof File && f.size > 0);
-  if (files.length < 1 || files.length > 5)
+  const parsed = z
+    .object({ orgId: z.uuid(), paths: z.array(z.string().max(300)) })
+    .safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "Invalid organization");
+  const { orgId, paths } = parsed.data;
+  if (
+    paths.length < 1 ||
+    paths.length > 5 ||
+    new Set(paths).size < paths.length
+  )
     return fail("file_count", "Upload 1 to 5 documents");
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
-  const { supabase } = ctx;
-
-  const uploaded: string[] = [];
-  for (const file of files) {
-    if (file.size > MAX_VERIFICATION_BYTES) {
-      await supabase.storage.from("verification-docs").remove(uploaded);
-      return fail("file_too_large", "File too large");
-    }
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const kind = detectVerificationKind(bytes);
-    if (!kind) {
-      await supabase.storage.from("verification-docs").remove(uploaded);
-      return fail("file_type", "Unsupported file type");
-    }
-    const path = `${orgId}/${crypto.randomUUID()}-${sanitizeFilename(file.name)}`;
-    const { error } = await supabase.storage
-      .from("verification-docs")
-      .upload(path, bytes, {
-        contentType: VERIFICATION_MIME[kind],
-        upsert: false,
-      });
-    if (error) {
-      await supabase.storage.from("verification-docs").remove(uploaded);
-      return fail("upload_failed", error.message);
-    }
-    uploaded.push(path);
+  const checks = await Promise.all(
+    paths.map((p) => acceptUpload(ctx, "verification", orgId, p)),
+  );
+  const own = paths.filter((p) => isUploadPath(p, orgId));
+  const bad = checks.find((c) => !c.ok);
+  if (bad && !bad.ok) {
+    await discardUploads(ctx, "verification", own);
+    return bad;
   }
-
-  const { error } = await supabase.rpc("submit_verification_request", {
+  const { error } = await ctx.supabase.rpc("submit_verification_request", {
     p_org: orgId,
-    p_documents: uploaded,
+    p_documents: paths,
   });
   if (error) {
-    await supabase.storage.from("verification-docs").remove(uploaded);
+    await discardUploads(ctx, "verification", own);
     return mapDbError(error);
   }
   revalidatePath("/", "layout");

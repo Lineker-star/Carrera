@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { LEGAL_VERSION } from "@/lib/legal";
 import { getLocale } from "next-intl/server";
@@ -17,14 +18,9 @@ import {
   MAX_ONBOARDING_SKILLS,
   ONBOARDING_TOTAL,
 } from "@/features/onboarding/constants";
-import {
-  MAX_CV_BYTES,
-  MIME_BY_KIND,
-  detectDocumentKind,
-  sanitizeFilename,
-} from "@/lib/files";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
+import { saveCv } from "../uploads";
 
 type Ctx = Extract<Awaited<ReturnType<typeof authedContext>>, { ok: true }>;
 
@@ -230,47 +226,19 @@ export async function reachStep(input: unknown): Promise<ActionResult<null>> {
   return ok(null);
 }
 
-/** CV upload. Parsing arrives with the AI phase; for now it is stored privately. */
+/** Registers a CV the browser already sent to the member's folder. */
 export async function uploadCv(
-  formData: FormData,
+  input: unknown,
 ): Promise<ActionResult<{ name: string }>> {
-  const file = formData.get("cv");
-  if (!(file instanceof File) || file.size === 0)
-    return fail("invalid_input", "No file");
-  if (file.size > MAX_CV_BYTES) return fail("file_too_large", "File too large");
+  const parsed = z.object({ path: z.string().max(300) }).safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "No file");
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
-  const { supabase, user } = ctx;
-
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const kind = detectDocumentKind(bytes);
-  if (!kind) return fail("file_type", "Unsupported file type");
-
-  const safe = sanitizeFilename(file.name);
-  const path = `${user.id}/cv-${crypto.randomUUID()}-${safe}`;
-  const { error: upErr } = await supabase.storage
-    .from("documents")
-    .upload(path, bytes, {
-      contentType: MIME_BY_KIND[kind],
-      upsert: false,
-    });
-  if (upErr) return fail("upload_failed", upErr.message);
-
-  const { error } = await supabase.from("documents").insert({
-    user_id: user.id,
-    kind: "cv",
-    storage_path: path,
-    original_name: safe,
-    mime_type: MIME_BY_KIND[kind],
-    size_bytes: bytes.byteLength,
-  });
-  if (error) {
-    await supabase.storage.from("documents").remove([path]);
-    return mapDbError(error);
-  }
+  const res = await saveCv(ctx, parsed.data.path);
+  if (!res.ok) return res;
   const e = await advance(ctx, 6);
   if (e) return mapDbError(e);
-  return ok({ name: safe });
+  return ok({ name: res.data.name });
 }
 
 /** Finishes the wizard and sends the user to their destination. */

@@ -5,12 +5,8 @@ import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { authedContext, mapDbError } from "../auth/action-context";
-import {
-  CV_MAX_BYTES,
-  cvPromptText,
-  detectCvKind,
-  extractCvText,
-} from "../ai/cv";
+import { acceptUpload, discardUploads, type Ctx } from "../uploads";
+import { cvPromptText, detectCvKind, extractCvText } from "../ai/cv";
 import { scrubPii } from "../ai/pii";
 import {
   coachFeedbackPrompt,
@@ -64,20 +60,43 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 }
 
 // ------------------------------------------------------------------ CV analyzer
+/** Reads a CV from the member's temporary folder and deletes it there straight away, whatever happens. */
+async function takeTemporaryCv(
+  ctx: Ctx,
+  path: string,
+): Promise<ActionResult<Buffer>> {
+  const folder = `${ctx.user.id}/tmp`;
+  const accepted = await acceptUpload(ctx, "cv", folder, path);
+  if (!accepted.ok) return accepted;
+  try {
+    const { data } = await ctx.supabase.storage
+      .from("documents")
+      .download(path);
+    return data
+      ? ok(Buffer.from(await data.arrayBuffer()))
+      : fail("file_missing", "File not found");
+  } finally {
+    await discardUploads(ctx, "cv", [path]);
+  }
+}
+
 export async function analyzeCv(
-  formData: FormData,
+  input: unknown,
 ): Promise<ActionResult<{ id: string }>> {
-  const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0)
-    return fail("invalid_input", "Choose a file");
-  if (file.size > CV_MAX_BYTES) return fail("file_too_large", "File too large");
+  const upload = z
+    .object({ path: z.string().max(300), name: z.string().min(1).max(255) })
+    .safeParse(input);
+  if (!upload.success) return fail("invalid_input", "Choose a file");
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
+  const taken = await takeTemporaryCv(ctx, upload.data.path);
+  if (!taken.ok) return taken;
   // cheap guard before any CPU-heavy parsing (the AI quota is only charged afterwards)
   if (!allowCvParse(ctx.user.id))
     return fail("rate_limited", "Too many uploads, wait a minute");
-  const buf = Buffer.from(await file.arrayBuffer());
-  const kind = detectCvKind(buf, file.type, file.name);
+  const buf = taken.data;
+  const fileName = upload.data.name;
+  const kind = detectCvKind(buf, "", fileName);
   if (!kind) return fail("file_type", "PDF or DOCX only");
   let text: string;
   try {
@@ -99,7 +118,7 @@ export async function analyzeCv(
     .from("cv_analyses")
     .insert({
       user_id: ctx.user.id,
-      file_name: file.name.slice(0, 200),
+      file_name: fileName.slice(0, 200),
       language: parsed.language,
       parsed: parsed as never,
       scores: scores as never,

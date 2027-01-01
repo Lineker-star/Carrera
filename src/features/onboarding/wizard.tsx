@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { uploadFile } from "@/lib/upload-client";
 import { CAMEROON_REGIONS } from "@/lib/cameroon";
 import { cn } from "@/lib/utils";
 import {
@@ -600,11 +601,11 @@ function CvUpload({
           onChange={(ev) => {
             const file = ev.target.files?.[0];
             if (!file) return;
-            const fd = new FormData();
-            fd.set("cv", file);
             onError(null);
             start(async () => {
-              const res = await uploadCv(fd);
+              const up = await uploadFile("cv", file);
+              if (!up.ok) return onError(up.error.code);
+              const res = await uploadCv({ path: up.data.path });
               if (res.ok) onUploaded(res.data.name);
               else onError(res.error.code);
             });

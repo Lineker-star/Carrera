@@ -7,16 +7,10 @@ import {
   quizSubmitSchema,
   reviewCourseSchema,
 } from "@/features/academy/schemas";
-import {
-  MIME_BY_KIND,
-  detectDocumentKind,
-  detectImageKind,
-  IMAGE_MIME,
-  sanitizeFilename,
-} from "@/lib/files";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { z } from "zod";
 import { authedContext, mapDbError } from "../auth/action-context";
+import { acceptUpload } from "../uploads";
 import { finalizeCourseCompletion } from "../academy/finalize";
 
 type Progress = {
@@ -129,31 +123,6 @@ export async function submitQuiz(
   });
 }
 
-export async function uploadSubmissionFile(
-  formData: FormData,
-): Promise<ActionResult<{ path: string }>> {
-  const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0)
-    return fail("invalid_input", "No file");
-  if (file.size > 10 * 1024 * 1024)
-    return fail("file_too_large", "File too large");
-  const ctx = await authedContext();
-  if (!ctx.ok) return ctx.error;
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const doc = detectDocumentKind(bytes);
-  const img = doc ? null : detectImageKind(bytes);
-  if (!doc && !img) return fail("file_type", "Unsupported file type");
-  if (img === "webp") return fail("file_type", "Unsupported file type");
-  const path = `${ctx.user.id}/${crypto.randomUUID()}-${sanitizeFilename(file.name)}`;
-  const { error } = await ctx.supabase.storage
-    .from("submissions")
-    .upload(path, bytes, {
-      contentType: doc ? MIME_BY_KIND[doc] : IMAGE_MIME[img!],
-    });
-  if (error) return fail("upload_failed", error.message);
-  return ok({ path });
-}
-
 export async function submitAssignment(
   input: unknown,
 ): Promise<ActionResult<null>> {
@@ -161,6 +130,15 @@ export async function submitAssignment(
   if (!parsed.success) return fail("invalid_input", "Invalid submission");
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
+  if (parsed.data.filePath) {
+    const accepted = await acceptUpload(
+      ctx,
+      "submission",
+      ctx.user.id,
+      parsed.data.filePath,
+    );
+    if (!accepted.ok) return accepted;
+  }
   const { error } = await ctx.supabase.rpc("submit_assignment", {
     p_assignment: parsed.data.assignmentId,
     p_body: parsed.data.body ?? "",

@@ -15,10 +15,10 @@ import {
   reorderSchema,
   slugify,
 } from "@/features/academy/schemas";
-import { sanitizeFilename } from "@/lib/files";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { finalizeCourseCompletion } from "../academy/finalize";
 import { authedContext, mapDbError } from "../auth/action-context";
+import { acceptUpload, discardUploads } from "../uploads";
 
 const done = <T>(data: T): ActionResult<T> => {
   revalidatePath("/", "layout");
@@ -327,32 +327,15 @@ export async function reorderLessons(
   return done(null);
 }
 
-function sniffMedia(b: Uint8Array): { mime: string; ext: string } | null {
-  const at = (sig: number[], off = 0) => sig.every((x, i) => b[off + i] === x);
-  if (at([0x66, 0x74, 0x79, 0x70], 4)) return { mime: "video/mp4", ext: "mp4" }; // ftyp
-  if (at([0x1a, 0x45, 0xdf, 0xa3])) return { mime: "video/webm", ext: "webm" };
-  if (at([0x49, 0x44, 0x33]) || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0))
-    return { mime: "audio/mpeg", ext: "mp3" };
-  if (at([0x25, 0x50, 0x44, 0x46, 0x2d]))
-    return { mime: "application/pdf", ext: "pdf" };
-  return null;
-}
-
-/** Attach an uploaded file (≤50 MB, Supabase Storage) to a lesson. Larger media: use an https link. */
+/** Attaches a file (≤50 MB) the browser already sent to the course folder. Larger media: use an https link. */
 export async function uploadLessonMedia(
-  formData: FormData,
+  input: unknown,
 ): Promise<ActionResult<{ path: string; sizeMb: number }>> {
-  const file = formData.get("file");
-  const lessonId = formData.get("lessonId");
-  if (
-    !(file instanceof File) ||
-    file.size === 0 ||
-    typeof lessonId !== "string" ||
-    !z.uuid().safeParse(lessonId).success
-  )
-    return fail("invalid_input", "Invalid upload");
-  if (file.size > 50 * 1024 * 1024)
-    return fail("file_too_large", "File too large");
+  const parsed = z
+    .object({ lessonId: z.uuid(), path: z.string().max(300) })
+    .safeParse(input);
+  if (!parsed.success) return fail("invalid_input", "Invalid upload");
+  const { lessonId, path } = parsed.data;
   const ctx = await authedContext();
   if (!ctx.ok) return ctx.error;
   const { data: lesson } = await ctx.supabase
@@ -361,25 +344,20 @@ export async function uploadLessonMedia(
     .eq("id", lessonId)
     .maybeSingle();
   if (!lesson) return fail("forbidden", "Not allowed");
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const kind = sniffMedia(bytes);
-  if (!kind) return fail("file_type", "Unsupported file type");
-  const path = `${lesson.course_id}/${crypto.randomUUID()}-${sanitizeFilename(file.name)}`;
-  const up = await ctx.supabase.storage
-    .from("course-media")
-    .upload(path, bytes, { contentType: kind.mime });
-  if (up.error) return fail("upload_failed", up.error.message);
-  const sizeMb = Math.round((file.size / 1024 / 1024) * 10) / 10;
-  const { error } = await ctx.supabase
+  const accepted = await acceptUpload(ctx, "lesson", lesson.course_id, path);
+  if (!accepted.ok) return accepted;
+  const sizeMb = Math.round((accepted.data.size / 1024 / 1024) * 10) / 10;
+  const { data: saved, error } = await ctx.supabase
     .from("lessons")
     .update({ media_path: path, size_mb: sizeMb })
-    .eq("id", lessonId);
-  if (error) {
-    await ctx.supabase.storage.from("course-media").remove([path]);
-    return mapDbError(error);
+    .eq("id", lessonId)
+    .select("id");
+  if (error || !saved?.length) {
+    await discardUploads(ctx, "lesson", [path]);
+    return error ? mapDbError(error) : fail("forbidden", "Not allowed");
   }
-  if (lesson.media_path)
-    await ctx.supabase.storage.from("course-media").remove([lesson.media_path]);
+  if (lesson.media_path && lesson.media_path !== path)
+    await discardUploads(ctx, "lesson", [lesson.media_path]);
   return done({ path, sizeMb });
 }
 

@@ -1592,7 +1592,9 @@
       "feedback": "Commentaire",
       "saveGrade": "Enregistrer la note",
       "graded": "Note enregistrée.",
-      "earnings": "Revenus et retraits"
+      "earnings": "Revenus et retraits",
+      "uploadProgress": "Progression de l'envoi",
+      "uploadingPercent": "{percent} % envoyés. Gardez cette page ouverte."
     },
     "admin": {
       "title": "Revue des cours",
