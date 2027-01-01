@@ -27,7 +27,7 @@ select is(pg_temp.unused('portfolio-media'), array['left.png'], 'unused portfoli
 select is(pg_temp.unused('submissions') || pg_temp.unused('course-media') || pg_temp.unused('verification-docs') || pg_temp.unused('org-assets'),
   '{}'::text[], 'the other buckets answer too');
 select is((select count(*)::int from public.unused_uploads('documents', 1)), 1, 'the limit is respected');
-select throws_ok($select public.unused_uploads('message-files')$$, 'P0001', null, 'buckets with their own rule are refused');
+select throws_ok($$select public.unused_uploads('message-files')$$, 'P0001', null, 'buckets with their own rule are refused');
 
 delete from auth.users where id = 'b8000000-0000-0000-0000-00000000000a';
 select is(pg_temp.unused('documents'), array['kept.pdf', 'left.pdf', 'tmp/old.pdf'], 'a purged account leaves no CV behind');
