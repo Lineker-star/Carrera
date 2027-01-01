@@ -490,3 +490,9 @@ Resolves the open item in D-100. Migration 0051: `profile_views` has no client p
 - **Plain request instead of the storage library**, because only `XMLHttpRequest` reports progress. A broken connection means starting again; resumable upload would need another dependency and is not built.
 - **Analysed CVs are temporary.** They pass through `<user>/tmp/`, are deleted once read, and any left by a closed page go within the next cleanup run after an hour.
 - **Cleanup deletes only what no row refers to**, older than a day. A new table that stores file paths in one of these buckets must be added to `unused_uploads()`, or its files will be deleted.
+
+## D-113 Duplicating jobs and exporting applicants (2027-01-01)
+
+- **A copy is a filled form, not a stored row.** `/org/<slug>/jobs/new?from=<job>` reads the source under the recruiter's own rights. No draft is left behind if they change their mind, and no database change is needed.
+- **Export through one logged function.** `export_job_applicants()` returns only what recruiters already see one applicant at a time, phone included, and writes `job.applicants_exported` with the number of people to the audit log, because the file leaves the platform. CVs, private notes, and people who withdrew or are deleting their account are not in it.
+- **CSV details.** Text that a spreadsheet would run as a formula gets a leading apostrophe, since applicants write part of the file. French files use ";" because Excel in French expects it.

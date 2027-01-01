@@ -1,5 +1,14 @@
 # Progress
 
+## Job tools: filters on phones, duplicate, export — 2027-01-01
+
+- **Filters on phones and tablets**: a "Filters" button with the number in use opens a bottom sheet with every filter and the sort order; "Show jobs" stays in reach. Filters in use are chips that can be removed one by one, on every screen size. A new keyword keeps the filters.
+- **Duplicate a job**: from the job list or the job page. Opens the form filled with the content, skills and screening questions; nothing is stored until the draft is saved. Not offered for refused jobs, which are edited and sent again.
+- **Export applicants to CSV**: from the pipeline page, for owners, admins and recruiters. One column per screening question; opens in Excel in both languages. People who withdrew are left out. Each export is recorded in the audit log.
+- Fixed: on phones the partner banner squeezed its text into a column one word wide.
+- DB: migration 0063 and `export_applicants.test.sql` (12 checks). Not applied to production yet.
+- Checks: typecheck, lint, 150 unit tests and build pass. Search page and copied form rendered in a browser at 360px (FR light, EN dark) and 1280px (EN dark): no overflow, no serious accessibility issue. Signed-in use and a real export not exercised (no test account).
+
 ## Large uploads fixed — 2027-01-01
 
 - CVs (5 MB), assignment files (10 MB), organisation documents (10 MB each) and course media (50 MB) now go from the browser straight to storage, so the promised sizes work. The server checks the stored file by content, size and folder before using it, and removes refused files.

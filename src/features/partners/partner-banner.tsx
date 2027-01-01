@@ -32,7 +32,7 @@ export async function PartnerBanner({
         className="bg-aurora pointer-events-none absolute inset-0 opacity-60"
         aria-hidden="true"
       />
-      <div className="relative flex min-w-0 flex-1 gap-3">
+      <div className="relative flex min-w-0 flex-1 basis-60 gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15">
           <Icon className="size-5" aria-hidden="true" />
         </span>

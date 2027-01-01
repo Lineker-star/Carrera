@@ -4,12 +4,8 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
-import {
-  JobForm,
-  JobStatusActions,
-  type JobFormInitial,
-} from "@/features/jobs/job-form";
-import type { ScreeningQuestion } from "@/features/jobs/schemas";
+import { canDuplicate, toJobForm } from "@/features/jobs/job-defaults";
+import { JobForm, JobStatusActions } from "@/features/jobs/job-form";
 import { Link } from "@/i18n/navigation";
 import { requireUser } from "@/server/auth/guards";
 import { getJobForEdit } from "@/server/queries/jobs";
@@ -35,40 +31,7 @@ export default async function EditJobPage({
     getTranslations("jobs.form"),
     getTranslations("jobs"),
   ]);
-  const initial: JobFormInitial = {
-    id: job.id,
-    title: job.title,
-    description: job.description,
-    responsibilities: job.responsibilities,
-    requirements: job.requirements,
-    type: job.type,
-    workplace: job.workplace,
-    region: job.region ?? "",
-    city: job.city ?? "",
-    salary_min_minor: job.salary_min_minor?.toString() ?? "",
-    salary_max_minor: job.salary_max_minor?.toString() ?? "",
-    salary_period: job.salary_period,
-    salary_visible: job.salary_visible,
-    experience_level: job.experience_level ?? "",
-    education_level: job.education_level ?? "",
-    openings: String(job.openings),
-    apply_method: job.apply_method as "platform",
-    apply_url: job.apply_url ?? "",
-    screening_questions:
-      job.screening_questions as unknown as ScreeningQuestion[],
-    expires_days: "30",
-    skills: data.skills
-      .filter((s) => s.skills)
-      .map((s) => ({
-        skill: s.skills as unknown as {
-          id: string;
-          slug: string;
-          name: { en: string; fr: string };
-        },
-        required: s.required,
-        minLevel: s.min_level,
-      })),
-  };
+  const initial = toJobForm(data);
   const [featuredUntil, featuredProducts, live, tf, fmt] = await Promise.all([
     getJobFeaturedUntil(id),
     listProducts("featured_job"),
@@ -91,6 +54,14 @@ export default async function EditJobPage({
           <Link href={`/j/${id}`} className="underline">
             {t("preview")}
           </Link>
+          {canDuplicate(job.status) ? (
+            <Link
+              href={`/org/${slug}/jobs/new?from=${id}`}
+              className="underline"
+            >
+              {t("duplicate")}
+            </Link>
+          ) : null}
           {job.status === "published" && featuredProduct && live ? (
             <Link
               href={{

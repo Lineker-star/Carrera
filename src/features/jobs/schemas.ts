@@ -255,6 +255,81 @@ export function toRpcFilters(p: JobSearchParams): Record<string, unknown> {
   return f;
 }
 
+/** Address of the job search page for these parameters; the first page carries no number. */
+export function jobSearchHref(p: JobSearchParams): string {
+  const u = new URLSearchParams();
+  if (p.q) u.set("q", p.q);
+  p.types?.forEach((x) => u.append("types", x));
+  p.workplaces?.forEach((x) => u.append("workplaces", x));
+  p.skill_ids?.forEach((x) => u.append("skill_ids", x));
+  for (const k of [
+    "city",
+    "region",
+    "experience",
+    "salary_min",
+    "posted_days",
+    "sort",
+  ] as const)
+    if (p[k]) u.set(k, p[k]);
+  if (p.verified_only) u.set("verified_only", "1");
+  if (p.page && p.page > 1) u.set("page", String(p.page));
+  const s = u.toString();
+  return s ? `/jobs?${s}` : "/jobs";
+}
+
+export type ActiveFilter = {
+  kind:
+    | "types"
+    | "workplaces"
+    | "city"
+    | "region"
+    | "experience"
+    | "salary_min"
+    | "posted_days"
+    | "verified_only";
+  value: string;
+  /** The same search without this filter, from its first page. */
+  without: string;
+};
+
+/** Filters in use, one entry per chip. The keyword and the sort order are not filters. */
+export function activeFilters(sp: JobSearchParams): ActiveFilter[] {
+  const p = { ...sp, page: 1 };
+  const out: ActiveFilter[] = [];
+  for (const kind of ["types", "workplaces"] as const)
+    for (const value of p[kind] ?? [])
+      out.push({
+        kind,
+        value,
+        without: jobSearchHref({
+          ...p,
+          [kind]: p[kind]?.filter((x) => x !== value),
+        }),
+      });
+  for (const kind of [
+    "city",
+    "region",
+    "experience",
+    "salary_min",
+    "posted_days",
+  ] as const) {
+    const value = p[kind];
+    if (value)
+      out.push({
+        kind,
+        value,
+        without: jobSearchHref({ ...p, [kind]: undefined }),
+      });
+  }
+  if (p.verified_only)
+    out.push({
+      kind: "verified_only",
+      value: "1",
+      without: jobSearchHref({ ...p, verified_only: undefined }),
+    });
+  return out;
+}
+
 /** Interview start as an ICS instant (UTC). */
 export function icsDate(d: Date): string {
   return d

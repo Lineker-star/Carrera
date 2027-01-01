@@ -1,8 +1,11 @@
+import { Download } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buttonVariants } from "@/components/ui/button";
 import { AtsBoard } from "@/features/jobs/ats-board";
 import { InviteCandidateButton } from "@/features/jobs/talent-actions";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { requireUser } from "@/server/auth/guards";
 import {
   getJobForEdit,
@@ -40,6 +43,20 @@ export default async function AtsPage({
         <h2 className="text-xl font-semibold">
           {t("title", { title: data.job.title })}
         </h2>
+        {rows.some((r) => r.status !== "withdrawn") ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2">
+            <a
+              href={`/api/jobs/${id}/applicants?locale=${locale}`}
+              className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
+            >
+              <Download aria-hidden="true" />
+              {t("export")}
+            </a>
+            <p className="max-w-prose text-xs text-muted-foreground">
+              {t("exportHint")}
+            </p>
+          </div>
+        ) : null}
       </header>
       <AtsBoard
         rows={rows}

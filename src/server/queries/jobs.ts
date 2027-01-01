@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminClient } from "../admin/client";
 import { createClient } from "../supabase/server";
+import type { ExportedApplicant } from "@/features/jobs/applicants-csv";
 import {
   JOB_PAGE_SIZE,
   toRpcFilters,
@@ -254,6 +255,21 @@ export async function listJobApplications(jobId: string): Promise<AtsRow[]> {
   const supabase = await createClient();
   const { data } = await supabase.rpc("job_applications", { p_job: jobId });
   return (data ?? []) as unknown as AtsRow[];
+}
+
+/** Every applicant of a job for the CSV file, or null if the caller does not recruit for it. Logged by the RPC. */
+export async function exportJobApplicants(
+  jobId: string,
+): Promise<ExportedApplicant[] | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("export_job_applicants", {
+    p_job: jobId,
+  });
+  if (error) {
+    if (error.code === "42501") return null;
+    throw new Error(`export_job_applicants failed: ${error.message}`);
+  }
+  return (data ?? []) as unknown as ExportedApplicant[];
 }
 
 export type Candidate = {

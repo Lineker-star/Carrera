@@ -1827,7 +1827,9 @@
       "pagination": "Pagination",
       "prev": "Précédent",
       "next": "Suivant",
-      "page": "Page {page} sur {pages}"
+      "page": "Page {page} sur {pages}",
+      "chipSalary": "Dès {amount, number} XAF",
+      "removeFilter": "Retirer le filtre : {name}"
     },
     "detail": {
       "about": "À propos du poste",
@@ -1911,7 +1913,9 @@
       "viewPipeline": "Voir le pipeline",
       "preview": "Voir la page publique",
       "inReview": "Cette offre est en cours de revue par notre équipe. La modification est verrouillée.",
-      "reviewNotes": "Notes du modérateur : {notes}"
+      "reviewNotes": "Notes du modérateur : {notes}",
+      "duplicate": "Dupliquer l'offre",
+      "copyNote": "Copie de « {title} ». Rien n'est encore enregistré : vérifiez les détails, puis enregistrez le brouillon."
     },
     "org": {
       "title": "Offres",
@@ -1920,7 +1924,9 @@
       "unverifiedNote": "Les employeurs non vérifiés peuvent avoir jusqu'à 3 offres ouvertes, toutes relues par notre équipe. Faites vérifier votre organisation pour publier immédiatement.",
       "stats": "{apps} candidatures · {views} vues",
       "expires": "expire le {date}",
-      "pipeline": "Pipeline ({count})"
+      "pipeline": "Pipeline ({count})",
+      "duplicate": "Dupliquer",
+      "duplicateJob": "Dupliquer {title}"
     },
     "ats": {
       "title": "Pipeline : {title}",
@@ -2005,7 +2011,26 @@
         "org_verified": "vérifiée par un employeur"
       },
       "suggested": "Candidats suggérés",
-      "suggestedHint": "Candidats ouverts aux offres dont les compétences correspondent à ce poste."
+      "suggestedHint": "Candidats ouverts aux offres dont les compétences correspondent à ce poste.",
+      "export": "Exporter en CSV",
+      "exportHint": "S'ouvre dans Excel ou Google Sheets. Ce fichier contient des données personnelles : ne le partagez qu'avec votre équipe de recrutement et supprimez-le quand il ne sert plus. Chaque export est enregistré.",
+      "csv": {
+        "name": "Nom",
+        "status": "Statut",
+        "applied": "Postulé le",
+        "city": "Ville",
+        "headline": "Titre",
+        "phone": "Téléphone",
+        "match": "Correspondance (%)",
+        "rating": "Note de l'équipe (1–5)",
+        "interview": "Prochain entretien",
+        "cv": "CV joint",
+        "yes": "Oui",
+        "no": "Non",
+        "profile": "Profil public",
+        "cover": "Lettre de motivation",
+        "file": "candidats"
+      }
     },
     "talent": {
       "title": "Recherche de talents",
@@ -2062,7 +2087,15 @@
     "featured": "À la une",
     "new": "Nouveau",
     "shareWhatsapp": "Partager sur WhatsApp",
-    "shareText": "Offre sur Carreraa : {title} chez {org}."
+    "shareText": "Offre sur Carreraa : {title} chez {org}.",
+    "filters": {
+      "open": "{count, plural, =0 {Filtres} other {Filtres (#)}}",
+      "title": "Filtrer les offres",
+      "hint": "Choisissez des filtres, puis affichez les offres correspondantes.",
+      "show": "Voir les offres",
+      "close": "Fermer les filtres",
+      "reset": "Réinitialiser"
+    }
   },
   "notifications": {
     "title": "Notifications",

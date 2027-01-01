@@ -1,3 +1,4 @@
+import { Copy } from "lucide-react";
 import type { Metadata } from "next";
 import {
   getFormatter,
@@ -5,6 +6,7 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
+import { canDuplicate } from "@/features/jobs/job-defaults";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { requireUser } from "@/server/auth/guards";
@@ -82,15 +84,30 @@ export default async function OrgJobsPage({
                     : ""}
                 </p>
               </div>
-              <Link
-                href={`/org/${slug}/jobs/${j.id}/ats`}
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "min-h-11",
-                )}
-              >
-                {t("pipeline", { count: j.application_count })}
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                {canPost && canDuplicate(j.status) ? (
+                  <Link
+                    href={`/org/${slug}/jobs/new?from=${j.id}`}
+                    aria-label={t("duplicateJob", { title: j.title })}
+                    className={cn(
+                      buttonVariants({ variant: "ghost", size: "sm" }),
+                      "min-h-11",
+                    )}
+                  >
+                    <Copy aria-hidden="true" />
+                    {t("duplicate")}
+                  </Link>
+                ) : null}
+                <Link
+                  href={`/org/${slug}/jobs/${j.id}/ats`}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "sm" }),
+                    "min-h-11",
+                  )}
+                >
+                  {t("pipeline", { count: j.application_count })}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

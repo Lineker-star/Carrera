@@ -1,6 +1,6 @@
 import { PartnerBanner } from "@/features/partners/partner-banner";
 import { PartnerJobs } from "@/features/partners/partner-jobs";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EmptyState } from "@/components/brand/empty-state";
@@ -8,14 +8,19 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { JobCard } from "@/features/jobs/job-card";
+import { JobFilterFields } from "@/features/jobs/filter-fields";
+import { JobFilterSheet } from "@/features/jobs/filter-sheet";
 import { CreateAlertForm } from "@/features/jobs/job-actions";
 import {
-  EXPERIENCE_LEVELS,
   JOB_SORTS,
-  JOB_TYPES,
-  WORKPLACES,
+  activeFilters,
+  jobSearchHref,
   parseJobSearch,
   toRpcFilters,
+  type ActiveFilter,
+  type EXPERIENCE_LEVELS,
+  type JOB_TYPES,
+  type WORKPLACES,
 } from "@/features/jobs/schemas";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -46,24 +51,29 @@ export default async function JobsPage({
     getTranslations("jobs"),
     searchJobs(sp),
   ]);
-  const qs = (page: number) => {
-    const u = new URLSearchParams();
-    if (sp.q) u.set("q", sp.q);
-    sp.types?.forEach((x) => u.append("types", x));
-    sp.workplaces?.forEach((x) => u.append("workplaces", x));
-    for (const k of [
-      "city",
-      "region",
-      "experience",
-      "salary_min",
-      "posted_days",
-      "sort",
-    ] as const)
-      if (sp[k]) u.set(k, String(sp[k]));
-    if (sp.verified_only) u.set("verified_only", "1");
-    if (page > 1) u.set("page", String(page));
-    const s = u.toString();
-    return s ? `/jobs?${s}` : "/jobs";
+  const qs = (page: number) => jobSearchHref({ ...sp, page });
+  const filters = activeFilters(sp);
+  const chip = (f: ActiveFilter): string => {
+    switch (f.kind) {
+      case "types":
+        return tj(`types.${f.value as (typeof JOB_TYPES)[number]}`);
+      case "workplaces":
+        return tj(`workplaces.${f.value as (typeof WORKPLACES)[number]}`);
+      case "experience":
+        return tj(
+          `experience.${f.value as (typeof EXPERIENCE_LEVELS)[number]}`,
+        );
+      case "salary_min":
+        return t("chipSalary", { amount: Number(f.value) });
+      case "posted_days":
+        return t(
+          f.value === "1" ? "last24h" : f.value === "7" ? "last7d" : "last30d",
+        );
+      case "verified_only":
+        return t("verifiedOnly");
+      default:
+        return f.value;
+    }
   };
   return (
     <div className="space-y-6">
@@ -103,12 +113,13 @@ export default async function JobsPage({
         </nav>
       </header>
       <form
+        key={qs(1)}
         method="get"
-        className="space-y-4 rounded-xl border bg-card p-4"
+        className="rounded-xl border bg-card p-3 lg:space-y-4 lg:p-4"
         role="search"
       >
-        <div className="flex flex-wrap gap-2">
-          <div className="min-w-48 flex-1">
+        <div className="flex gap-2">
+          <div className="min-w-0 flex-1">
             <Label htmlFor="q" className="sr-only">
               {t("keywords")}
             </Label>
@@ -121,129 +132,19 @@ export default async function JobsPage({
               defaultValue={sp.q}
             />
           </div>
-          <Button type="submit" className="min-h-11">
+          <Button type="submit" className="min-h-11 max-sm:min-w-11">
             <Search aria-hidden="true" />
-            {t("search")}
+            <span className="max-sm:sr-only">{t("search")}</span>
           </Button>
         </div>
-        <details
-          className="group"
-          open={Boolean(
-            sp.types ||
-            sp.workplaces ||
-            sp.city ||
-            sp.experience ||
-            sp.salary_min ||
-            sp.verified_only ||
-            sp.posted_days,
-          )}
-        >
+        {/* Phones: the same fields are in the bottom sheet; hidden here, they keep the filters on a new keyword. */}
+        <details className="max-lg:hidden" open={filters.length > 0}>
           <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">
             {t("filters")}
           </summary>
-          <div className="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-3">
-            <fieldset className="space-y-1">
-              <legend className="text-sm font-medium">{t("type")}</legend>
-              {JOB_TYPES.map((x) => (
-                <label
-                  key={x}
-                  className="flex min-h-9 items-center gap-2 text-sm"
-                >
-                  <input
-                    type="checkbox"
-                    name="types"
-                    value={x}
-                    defaultChecked={sp.types?.includes(x)}
-                    className="size-4"
-                  />
-                  {tj(`types.${x}`)}
-                </label>
-              ))}
-            </fieldset>
-            <fieldset className="space-y-1">
-              <legend className="text-sm font-medium">{t("workplace")}</legend>
-              {WORKPLACES.map((x) => (
-                <label
-                  key={x}
-                  className="flex min-h-9 items-center gap-2 text-sm"
-                >
-                  <input
-                    type="checkbox"
-                    name="workplaces"
-                    value={x}
-                    defaultChecked={sp.workplaces?.includes(x)}
-                    className="size-4"
-                  />
-                  {tj(`workplaces.${x}`)}
-                </label>
-              ))}
-              <label className="mt-2 flex min-h-9 items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  name="verified_only"
-                  value="1"
-                  defaultChecked={sp.verified_only}
-                  className="size-4"
-                />
-                {t("verifiedOnly")}
-              </label>
-            </fieldset>
-            <div className="space-y-3">
-              <div className="space-y-1">
-                <Label htmlFor="city">{t("city")}</Label>
-                <Input
-                  id="city"
-                  name="city"
-                  className="min-h-11"
-                  defaultValue={sp.city}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="experience">{t("experience")}</Label>
-                <select
-                  id="experience"
-                  name="experience"
-                  className={selectCls}
-                  defaultValue={sp.experience ?? ""}
-                >
-                  <option value="">{t("any")}</option>
-                  {EXPERIENCE_LEVELS.map((x) => (
-                    <option key={x} value={x}>
-                      {tj(`experience.${x}`)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="salary_min">{t("salaryMin")}</Label>
-                <Input
-                  id="salary_min"
-                  name="salary_min"
-                  type="number"
-                  min={0}
-                  inputMode="numeric"
-                  className="min-h-11"
-                  defaultValue={sp.salary_min}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="posted_days">{t("posted")}</Label>
-                <select
-                  id="posted_days"
-                  name="posted_days"
-                  className={selectCls}
-                  defaultValue={sp.posted_days ?? ""}
-                >
-                  <option value="">{t("any")}</option>
-                  <option value="1">{t("last24h")}</option>
-                  <option value="7">{t("last7d")}</option>
-                  <option value="30">{t("last30d")}</option>
-                </select>
-              </div>
-            </div>
-          </div>
+          <JobFilterFields idPrefix="d" sp={sp} />
         </details>
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-end gap-3 max-lg:hidden">
           <div className="space-y-1">
             <Label htmlFor="sort">{t("sort")}</Label>
             <select
@@ -271,6 +172,29 @@ export default async function JobsPage({
           </Link>
         </div>
       </form>
+      <div className="hscroll items-center text-sm lg:flex-wrap lg:overflow-visible">
+        <JobFilterSheet
+          count={filters.length}
+          resetHref={jobSearchHref({ q: sp.q })}
+        >
+          {sp.q ? <input type="hidden" name="q" value={sp.q} /> : null}
+          <JobFilterFields idPrefix="m" sp={sp} withSort />
+        </JobFilterSheet>
+        {filters.map((f) => (
+          <Link
+            key={`${f.kind}-${f.value}`}
+            href={f.without}
+            aria-label={t("removeFilter", { name: chip(f) })}
+            className={cn(
+              buttonVariants({ variant: "secondary", size: "sm" }),
+              "min-h-11 shrink-0 snap-start rounded-full",
+            )}
+          >
+            {chip(f)}
+            <X aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
       <p role="status" className="text-sm text-muted-foreground">
         {t("results", { count: result.total })}
       </p>

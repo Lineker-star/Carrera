@@ -4903,6 +4903,7 @@ export type Database = {
       }
       enroll_in_course: { Args: { p_course: string }; Returns: string }
       expire_jobs: { Args: Record<PropertyKey, never>; Returns: number }
+      export_job_applicants: { Args: { p_job: string }; Returns: Json }
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
       export_my_data_core: { Args: Record<PropertyKey, never>; Returns: Json }
       fail_order: {
